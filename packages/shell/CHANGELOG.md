@@ -1,5 +1,13 @@
 # @navin_hill/ui-studio-shell
 
+## 0.1.4
+
+### Patch Changes
+
+- 9be5220: fix(shell): complete the Explorer header icon row — add Refresh Explorer and Collapse All Folders actions (design-system Button + lucide icons), wired to the file tree state
+- Updated dependencies [9be5220]
+  - @navin_hill/ui-studio@0.1.4
+
 ## 0.1.3
 
 ### Patch Changes
