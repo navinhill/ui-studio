@@ -41,9 +41,17 @@ jobs:
             ver=$(node -p "require('./$pkg/package.json').version")
             if npm view "$name@$ver" version >/dev/null 2>&1; then
               echo "$name@$ver already on npm, skipping publish"
+              continue
+            fi
+            echo "publishing $name@$ver via pnpm (converts workspace:* deps, OIDC auth)"
+            out=$(pnpm --filter "$name" publish --access public --no-git-checks 2>&1) || true
+            echo "$out"
+            if echo "$out" | grep -q "Published package"; then
+              echo "published $name@$ver"
+            elif echo "$out" | grep -qiE "EPUBLISHCONFLICT|Cannot publish over|already exists"; then
+              echo "$name@$ver already published (conflict tolerated)"
             else
-              echo "publishing $name@$ver via pnpm (converts workspace:* deps, OIDC auth)"
-              pnpm --filter "$name" publish --access public --no-git-checks
+              exit 1
             fi
           done
       - name: tag + GitHub release from CHANGELOG
@@ -55,7 +63,6 @@ jobs:
             name=$(node -p "require('./$pkg/package.json').name")
             ver=$(node -p "require('./$pkg/package.json').version")
             tag="v$ver"
-            npm view "$name@$ver" version >/dev/null 2>&1 || { echo "$name@$ver not on npm, skipping release"; continue; }
             notes=$(awk '/^## /{c++; if(c==1){p=1; next}} c==2{exit} p' "$pkg/CHANGELOG.md")
             if git rev-parse "$tag" >/dev/null 2>&1; then
               echo "$tag already exists"
