@@ -39,18 +39,21 @@ jobs:
           node-version: 24
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
-      - name: bump versions + changelogs
+      - name: bump versions + changelogs (only when changesets exist)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          set -e
+          if ! ls .changeset/*.md >/dev/null 2>&1 || [ "$(ls .changeset/*.md 2>/dev/null | grep -v README | wc -l)" -eq 0 ]; then
+            echo "no changesets, skipping version PR"
+            exit 0
+          fi
           pnpm changeset version
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "chore: version packages" || echo "nothing to version"
+          git commit -m "chore: version packages"
           git push origin HEAD:chore/version-packages --force
-      - name: open Version Packages PR
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
           if gh pr list --head chore/version-packages --json number --jq '.[0].number' | grep -q .; then
             echo "Version Packages PR already exists"
           else
