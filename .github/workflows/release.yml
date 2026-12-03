@@ -68,10 +68,7 @@ jobs:
           for pkg in packages/ui packages/shell; do
             name=$(node -p "require('./$pkg/package.json').name")
             section=$(awk '/^## /{c++; if(c==1){p=1; next}} c==2{exit} p' "$pkg/CHANGELOG.md")
-            notes="${notes}## $name@$ver
-
-$section
-"
+            notes="${notes}## ${name}@${ver}"$'\n\n'"${section}"$'\n'
           done
           if git rev-parse "$tag" >/dev/null 2>&1; then
             echo "$tag already exists"
