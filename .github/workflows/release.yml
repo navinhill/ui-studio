@@ -1,10 +1,12 @@
 name: Release
 
-# This is the workflow npm's Trusted Publisher (OIDC) must point at:
-#   org/user: navinhill, repo: ui-studio, workflow: release.yml, environment: npm-publish
+# npm Trusted Publisher (OIDC) must point at this workflow:
+#   org/user: navinhill, repo: ui-studio, workflow filename: release.yml,
+#   environment: npm-publish, allowed actions: publish + dist-tag
 #
 # Runs when a "Version Packages" PR merges to main. Publishes any version not yet
-# on npm via OIDC (no stored token) and creates GitHub releases from CHANGELOGs.
+# on npm via OIDC (no stored npm token; id-token: write + environment npm-publish),
+# then tags and creates a GitHub release from each package's CHANGELOG.
 
 on:
   push:
@@ -30,9 +32,39 @@ jobs:
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
       - run: pnpm -r typecheck
-      - uses: changesets/action@v5
-        id: changesets
+      - name: publish unpublished versions to npm (OIDC trusted publishing)
+        run: |
+          set -e
+          for pkg in packages/ui packages/shell; do
+            name=$(node -p "require('./$pkg/package.json').name")
+            ver=$(node -p "require('./$pkg/package.json').version")
+            if npm view "$name@$ver" version >/dev/null 2>&1; then
+              echo "$name@$ver already on npm, skipping publish"
+            else
+              echo "publishing $name@$ver"
+              (cd "$pkg" && npm publish --access public)
+            fi
+          done
+      - name: tag + GitHub release from CHANGELOG
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          publish: pnpm changeset publish
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          for pkg in packages/ui packages/shell; do
+            name=$(node -p "require('./$pkg/package.json').name")
+            ver=$(node -p "require('./$pkg/package.json').version")
+            tag="v$ver"
+            npm view "$name@$ver" version >/dev/null 2>&1 || { echo "$name@$ver not on npm, skipping release"; continue; }
+            notes=$(awk '/^## /{c++; if(c==1){p=1; next}} c==2{exit} p' "$pkg/CHANGELOG.md")
+            if git rev-parse "$tag" >/dev/null 2>&1; then
+              echo "$tag already exists"
+            else
+              git tag -a "$tag" -m "$name@$ver"
+              git push origin "$tag"
+            fi
+            if gh release view "$tag" >/dev/null 2>&1; then
+              gh release edit "$tag" --notes "$notes"
+            else
+              gh release create "$tag" --title "$name@$ver" --notes "$notes"
+            fi
+          done

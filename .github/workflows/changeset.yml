@@ -13,16 +13,18 @@ permissions:
 jobs:
   ci:
     if: github.event_name == 'pull_request'
-    name: changeset status
+    name: require a changeset
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v6
         with:
           node-version: 24
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
-      - uses: changesets/action@v5
+      - run: pnpm changeset status --since=origin/main
 
   version:
     if: github.event_name == 'push'
@@ -30,16 +32,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v6
         with:
           node-version: 24
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
-      - uses: changesets/action@v5
+      - name: bump versions + changelogs
+        run: |
+          pnpm changeset version
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: version packages" || echo "nothing to version"
+          git push origin HEAD:chore/version-packages --force
+      - name: open Version Packages PR
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          version: pnpm changeset version
-          commit: 'chore: version packages'
-          title: 'chore: version packages'
-          createGithubReleases: false
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh pr list --head chore/version-packages --json number --jq '.[0].number' | grep -q .; then
+            echo "Version Packages PR already exists"
+          else
+            gh pr create --base main --head chore/version-packages \
+              --title "chore: version packages" \
+              --body "Automated version bump + CHANGELOG update from changesets. Merge to trigger the npm publish (OIDC trusted publishing) and GitHub release."
+          fi
