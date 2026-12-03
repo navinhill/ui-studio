@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/ui-studio",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "ui-studio design system: theme engine, theme customizer and UI primitives (Base UI + shadcn derived). No MakerKit dependency.",
   "license": "MIT",
   "type": "module",
@@ -43,11 +43,12 @@
     "./toggle-group": "./src/admin/toggle-group.tsx",
     "./tooltip": "./src/admin/tooltip.tsx",
     "./utils": "./src/lib/utils/index.ts",
-    "./theme/*": "./src/theme/*",
+    "./theme/*": "./src/theme/*.ts",
     "./store/theme-provider": "./src/store/theme-provider.tsx",
     "./store/theme-store": "./src/store/theme-store.ts",
     "./customizer": "./src/customizer/theme-customizer.tsx",
-    "./shell-surface-select": "./src/customizer/shell-surface-select.tsx"
+    "./shell-surface-select": "./src/customizer/shell-surface-select.tsx",
+    "./theme/styles/*": "./src/theme/styles/*"
   },
   "scripts": {
     "clean": "git clean -xdf node_modules",
