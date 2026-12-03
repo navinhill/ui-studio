@@ -33,10 +33,12 @@ export type ShellUser = {
 };
 
 // Placeholder identity until the app injects the authenticated user.
+// No default avatar: the package cannot know which assets the host app ships,
+// so an empty src falls through to the initials fallback.
 const DEFAULT_USER: ShellUser = {
   name: 'Navin Hill',
   email: 'hello@navinhill.com',
-  avatar: '/avatar.png',
+  avatar: '',
   role: 'administrator',
 };
 
