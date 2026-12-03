@@ -1,5 +1,13 @@
 # @navin_hill/ui-studio-shell
 
+## 0.1.3
+
+### Patch Changes
+
+- 4812c38: chore: validate OIDC trusted publisher flow end-to-end
+- Updated dependencies [4812c38]
+  - @navin_hill/ui-studio@0.1.3
+
 ## 0.1.0
 
 ### Initial release

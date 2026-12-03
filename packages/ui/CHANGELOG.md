@@ -1,5 +1,11 @@
 # @navin_hill/ui-studio
 
+## 0.1.3
+
+### Patch Changes
+
+- 4812c38: chore: validate OIDC trusted publisher flow end-to-end
+
 ## 0.1.2
 
 ### Patch Changes
