@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/ui-studio-shell",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "ui-studio shell: workstation chrome, settings sheet, AI/IDE workbench, dashboards and app registry. Built on @navin_hill/ui-studio.",
   "license": "MIT",
   "type": "module",
