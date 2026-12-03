@@ -1,0 +1,78 @@
+{
+  "name": "@navin_hill/ui-studio",
+  "version": "0.1.0",
+  "description": "ui-studio design system: theme engine, theme customizer and UI primitives (Base UI + shadcn derived). No MakerKit dependency.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "publishConfig": {
+    "access": "restricted"
+  },
+  "files": [
+    "src"
+  ],
+  "exports": {
+    "./avatar": "./src/admin/avatar.tsx",
+    "./button": "./src/admin/button.tsx",
+    "./button-group": "./src/admin/button-group.tsx",
+    "./calendar": "./src/admin/calendar.tsx",
+    "./card": "./src/admin/card.tsx",
+    "./collapsible": "./src/admin/collapsible.tsx",
+    "./command": "./src/admin/command.tsx",
+    "./context-menu": "./src/admin/context-menu.tsx",
+    "./dialog": "./src/admin/dialog.tsx",
+    "./dropdown-menu": "./src/admin/dropdown-menu.tsx",
+    "./empty": "./src/admin/empty.tsx",
+    "./hover-card": "./src/admin/hover-card.tsx",
+    "./input": "./src/admin/input.tsx",
+    "./input-group": "./src/admin/input-group.tsx",
+    "./label": "./src/admin/label.tsx",
+    "./popover": "./src/admin/popover.tsx",
+    "./resizable": "./src/admin/resizable.tsx",
+    "./screen-header": "./src/studio/screen-header.tsx",
+    "./scroll-area": "./src/admin/scroll-area.tsx",
+    "./select": "./src/admin/select.tsx",
+    "./separator": "./src/admin/separator.tsx",
+    "./sheet": "./src/admin/sheet.tsx",
+    "./slider": "./src/admin/slider.tsx",
+    "./spinner": "./src/admin/spinner.tsx",
+    "./tabs": "./src/admin/tabs.tsx",
+    "./toast": "./src/admin/toast.tsx",
+    "./toggle-group": "./src/admin/toggle-group.tsx",
+    "./tooltip": "./src/admin/tooltip.tsx",
+    "./utils": "./src/lib/utils/index.ts",
+    "./theme/*": "./src/theme/*",
+    "./store/theme-provider": "./src/store/theme-provider.tsx",
+    "./store/theme-store": "./src/store/theme-store.ts",
+    "./customizer": "./src/customizer/theme-customizer.tsx",
+    "./shell-surface-select": "./src/customizer/shell-surface-select.tsx"
+  },
+  "scripts": {
+    "clean": "git clean -xdf node_modules",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.7.0",
+    "chroma-js": "^3.2.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
+    "lucide-react": "1.31.0",
+    "tailwind-merge": "^3.6.0",
+    "zustand": "^5.0.15",
+    "react-day-picker": "^10.0.1",
+    "react-resizable-panels": "^4.12.2"
+  },
+  "peerDependencies": {
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "typescript": "^7.0.2",
+    "@types/chroma-js": "^3.1.2"
+  }
+}

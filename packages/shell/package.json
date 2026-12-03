@@ -1,0 +1,87 @@
+{
+  "name": "@navin_hill/ui-studio-shell",
+  "version": "0.1.0",
+  "description": "ui-studio shell: workstation chrome, settings sheet, AI/IDE workbench, dashboards and app registry. Built on @navin_hill/ui-studio.",
+  "license": "MIT",
+  "type": "module",
+  "publishConfig": {
+    "access": "restricted"
+  },
+  "files": [
+    "src"
+  ],
+  "exports": {
+    "./shell/*": "./src/shell/*.tsx",
+    "./shell/static-sidebar": "./src/shell/static-sidebar.ts",
+    "./stores/*": "./src/stores/*.tsx",
+    "./stores/workstation-store": "./src/stores/workstation-store.ts",
+    "./stores/nav-preferences-store": "./src/stores/nav-preferences-store.ts",
+    "./stores/preferences-store": "./src/stores/preferences-store.ts",
+    "./lib/preferences/*": "./src/lib/preferences/*.ts",
+    "./lib/navigation/*": "./src/lib/navigation/*.ts",
+    "./navigation/*": "./src/navigation/*.ts",
+    "./ai-elements/*": "./src/ai-elements/*.tsx",
+    "./calendar": "./src/calendar/event-calendar-views.tsx",
+    "./dashboard": "./src/dashboard/index.ts",
+    "./dashboard/*": "./src/dashboard/*.tsx",
+    "./hooks/*": "./src/hooks/*.ts",
+    "./theme-sync": "./src/theme-sync.tsx",
+    "./theme-boot": "./src/theme-boot.tsx",
+    "./simple-icon": "./src/simple-icon.tsx",
+    "./date-range-picker": "./src/date-range-picker.tsx",
+    "./server/server-actions": "./src/server/server-actions.ts",
+    "./lib/data-table-features": "./src/lib/data-table-features.ts",
+    "./lib/cookie.client": "./src/lib/cookie.client.ts",
+    "./lib/local-storage.client": "./src/lib/local-storage.client.ts",
+    "./registry/*": "./src/registry/*.tsx",
+    "./manifest": "./src/manifest.ts",
+    "./context": "./src/context.ts",
+    "./registry/settings": "./src/registry/settings.ts"
+  },
+  "scripts": {
+    "clean": "git clean -xdf node_modules",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@dnd-kit/helpers": "^0.5.0",
+    "@dnd-kit/react": "^0.5.0",
+    "@fullcalendar/react": "^7.0.2",
+    "@navin_hill/ui-studio": "workspace:*",
+    "@streamdown/cjk": "^1.0.3",
+    "@streamdown/code": "^1.1.1",
+    "@streamdown/math": "^1.0.2",
+    "@streamdown/mermaid": "^1.0.2",
+    "@tanstack/react-table": "^9.1.2",
+    "ai": "^7.0.179",
+    "ansi-to-react": "^6.2.6",
+    "date-fns": "^4.4.0",
+    "lucide-react": "1.31.0",
+    "motion": "^13.1.0",
+    "nanoid": "^6.0.1",
+    "react-day-picker": "^10.0.1",
+    "react-jsx-parser": "^2.4.1",
+    "react-resizable-panels": "^4.12.2",
+    "shiki": "^4.4.3",
+    "simple-icons": "^16.28.0",
+    "streamdown": "^2.5.0",
+    "use-stick-to-bottom": "^1.1.6",
+    "zustand": "^5.0.15"
+  },
+  "peerDependencies": {
+    "next": "16.4.6",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "26.2.0",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "next": "16.4.6",
+    "typescript": "^7.0.2"
+  }
+}
