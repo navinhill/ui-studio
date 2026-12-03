@@ -61,20 +61,26 @@ jobs:
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          # both packages are fixed-versioned, so one tag per version with combined notes
+          ver=$(node -p "require('./packages/ui/package.json').version")
+          tag="v$ver"
+          notes=""
           for pkg in packages/ui packages/shell; do
             name=$(node -p "require('./$pkg/package.json').name")
-            ver=$(node -p "require('./$pkg/package.json').version")
-            tag="v$ver"
-            notes=$(awk '/^## /{c++; if(c==1){p=1; next}} c==2{exit} p' "$pkg/CHANGELOG.md")
-            if git rev-parse "$tag" >/dev/null 2>&1; then
-              echo "$tag already exists"
-            else
-              git tag -a "$tag" -m "$name@$ver"
-              git push origin "$tag"
-            fi
-            if gh release view "$tag" >/dev/null 2>&1; then
-              gh release edit "$tag" --notes "$notes"
-            else
-              gh release create "$tag" --title "$name@$ver" --notes "$notes"
-            fi
+            section=$(awk '/^## /{c++; if(c==1){p=1; next}} c==2{exit} p' "$pkg/CHANGELOG.md")
+            notes="${notes}## $name@$ver
+
+$section
+"
           done
+          if git rev-parse "$tag" >/dev/null 2>&1; then
+            echo "$tag already exists"
+          else
+            git tag -a "$tag" -m "$tag"
+            git push origin "$tag"
+          fi
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release edit "$tag" --notes "$notes"
+          else
+            gh release create "$tag" --title "$tag" --notes "$notes"
+          fi
