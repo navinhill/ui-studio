@@ -8,7 +8,8 @@
     "access": "public"
   },
   "files": [
-    "src"
+    "src",
+    "CHANGELOG.md"
   ],
   "exports": {
     "./shell/*": "./src/shell/*.tsx",

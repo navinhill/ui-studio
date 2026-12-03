@@ -11,7 +11,8 @@
     "access": "public"
   },
   "files": [
-    "src"
+    "src",
+    "CHANGELOG.md"
   ],
   "exports": {
     "./avatar": "./src/admin/avatar.tsx",

@@ -1,0 +1,38 @@
+name: Release
+
+# This is the workflow npm's Trusted Publisher (OIDC) must point at:
+#   org/user: navinhill, repo: ui-studio, workflow: release.yml, environment: npm-publish
+#
+# Runs when a "Version Packages" PR merges to main. Publishes any version not yet
+# on npm via OIDC (no stored token) and creates GitHub releases from CHANGELOGs.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write # tags + releases
+  id-token: write # npm OIDC trusted publishing
+
+jobs:
+  release:
+    name: publish to npm + github release
+    runs-on: ubuntu-latest
+    environment: npm-publish
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org/
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm -r typecheck
+      - uses: changesets/action@v5
+        id: changesets
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          publish: pnpm changeset publish

@@ -35,3 +35,12 @@ packages/
 pnpm install
 pnpm typecheck
 ```
+
+## Release flow (changelogs every time)
+
+1. Add a changeset: `pnpm changeset` → writes `.changeset/<name>.md` (patch/minor/major; both packages are `fixed`, they version together)
+2. CI opens a **Version Packages** PR (`.github/workflows/changeset.yml`) that updates each package's `CHANGELOG.md` and bumps versions
+3. Merging that PR triggers `.github/workflows/release.yml`: typecheck → `changeset publish` to npm via **OIDC trusted publishing** (no stored npm token; job runs in the `npm-publish` GitHub environment with `id-token: write`) → GitHub release created from the changelog
+
+npm Trusted Publisher settings (per package, both `@navin_hill/ui-studio` and `@navin_hill/ui-studio-shell`):
+Publisher `GitHub Actions` · org `navinhill` · repo `ui-studio` · workflow `release.yml` · environment `npm-publish` · allowed actions: **publish + dist-tag**.
