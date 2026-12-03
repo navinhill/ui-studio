@@ -2,7 +2,15 @@
 
 import { useState } from 'react';
 
-import { Blocks, FilePlus, FolderPlus, GitBranch, Search } from 'lucide-react';
+import {
+  Blocks,
+  FilePlus,
+  FolderPlus,
+  GitBranch,
+  ListCollapse,
+  RotateCcw,
+  Search,
+} from 'lucide-react';
 
 import { Button } from '@navin_hill/ui-studio/button';
 import {
@@ -170,6 +178,28 @@ export function ExplorerPanel({ activeTab = 'explorer' }: ExplorerPanelProps) {
                 }
               >
                 <FolderPlus className="size-3" />
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="text-muted-foreground hover:text-foreground size-5"
+                title="Refresh Explorer"
+                onClick={() =>
+                  toast.add({
+                    title: 'Explorer refreshed',
+                  })
+                }
+              >
+                <RotateCcw className="size-3" />
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="text-muted-foreground hover:text-foreground size-5"
+                title="Collapse All Folders"
+                onClick={() => setExpandedPaths(new Set())}
+              >
+                <ListCollapse className="size-3" />
               </Button>
             </>
           )}
