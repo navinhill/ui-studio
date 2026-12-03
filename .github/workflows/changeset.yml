@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 jobs:
   ci:
@@ -28,7 +27,7 @@ jobs:
 
   version:
     if: github.event_name == 'push'
-    name: version packages (opens PR)
+    name: version packages (commit to main)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -39,13 +38,11 @@ jobs:
           node-version: 24
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
-      - name: bump versions + changelogs (only when changesets exist)
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: bump versions + changelogs on main (only when changesets exist)
         run: |
           set -e
-          if ! ls .changeset/*.md >/dev/null 2>&1 || [ "$(ls .changeset/*.md 2>/dev/null | grep -v README | wc -l)" -eq 0 ]; then
-            echo "no changesets, skipping version PR"
+          if [ "$(ls .changeset/*.md 2>/dev/null | grep -v README | wc -l)" -eq 0 ]; then
+            echo "no changesets, skipping"
             exit 0
           fi
           pnpm changeset version
@@ -53,11 +50,4 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -m "chore: version packages"
-          git push origin HEAD:chore/version-packages --force
-          if gh pr list --head chore/version-packages --json number --jq '.[0].number' | grep -q .; then
-            echo "Version Packages PR already exists"
-          else
-            gh pr create --base main --head chore/version-packages \
-              --title "chore: version packages" \
-              --body "Automated version bump + CHANGELOG update from changesets. Merge to trigger the npm publish (OIDC trusted publishing) and GitHub release."
-          fi
+          git push origin HEAD:main
