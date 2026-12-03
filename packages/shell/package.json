@@ -5,7 +5,7 @@
   "license": "MIT",
   "type": "module",
   "publishConfig": {
-    "access": "restricted"
+    "access": "public"
   },
   "files": [
     "src"

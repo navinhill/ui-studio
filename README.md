@@ -5,8 +5,8 @@ The design system, UI primitives and shell for Studio Admin — by [@navin_hill]
 This is a **takeover** of the design system out of the `studio-admin` monorepo, fully
 decoupled from MakerKit: there is no `@kit/*` dependency anywhere in this repo.
 
-For internal use and development. Published to the `@navin_hill` npm organization
-(scoped packages are `restricted` = private by default on npm).
+Published publicly to npm under the `@navin_hill` organization
+(`publishConfig.access: "public"`).
 
 ## Packages
 
