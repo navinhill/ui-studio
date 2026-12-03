@@ -11,6 +11,7 @@ name: Release
 on:
   push:
     branches: [main]
+  workflow_dispatch: # triggered by the changeset version job (bot pushes don't retrigger workflows)
 
 permissions:
   contents: write # tags + releases

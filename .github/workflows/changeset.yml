@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: write # to dispatch release.yml after the version commit
 
 jobs:
   ci:
@@ -51,3 +52,5 @@ jobs:
           git add -A
           git commit -m "chore: version packages"
           git push origin HEAD:main
+          # bot push doesn't retrigger workflows (loop prevention) — dispatch Release explicitly
+          GH_TOKEN=${{ secrets.GITHUB_TOKEN }} gh workflow run release.yml --ref main
