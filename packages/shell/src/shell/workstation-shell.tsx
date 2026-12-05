@@ -28,6 +28,7 @@ import { PanelOptionsMenu } from '../ai-elements/panel-options-menu';
 import { TerminalPanel } from '../ai-elements/terminal-panel';
 import { usePreferencesStore } from '../stores/preferences-provider';
 import { useWorkstation } from '../stores/workstation-provider';
+import type { TerminalDockMode } from '../stores/workstation-store';
 import { ContentPanel } from './content-panel';
 import { ContextPanel } from './context-panel';
 import { ContextRail } from './context-rail';
@@ -74,7 +75,38 @@ function usePanelToggle(
   };
 }
 
-export function WorkstationShell({ children }: { children: ReactNode }) {
+/**
+ * A slot the host fills with its own surface. The shell owns placement, sizing
+ * and docking; the host owns what actually runs inside. When a slot is absent
+ * the shell falls back to its built-in surface, so the shell stays usable on its
+ * own.
+ */
+export type ShellSlot =
+  | ReactNode
+  | ((state: {
+      isMaximized: boolean;
+      onToggleMaximize: () => void;
+      onToggleCollapse: () => void;
+      dockMode: TerminalDockMode;
+      onDockModeChange: (mode: TerminalDockMode) => void;
+    }) => ReactNode);
+
+export interface WorkstationShellProps {
+  children: ReactNode;
+  /** Replaces the terminal panel. Receives the dock/maximize controls to wire. */
+  terminalSlot?: ShellSlot;
+  /** Replaces the chat panel. */
+  chatSlot?: ReactNode;
+  /** Replaces the context (explorer) panel. */
+  contextSlot?: ReactNode;
+}
+
+export function WorkstationShell({
+  children,
+  terminalSlot,
+  chatSlot,
+  contextSlot,
+}: WorkstationShellProps) {
   const chatPosition = useWorkstation((state) => state.chatPosition);
   const setChatPosition = useWorkstation((state) => state.setChatPosition);
   const terminalDockMode = useWorkstation((state) => state.terminalDockMode);
@@ -113,18 +145,27 @@ export function WorkstationShell({ children }: { children: ReactNode }) {
   const [activeTerminalTab, setActiveTerminalTab] = useState('terminal');
   const [isTerminalMaximized, setIsTerminalMaximized] = useState(false);
 
-  const terminal = (
-    <TerminalPanel
-      activeTab={activeTerminalTab}
-      onTabChange={setActiveTerminalTab}
-      isMaximized={isTerminalMaximized}
-      onToggleMaximize={() => setIsTerminalMaximized((value) => !value)}
-      onToggleCollapse={() => setTerminalOpen(false)}
-      onClear={() => toast.add({ title: 'Terminal cleared' })}
-      dockMode={terminalDockMode}
-      onDockModeChange={setTerminalDockMode}
-    />
-  );
+  const dockState = {
+    isMaximized: isTerminalMaximized,
+    onToggleMaximize: () => setIsTerminalMaximized((value) => !value),
+    onToggleCollapse: () => setTerminalOpen(false),
+    dockMode: terminalDockMode,
+    onDockModeChange: setTerminalDockMode,
+  };
+
+  const terminal =
+    typeof terminalSlot === 'function' ? (
+      terminalSlot(dockState)
+    ) : terminalSlot ? (
+      terminalSlot
+    ) : (
+      <TerminalPanel
+        activeTab={activeTerminalTab}
+        onTabChange={setActiveTerminalTab}
+        {...dockState}
+        onClear={() => toast.add({ title: 'Terminal cleared' })}
+      />
+    );
 
   const renderMainArea = () => {
     const withTerminalDock = (body: ReactNode, docked: boolean) => {
@@ -172,7 +213,7 @@ export function WorkstationShell({ children }: { children: ReactNode }) {
           !chatOpen && 'ws-collapsed',
         )}
       >
-        {withTerminalDock(<ChatPanel />, terminalDockMode === 'chat')}
+        {withTerminalDock(chatSlot ?? <ChatPanel />, terminalDockMode === 'chat')}
       </ResizablePanel>
     );
 
@@ -438,7 +479,7 @@ export function WorkstationShell({ children }: { children: ReactNode }) {
                   !contextOpen && 'ws-collapsed',
                 )}
               >
-                <ContextPanel />
+                {contextSlot ?? <ContextPanel />}
               </ResizablePanel>
             </ResizablePanelGroup>
           </div>
