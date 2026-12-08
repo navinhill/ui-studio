@@ -2,17 +2,14 @@
 
 The design system, UI primitives and shell for Studio Admin — by [@navin_hill](https://github.com/navinhill).
 
-This is a **takeover** of the design system out of the `studio-admin` monorepo, fully
-decoupled from MakerKit: there is no `@kit/*` dependency anywhere in this repo.
-
 Published publicly to npm under the `@navin_hill` organization
 (`publishConfig.access: "public"`).
 
 ## Packages
 
-| Package | Contents | Import examples |
-| --- | --- | --- |
-| `@navin_hill/ui-studio` | Theme engine (`theme/*`), theme store (`store/*`), theme customizer panel (`customizer`, `shell-surface-select`), and the UI primitives | `@navin_hill/ui-studio/button`, `@navin_hill/ui-studio/theme/presets`, `@navin_hill/ui-studio/customizer` |
+| Package                       | Contents                                                                                                                                          | Import examples                                                                                                 |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `@navin_hill/ui-studio`       | Theme engine (`theme/*`), theme store (`store/*`), theme customizer panel (`customizer`, `shell-surface-select`), and the UI primitives           | `@navin_hill/ui-studio/button`, `@navin_hill/ui-studio/theme/presets`, `@navin_hill/ui-studio/customizer`       |
 | `@navin_hill/ui-studio-shell` | Workstation shell chrome (`shell/*`), settings sheet, AI/IDE workbench (`ai-elements/*`), dashboards (`dashboard/*`), app registry (`registry/*`) | `@navin_hill/ui-studio-shell/shell/workstation-shell`, `@navin_hill/ui-studio-shell/registry/registry-provider` |
 
 Dependency direction is one-way: `ui-studio-shell` → `ui-studio` → external npm deps only
