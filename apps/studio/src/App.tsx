@@ -1,16 +1,50 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react"
 import { Popover } from "@base-ui/react/popover"
-import { Boxes, ChartColumn, ChevronDown, ChevronRight, ClipboardList, Component as ComponentIcon, LayoutGrid, LayoutTemplate, Moon, PanelLeftClose, PanelLeftOpen, PanelTop, Shapes, SlidersHorizontal, Sun, type LucideIcon } from "lucide-react"
+import {
+  Bot,
+  Boxes,
+  ChartColumn,
+  ChevronDown,
+  ChevronRight,
+  ClipboardList,
+  Component as ComponentIcon,
+  LayoutGrid,
+  LayoutTemplate,
+  Moon,
+  PanelLeftClose,
+  PanelLeftOpen,
+  PanelTop,
+  Shapes,
+  SlidersHorizontal,
+  Sparkles,
+  Sun,
+  Table2,
+  Wand2,
+  type LucideIcon,
+} from "lucide-react"
 import type { PanelImperativeHandle } from "react-resizable-panels"
 
-import { applyPreset, applyStyle, applyTheme, autoInkColor, CONTROL_RANGES, detectFontPairing, SHADER_BACKGROUND_VARIANTS, SHELL_REGIONS, type ThemeParams } from "@navin_hill/ui-studio-theme"
+import {
+  applyPreset,
+  applyStyle,
+  applyTheme,
+  autoInkColor,
+  CONTROL_RANGES,
+  detectFontPairing,
+  SHADER_BACKGROUND_VARIANTS,
+  SHELL_REGIONS,
+  type ThemeParams,
+} from "@navin_hill/ui-studio-theme"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/registry/bases/base/ui/resizable"
 
 import { BuilderWorkspace } from "./builder/BuilderWorkspace"
+import type { CatalogItem, CatalogSubgroup } from "./catalog/types"
 import { EdgeResize } from "./components/EdgeResize"
-import { groups, preloadDemos } from "./showcase/modules"
+import { NavinHillLogo } from "./components/NavinHillLogo"
 import { ComponentPage } from "./showcase/ComponentPage"
 import { IconPage } from "./showcase/icons/IconPage"
+import { LandingPage } from "./showcase/LandingPage"
+import { groups, preloadDemos } from "./showcase/modules"
 import { ShellPage } from "./showcase/ShellPage"
 import { cloneTheme, loadModeSync, loadWorkspace, persistModeSync, persistWorkspace } from "./workbench/storage"
 import { Workbench } from "./workbench/Workbench"
@@ -20,9 +54,13 @@ const ShaderBackground = lazy(() => import("./styles/ShaderBackground"))
 const MODE_KEY = "ui-studio-mode"
 const SIDEBAR_COLLAPSED_KEY = "ui-studio-sidebar-collapsed"
 const GROUP_ICONS: Record<string, LucideIcon> = {
-  components: ComponentIcon,
-  charts: ChartColumn,
   builders: LayoutGrid,
+  components: ComponentIcon,
+  tables: Table2,
+  charts: ChartColumn,
+  ai: Bot,
+  motion: Sparkles,
+  backgrounds: Wand2,
   forms: ClipboardList,
   blocks: Boxes,
   shells: PanelTop,
@@ -32,8 +70,117 @@ const GROUP_ICONS: Record<string, LucideIcon> = {
 const MODES = ["light", "dark"] as const
 
 function readHash() {
-  const [group, name] = window.location.hash.replace(/^#\/?/, "").split("/")
+  const cleaned = window.location.hash.replace(/^#\/?/, "")
+  if (!cleaned) return { group: "", name: "" }
+  const [group, name] = cleaned.split("/")
   return { group: group ?? "", name: name ?? "" }
+}
+
+function subgroupContainsItem(subgroup: CatalogSubgroup, itemName: string): boolean {
+  if (subgroup.items?.some((entry) => entry.name === itemName)) return true
+  if (subgroup.subgroups?.some((sub) => subgroupContainsItem(sub, itemName))) return true
+  return false
+}
+
+function countSubgroupItems(subgroup: CatalogSubgroup): number {
+  const own = subgroup.items?.length ?? 0
+  const nested = subgroup.subgroups?.reduce((sum, sub) => sum + countSubgroupItems(sub), 0) ?? 0
+  return own + nested
+}
+
+interface SidebarSubgroupTreeProps {
+  groupId: string
+  subgroups: CatalogSubgroup[]
+  depth: number
+  activeItem: CatalogItem | undefined
+  expandedKeys: Set<string>
+  onToggle: (key: string) => void
+  onNavigate?: () => void
+  compact?: boolean
+}
+
+function SidebarSubgroupTree({
+  groupId,
+  subgroups,
+  depth,
+  activeItem,
+  expandedKeys,
+  onToggle,
+  onNavigate,
+  compact = false,
+}: SidebarSubgroupTreeProps) {
+  return (
+    <>
+      {subgroups.map((sub) => {
+        const key = `${groupId}::${sub.id}`
+        const isOpen = expandedKeys.has(key)
+        const total = countSubgroupItems(sub)
+        const hasActive = Boolean(activeItem && subgroupContainsItem(sub, activeItem.name))
+        const padLeft = compact ? 10 + depth * 12 : 16 + depth * 12
+
+        return (
+          <div key={key} className="my-0.5">
+            <button
+              type="button"
+              aria-expanded={isOpen}
+              onClick={() => onToggle(key)}
+              style={{ paddingLeft: `${padLeft}px` }}
+              className={
+                "flex min-h-8 w-full items-center justify-between gap-2 pr-3 py-1 text-left transition-colors hover:bg-[var(--ui-control-hover-bg)] " +
+                (compact ? "rounded-[var(--ui-radius-control)] " : "") +
+                (hasActive ? "text-primary" : "text-foreground/85")
+              }
+            >
+              <span className="flex min-w-0 items-center gap-1.5 truncate text-xs font-medium">
+                <span className="truncate">{sub.title}</span>
+                <span className="text-muted-foreground/70 shrink-0 font-mono text-[10px]">{total}</span>
+              </span>
+              {isOpen ? (
+                <ChevronDown className="size-3 shrink-0 text-muted-foreground" />
+              ) : (
+                <ChevronRight className="size-3 shrink-0 text-muted-foreground" />
+              )}
+            </button>
+
+            {isOpen ? (
+              <div>
+                {sub.items?.map((entry) => (
+                  <a
+                    key={entry.name}
+                    href={"#/" + groupId + "/" + entry.name}
+                    aria-current={entry === activeItem ? "page" : undefined}
+                    onClick={onNavigate}
+                    style={{ paddingLeft: `${padLeft + 12}px` }}
+                    className={
+                      "block pr-3 py-1 text-sm transition-colors " +
+                      (compact ? "rounded-[var(--ui-radius-control)] " : "") +
+                      (entry === activeItem
+                        ? "bg-[var(--ui-control-active-bg)] font-medium text-primary"
+                        : "text-foreground/80 hover:bg-[var(--ui-control-hover-bg)]")
+                    }
+                  >
+                    {entry.title}
+                  </a>
+                ))}
+                {sub.subgroups?.length ? (
+                  <SidebarSubgroupTree
+                    groupId={groupId}
+                    subgroups={sub.subgroups}
+                    depth={depth + 1}
+                    activeItem={activeItem}
+                    expandedKeys={expandedKeys}
+                    onToggle={onToggle}
+                    onNavigate={onNavigate}
+                    compact={compact}
+                  />
+                ) : null}
+              </div>
+            ) : null}
+          </div>
+        )
+      })}
+    </>
+  )
 }
 
 export default function App() {
@@ -95,10 +242,14 @@ export default function App() {
     if (workbenchOpen) workbenchPanelRef.current?.resize(Math.round(theme.shell.utilityWidth))
   }, [theme.shell.utilityWidth, workbenchOpen])
 
-  const group = groups.find((g) => g.id === route.group) ?? groups[0]!
-  const item = group?.items.find((i) => i.name === route.name) ?? group?.items[0]
-  const isBuilderPage = Boolean(item && group.kind === "builders")
-  useEffect(() => { document.title = (item?.title ?? "Components") + " · ui-studio" }, [item?.title])
+  const isLandingPage = route.group === "" || route.group === "home"
+  const group = isLandingPage ? undefined : (groups.find((g) => g.id === route.group) ?? groups[0])
+  const item = isLandingPage ? undefined : (group?.items.find((i) => i.name === route.name) ?? group?.items[0])
+  const isBuilderPage = Boolean(item && group?.kind === "builders")
+
+  useEffect(() => {
+    document.title = isLandingPage ? "n_h" : `${item?.title ?? "Studio"} · n_h`
+  }, [isLandingPage, item?.title])
 
   // Warm the current page's demo modules while idle so deferred demos and revisits are instant.
   useEffect(() => {
@@ -212,7 +363,14 @@ export default function App() {
   const sidebarHidden = sideNav && sidebarCollapsed && shell.siderailCollapse === "hidden"
   const flyout = railCollapsed && flyoutGroup ? groups.find((g) => g.id === flyoutGroup) ?? null : null
   const brandLink = (
-    <a href="#/" className="shrink-0 whitespace-nowrap font-heading text-sm font-semibold tracking-tight">ui-studio</a>
+    <a
+      href="#/"
+      aria-label="n_h home"
+      title="n_h"
+      className="inline-flex shrink-0 items-center gap-2 rounded-[var(--ui-radius-control)] py-1 text-foreground transition-opacity hover:opacity-80"
+    >
+      <NavinHillLogo className="h-[18px] w-[31px]" />
+    </a>
   )
   const toggleSidebarGroup = (id: string) => setExpandedGroups((current) => {
     const next = new Set(current)
@@ -230,6 +388,20 @@ export default function App() {
       onChange={(sidebarWidth) => updateTheme((current) => ({ ...current, shell: { ...current.shell, sidebarWidth } }))}
     />
   ) : null
+
+  // Direct items of a group that are NOT inside any subgroup
+  const directItemsOf = (g: (typeof groups)[number]) => {
+    if (!g.subgroups?.length) return g.items
+    const inSub = new Set<string>()
+    const collect = (subs: CatalogSubgroup[]) => {
+      for (const s of subs) {
+        for (const it of s.items ?? []) inSub.add(it.name)
+        if (s.subgroups) collect(s.subgroups)
+      }
+    }
+    collect(g.subgroups)
+    return g.items.filter((it) => !inSub.has(it.name))
+  }
 
   // When the workbench is open its own header carries the theme and panel icons
   // (same order and right-edge placement); otherwise they float over the page top-right
@@ -301,6 +473,7 @@ export default function App() {
                   </span>
                 )
               }
+              const directItems = directItemsOf(g)
               return (
                 <Popover.Root key={g.id} open={topMenuGroup === g.id} onOpenChange={(next) => setTopMenuGroup(next ? g.id : null)}>
                   <Popover.Trigger
@@ -315,11 +488,11 @@ export default function App() {
                     <Popover.Positioner side="bottom" align="start" sideOffset={6} className="isolate z-[70]">
                       <Popover.Popup
                         aria-label={g.title + " menu"}
-                        className="max-h-[min(28rem,var(--available-height))] w-64 overflow-y-auto rounded-[var(--ui-radius-panel)] border border-border bg-[var(--popover)] p-1 text-popover-foreground shadow-[var(--shadow-md)] outline-none"
+                        className="max-h-[min(32rem,var(--available-height))] w-72 overflow-y-auto rounded-[var(--ui-radius-panel)] border border-border bg-[var(--popover)] p-1 text-popover-foreground shadow-[var(--shadow-md)] outline-none"
                       >
                         <div className="workbench-label px-2.5 pt-2 pb-1 text-[10px] text-muted-foreground">{g.title}</div>
                         <nav className="grid gap-0.5" aria-label={g.title + " items"}>
-                          {g.items.map((entry) => (
+                          {directItems.map((entry) => (
                             <a
                               key={entry.name}
                               href={"#/" + g.id + "/" + entry.name}
@@ -330,6 +503,18 @@ export default function App() {
                               {entry.title}
                             </a>
                           ))}
+                          {g.subgroups?.length ? (
+                            <SidebarSubgroupTree
+                              groupId={g.id}
+                              subgroups={g.subgroups}
+                              depth={0}
+                              activeItem={item}
+                              expandedKeys={expandedGroups}
+                              onToggle={toggleSidebarGroup}
+                              onNavigate={() => setTopMenuGroup(null)}
+                              compact
+                            />
+                          ) : null}
                         </nav>
                       </Popover.Popup>
                     </Popover.Positioner>
@@ -339,7 +524,7 @@ export default function App() {
             })}
           </nav>
           {headerActions}
-</header>
+        </header>
       ) : null}
       <div className="studio-shell-body">
         {railCollapsed ? (
@@ -356,6 +541,16 @@ export default function App() {
               </button>
             </div>
             <nav className="studio-catalog-rail" aria-label="Component catalog">
+              <a
+                href="#/"
+                title="n_h"
+                aria-label="n_h home"
+                aria-current={isLandingPage ? "page" : undefined}
+                onClick={() => setFlyoutGroup(null)}
+                className="studio-rail-link mb-1"
+              >
+                <NavinHillLogo variant="icon" className="size-4" />
+              </a>
               {groups.map((g) => {
                 const Icon = GROUP_ICONS[g.id] ?? LayoutTemplate
                 if (!g.items.length) {
@@ -401,6 +596,8 @@ export default function App() {
               {groups.map((g) => {
                 const isOpen = expandedGroups.has(g.id)
                 const empty = g.items.length === 0
+                const directItems = directItemsOf(g)
+                const Icon = GROUP_ICONS[g.id] ?? LayoutTemplate
                 return (
                   <div key={g.id} className="mb-1">
                     {empty ? (
@@ -412,15 +609,37 @@ export default function App() {
                         onClick={() => toggleSidebarGroup(g.id)}
                         className="flex min-h-9 w-full items-center justify-between gap-2 px-4 py-2 text-left transition-colors hover:bg-[var(--ui-control-hover-bg)]"
                       >
-                        <span className="workbench-label text-muted-foreground">{g.title}</span>
+                        <span className="flex min-w-0 items-center gap-2">
+                          <Icon className="size-3.5 shrink-0 text-muted-foreground/80" />
+                          <span className="workbench-label truncate text-muted-foreground">{g.title}</span>
+                        </span>
                         {isOpen ? <ChevronDown className="size-3.5 shrink-0 text-muted-foreground" /> : <ChevronRight className="size-3.5 shrink-0 text-muted-foreground" />}
                       </button>
                     )}
-                    {!empty && isOpen ? g.items.map((entry) => (
-                      <a key={entry.name} href={"#/" + g.id + "/" + entry.name} aria-current={entry === item ? "page" : undefined} className={"block px-4 py-1 text-sm " + (entry === item ? "bg-[var(--ui-control-active-bg)] font-medium text-primary" : "text-foreground/80 hover:bg-[var(--ui-control-hover-bg)]")}>
-                        {entry.title}
-                      </a>
-                    )) : null}
+                    {!empty && isOpen ? (
+                      <div className="pb-1">
+                        {directItems.map((entry) => (
+                          <a
+                            key={entry.name}
+                            href={"#/" + g.id + "/" + entry.name}
+                            aria-current={entry === item ? "page" : undefined}
+                            className={"block px-4 py-1 text-sm " + (entry === item ? "bg-[var(--ui-control-active-bg)] font-medium text-primary" : "text-foreground/80 hover:bg-[var(--ui-control-hover-bg)]")}
+                          >
+                            {entry.title}
+                          </a>
+                        ))}
+                        {g.subgroups?.length ? (
+                          <SidebarSubgroupTree
+                            groupId={g.id}
+                            subgroups={g.subgroups}
+                            depth={0}
+                            activeItem={item}
+                            expandedKeys={expandedGroups}
+                            onToggle={toggleSidebarGroup}
+                          />
+                        ) : null}
+                      </div>
+                    ) : null}
                   </div>
                 )
               })}
@@ -434,7 +653,7 @@ export default function App() {
             <div className="studio-catalog-flyout" role="dialog" aria-label={flyout.title + " items"}>
               <div className="workbench-label px-3 pb-2 text-muted-foreground">{flyout.title}</div>
               <nav className="grid gap-0.5" aria-label={flyout.title + " items"}>
-                {flyout.items.map((entry) => (
+                {directItemsOf(flyout).map((entry) => (
                   <a
                     key={entry.name}
                     href={"#/" + flyout.id + "/" + entry.name}
@@ -445,6 +664,18 @@ export default function App() {
                     {entry.title}
                   </a>
                 ))}
+                {flyout.subgroups?.length ? (
+                  <SidebarSubgroupTree
+                    groupId={flyout.id}
+                    subgroups={flyout.subgroups}
+                    depth={0}
+                    activeItem={item}
+                    expandedKeys={expandedGroups}
+                    onToggle={toggleSidebarGroup}
+                    onNavigate={() => setFlyoutGroup(null)}
+                    compact
+                  />
+                ) : null}
               </nav>
             </div>
           </>
@@ -473,7 +704,16 @@ export default function App() {
               ) : null}
               <div className="studio-workspace-main">
                 <div className="studio-content-surface">
-                  {item ? (
+                  {isLandingPage ? (
+                    <LandingPage
+                      groups={groups}
+                      theme={theme}
+                      dark={dark}
+                      onOpenWorkbench={() => setWorkbenchOpen(true)}
+                      onSelectPreset={(id) => setTheme(applyPreset(id))}
+                      onToggleDark={() => setDark((value) => !value)}
+                    />
+                  ) : item && group ? (
                     group.kind === "builders" ? (
                       <BuilderWorkspace
                         key={item.name}

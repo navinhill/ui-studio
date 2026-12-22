@@ -791,8 +791,26 @@ html[data-scrollbar="hidden"] ::-webkit-scrollbar { display: none !important; wi
 }
 
 /* Selectors default to no chevrons across the entire design system; enabled via Workbench -> Shell -> Rendering. */
-:root:not([data-select-chevrons="true"]) [data-select-chevron] {
+:root:not([data-select-chevrons="true"]) [data-select-chevron],
+:root:not([data-select-chevrons="true"]) .cn-select-trigger-icon,
+:root:not([data-select-chevrons="true"]) .cn-native-select-icon,
+:root:not([data-select-chevrons="true"]) [data-slot="native-select-icon"],
+:root:not([data-select-chevrons="true"]) .cn-combobox-trigger-icon,
+:root:not([data-select-chevrons="true"]) .cn-navigation-menu-trigger-icon,
+:root:not([data-select-chevrons="true"]) [data-slot="dropdown-menu-trigger"] svg.lucide-chevron-down,
+:root:not([data-select-chevrons="true"]) [data-slot="dropdown-menu-trigger"] svg.lucide-chevrons-up-down,
+:root:not([data-select-chevrons="true"]) [data-slot="select-trigger"] svg.lucide-chevron-down,
+:root:not([data-select-chevrons="true"]) [data-slot="select-trigger"] svg.lucide-chevrons-up-down,
+:root:not([data-select-chevrons="true"]) [aria-haspopup="listbox"] svg.lucide-chevron-down,
+:root:not([data-select-chevrons="true"]) [aria-haspopup="listbox"] svg.lucide-chevrons-up-down,
+:root:not([data-select-chevrons="true"]) [aria-haspopup="menu"] svg.lucide-chevron-down,
+:root:not([data-select-chevrons="true"]) [aria-haspopup="menu"] svg.lucide-chevrons-up-down {
   display: none !important;
+}
+:root:not([data-select-chevrons="true"]) select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: none;
 }
 
 /* Respect reduced-motion preferences across the studio and its shells. */

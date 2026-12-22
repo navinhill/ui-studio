@@ -16,11 +16,20 @@ export type CatalogItem = {
   demos: Demo[]
 }
 
+export type CatalogSubgroup = {
+  id: string
+  title: string
+  description?: string
+  items?: CatalogItem[]
+  subgroups?: CatalogSubgroup[]
+}
+
 export type CatalogGroup = {
   id: string
   title: string
   description: string
   items: CatalogItem[]
+  subgroups?: CatalogSubgroup[]
 }
 
 export type CatalogSummary = {

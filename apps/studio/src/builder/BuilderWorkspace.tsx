@@ -90,6 +90,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Separator } from "@/registry/bases/base/ui/separator"
 import { Switch } from "@/registry/bases/base/ui/switch"
 
+import { NavinHillLogo } from "../components/NavinHillLogo"
 import { LiveElementPreview } from "./BlockPreviewThumb"
 import { BlockRenderer } from "./BlockRenderer"
 import { PALETTE_ENTRY_MAP, PALETTE_SECTIONS, type PaletteEntry, type PaletteSectionId } from "./catalog-parts"
@@ -1159,8 +1160,8 @@ export function BuilderWorkspace({
         <div className="flex min-w-0 items-center gap-2">
           {sidebarHidden ? (
             <>
-              <a href="#/" className="shrink-0 whitespace-nowrap font-heading text-sm font-semibold tracking-tight">
-                ui-studio
+              <a href="#/" aria-label="n_h home" className="inline-flex shrink-0 items-center text-foreground transition-opacity hover:opacity-80">
+                <NavinHillLogo className="h-[18px] w-[31px]" />
               </a>
               <button
                 type="button"

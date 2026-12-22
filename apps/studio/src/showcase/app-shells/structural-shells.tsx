@@ -210,7 +210,7 @@ function WorkspaceSwitcherMenu({
               <div className="truncate text-xs font-semibold">{current.name}</div>
               <div className="text-muted-foreground truncate text-[10px]">{current.plan}</div>
             </div>
-            <ChevronsUpDown className="text-muted-foreground size-3.5 shrink-0" />
+            <ChevronsUpDown data-select-chevron="" className="text-muted-foreground size-3.5 shrink-0" />
           </>
         ) : null}
       </DropdownMenuTrigger>
@@ -255,7 +255,7 @@ function UserFooterMenu({ collapsed = false }: { collapsed?: boolean }) {
               <div className="truncate text-xs font-medium">Jordan Walsh</div>
               <div className="text-muted-foreground truncate text-[10px]">jordan@studio.dev</div>
             </div>
-            <ChevronsUpDown className="text-muted-foreground size-3.5 shrink-0" />
+            <ChevronsUpDown data-select-chevron="" className="text-muted-foreground size-3.5 shrink-0" />
           </>
         ) : null}
       </DropdownMenuTrigger>

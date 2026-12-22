@@ -1,19 +1,12 @@
 
-https://github.com/jamesnavinhill/Components.git
 
-https://github.com/jamesnavinhill/charts.git
-https://github.com/jamesnavinhill/evilcharts.git
 
-https://github.com/jamesnavinhill/ui.git
 https://github.com/jamesnavinhill/vercel-ai-sdk-shadcn-chat.git
-https://github.com/jamesnavinhill/shadcn-tanstack-table-masterclass.git
-https://github.com/jamesnavinhill/shadcn-forms-masterclass.git
+
 https://github.com/jamesnavinhill/shadcn-nextjs-admincn-admin-template-free.git
 https://github.com/jamesnavinhill/shadcn-mcp-server.git
 https://github.com/jamesnavinhill/shadcn-studio.git
 
-https://shadcnstudio.com/builder
-https://shadcnstudio.com/bento-builder
 
 https://github.com/jamesnavinhill/dithercn.git
 https://www.shadcn.io/background/solid/background-canvas
@@ -22,7 +15,5 @@ https://www.shadcn.io/icons/libraries#libraries-emoji
 https://www.shadcn.io/tools
 
 https://www.shadcn.io/easings#ease-out-sine
-
-https://www.shadcn.io/template?group=open#templates
 
 https://colors-picker.com/color-picker-color-converter-hex-rgb-hsl-cmyk-codes/
