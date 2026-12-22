@@ -27,12 +27,12 @@ export type MotionPreset = (typeof MOTION_PRESETS)[number]
 export const SURFACE_OVERRIDES = ["transparent", "shell", "rail", "panel", "surface"] as const
 export type SurfaceOverride = (typeof SURFACE_OVERRIDES)[number]
 
-/** Industry-standard bento column presets (12-col foundation + quick column grids). */
+/** Industry-standard bento column presets. */
 export const BENTO_COLUMN_PRESETS = [
-  { id: "12-col", label: "12-col (Pro)", cols: { sm: 1, md: 6, lg: 12 } },
-  { id: "4-col", label: "4-col", cols: { sm: 1, md: 2, lg: 4 } },
-  { id: "3-col", label: "3-col", cols: { sm: 1, md: 2, lg: 3 } },
-  { id: "2-col", label: "2-col", cols: { sm: 1, md: 2, lg: 2 } },
+  { id: "12-col", label: "12", cols: { sm: 1, md: 6, lg: 12 } },
+  { id: "4-col", label: "4", cols: { sm: 1, md: 2, lg: 4 } },
+  { id: "3-col", label: "3", cols: { sm: 1, md: 2, lg: 3 } },
+  { id: "2-col", label: "2", cols: { sm: 1, md: 2, lg: 2 } },
 ] as const
 
 export type Responsive<T> = T | Partial<Record<Breakpoint, T>>

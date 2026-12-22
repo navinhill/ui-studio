@@ -76,9 +76,11 @@ export {
   canUndo,
   commitHistory,
   createHistory,
+  flushHistoryGroup,
   redoHistory,
   replacePresent,
   undoHistory,
+  type CommitHistoryOptions,
   type HistoryState,
 } from "./history.ts"
 

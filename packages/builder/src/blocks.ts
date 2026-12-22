@@ -202,8 +202,8 @@ export const BLOCK_DEFINITIONS: BlockDefinition<Record<string, unknown>>[] = [
         label: "Chart Engine",
         control: "select",
         options: [
-          { value: "recharts", label: "EvilCharts (Recharts)" },
-          { value: "echarts", label: "EvilCharts (ECharts)" },
+          { value: "recharts", label: "EvilCharts Recharts" },
+          { value: "echarts", label: "EvilCharts ECharts" },
         ],
       },
     ],
@@ -245,7 +245,7 @@ export const BLOCK_DEFINITIONS: BlockDefinition<Record<string, unknown>>[] = [
     kind: "widget",
     category: "charts",
     title: "TanStack Charts",
-    description: "Framework-agnostic D3 grammar chart (@tanstack/charts) wired to theme tokens.",
+    description: "Framework-agnostic D3 grammar chart wired to theme tokens.",
     defaultBentoSpan: span(6, 2, 6),
     defaultProps: {
       title: "Quarterly ARR by Tier",
@@ -329,7 +329,7 @@ export const BLOCK_DEFINITIONS: BlockDefinition<Record<string, unknown>>[] = [
     inspector: [
       { key: "title", label: "Title", control: "text" },
       { key: "subtitle", label: "Subtitle", control: "text" },
-      { key: "resource", label: "Resource Name (ctx.data)", control: "text" },
+      { key: "resource", label: "Data Resource", control: "text" },
       { key: "showSearch", label: "Show Search Bar", control: "boolean" },
     ],
     registryDeps: ["ui-card", "ui-table", "ui-input", "ui-badge"],
@@ -764,5 +764,5 @@ export function defaultBentoTileVariant(type: string): "card" | "elevated" | "ou
 
 export function describeBlock(type: string): string {
   const def = BLOCK_MAP.get(type)
-  return def ? `${def.title} (${str(def.category)})` : type
+  return def ? `${def.title} · ${str(def.category)}` : type
 }

@@ -157,8 +157,25 @@ const s = (lg: number, lgRows: number, md: number, mdRows = lgRows, sm = 1): Rec
 
 export const BUILDER_PRESETS: BuilderPresetMeta[] = [
   {
+    id: "bento-blank",
+    title: "Blank Page",
+    description: "Empty 12-column canvas with ghost slots ready for your first elements.",
+    mode: "bento",
+    create: (theme) =>
+      makeBentoDocument({
+        id: "bento-blank",
+        name: "Blank Page",
+        description: "Clean 12-column bento canvas ready to compose from scratch.",
+        mode: "bento",
+        slug: "blank-page",
+        cols: { sm: 1, md: 6, lg: 12 },
+        tiles: [],
+        theme,
+      }),
+  },
+  {
     id: "bento-product-12",
-    title: "Product Bento (12-col)",
+    title: "Product Bento",
     description: "Asymmetric 12-column bento pairing spotlight, live charts, KPIs, and activity.",
     mode: "bento",
     create: (theme) =>
@@ -183,7 +200,7 @@ export const BUILDER_PRESETS: BuilderPresetMeta[] = [
   {
     id: "bento-telemetry-12",
     title: "Telemetry & Charts Bento",
-    description: "Multi-engine analytics grid combining EvilCharts (ECharts) and TanStack Charts.",
+    description: "Multi-engine analytics grid combining EvilCharts and TanStack Charts.",
     mode: "bento",
     create: (theme) =>
       makeBentoDocument({
@@ -198,8 +215,8 @@ export const BUILDER_PRESETS: BuilderPresetMeta[] = [
           { id: "k2", blockType: "kpi-card", span: s(3, 1, 3, 1), props: { label: "p95 Latency", value: "38 ms", delta: "-6 ms", positive: true, note: "Global median" } },
           { id: "k3", blockType: "kpi-card", span: s(3, 1, 3, 1), props: { label: "Error Rate", value: "0.02%", delta: "Nominal", positive: true, note: "Last 24h" } },
           { id: "k4", blockType: "stat-progress", span: s(3, 1, 3, 1), props: { title: "Cache Hit Ratio", current: "94.2% edge", percent: 94, hint: "Healthy" } },
-          { id: "c1", blockType: "chart-evil-area", span: s(6, 2, 6, 2), props: { title: "Edge Traffic (ECharts)", subtitle: "Canvas-rendered EvilCharts ECharts engine", engine: "echarts" } },
-          { id: "c2", blockType: "chart-tanstack-series", span: s(6, 2, 6, 2), props: { title: "Quarterly ARR (TanStack)", subtitle: "D3 grammar via @tanstack/charts", variant: "grouped-bar" } },
+          { id: "c1", blockType: "chart-evil-area", span: s(6, 2, 6, 2), props: { title: "Edge Traffic", subtitle: "Canvas-rendered EvilCharts ECharts engine", engine: "echarts" } },
+          { id: "c2", blockType: "chart-tanstack-series", span: s(6, 2, 6, 2), props: { title: "Quarterly ARR", subtitle: "D3 grammar via @tanstack/charts", variant: "grouped-bar" } },
         ],
         theme,
       }),
@@ -223,6 +240,23 @@ export const BUILDER_PRESETS: BuilderPresetMeta[] = [
           { id: "c1", blockType: "ai-chat-card", span: s(1, 2, 1, 2) },
           { id: "t1", blockType: "data-table-card", span: s(2, 2, 2, 2) },
         ],
+        theme,
+      }),
+  },
+  {
+    id: "app-blank",
+    title: "Blank App",
+    description: "Empty multi-screen app shell with ghost slots ready for your workspace blocks.",
+    mode: "app",
+    create: (theme) =>
+      makeBentoDocument({
+        id: "app-blank",
+        name: "Blank App",
+        description: "Clean app shell ready to compose screens and live blocks.",
+        mode: "app",
+        slug: "blank-app",
+        cols: { sm: 1, md: 6, lg: 12 },
+        tiles: [],
         theme,
       }),
   },

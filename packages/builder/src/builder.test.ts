@@ -4,6 +4,7 @@ import { test } from "node:test"
 import {
   addNode,
   addScreen,
+  BENTO_COLUMN_PRESETS,
   BLOCK_DEFINITIONS,
   BUILDER_PRESETS,
   canRedo,
@@ -18,6 +19,7 @@ import {
   exportDocumentJson,
   exportScreenTsx,
   exportStaticHtml,
+  flushHistoryGroup,
   moveNode,
   parseDocumentJson,
   redoHistory,
@@ -35,11 +37,28 @@ import {
   type WidgetNode,
 } from "./index.ts"
 
-test("all starter presets validate with zero schema or graph errors", () => {
-  assert.ok(BUILDER_PRESETS.length >= 5)
+test("all starter presets validate with zero schema or graph errors and no parenthetical UI labels", () => {
+  assert.ok(BUILDER_PRESETS.length >= 7)
+  assert.ok(BUILDER_PRESETS.some((p) => p.id === "bento-blank"))
+  assert.ok(BUILDER_PRESETS.some((p) => p.id === "app-blank"))
   for (const preset of BUILDER_PRESETS) {
+    assert.ok(!/[()]/.test(preset.title), `Preset title should not contain parentheses: ${preset.title}`)
+    assert.ok(!/[()]/.test(preset.description), `Preset description should not contain parentheses: ${preset.description}`)
     const doc = preset.create()
     assert.deepEqual(validateDocument(doc), [], `Preset failed validation: ${preset.id}`)
+  }
+  for (const colPreset of BENTO_COLUMN_PRESETS) {
+    assert.ok(!/[()]/.test(colPreset.label), `Column preset label should not contain parentheses: ${colPreset.label}`)
+  }
+  for (const def of BLOCK_DEFINITIONS) {
+    assert.ok(!/[()]/.test(def.title), `Block title should not contain parentheses: ${def.title}`)
+    assert.ok(!/[()]/.test(def.description), `Block description should not contain parentheses: ${def.description}`)
+    for (const field of def.inspector) {
+      assert.ok(!/[()]/.test(field.label), `Inspector label should not contain parentheses: ${field.label}`)
+      for (const opt of field.options ?? []) {
+        assert.ok(!/[()]/.test(opt.label), `Option label should not contain parentheses: ${opt.label}`)
+      }
+    }
   }
 })
 
@@ -159,6 +178,19 @@ test("multi-screen add/remove and undo/redo history", () => {
 
   hist = redoHistory(hist)
   assert.equal(hist.present.screens.length, initial.screens.length)
+
+  // Rapid grouped commits coalesce into a single undo step; flushing starts a fresh step
+  const firstTileId = (hist.present.nodes["bento_root"] as BentoGridNode).children[0]!
+  const basePastLen = hist.past.length
+  hist = commitHistory(hist, resizeBentoTile(hist.present, firstTileId, "lg", { colSpan: 5 }), { groupKey: "resize:1", now: 1000 })
+  hist = commitHistory(hist, resizeBentoTile(hist.present, firstTileId, "lg", { colSpan: 6 }), { groupKey: "resize:1", now: 1200 })
+  hist = commitHistory(hist, resizeBentoTile(hist.present, firstTileId, "lg", { colSpan: 7 }), { groupKey: "resize:1", now: 1500 })
+  assert.equal(hist.past.length, basePastLen + 1)
+  assert.equal((hist.present.nodes[firstTileId] as BentoTileNode).span.lg.colSpan, 7)
+
+  hist = flushHistoryGroup(hist)
+  hist = commitHistory(hist, resizeBentoTile(hist.present, firstTileId, "lg", { colSpan: 8 }), { groupKey: "resize:1", now: 1600 })
+  assert.equal(hist.past.length, basePastLen + 2)
 })
 
 test("all 5 exporters produce clean, deterministic outputs and JSON round-trips", () => {

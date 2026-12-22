@@ -95,6 +95,7 @@ export default function App() {
 
   const group = groups.find((g) => g.id === route.group) ?? groups[0]!
   const item = group?.items.find((i) => i.name === route.name) ?? group?.items[0]
+  const isBuilderPage = Boolean(item && group.kind === "builders")
   useEffect(() => { document.title = (item?.title ?? "Components") + " · ui-studio" }, [item?.title])
 
   // Warm the current page's demo modules while idle so deferred demos and revisits are instant.
@@ -276,6 +277,7 @@ export default function App() {
       data-surface-content={shell.surfaces.content}
       data-shell-floating={anyFloating ? "true" : "false"}
       data-scrollbar={shell.scrollbar.visible ? "visible" : "hidden"}
+      data-builder-page={isBuilderPage ? "true" : "false"}
     >
       {shaderActive ? (
         <Suspense fallback={null}>
@@ -447,7 +449,7 @@ export default function App() {
         <ResizablePanelGroup orientation="horizontal" className="studio-workspace">
           <ResizablePanel id="main" minSize={320} className="studio-workspace-panel studio-workspace-panel-main">
             <main className="studio-main">
-              {sideNav ? (
+              {sideNav && !isBuilderPage ? (
                 <div className="studio-main-overlay">
                   {sidebarHidden ? (
                     <div className="studio-header-brand-rail" data-header-brand="">
@@ -475,6 +477,12 @@ export default function App() {
                         mode={item.name === "bento-builder" ? "bento" : "app"}
                         activeTheme={theme}
                         dark={dark}
+                        onToggleDark={() => setDark((value) => !value)}
+                        workbenchOpen={workbenchOpen}
+                        onToggleWorkbench={() => setWorkbenchOpen((open) => !open)}
+                        showShellToggles={sideNav && !workbenchOpen}
+                        sidebarHidden={sideNav && sidebarHidden}
+                        onOpenSidebar={() => { setSidebarCollapsed(false); setFlyoutGroup(null) }}
                       />
                     )
                       : group.kind === "shells" ? <ShellPage item={item} />
