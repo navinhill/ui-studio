@@ -3,10 +3,10 @@
 The design system, UI catalog and theme workbench by [@navin_hill](https://github.com/navinhill) —
 the foundation for visually composing, theming and (next) publishing apps and sites.
 
-> **Reset status (2026-12-19):** everything under `apps/studio`, `packages/theme` and
-> `vendor/` is local and uncommitted. Nothing in the reset has been committed,
-> pushed or published. `packages/ui` and `packages/shell` are the previously
-> published packages and are untouched.
+> **Status (2026-12-22):** `apps/studio`, `packages/theme` and `vendor/` are
+> committed on `main` as private local workspace packages (not published to npm).
+> `packages/ui` and `packages/shell` are the previously published packages and
+> remain untouched.
 
 ## What is here
 
@@ -60,7 +60,8 @@ pnpm install
 pnpm typecheck
 
 # Studio (catalog command runs automatically before dev/build/typecheck)
-pnpm --filter @navin_hill/studio dev          # http://127.0.0.1:4330
+pnpm dev                                      # http://127.0.0.1:4330
+# equivalent: pnpm --filter @navin_hill/studio dev
 
 # Engine tests
 pnpm --filter @navin_hill/ui-studio-theme test

@@ -1,9 +1,7 @@
 packages:
   - packages/*
   - apps/*
-  - vendor/*
-allowBuilds:
-  '@parcel/watcher': set this to true or false
+  - vendor/shadcn
 minimumReleaseAgeExclude:
   - '@tabler/icons-react@3.60.0'
   - '@tabler/icons@3.60.0'

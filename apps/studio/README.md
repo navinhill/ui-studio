@@ -7,7 +7,8 @@ The catalog showcase and the parametric theme workbench. Local-only, not publish
 From the repository root:
 
 ```sh
-pnpm --filter @navin_hill/studio dev
+pnpm dev
+# or: pnpm --filter @navin_hill/studio dev
 ```
 
 Open http://127.0.0.1:4330. `node scripts/build-catalog.mjs` runs automatically before

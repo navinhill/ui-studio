@@ -15,9 +15,9 @@ the workbench, and where the product is heading.
 | [../packages/theme/MAPPING.md](../packages/theme/MAPPING.md) | Exact source → output contract for the theme engine, preset and font adapters. |
 | [../apps/studio/README.md](../apps/studio/README.md) | How to run, verify and navigate the studio app. |
 
-## Status (2026-12-19)
+## Status (2026-12-22)
 
-- Everything in `apps/studio`, `packages/theme` and `vendor/` is **local and uncommitted**. No commits, pushes or publishes.
+- `apps/studio`, `packages/theme` and `vendor/` are committed on `main` as private local workspace packages (not published to npm).
 - `packages/ui` and `packages/shell` are the previously published packages and are untouched by the reset.
 - The design defaults are **signature-first but still being dialed in**. The engine is designed so the default look can move without changing the model.
 

@@ -106,6 +106,10 @@ roadmap item (see [roadmap.md](./roadmap.md)).
 - `vendor/shadcn` and `vendor/base-ui` are copied whole and kept verbatim.
   The upstream commit, license and copy date are recorded in
   `src/catalog/generated.json` (`upstream`).
+- `pnpm-workspace.yaml` explicitly lists `vendor/shadcn` rather than a `vendor/*`
+  wildcard so only the manifest-backed shadcn copy participates in the workspace;
+  other reference clones placed under `vendor/` (such as `vendor/base-ui` or a
+  local `vendor/daisyui` checkout) stay out of `pnpm-lock.yaml`.
 - `apps/studio/vite.config.ts` maps upstream import aliases
   (`@/styles/<style>/ui/*`, `@/registry/*`, `@/components/ui/*`, `@/lib/utils`,
   `@vendor-shadcn/*`) onto the copy. All style names resolve to the authored Base UI

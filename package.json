@@ -9,6 +9,7 @@
     "node": "^20.19.0 || >=22.12.0"
   },
   "scripts": {
+    "dev": "pnpm --filter @navin_hill/studio dev",
     "typecheck": "pnpm -r typecheck",
     "clean": "pnpm -r clean",
     "changeset": "changeset",
