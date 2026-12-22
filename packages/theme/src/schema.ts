@@ -162,6 +162,8 @@ export interface ShellSettings {
   resizing: ShellResizingSettings
   /** Scrollbar visibility and thickness; gutter space is reserved so content never shifts. */
   scrollbar: ScrollbarSettings
+  /** Whether dropdown/select triggers display a trailing chevron icon (default false). */
+  selectChevrons?: boolean
 }
 
 export interface LibrarySelection { preset: string | null; style: string | null }

@@ -729,6 +729,84 @@ export const BLOCK_DEFINITIONS: BlockDefinition<Record<string, unknown>>[] = [
   <button class="us-btn">${esc(p.ctaLabel)}</button>
 </section>`,
   },
+
+  // -------------------------------------------------------------------------
+  // Generic Catalog Part Bridge (wires all Studio components, charts, forms & apps)
+  // -------------------------------------------------------------------------
+  {
+    type: "catalog-part",
+    kind: "widget",
+    category: "workspace",
+    title: "Studio Part",
+    description: "Any live Studio component, chart, form, or app module.",
+    defaultBentoSpan: span(6, 2, 6),
+    defaultProps: {
+      partId: "",
+      demoFile: "",
+      shellName: "",
+      title: "Studio Part",
+      subtitle: "",
+      group: "components",
+      registryItem: "",
+      showFrame: true,
+    },
+    propSchema: z.object({
+      partId: z.string(),
+      demoFile: z.string(),
+      shellName: z.string(),
+      title: z.string(),
+      subtitle: z.string(),
+      group: z.string(),
+      registryItem: z.string(),
+      showFrame: z.boolean(),
+    }),
+    inspector: [
+      { key: "title", label: "Title", control: "text" },
+      { key: "subtitle", label: "Subtitle", control: "text" },
+      { key: "showFrame", label: "Card Frame", control: "boolean" },
+    ],
+    registryDeps: ["ui-card"],
+    npmDeps: [],
+    emitJsx: (p) => {
+      const title = str(p.title, "Studio Part")
+      const subtitle = str(p.subtitle)
+      const partId = str(p.partId, "component")
+      const registryItem = str(p.registryItem)
+      const showFrame = bool(p.showFrame, true)
+      const safeName = title.replace(/[^a-zA-Z0-9]+/g, "") || "StudioPart"
+      const importFrom = registryItem
+        ? `@/components/registry/${registryItem}`
+        : `@/components/studio/${partId.replace(/[^a-zA-Z0-9/-]+/g, "-")}`
+      if (!showFrame) {
+        return {
+          imports: [{ from: importFrom, names: [safeName] }],
+          jsx: `<${safeName} />`,
+        }
+      }
+      return {
+        imports: [
+          { from: "@/components/ui/card", names: ["Card", "CardContent", "CardDescription", "CardHeader", "CardTitle"] },
+          { from: importFrom, names: [safeName] },
+        ],
+        jsx: `<Card className="h-full">
+  <CardHeader className="pb-2">
+    <CardTitle className="text-base">${esc(title)}</CardTitle>${subtitle ? `\n    <CardDescription className="text-xs">${esc(subtitle)}</CardDescription>` : ""}
+  </CardHeader>
+  <CardContent>
+    <${safeName} />
+  </CardContent>
+</Card>`,
+      }
+    },
+    emitHtml: (p) => {
+      const title = str(p.title, "Studio Part")
+      const subtitle = str(p.subtitle)
+      return `<article class="us-card">
+  <header class="us-card-head"><h3>${esc(title)}</h3>${subtitle ? `<p class="us-muted us-xs">${esc(subtitle)}</p>` : ""}</header>
+  <div class="us-note">${esc(title)} module</div>
+</article>`
+    },
+  },
 ]
 
 export const BLOCK_MAP: ReadonlyMap<string, BlockDefinition<Record<string, unknown>>> = new Map(

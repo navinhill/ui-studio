@@ -84,6 +84,7 @@ export default function App() {
     for (const region of SHELL_REGIONS) root.setAttribute("data-surface-" + region, shell.surfaces[region])
     root.setAttribute("data-shell-floating", anyFloating ? "true" : "false")
     root.setAttribute("data-scrollbar", shell.scrollbar.visible ? "visible" : "hidden")
+    root.setAttribute("data-select-chevrons", shell.selectChevrons ? "true" : "false")
   }, [shell, anyFloating])
 
   // The Shell tab's Utility Dock Width drives the mounted workbench panel live; the drag handle can override it afterwards.
@@ -277,6 +278,7 @@ export default function App() {
       data-surface-content={shell.surfaces.content}
       data-shell-floating={anyFloating ? "true" : "false"}
       data-scrollbar={shell.scrollbar.visible ? "visible" : "hidden"}
+      data-select-chevrons={shell.selectChevrons ? "true" : "false"}
       data-builder-page={isBuilderPage ? "true" : "false"}
     >
       {shaderActive ? (

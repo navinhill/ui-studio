@@ -42,8 +42,6 @@ import {
   addNode,
   addScreen,
   BENTO_COLUMN_PRESETS,
-  BLOCK_CATEGORY_LABELS,
-  BLOCK_DEFINITIONS,
   BUILDER_PRESETS,
   canRedo,
   canUndo,
@@ -68,7 +66,6 @@ import {
   updateNodeProps,
   type BentoGridNode,
   type BentoTileNode,
-  type BlockCategory,
   type Breakpoint,
   type CommitHistoryOptions,
   type ContainerNode,
@@ -86,8 +83,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Separator } from "@/registry/bases/base/ui/separator"
 import { Switch } from "@/registry/bases/base/ui/switch"
 
-import { BlockPreviewThumb } from "./BlockPreviewThumb"
+import { LiveElementPreview } from "./BlockPreviewThumb"
 import { BlockRenderer } from "./BlockRenderer"
+import { PALETTE_ENTRY_MAP, PALETTE_SECTIONS, type PaletteEntry, type PaletteSectionId } from "./catalog-parts"
 import { ExportDialog } from "./ExportDialog"
 import { NodeInspector } from "./NodeInspector"
 import { clearBuilderDocument, loadBuilderDocument, saveBuilderDocument } from "./storage"
@@ -97,8 +95,6 @@ const VIEWPORT_WIDTHS: Record<Breakpoint, string> = {
   md: "768px",
   sm: "410px",
 }
-
-const CATEGORIES: BlockCategory[] = ["app-metrics", "charts", "data", "forms", "workspace", "marketing"]
 
 /**
  * Uniform floating action toolbar pinned cleanly to the top-right corner
@@ -442,10 +438,10 @@ export function BuilderWorkspace({
   const [leftTab, setLeftTab] = useState<"blocks" | "screens">("blocks")
   const [inspectorOpen, setInspectorOpen] = useState(true)
   const [exportOpen, setExportOpen] = useState(false)
-  const [hoveredBlockType, setHoveredBlockType] = useState<string | null>(null)
+  const [hoveredEntryId, setHoveredEntryId] = useState<string | null>(null)
   const [blockQuery, setBlockQuery] = useState("")
-  const [openCategories, setOpenCategories] = useState<Set<BlockCategory>>(
-    () => new Set(mode === "bento" ? ["app-metrics", "charts", "marketing"] : ["app-metrics", "charts", "data"]),
+  const [openSections, setOpenSections] = useState<Set<PaletteSectionId>>(
+    () => new Set(mode === "bento" ? ["core", "charts"] : ["core", "components", "charts"]),
   )
 
   const gridRef = useRef<HTMLDivElement | null>(null)
@@ -535,14 +531,15 @@ export function BuilderWorkspace({
     [doc, activeTheme],
   )
 
-  const handleAddBlock = (blockType: string) => {
-    const def = getBlockDefinition(blockType)
+  const handleAddEntry = (entry: PaletteEntry) => {
+    const def = getBlockDefinition(entry.blockType)
     if (!def) return
     const innerId = createNodeId(def.kind === "marketing" ? "m" : "w")
+    const mergedProps = { ...def.defaultProps, ...(entry.defaultProps ?? {}) }
     const innerNode: WidgetNode | StudioDocument["nodes"][string] =
       def.kind === "marketing"
-        ? { id: innerId, kind: "marketing", label: def.title, blockType: def.type, props: { ...def.defaultProps } }
-        : { id: innerId, kind: "widget", label: def.title, blockType: def.type, props: { ...def.defaultProps } }
+        ? { id: innerId, kind: "marketing", label: entry.title, blockType: def.type, props: mergedProps }
+        : { id: innerId, kind: "widget", label: entry.title, blockType: def.type, props: mergedProps }
 
     if (primaryBentoGrid) {
       const tileId = createNodeId("t")
@@ -550,11 +547,11 @@ export function BuilderWorkspace({
       const tile: BentoTileNode = {
         id: tileId,
         kind: "bento-tile",
-        label: def.title,
+        label: entry.title,
         span: {
-          sm: { colSpan: Math.min(cols.sm, def.defaultBentoSpan.sm.colSpan), rowSpan: def.defaultBentoSpan.sm.rowSpan },
-          md: { colSpan: Math.min(cols.md, def.defaultBentoSpan.md.colSpan), rowSpan: def.defaultBentoSpan.md.rowSpan },
-          lg: { colSpan: Math.min(cols.lg, def.defaultBentoSpan.lg.colSpan), rowSpan: def.defaultBentoSpan.lg.rowSpan },
+          sm: { colSpan: Math.min(cols.sm, entry.defaultSpan.sm.colSpan), rowSpan: entry.defaultSpan.sm.rowSpan },
+          md: { colSpan: Math.min(cols.md, entry.defaultSpan.md.colSpan), rowSpan: entry.defaultSpan.md.rowSpan },
+          lg: { colSpan: Math.min(cols.lg, entry.defaultSpan.lg.colSpan), rowSpan: entry.defaultSpan.lg.rowSpan },
         },
         variant: defaultBentoTileVariant(def.type),
         padding: "none",
@@ -643,11 +640,11 @@ export function BuilderWorkspace({
     })
   }
 
-  const toggleCategory = (category: BlockCategory) => {
-    setOpenCategories((current) => {
+  const toggleSection = (sectionId: PaletteSectionId) => {
+    setOpenSections((current) => {
       const next = new Set(current)
-      if (next.has(category)) next.delete(category)
-      else next.add(category)
+      if (next.has(sectionId)) next.delete(sectionId)
+      else next.add(sectionId)
       return next
     })
   }
@@ -657,7 +654,7 @@ export function BuilderWorkspace({
     [mode],
   )
 
-  const hoveredDef = hoveredBlockType ? getBlockDefinition(hoveredBlockType) : undefined
+  const hoveredEntry = hoveredEntryId ? PALETTE_ENTRY_MAP.get(hoveredEntryId) : undefined
 
   const renderBentoGrid = (grid: BentoGridNode) => {
     const cols = grid.cols[breakpoint]
@@ -666,8 +663,8 @@ export function BuilderWorkspace({
       ? (cols >= 12 ? 6 : cols >= 6 ? 3 : cols >= 4 ? 2 : cols >= 3 ? 2 : 1)
       : (cols >= 12 ? 4 : cols >= 6 ? 3 : 1)
     const defaultGhostRows = isEmpty && cols >= 12 ? 2 : 1
-    const ghostColSpan = hoveredDef ? Math.min(cols, hoveredDef.defaultBentoSpan[breakpoint].colSpan) : defaultGhostCols
-    const ghostRowSpan = hoveredDef ? hoveredDef.defaultBentoSpan[breakpoint].rowSpan : defaultGhostRows
+    const ghostColSpan = hoveredEntry ? Math.min(cols, hoveredEntry.defaultSpan[breakpoint].colSpan) : defaultGhostCols
+    const ghostRowSpan = hoveredEntry ? hoveredEntry.defaultSpan[breakpoint].rowSpan : defaultGhostRows
 
     return (
       <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={(e) => handleBentoDragEnd(grid, e)}>
@@ -737,7 +734,7 @@ export function BuilderWorkspace({
               }}
               className={
                 "group/ghost flex min-h-[120px] flex-col items-center justify-center gap-2 rounded-[var(--ui-radius-panel)] border-2 border-dashed px-4 py-5 text-center transition-all " +
-                (hoveredDef
+                (hoveredEntry
                   ? "border-primary/70 bg-primary/[0.06] text-primary shadow-sm"
                   : isEmpty
                     ? "border-primary/45 bg-primary/[0.03] text-foreground hover:border-primary/70 hover:bg-primary/[0.06]"
@@ -747,17 +744,17 @@ export function BuilderWorkspace({
               <span
                 className={
                   "inline-flex size-8 items-center justify-center rounded-full border border-dashed transition-colors " +
-                  (hoveredDef ? "border-primary/60 bg-primary/10 text-primary" : "border-border bg-background/80")
+                  (hoveredEntry ? "border-primary/60 bg-primary/10 text-primary" : "border-border bg-background/80")
                 }
               >
                 <Plus className="size-4" />
               </span>
               <div className="space-y-0.5">
                 <div className="text-xs font-medium">
-                  {hoveredDef ? `Place ${hoveredDef.title}` : "Next element places here"}
+                  {hoveredEntry ? `Place ${hoveredEntry.title}` : "Next element places here"}
                 </div>
                 <div className="text-muted-foreground font-mono text-[10px]">
-                  {ghostColSpan}×{ghostRowSpan} · {hoveredDef ? "Click element to insert" : "Pick from Elements panel"}
+                  {ghostColSpan}×{ghostRowSpan} · {hoveredEntry ? "Click element to insert" : "Pick from Elements panel"}
                 </div>
               </div>
             </button>
@@ -894,12 +891,8 @@ export function BuilderWorkspace({
             <PanelLeft className="size-4" />
           </button>
 
-          <h1 className="font-heading shrink-0 whitespace-nowrap text-sm font-semibold">
-            {mode === "bento" ? "Bento Builder" : "App Builder"}
-          </h1>
-
           <Select value={doc.id} onValueChange={(v) => v && handlePresetChange(String(v))}>
-            <SelectTrigger className="h-8 w-44 text-xs sm:w-52" aria-label="Starter preset">
+            <SelectTrigger className="h-8 w-44 text-xs xl:w-52" aria-label="Starter preset">
               <SelectValue>
                 {presetOptions.find((p) => p.id === doc.id)?.title ?? doc.name}
               </SelectValue>
@@ -915,7 +908,7 @@ export function BuilderWorkspace({
 
           {primaryBentoGrid ? (
             <div
-              className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] hidden items-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5 md:flex"
+              className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] hidden items-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5 lg:flex"
               role="group"
               aria-label="Grid columns"
             >
@@ -943,7 +936,42 @@ export function BuilderWorkspace({
           ) : null}
         </div>
 
-        <div className="flex shrink-0 items-center gap-1">
+        {/* Naturally centered Viewport Switcher inside the Builder Header */}
+        <div
+          className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex items-center gap-0.5 justify-self-center rounded-[var(--ui-radius-control)] border p-0.5"
+          role="group"
+          aria-label="Viewport size"
+        >
+          {(
+            [
+              ["lg", Laptop, "Desktop"],
+              ["md", Tablet, "Tablet"],
+              ["sm", Smartphone, "Mobile"],
+            ] as const
+          ).map(([bp, Icon, label]) => {
+            const active = breakpoint === bp
+            return (
+              <button
+                key={bp}
+                type="button"
+                title={label}
+                aria-label={label}
+                aria-pressed={active}
+                onClick={() => setBreakpoint(bp)}
+                className={
+                  "inline-flex size-7 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
+                  (active
+                    ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
+                    : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
+                }
+              >
+                <Icon className="size-3.5" />
+              </button>
+            )
+          })}
+        </div>
+
+        <div className="flex shrink-0 items-center justify-self-end gap-1">
           <button
             type="button"
             onClick={handleShuffle}
@@ -1145,33 +1173,32 @@ export function BuilderWorkspace({
                   </div>
 
                   <div className="flex flex-col gap-2">
-                    {CATEGORIES.map((category) => {
-                      const defs = BLOCK_DEFINITIONS.filter((d) => {
-                        if (d.category !== category) return false
-                        if (!normalizedQuery) return true
-                        return (
-                          d.title.toLowerCase().includes(normalizedQuery) ||
-                          d.description.toLowerCase().includes(normalizedQuery) ||
-                          BLOCK_CATEGORY_LABELS[category].toLowerCase().includes(normalizedQuery)
-                        )
-                      })
-                      if (!defs.length) return null
-                      const isOpen = normalizedQuery.length > 0 || openCategories.has(category)
+                    {PALETTE_SECTIONS.map((section) => {
+                      const entries = normalizedQuery
+                        ? section.entries.filter(
+                            (entry) =>
+                              entry.title.toLowerCase().includes(normalizedQuery) ||
+                              (entry.subtitle?.toLowerCase().includes(normalizedQuery) ?? false) ||
+                              section.title.toLowerCase().includes(normalizedQuery),
+                          )
+                        : section.entries
+                      if (!entries.length) return null
+                      const isOpen = normalizedQuery.length > 0 || openSections.has(section.id)
                       return (
                         <section
-                          key={category}
-                          data-builder-category={category}
+                          key={section.id}
+                          data-builder-category={section.id}
                           className="border-[var(--ui-divider)] bg-[var(--ui-card-section-bg)] overflow-hidden rounded-[var(--ui-radius-panel)] border"
                         >
                           <button
                             type="button"
                             aria-expanded={isOpen}
-                            onClick={() => toggleCategory(category)}
+                            onClick={() => toggleSection(section.id)}
                             className="hover:bg-[var(--ui-control-hover-bg)] flex min-h-9 w-full items-center justify-between gap-2 px-3 py-2 text-left transition-colors"
                           >
-                            <span className="workbench-label text-muted-foreground">{BLOCK_CATEGORY_LABELS[category]}</span>
+                            <span className="workbench-label text-muted-foreground">{section.title}</span>
                             <span className="flex items-center gap-1.5">
-                              <span className="text-muted-foreground font-mono text-[10px]">{defs.length}</span>
+                              <span className="text-muted-foreground font-mono text-[10px]">{entries.length}</span>
                               {isOpen ? (
                                 <ChevronDown className="text-muted-foreground size-3.5 shrink-0" />
                               ) : (
@@ -1181,26 +1208,29 @@ export function BuilderWorkspace({
                           </button>
 
                           {isOpen ? (
-                            <div className="border-[var(--ui-divider)] flex flex-col gap-2 border-t p-2">
-                              {defs.map((def) => {
+                            <div
+                              data-builder-section-scroll={section.id}
+                              className="border-[var(--ui-divider)] flex max-h-[324px] flex-col gap-2 overflow-y-auto overscroll-contain border-t p-2"
+                            >
+                              {entries.map((entry) => {
                                 const previewSpan = primaryBentoGrid
-                                  ? `${Math.min(primaryBentoGrid.cols[breakpoint], def.defaultBentoSpan[breakpoint].colSpan)}×${def.defaultBentoSpan[breakpoint].rowSpan}`
+                                  ? `${Math.min(primaryBentoGrid.cols[breakpoint], entry.defaultSpan[breakpoint].colSpan)}×${entry.defaultSpan[breakpoint].rowSpan}`
                                   : null
                                 return (
                                   <button
-                                    key={def.type}
+                                    key={entry.id}
                                     type="button"
-                                    data-builder-block={def.type}
-                                    onClick={() => handleAddBlock(def.type)}
-                                    onMouseEnter={() => setHoveredBlockType(def.type)}
-                                    onMouseLeave={() => setHoveredBlockType((cur) => (cur === def.type ? null : cur))}
-                                    onFocus={() => setHoveredBlockType(def.type)}
-                                    onBlur={() => setHoveredBlockType((cur) => (cur === def.type ? null : cur))}
-                                    className="group/item border-border/80 bg-background hover:border-primary/60 hover:bg-[var(--ui-control-hover-bg)] flex flex-col gap-2 rounded-[var(--ui-radius-control)] border p-2 text-left transition-all"
+                                    data-builder-block={entry.id}
+                                    onClick={() => handleAddEntry(entry)}
+                                    onMouseEnter={() => setHoveredEntryId(entry.id)}
+                                    onMouseLeave={() => setHoveredEntryId((cur) => (cur === entry.id ? null : cur))}
+                                    onFocus={() => setHoveredEntryId(entry.id)}
+                                    onBlur={() => setHoveredEntryId((cur) => (cur === entry.id ? null : cur))}
+                                    className="group/item border-border/80 bg-card/60 hover:border-primary/60 hover:bg-[var(--ui-control-hover-bg)] flex shrink-0 flex-col gap-1.5 rounded-[var(--ui-radius-control)] border p-1.5 text-left transition-all"
                                   >
-                                    <BlockPreviewThumb blockType={def.type} />
-                                    <div className="flex items-center justify-between gap-2 px-0.5">
-                                      <span className="truncate text-xs font-medium">{def.title}</span>
+                                    <LiveElementPreview entry={entry} />
+                                    <div className="flex items-center justify-between gap-2 px-1 pb-0.5">
+                                      <span className="truncate text-xs font-medium">{entry.title}</span>
                                       <span className="flex shrink-0 items-center gap-1">
                                         {previewSpan ? (
                                           <span className="text-muted-foreground font-mono text-[10px]">{previewSpan}</span>
@@ -1223,50 +1253,13 @@ export function BuilderWorkspace({
           </aside>
         ) : null}
 
-        {/* Center Main Content Area: Naturally Centered Viewport Switcher + Independent Canvas Scroller */}
-        <div className="flex min-w-0 min-h-0 flex-1 flex-col overflow-hidden">
-          <div className="flex shrink-0 items-center justify-center px-5 pt-3 pb-2">
-            <div
-              className="border-[var(--ui-divider)] bg-[var(--ui-panel)] inline-flex items-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5 shadow-xs"
-              role="group"
-              aria-label="Viewport size"
-            >
-              {(
-                [
-                  ["lg", Laptop, "Desktop"],
-                  ["md", Tablet, "Tablet"],
-                  ["sm", Smartphone, "Mobile"],
-                ] as const
-              ).map(([bp, Icon, label]) => {
-                const active = breakpoint === bp
-                return (
-                  <button
-                    key={bp}
-                    type="button"
-                    title={label}
-                    aria-label={label}
-                    aria-pressed={active}
-                    onClick={() => setBreakpoint(bp)}
-                    className={
-                      "inline-flex size-7 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
-                      (active
-                        ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
-                        : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
-                    }
-                  >
-                    <Icon className="size-3.5" />
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-
-          <section
-            ref={canvasScrollRef}
-            data-builder-canvas=""
-            className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-2 pb-10"
-            onClick={() => setSelectedId(null)}
-          >
+        {/* Center Main Content Area: Independent Canvas Scroller */}
+        <section
+          ref={canvasScrollRef}
+          data-builder-canvas=""
+          className="min-w-0 min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-5 pb-10"
+          onClick={() => setSelectedId(null)}
+        >
             <div
               style={{ width: VIEWPORT_WIDTHS[breakpoint], maxWidth: "100%" }}
               className="border-[var(--ui-divider)] bg-background mx-auto flex min-h-[600px] flex-col rounded-[var(--ui-radius-shell)] border shadow-sm transition-[width] duration-200"
@@ -1356,14 +1349,14 @@ export function BuilderWorkspace({
                               }}
                               className={
                                 "flex min-h-24 flex-col items-center justify-center gap-1.5 rounded-[var(--ui-radius-panel)] border-2 border-dashed px-4 py-4 text-center transition-all " +
-                                (hoveredDef
+                                (hoveredEntry
                                   ? "border-primary/70 bg-primary/[0.06] text-primary"
                                   : "border-border/80 bg-muted/15 text-muted-foreground hover:border-primary/50 hover:bg-primary/[0.04] hover:text-foreground")
                               }
                             >
                               <Plus className="size-4" />
                               <span className="text-xs font-medium">
-                                {hoveredDef ? `Place ${hoveredDef.title}` : "Next section places here"}
+                                {hoveredEntry ? `Place ${hoveredEntry.title}` : "Next section places here"}
                               </span>
                             </button>
                           ) : null}
@@ -1375,7 +1368,6 @@ export function BuilderWorkspace({
               </div>
             </div>
           </section>
-        </div>
 
         {/* Right Contextual Inspector Panel */}
         {inspectorOpen ? (

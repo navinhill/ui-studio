@@ -156,6 +156,10 @@ const shellCss = `/* @navin_hill/ui-studio-theme — framework-agnostic shell la
   background: transparent;
 }
 
+:root:not([data-select-chevrons="true"]) [data-select-chevron] {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-ui-shell] *,
   [data-ui-shell] *::before,

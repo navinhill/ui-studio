@@ -1,218 +1,212 @@
-/**
- * Live theme-reactive miniature previews for each Builder block type,
- * rendered inside the collapsible Elements panel so users can see what
- * each element looks like before placing it on the canvas.
- */
-export function BlockPreviewThumb({ blockType }: { blockType: string }) {
-  switch (blockType) {
-    case "kpi-card":
-      return (
-        <div className="bg-card border-border/80 flex h-16 w-full flex-col justify-between rounded-[var(--ui-radius-control)] border p-2">
-          <div className="flex items-center justify-between gap-2">
-            <span className="bg-muted-foreground/30 h-1.5 w-14 rounded-full" />
-            <span className="bg-primary/15 text-primary rounded-full px-1.5 py-0.5 font-mono text-[8px] font-medium leading-none">+14%</span>
-          </div>
-          <div className="space-y-1">
-            <div className="font-heading text-xs font-semibold leading-none">$48,920</div>
-            <div className="bg-muted-foreground/20 h-1 w-16 rounded-full" />
-          </div>
-        </div>
-      )
+import { memo, startTransition, Suspense, useEffect, useMemo, useRef, useState } from "react"
 
-    case "stat-progress":
-      return (
-        <div className="bg-card border-border/80 flex h-16 w-full flex-col justify-between rounded-[var(--ui-radius-control)] border p-2">
-          <div className="flex items-center justify-between gap-2">
-            <span className="bg-foreground/65 h-1.5 w-16 rounded-full" />
-            <span className="text-muted-foreground font-mono text-[8px] leading-none">75%</span>
-          </div>
-          <div className="bg-muted h-1.5 w-full overflow-hidden rounded-full">
-            <div className="bg-primary h-full w-3/4 rounded-full" />
-          </div>
-          <div className="flex items-center justify-between">
-            <span className="bg-muted-foreground/25 h-1 w-12 rounded-full" />
-            <span className="bg-muted-foreground/25 h-1 w-8 rounded-full" />
-          </div>
-        </div>
-      )
+import { getBlockDefinition } from "@navin_hill/ui-studio-builder"
 
-    case "chart-evil-area":
-      return (
-        <div className="bg-card border-border/80 flex h-16 w-full flex-col justify-between overflow-hidden rounded-[var(--ui-radius-control)] border p-2">
-          <div className="flex items-center justify-between">
-            <span className="bg-foreground/65 h-1.5 w-14 rounded-full" />
-            <span className="border-border text-muted-foreground rounded border px-1 py-0.5 font-mono text-[7px] leading-none">Area</span>
-          </div>
-          <svg viewBox="0 0 120 34" className="h-9 w-full" aria-hidden="true">
-            <path
-              d="M0 30 L18 22 L36 25 L54 14 L72 19 L90 8 L108 13 L120 5 L120 34 L0 34 Z"
-              fill="var(--chart-1)"
-              fillOpacity="0.22"
-            />
-            <path
-              d="M0 30 L18 22 L36 25 L54 14 L72 19 L90 8 L108 13 L120 5"
-              fill="none"
-              stroke="var(--chart-1)"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-            />
-            <path
-              d="M0 32 L18 27 L36 28 L54 22 L72 24 L90 17 L108 20 L120 15"
-              fill="none"
-              stroke="var(--chart-2)"
-              strokeWidth="1.25"
-              strokeLinecap="round"
-            />
-          </svg>
-        </div>
-      )
+import { BlockRenderer } from "./BlockRenderer"
+import type { PaletteEntry } from "./catalog-parts"
 
-    case "chart-tanstack-series":
-      return (
-        <div className="bg-card border-border/80 flex h-16 w-full flex-col justify-between overflow-hidden rounded-[var(--ui-radius-control)] border p-2">
-          <div className="flex items-center justify-between">
-            <span className="bg-foreground/65 h-1.5 w-14 rounded-full" />
-            <span className="border-border text-muted-foreground rounded border px-1 py-0.5 font-mono text-[7px] leading-none">Bars</span>
-          </div>
-          <svg viewBox="0 0 120 34" className="h-9 w-full" aria-hidden="true">
-            <rect x="6" y="18" width="8" height="16" rx="1.5" fill="var(--chart-1)" />
-            <rect x="16" y="12" width="8" height="22" rx="1.5" fill="var(--chart-2)" />
-            <rect x="36" y="14" width="8" height="20" rx="1.5" fill="var(--chart-1)" />
-            <rect x="46" y="7" width="8" height="27" rx="1.5" fill="var(--chart-2)" />
-            <rect x="66" y="16" width="8" height="18" rx="1.5" fill="var(--chart-1)" />
-            <rect x="76" y="9" width="8" height="25" rx="1.5" fill="var(--chart-2)" />
-            <rect x="96" y="11" width="8" height="23" rx="1.5" fill="var(--chart-1)" />
-            <rect x="106" y="4" width="8" height="30" rx="1.5" fill="var(--chart-2)" />
-          </svg>
-        </div>
-      )
+const COMPACT_COMPONENTS = new Set([
+  "avatar",
+  "badge",
+  "breadcrumb",
+  "button",
+  "button-group",
+  "checkbox",
+  "context-menu",
+  "dialog",
+  "alert-dialog",
+  "drawer",
+  "dropdown-menu",
+  "hover-card",
+  "input",
+  "input-otp",
+  "kbd",
+  "label",
+  "marker",
+  "native-select",
+  "pagination",
+  "popover",
+  "progress",
+  "radio-group",
+  "select",
+  "separator",
+  "sheet",
+  "skeleton",
+  "slider",
+  "spinner",
+  "switch",
+  "toast",
+  "toggle",
+  "toggle-group",
+  "tooltip",
+])
 
-    case "data-table-card":
-      return (
-        <div className="bg-card border-border/80 flex h-16 w-full flex-col justify-between rounded-[var(--ui-radius-control)] border p-2">
-          <div className="border-border/70 grid grid-cols-3 gap-2 border-b pb-1">
-            <span className="bg-muted-foreground/35 h-1 w-9 rounded-full" />
-            <span className="bg-muted-foreground/35 h-1 w-7 rounded-full" />
-            <span className="bg-muted-foreground/35 ml-auto h-1 w-6 rounded-full" />
-          </div>
-          {[0, 1, 2].map((row) => (
-            <div key={row} className="grid grid-cols-3 items-center gap-2">
-              <span className="bg-foreground/55 h-1 w-11 rounded-full" />
-              <span className="bg-muted-foreground/25 h-1 w-8 rounded-full" />
-              <span className="bg-primary/20 ml-auto h-2 w-6 rounded-full" />
-            </div>
-          ))}
-        </div>
-      )
+const WIDE_PARTS = new Set([
+  "data-table-card",
+  "hero-split",
+  "pricing-tiers",
+  "cta-banner",
+])
 
-    case "activity-feed":
-      return (
-        <div className="bg-card border-border/80 flex h-16 w-full flex-col justify-between rounded-[var(--ui-radius-control)] border p-2">
-          {[14, 18, 12].map((w, idx) => (
-            <div key={idx} className="flex items-center gap-2">
-              <span className="bg-primary size-1.5 shrink-0 rounded-full" />
-              <span className="bg-foreground/50 h-1 rounded-full" style={{ width: `${w * 3}px` }} />
-              <span className="bg-muted-foreground/25 ml-auto h-1 w-5 rounded-full" />
-            </div>
-          ))}
-        </div>
-      )
-
-    case "ai-chat-card":
-      return (
-        <div className="bg-card border-border/80 flex h-16 w-full flex-col justify-between rounded-[var(--ui-radius-control)] border p-2">
-          <div className="space-y-1">
-            <div className="bg-muted h-2.5 w-3/4 rounded-sm" />
-            <div className="bg-primary/15 ml-auto h-2.5 w-1/2 rounded-sm" />
-          </div>
-          <div className="flex items-center gap-1">
-            <div className="border-border bg-background h-3 flex-1 rounded-sm border" />
-            <div className="bg-primary h-3 w-5 rounded-sm" />
-          </div>
-        </div>
-      )
-
-    case "form-card":
-      return (
-        <div className="bg-card border-border/80 flex h-16 w-full flex-col justify-between rounded-[var(--ui-radius-control)] border p-2">
-          <div className="grid grid-cols-2 gap-1.5">
-            <div className="space-y-1">
-              <span className="bg-muted-foreground/35 block h-1 w-6 rounded-full" />
-              <div className="border-border bg-background h-3.5 rounded-sm border" />
-            </div>
-            <div className="space-y-1">
-              <span className="bg-muted-foreground/35 block h-1 w-7 rounded-full" />
-              <div className="border-border bg-background h-3.5 rounded-sm border" />
-            </div>
-          </div>
-          <div className="flex justify-end">
-            <span className="bg-primary h-3 w-10 rounded-sm" />
-          </div>
-        </div>
-      )
-
-    case "bento-feature-card":
-      return (
-        <div className="bg-card border-border/80 flex h-16 w-full flex-col justify-between rounded-[var(--ui-radius-control)] border p-2">
-          <span className="bg-primary/15 h-2 w-10 rounded-full" />
-          <div className="space-y-1">
-            <span className="bg-foreground/70 block h-1.5 w-3/4 rounded-full" />
-            <span className="bg-muted-foreground/30 block h-1 w-5/6 rounded-full" />
-          </div>
-          <span className="border-border h-2.5 w-12 rounded-sm border" />
-        </div>
-      )
-
-    case "hero-split":
-      return (
-        <div className="bg-card border-border/80 flex h-16 w-full flex-col justify-between rounded-[var(--ui-radius-control)] border p-2">
-          <span className="bg-primary/15 h-2 w-12 rounded-full" />
-          <div className="space-y-1">
-            <span className="bg-foreground/75 block h-2 w-4/5 rounded-full" />
-            <span className="bg-muted-foreground/30 block h-1 w-2/3 rounded-full" />
-          </div>
-          <div className="flex gap-1.5">
-            <span className="bg-primary h-3 w-10 rounded-sm" />
-            <span className="border-border h-3 w-10 rounded-sm border" />
-          </div>
-        </div>
-      )
-
-    case "pricing-tiers":
-      return (
-        <div className="bg-card border-border/80 grid h-16 w-full grid-cols-3 gap-1.5 rounded-[var(--ui-radius-control)] border p-1.5">
-          {[false, true, false].map((featured, idx) => (
-            <div
-              key={idx}
-              className={
-                "flex flex-col justify-between rounded-sm border p-1 " +
-                (featured ? "border-primary bg-primary/5" : "border-border/70 bg-background")
-              }
-            >
-              <span className="bg-foreground/55 h-1 w-6 rounded-full" />
-              <span className="bg-foreground/75 h-1.5 w-5 rounded-full" />
-              <span className={"h-2 w-full rounded-[2px] " + (featured ? "bg-primary" : "bg-muted")} />
-            </div>
-          ))}
-        </div>
-      )
-
-    case "cta-banner":
-      return (
-        <div className="bg-card border-primary/40 flex h-16 w-full items-center justify-between gap-2 rounded-[var(--ui-radius-control)] border p-2.5">
-          <div className="flex-1 space-y-1.5">
-            <span className="bg-foreground/75 block h-1.5 w-3/4 rounded-full" />
-            <span className="bg-muted-foreground/30 block h-1 w-5/6 rounded-full" />
-          </div>
-          <span className="bg-primary h-4 w-11 shrink-0 rounded-sm" />
-        </div>
-      )
-
-    default:
-      return (
-        <div className="bg-card border-border/80 flex h-16 w-full items-center justify-center rounded-[var(--ui-radius-control)] border">
-          <span className="bg-muted h-6 w-12 rounded-sm" />
-        </div>
-      )
-  }
+interface StageSpec {
+  width: number
+  height: number
+  centered: boolean
 }
+
+function getStageSpec(entry: PaletteEntry): StageSpec {
+  if (entry.sectionId === "apps") {
+    return { width: 880, height: 480, centered: false }
+  }
+  if (entry.sectionId === "charts") {
+    return { width: 500, height: 280, centered: false }
+  }
+  if (entry.sectionId === "forms") {
+    return { width: 520, height: 320, centered: false }
+  }
+  if (entry.sectionId === "components") {
+    const slug = entry.id.replace(/^component:/, "")
+    if (slug === "sidebar" || slug === "data-table") {
+      return { width: 780, height: 420, centered: false }
+    }
+    if (COMPACT_COMPONENTS.has(slug)) {
+      return { width: 310, height: 168, centered: true }
+    }
+    return { width: 460, height: 250, centered: true }
+  }
+  if (WIDE_PARTS.has(entry.blockType)) {
+    return { width: 780, height: 420, centered: false }
+  }
+  if (entry.blockType === "kpi-card" || entry.blockType === "stat-progress") {
+    return { width: 340, height: 184, centered: true }
+  }
+  return { width: 460, height: 250, centered: false }
+}
+
+const PREVIEW_HEIGHT = 112
+const UNMOUNT_GRACE_MS = 1200
+
+/**
+ * Renders the ACTUAL live, theme-reactive component, chart, form, or app shell
+ * inside a crisp miniature scaled viewport.
+ *
+ * Performance & stability guarantees:
+ * - Bidirectional IntersectionObserver mounts only cards near the section's
+ *   visible scroll window (~2–4 cards) and releases off-screen trees after a
+ *   1.2s grace period so canvas/SVG memory stays flat even with 186+ parts.
+ * - Dynamic chunks & resolved components are cached synchronously in modules.ts
+ *   so scrolling back renders instantly with zero network hit or flash.
+ * - Uses startTransition for non-blocking hydration, `inert` to isolate focus
+ *   and pointer events, and React.memo to prevent unrelated builder re-renders.
+ */
+export const LiveElementPreview = memo(function LiveElementPreview({
+  entry,
+}: {
+  entry: PaletteEntry
+}) {
+  const hostRef = useRef<HTMLDivElement | null>(null)
+  const stageRef = useRef<HTMLDivElement | null>(null)
+  const unmountTimerRef = useRef<number | null>(null)
+  const [mounted, setMounted] = useState(false)
+  const [boxWidth, setBoxWidth] = useState(212)
+
+  // Bidirectional visibility window relative to the nearest scrollable section container
+  useEffect(() => {
+    const el = hostRef.current
+    if (!el) return
+
+    const updateWidth = () => {
+      const w = el.clientWidth
+      if (w > 40) setBoxWidth(w)
+    }
+    updateWidth()
+
+    if (typeof IntersectionObserver === "undefined") {
+      setMounted(true)
+      return
+    }
+
+    const scrollRoot = el.closest<HTMLElement>("[data-builder-section-scroll]") ?? null
+    const io = new IntersectionObserver(
+      (obsEntries) => {
+        const visible = obsEntries.some((e) => e.isIntersecting)
+        if (visible) {
+          if (unmountTimerRef.current !== null) {
+            window.clearTimeout(unmountTimerRef.current)
+            unmountTimerRef.current = null
+          }
+          updateWidth()
+          startTransition(() => setMounted(true))
+        } else if (unmountTimerRef.current === null) {
+          unmountTimerRef.current = window.setTimeout(() => {
+            unmountTimerRef.current = null
+            startTransition(() => setMounted(false))
+          }, UNMOUNT_GRACE_MS)
+        }
+      },
+      { root: scrollRoot, rootMargin: "120px 0px", threshold: 0 },
+    )
+    io.observe(el)
+
+    return () => {
+      io.disconnect()
+      if (unmountTimerRef.current !== null) {
+        window.clearTimeout(unmountTimerRef.current)
+        unmountTimerRef.current = null
+      }
+    }
+  }, [])
+
+  // Mark scaled live preview inert so focus, keyboard nav, and tooltips never leak out
+  useEffect(() => {
+    const node = stageRef.current as (HTMLDivElement & { inert?: boolean }) | null
+    if (node) node.inert = true
+  }, [mounted])
+
+  const stage = useMemo(() => getStageSpec(entry), [entry])
+  const scale = boxWidth / stage.width
+
+  const resolvedProps = useMemo(() => {
+    const def = getBlockDefinition(entry.blockType)
+    const base = { ...(def?.defaultProps ?? {}), ...(entry.defaultProps ?? {}) }
+    if (entry.blockType === "catalog-part") {
+      base.showFrame = false
+    }
+    return base
+  }, [entry])
+
+  return (
+    <div
+      ref={hostRef}
+      data-live-preview={entry.id}
+      data-preview-mounted={mounted ? "true" : "false"}
+      style={{ height: `${PREVIEW_HEIGHT}px`, contain: "layout paint" }}
+      className="border-border/80 bg-background relative w-full overflow-hidden rounded-[var(--ui-radius-control)] border"
+    >
+      {mounted ? (
+        <div
+          ref={stageRef}
+          aria-hidden="true"
+          style={{
+            width: `${stage.width}px`,
+            height: `${Math.max(stage.height, Math.ceil(PREVIEW_HEIGHT / scale))}px`,
+            transform: `scale(${scale})`,
+            transformOrigin: "top left",
+          }}
+          className={
+            "pointer-events-none select-none overflow-hidden " +
+            (stage.centered ? "flex items-center justify-center p-4" : "p-3")
+          }
+        >
+          <div className={stage.centered ? "w-full" : "h-full w-full"}>
+            <Suspense fallback={<div className="bg-muted/25 h-full w-full animate-pulse rounded-sm" />}>
+              <BlockRenderer blockType={entry.blockType} props={resolvedProps} />
+            </Suspense>
+          </div>
+        </div>
+      ) : (
+        <div className="bg-muted/15 h-full w-full" />
+      )}
+    </div>
+  )
+})

@@ -138,6 +138,7 @@ export function createDefaultTheme(): ThemeParams {
       surfaces: { nav: "seamed", utility: "seamed", content: "seamed" },
       resizing: { sidebar: true, footer: true, panel: true },
       scrollbar: { visible: false, size: 10 },
+      selectChevrons: false,
     },
     accessibility: { autoInk: true },
     library: { preset: "default", style: null },

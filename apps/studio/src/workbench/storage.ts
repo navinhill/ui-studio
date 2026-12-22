@@ -119,6 +119,7 @@ export function hydrateTheme(value: DeepPartial<ThemeParams>, legacyWorkspace = 
           ? Math.min(24, Math.max(4, value.shell.scrollbar.size))
           : fallback.shell.scrollbar.size,
       },
+      selectChevrons: value.shell?.selectChevrons === true,
     },
     accessibility: { autoInk: value.accessibility?.autoInk !== false },
     library: { preset: value.library?.preset ?? null, style: value.library?.style ?? null },

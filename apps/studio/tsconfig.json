@@ -54,6 +54,7 @@
   "exclude": [
     "src/vendor/chart-radar-label-custom.tsx",
     "src/vendor/input-otp.tsx",
+    "src/vendor/select.tsx",
     "src/vendor/sidebar-rsc.tsx"
   ]
 }

@@ -16,6 +16,7 @@ export default defineConfig({
     alias: [
       // Studio-side client-safe replacements for vendored files the showcase mounts in the browser.
       { find: /^@\/(?:styles\/[^/]+\/ui|components\/ui|registry\/bases\/base\/ui)\/input-otp$/, replacement: resolve(import.meta.dirname, "src/vendor/input-otp.tsx") },
+      { find: /^@\/(?:styles\/[^/]+\/ui|components\/ui|registry\/bases\/base\/ui)\/select$/, replacement: resolve(import.meta.dirname, "src/vendor/select.tsx") },
       { find: /^@vendor-shadcn\/examples\/base\/sidebar-rsc\.tsx/, replacement: resolve(import.meta.dirname, "src/vendor/sidebar-rsc.tsx") },
       { find: /^@vendor-shadcn\/registry\/new-york-v4\/charts\/chart-radar-label-custom\.tsx/, replacement: resolve(import.meta.dirname, "src/vendor/chart-radar-label-custom.tsx") },
       { find: "@vendor-shadcn/", replacement: vendor + "/" },

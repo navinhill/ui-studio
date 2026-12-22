@@ -1,5 +1,6 @@
 import { useId, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from "react"
 import { Select } from "@base-ui/react/select"
+import { ChevronDown } from "lucide-react"
 
 import { formatRange, type RangeSpec } from "@navin_hill/ui-studio-theme"
 import { CopyIconButton } from "../components/CopyIconButton"
@@ -122,10 +123,11 @@ export function SelectField({ label, value, options, onValueChange }: SelectFiel
           className="flex min-h-9 w-full items-center justify-between gap-2 rounded-[var(--ui-radius-control)] border border-border bg-[var(--ui-control-bg)] px-3 py-2 text-left text-sm outline-none transition-colors hover:bg-[var(--ui-control-hover-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] data-[popup-open]:bg-[var(--ui-control-active-bg)]"
         >
           <Select.Value className="truncate" />
+          <ChevronDown data-select-chevron="" className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
         </Select.Trigger>
         <Select.Portal>
-          <Select.Positioner sideOffset={4} align="start" alignItemWithTrigger={false} className="z-[60]">
-            <Select.Popup className="max-h-[min(22rem,var(--available-height))] min-w-(--anchor-width) overflow-y-auto rounded-[var(--ui-radius-panel)] border border-border bg-[var(--popover)] p-1 shadow-[var(--shadow-md)]">
+          <Select.Positioner side="bottom" sideOffset={4} align="start" alignItemWithTrigger={false} collisionPadding={8} className="z-[75]">
+            <Select.Popup className="max-h-[min(22rem,var(--available-height))] min-w-(--anchor-width) overflow-y-auto overscroll-contain rounded-[var(--ui-radius-panel)] border border-border bg-[var(--popover)] p-1 shadow-[var(--shadow-md)]">
               <Select.List>
                 {encoded.map((option) => (
                   <Select.Item

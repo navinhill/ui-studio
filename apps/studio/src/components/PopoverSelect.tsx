@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { Popover } from "@base-ui/react/popover"
+import { ChevronDown } from "lucide-react"
 
 interface PopoverSelectProps {
   label: string
@@ -25,12 +26,13 @@ export function PopoverSelect({ label, ariaLabel, value, options, onChange }: Po
         <Popover.Trigger
           aria-label={ariaLabel}
           aria-haspopup="listbox"
-          className="inline-flex min-h-9 min-w-24 items-center justify-center rounded-[var(--ui-radius-control)] border border-border bg-[var(--ui-control-bg)] px-3 py-1.5 text-xs font-medium outline-none transition-colors hover:bg-[var(--ui-control-hover-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] data-[popup-open]:bg-[var(--ui-control-active-bg)]"
+          className="inline-flex min-h-9 min-w-24 items-center justify-center gap-1.5 rounded-[var(--ui-radius-control)] border border-border bg-[var(--ui-control-bg)] px-3 py-1.5 text-xs font-medium outline-none transition-colors hover:bg-[var(--ui-control-hover-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] data-[popup-open]:bg-[var(--ui-control-active-bg)]"
         >
-          {current?.label}
+          <span>{current?.label}</span>
+          <ChevronDown data-select-chevron="" className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
         </Popover.Trigger>
         <Popover.Portal>
-          <Popover.Positioner side="bottom" align="center" sideOffset={4} className="isolate z-[70]">
+          <Popover.Positioner side="bottom" align="center" sideOffset={4} collisionPadding={8} className="isolate z-[75]">
             <Popover.Popup
               role="listbox"
               aria-label={label + " options"}

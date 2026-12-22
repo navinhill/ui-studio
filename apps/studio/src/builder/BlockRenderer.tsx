@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react"
+import { Component, lazy, Suspense, useEffect, useState, type ComponentType, type ReactNode } from "react"
 
 import { Badge } from "@/registry/bases/base/ui/badge"
 import { Button } from "@/registry/bases/base/ui/button"
@@ -7,6 +7,10 @@ import { Input } from "@/registry/bases/base/ui/input"
 import { Label } from "@/registry/bases/base/ui/label"
 import { Progress } from "@/registry/bases/base/ui/progress"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/bases/base/ui/table"
+
+import { getCachedDemoComponent, loadDemoComponent } from "../showcase/modules"
+import { getShell } from "../showcase/shells"
+import { defaultShellConfig, ShellConfigProvider } from "../showcase/shells/shell-config"
 
 const EvilRechartsArea = lazy(() =>
   import("../showcase/charts/evilcharts-recharts").then((m) => ({ default: m.EvilRechartsAreaDemo })),
@@ -33,6 +37,121 @@ const bool = (v: unknown, fallback = false) => (typeof v === "boolean" ? v : fal
 
 function ChartFallback() {
   return <div className="bg-muted/40 h-[240px] w-full animate-pulse rounded-md" />
+}
+
+class PartErrorBoundary extends Component<{ title: string; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  render() {
+    if (this.state.failed) {
+      return (
+        <div className="text-muted-foreground flex h-full min-h-24 items-center justify-center p-4 text-xs">
+          Unable to preview {this.props.title}
+        </div>
+      )
+    }
+    return this.props.children
+  }
+}
+
+function CatalogPartRenderer({
+  demoFile,
+  shellName,
+  partId,
+  title,
+  subtitle,
+  showFrame,
+}: {
+  demoFile: string
+  shellName: string
+  partId: string
+  title: string
+  subtitle: string
+  showFrame: boolean
+}) {
+  const [Loaded, setLoaded] = useState<ComponentType | null>(() =>
+    demoFile ? (getCachedDemoComponent(demoFile) ?? null) : null,
+  )
+  const [error, setError] = useState(false)
+
+  useEffect(() => {
+    if (!demoFile) {
+      setLoaded(null)
+      setError(false)
+      return
+    }
+    const syncCached = getCachedDemoComponent(demoFile)
+    if (syncCached) {
+      setLoaded(() => syncCached)
+      setError(false)
+      return
+    }
+    let alive = true
+    setError(false)
+    loadDemoComponent(demoFile)
+      .then((comp) => {
+        if (alive) setLoaded(() => comp)
+      })
+      .catch(() => {
+        if (alive) setError(true)
+      })
+    return () => {
+      alive = false
+    }
+  }, [demoFile])
+
+  const isSidebarPart = partId.includes("sidebar")
+  const ShellComponent = shellName ? getShell(shellName) : undefined
+
+  const inner = ShellComponent ? (
+    <ShellConfigProvider config={defaultShellConfig(shellName)}>
+      <div className="w-full overflow-hidden rounded-[var(--ui-radius-panel)]">
+        <ShellComponent />
+      </div>
+    </ShellConfigProvider>
+  ) : error ? (
+    <div className="text-muted-foreground flex min-h-24 items-center justify-center text-xs">
+      Preview unavailable for {title}
+    </div>
+  ) : Loaded ? (
+    <div
+      data-preview-frame={isSidebarPart ? "viewport" : undefined}
+      style={isSidebarPart && !showFrame ? { height: "100%" } : undefined}
+      className={
+        isSidebarPart
+          ? "h-full w-full"
+          : partId.startsWith("charts/")
+            ? "h-full w-full [&>*]:w-full"
+            : "flex min-h-full w-full items-center justify-center p-2"
+      }
+    >
+      <Loaded />
+    </div>
+  ) : (
+    <div className="bg-muted/35 h-32 w-full animate-pulse rounded-md" />
+  )
+
+  if (!showFrame) {
+    return (
+      <PartErrorBoundary title={title}>
+        <div className="h-full w-full overflow-hidden">{inner}</div>
+      </PartErrorBoundary>
+    )
+  }
+
+  return (
+    <PartErrorBoundary title={title}>
+      <Card className="flex h-full flex-col overflow-hidden">
+        <CardHeader className="pb-2">
+          <CardTitle className="text-sm font-medium">{title}</CardTitle>
+          {subtitle ? <CardDescription className="text-xs">{subtitle}</CardDescription> : null}
+        </CardHeader>
+        <CardContent className="min-h-0 flex-1 overflow-auto pt-1">{inner}</CardContent>
+      </Card>
+    </PartErrorBoundary>
+  )
 }
 
 /**
@@ -324,6 +443,19 @@ export function BlockRenderer({
           </div>
           <Button type="button">{str(props.ctaLabel, "Continue")}</Button>
         </section>
+      )
+    }
+
+    case "catalog-part": {
+      return (
+        <CatalogPartRenderer
+          demoFile={str(props.demoFile)}
+          shellName={str(props.shellName)}
+          partId={str(props.partId)}
+          title={str(props.title, "Studio Part")}
+          subtitle={str(props.subtitle)}
+          showFrame={bool(props.showFrame, true)}
+        />
       )
     }
 

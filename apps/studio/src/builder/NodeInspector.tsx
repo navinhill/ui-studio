@@ -158,7 +158,9 @@ export function NodeInspector({
     <div className="flex flex-col gap-4 p-4 text-xs">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <h3 className="font-heading truncate text-sm font-semibold">{blockDef?.title ?? selected.label ?? selected.kind}</h3>
+          <h3 className="font-heading truncate text-sm font-semibold">
+            {selected.label ?? (contentNode && (contentNode.kind === "widget" || contentNode.kind === "marketing") && typeof contentNode.props.title === "string" ? contentNode.props.title : undefined) ?? blockDef?.title ?? selected.kind}
+          </h3>
           <p className="text-muted-foreground mt-0.5 text-[11px] leading-snug">{blockDef?.description ?? selected.id}</p>
         </div>
         <div className="flex shrink-0 gap-1">

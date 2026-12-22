@@ -746,12 +746,12 @@ html[data-scrollbar="hidden"] ::-webkit-scrollbar { display: none !important; wi
   overflow: hidden;
 }
 .studio-builder-header {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   height: var(--ui-shell-toolbar-height);
   min-height: var(--ui-shell-toolbar-height);
   flex-shrink: 0;
   align-items: center;
-  justify-content: space-between;
   gap: calc(var(--spacing) * 3);
   border-bottom: var(--ui-divider-width) solid var(--ui-divider);
   background: var(--ui-panel);
@@ -788,6 +788,11 @@ html[data-scrollbar="hidden"] ::-webkit-scrollbar { display: none !important; wi
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+
+/* Selectors default to no chevrons across the entire design system; enabled via Workbench -> Shell -> Rendering. */
+:root:not([data-select-chevrons="true"]) [data-select-chevron] {
+  display: none !important;
 }
 
 /* Respect reduced-motion preferences across the studio and its shells. */

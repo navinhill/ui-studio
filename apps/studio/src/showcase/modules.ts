@@ -125,7 +125,13 @@ const curatedChartItems: CatalogItem[] = [
 // browser caches the chunks, and these maps skip re-resolving the module and
 // re-reading source on every page visit.
 const componentCache = new Map<string, Promise<ComponentType>>()
+const resolvedComponentCache = new Map<string, ComponentType>()
 const sourceCache = new Map<string, Promise<string>>()
+
+/** Returns a previously loaded demo component synchronously (zero flash on remount). */
+export function getCachedDemoComponent(file: string): ComponentType | undefined {
+  return resolvedComponentCache.get(file)
+}
 
 /** Loads a mounted demo module from the generated, catalog-backed import map. Cached. */
 export function preloadDemo(file: string): Promise<ComponentType> {
@@ -143,6 +149,7 @@ export function preloadDemo(file: string): Promise<ComponentType> {
     )
     const component = (mod.default ?? named?.[1]) as ComponentType | undefined
     if (!component) throw new Error("No component export in " + file)
+    resolvedComponentCache.set(file, component)
     return component
   })
   componentCache.set(file, promise)

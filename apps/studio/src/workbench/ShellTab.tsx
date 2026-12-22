@@ -151,6 +151,7 @@ export function ShellTab({ theme, savedTheme, mode, syncModes, updateTheme, open
           density: savedTheme.shell.density,
           surfaceOpacity: savedTheme.shell.surfaceOpacity,
           scrollbar: { ...savedTheme.shell.scrollbar },
+          selectChevrons: savedTheme.shell.selectChevrons === true,
         },
       }))}>
         <MappedRangeField label="Surface Solidity" value={theme.shell.surfaceOpacity} spec={CONTROL_RANGES.shell.surfaceOpacity} onChange={(value) => updateGeometry("surfaceOpacity", value)} />
@@ -163,6 +164,14 @@ export function ShellTab({ theme, savedTheme, mode, syncModes, updateTheme, open
             onChange={(visible) => updateScrollbar({ visible })}
           />
           <MappedRangeField label="Scrollbar Size" value={theme.shell.scrollbar.size} spec={CONTROL_RANGES.scrollbar.size} onChange={(size) => updateScrollbar({ size })} />
+        </div>
+        <div className="grid gap-3 border-t border-border pt-3">
+          <div className="workbench-label">Selectors</div>
+          <SwitchField
+            label="Select chevrons"
+            checked={theme.shell.selectChevrons === true}
+            onChange={(selectChevrons) => updateTheme((current) => ({ ...current, shell: { ...current.shell, selectChevrons } }))}
+          />
         </div>
       </Section>
 

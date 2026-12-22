@@ -100,11 +100,14 @@ if (fs.existsSync(themeDist)) {
   }
 }
 
-// 2. Base UI primitives (vendor/shadcn/registry/bases/base/ui).
+// 2. Base UI primitives (vendor/shadcn/registry/bases/base/ui, with Studio-side overrides where needed).
 const shadcnUiDir = path.join(repo, "vendor/shadcn/registry/bases/base/ui")
+const uiOverrides = {
+  select: "apps/studio/src/vendor/select.tsx",
+}
 for (const entry of fs.readdirSync(shadcnUiDir).filter((f) => f.endsWith(".tsx") && !f.startsWith("_")).sort()) {
   const slug = entry.replace(/\.tsx$/, "")
-  const rel = `vendor/shadcn/registry/bases/base/ui/${entry}`
+  const rel = uiOverrides[slug] ?? `vendor/shadcn/registry/bases/base/ui/${entry}`
   const content = readText(rel)
   registerItem({
     name: `ui-${slug}`,
