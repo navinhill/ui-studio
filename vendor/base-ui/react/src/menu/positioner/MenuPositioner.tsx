@@ -1,0 +1,302 @@
+'use client';
+import * as React from 'react';
+import { inertValue } from '@base-ui/utils/inertValue';
+import { useTimeout } from '@base-ui/utils/useTimeout';
+import { PopupTreeNode } from '../../utils/popups/tree/PopupTree';
+import { MenuPositionerContext } from './MenuPositionerContext';
+import { useMenuRootContext } from '../root/MenuRootContext';
+import type { MenuRoot } from '../root/MenuRoot';
+import type {
+  Align,
+  Side,
+  UseAnchorPositioningSharedParameters,
+} from '../../internals/useAnchorPositioning';
+import type { BaseUIComponentProps } from '../../internals/types';
+import { CompositeList } from '../../internals/composite/list/CompositeList';
+import { InternalBackdrop } from '../../utils/popups/InternalBackdrop';
+import { useMenuPortalContext } from '../portal/MenuPortalContext';
+import { DROPDOWN_COLLISION_AVOIDANCE, POPUP_COLLISION_AVOIDANCE } from '../../internals/constants';
+import { useContextMenuRootContext } from '../../context-menu/root/ContextMenuRootContext';
+import { createChangeEventDetails } from '../../internals/createBaseUIEventDetails';
+import { REASONS } from '../../internals/reasons';
+import { getMenuTreeEvents } from '../utils/menuTreeEvents';
+import type { MenuNodeOpenChangeDetails } from '../utils/menuTreeEvents';
+import { useTriggerSwitchTransition } from '../../internals/useTriggerSwitchTransition';
+import { usePopupPositioner } from '../../utils/popups/popupPositioner';
+import { useAnchoredPopupScrollLock } from '../../utils/popups/useAnchoredPopupScrollLock';
+
+/**
+ * Positions the menu popup against the trigger.
+ * Renders a `<div>` element.
+ *
+ * Documentation: [Base UI Menu](https://base-ui.com/react/components/menu)
+ */
+export const MenuPositioner = React.forwardRef(function MenuPositioner(
+  componentProps: MenuPositioner.Props,
+  forwardedRef: React.ForwardedRef<HTMLDivElement>,
+) {
+  const { store, virtualFocus, syncHighlightedItem } = useMenuRootContext();
+  const keepMounted = useMenuPortalContext();
+  const contextMenuContext = useContextMenuRootContext(true);
+
+  const parent = store.useState('parent');
+  const floatingTreeRoot = store.useState('popupTree');
+  const menuEvents = getMenuTreeEvents(floatingTreeRoot);
+  const modal = store.useState('modal');
+  const openMethod = store.useState('openMethod');
+  const triggerElement = store.useState('activeTriggerElement');
+  const positionerElement = store.useState('positionerElement');
+  const lastOpenChangeReason = store.useState('lastOpenChangeReason');
+  const floatingNodeId = store.useState('popupNodeId');
+  const floatingParentNodeId = store.useState('popupParentNodeId');
+  const domReference = store.useState('anchorElement');
+
+  let { anchor, side, sideOffset, align, alignOffset } = componentProps;
+  if (parent.type !== undefined) {
+    align ??= 'start';
+  }
+  if (parent.type === 'context-menu') {
+    anchor ??= parent.context?.anchor;
+    if (!side && align !== 'center') {
+      alignOffset ??= 2;
+      sideOffset ??= -5;
+    }
+  } else if (parent.type === 'menu') {
+    side ??= 'inline-end';
+  } else if (parent.type === 'menubar') {
+    side ??= parent.context.orientation === 'vertical' ? 'inline-end' : 'bottom';
+  }
+
+  const defaultCollisionAvoidance =
+    parent.type === 'menu' ? POPUP_COLLISION_AVOIDANCE : DROPDOWN_COLLISION_AVOIDANCE;
+  const collisionAvoidance = componentProps.collisionAvoidance ?? defaultCollisionAvoidance;
+
+  const contextMenu = parent.type === 'context-menu';
+
+  const {
+    element,
+    positioning: positioner,
+    open,
+    mounted,
+  } = usePopupPositioner(store, componentProps, {
+    forwardedRef,
+    keepMounted,
+    positioning: {
+      anchor,
+      collisionAvoidance,
+      positionMethod: contextMenuContext ? 'fixed' : componentProps.positionMethod,
+      side,
+      sideOffset,
+      align,
+      alignOffset,
+      arrowPadding: contextMenu ? 0 : componentProps.arrowPadding,
+      shift: contextMenu
+        ? {
+            crossAxis: !('side' in collisionAvoidance && collisionAvoidance.side === 'flip'),
+            rootBoundary: 'layoutViewport',
+          }
+        : undefined,
+      lazyFlip: virtualFocus ? 'placement' : false,
+    },
+    state: { nested: parent.type === 'menu' },
+  });
+
+  React.useEffect(() => {
+    function onMenuOpenChange(details: MenuNodeOpenChangeDetails) {
+      if (details.open) {
+        if (details.parentNodeId === floatingNodeId) {
+          store.set('hoverEnabled', false);
+        }
+        // A submenu that is already closed has nothing to close, and a dropped close would cancel
+        // a hover open it has pending. This mirrors the drop rule in `setOpen`.
+        if (
+          details.nodeId !== floatingNodeId &&
+          details.parentNodeId === store.select('popupParentNodeId') &&
+          (store.state.open || store.state.openProp)
+        ) {
+          store.setOpen(false, createChangeEventDetails(REASONS.siblingOpen));
+        }
+      }
+    }
+
+    menuEvents.on('nodeOpenChange', onMenuOpenChange);
+
+    return () => {
+      menuEvents.off('nodeOpenChange', onMenuOpenChange);
+    };
+  }, [store, menuEvents, floatingNodeId]);
+
+  React.useEffect(() => {
+    if (store.select('popupParentNodeId') == null) {
+      return undefined;
+    }
+
+    function onParentClose(details: MenuNodeOpenChangeDetails) {
+      if (details.open || details.nodeId !== store.select('popupParentNodeId')) {
+        return;
+      }
+
+      const reason: MenuRoot.ChangeEventReason = details.reason ?? REASONS.siblingOpen;
+      store.setOpen(false, createChangeEventDetails(reason));
+    }
+
+    menuEvents.on('nodeOpenChange', onParentClose);
+
+    return () => {
+      menuEvents.off('nodeOpenChange', onParentClose);
+    };
+  }, [menuEvents, store]);
+
+  const closeTimeout = useTimeout();
+
+  // Clear pending close timeout when the menu closes.
+  React.useEffect(() => {
+    if (!open) {
+      closeTimeout.clear();
+    }
+  }, [open, closeTimeout]);
+
+  // Close unrelated child submenus when hovering a different item in the parent menu.
+  React.useEffect(() => {
+    function onItemHover(event: { nodeId: string | undefined; target: Element | null }) {
+      // If an item within our parent menu is hovered, and this menu's trigger is not that item,
+      // close this submenu. This ensures hovering a different item in the parent closes other branches.
+      if (!open || event.nodeId !== store.select('popupParentNodeId')) {
+        return;
+      }
+
+      if (event.target && triggerElement && triggerElement !== event.target) {
+        const delay = store.select('closeDelay');
+        if (delay > 0) {
+          if (!closeTimeout.isStarted()) {
+            closeTimeout.start(delay, () => {
+              store.setOpen(false, createChangeEventDetails(REASONS.siblingOpen));
+            });
+          }
+        } else {
+          store.setOpen(false, createChangeEventDetails(REASONS.siblingOpen));
+        }
+      } else {
+        // User re-hovered the submenu trigger, cancel pending close.
+        closeTimeout.clear();
+      }
+    }
+
+    menuEvents.on('nodeItemHover', onItemHover);
+    return () => {
+      menuEvents.off('nodeItemHover', onItemHover);
+    };
+  }, [menuEvents, open, triggerElement, store, closeTimeout]);
+
+  React.useEffect(() => {
+    const eventDetails: MenuNodeOpenChangeDetails = {
+      open,
+      nodeId: floatingNodeId,
+      parentNodeId: floatingParentNodeId,
+      reason: store.select('lastOpenChangeReason'),
+    };
+
+    menuEvents.emit('nodeOpenChange', eventDetails);
+  }, [menuEvents, open, store, floatingNodeId, floatingParentNodeId]);
+
+  useTriggerSwitchTransition({
+    store,
+    domReference,
+    positionerElement,
+    open,
+  });
+
+  // The `modal` state is only true for a root or context menu, so the two cases don't overlap.
+  const isModal =
+    (parent.type === 'menubar' && parent.context.modal) ||
+    (modal && lastOpenChangeReason !== REASONS.triggerHover);
+
+  useAnchoredPopupScrollLock(
+    open && isModal,
+    openMethod === 'touch',
+    positionerElement,
+    triggerElement,
+  );
+
+  // cuts a hole in the backdrop to allow pointer interaction with the menubar or dropdown menu trigger element
+  let backdropCutout: HTMLElement | null = null;
+  if (parent.type === 'menubar') {
+    backdropCutout = parent.context.contentElement;
+  } else if (parent.type === undefined) {
+    backdropCutout = triggerElement as HTMLElement | null;
+  }
+
+  return (
+    <MenuPositionerContext.Provider value={positioner}>
+      {mounted && isModal && (
+        <InternalBackdrop
+          ref={parent.type === 'context-menu' ? parent.context.internalBackdropRef : null}
+          inert={inertValue(!open)}
+          cutout={backdropCutout}
+        />
+      )}
+      <PopupTreeNode id={floatingNodeId}>
+        <CompositeList
+          elementsRef={store.context.itemDomElements}
+          labelsRef={store.context.itemLabels}
+          onMapChange={syncHighlightedItem}
+        >
+          {element}
+        </CompositeList>
+      </PopupTreeNode>
+    </MenuPositionerContext.Provider>
+  );
+});
+
+export interface MenuPositionerState {
+  /**
+   * Whether the menu is currently open.
+   */
+  open: boolean;
+  /**
+   * The side of the anchor the component is placed on.
+   */
+  side: Side;
+  /**
+   * The alignment of the component relative to the anchor.
+   */
+  align: Align;
+  /**
+   * Whether the anchor element is hidden.
+   */
+  anchorHidden: boolean;
+  /**
+   * Whether the component is nested.
+   */
+  nested: boolean;
+  /**
+   * Whether CSS transitions should be disabled.
+   */
+  instant: string | undefined;
+}
+
+export interface MenuPositionerProps
+  extends
+    Omit<UseAnchorPositioningSharedParameters, 'side' | 'align'>,
+    BaseUIComponentProps<'div', MenuPositionerState> {
+  /**
+   * How to align the popup relative to the specified side.
+   *
+   * Submenus and menubars default to `'start'`.
+   * @default 'center'
+   */
+  align?: UseAnchorPositioningSharedParameters['align'] | undefined;
+  /**
+   * Which side of the anchor element to align the popup against.
+   * May automatically change to avoid collisions.
+   *
+   * Submenus and vertical menubars default to `'inline-end'`.
+   * @default 'bottom'
+   */
+  side?: UseAnchorPositioningSharedParameters['side'] | undefined;
+}
+
+export namespace MenuPositioner {
+  export type State = MenuPositionerState;
+  export type Props = MenuPositionerProps;
+}

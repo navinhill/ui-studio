@@ -1,0 +1,55 @@
+import presetData from "./preset-data.json" with { type: "json" }
+import { createDefaultTheme, deriveControls } from "./defaults.ts"
+import type { Controls, DeepPartial, Mode, ThemeParams } from "./schema.ts"
+
+export interface ThemePreset {
+  id: string
+  title: string
+  badge?: string
+  patch: DeepPartial<ThemeParams>
+}
+export const THEME_PRESETS = presetData as ThemePreset[]
+
+const MODES = ["light", "dark"] as const satisfies readonly Mode[]
+const CONTROL_KEYS = ["base", "hover", "active", "button", "buttonHover", "buttonActive"] as const satisfies readonly (keyof Controls)[]
+
+function mergeInto(target: Record<string, unknown>, patch: Record<string, unknown>) {
+  for (const [key, value] of Object.entries(patch)) {
+    if (value && typeof value === "object" && !Array.isArray(value)) {
+      const child = target[key]
+      if (!child || typeof child !== "object" || Array.isArray(child)) target[key] = {}
+      mergeInto(target[key] as Record<string, unknown>, value as Record<string, unknown>)
+    } else {
+      target[key] = structuredClone(value)
+    }
+  }
+}
+
+/** Presets carry color sources only; controls follow the merged accent unless a preset pins them. */
+function resolvePresetControls(theme: ThemeParams, patch: DeepPartial<ThemeParams>) {
+  for (const mode of MODES) {
+    const derived = deriveControls(theme.colors[mode], mode)
+    const pinned = patch.colors?.[mode]?.controls
+    if (!pinned) {
+      theme.colors[mode].controls = derived
+      continue
+    }
+    const controls = structuredClone(derived)
+    for (const key of CONTROL_KEYS) {
+      const override = pinned[key]
+      if (override) controls[key] = { ...controls[key], ...override }
+    }
+    theme.colors[mode].controls = controls
+  }
+}
+
+export function applyPreset(id: string): ThemeParams {
+  const theme = createDefaultTheme()
+  if (id === "default") return theme
+  const preset = THEME_PRESETS.find((entry) => entry.id === id)
+  if (!preset) return theme
+  mergeInto(theme as unknown as Record<string, unknown>, preset.patch as Record<string, unknown>)
+  resolvePresetControls(theme, preset.patch)
+  theme.library = { preset: id, style: null }
+  return theme
+}

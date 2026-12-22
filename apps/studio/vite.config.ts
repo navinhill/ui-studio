@@ -1,0 +1,71 @@
+import { resolve } from "node:path"
+import tailwindcss from "@tailwindcss/vite"
+import react from "@vitejs/plugin-react"
+import { defineConfig } from "vite"
+
+const vendor = resolve(import.meta.dirname, "../../vendor/shadcn")
+const registry = resolve(vendor, "registry")
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  server: { port: 4330, strictPort: true, host: "127.0.0.1" },
+  resolve: {
+    // One React for the app and the vendored library.
+    dedupe: ["react", "react-dom"],
+    alias: [
+      // Studio-side client-safe replacements for vendored files the showcase mounts in the browser.
+      { find: /^@\/(?:styles\/[^/]+\/ui|components\/ui|registry\/bases\/base\/ui)\/input-otp$/, replacement: resolve(import.meta.dirname, "src/vendor/input-otp.tsx") },
+      { find: /^@vendor-shadcn\/examples\/base\/sidebar-rsc\.tsx/, replacement: resolve(import.meta.dirname, "src/vendor/sidebar-rsc.tsx") },
+      { find: /^@vendor-shadcn\/registry\/new-york-v4\/charts\/chart-radar-label-custom\.tsx/, replacement: resolve(import.meta.dirname, "src/vendor/chart-radar-label-custom.tsx") },
+      { find: "@vendor-shadcn/", replacement: vendor + "/" },
+      // Compiled per-style components do not exist in the authored source.
+      // Every style of the base resolves to the same authored files.
+      { find: /^@\/styles\/[^/]+\/ui/, replacement: resolve(registry, "bases/base/ui") },
+      { find: /^@\/registry\/bases\/base/, replacement: resolve(registry, "bases/base") },
+      { find: /^@\/registry\/new-york-v4/, replacement: resolve(registry, "new-york-v4") },
+      { find: /^@\/registry\/styles/, replacement: resolve(registry, "styles") },
+      { find: /^@\/registry\/fonts$/, replacement: resolve(registry, "fonts.ts") },
+      { find: /^@\/registry\//, replacement: registry + "/" },
+      // The one docs-app helper the copied components import.
+      {
+        find: /^@\/app\/\((create|\(app\)\/create)\)\/components\/icon-placeholder$/,
+        replacement: resolve(import.meta.dirname, "src/vendor/icon-placeholder.tsx")
+      },
+      { find: /^@\/components\/ui\//, replacement: resolve(registry, "bases/base/ui") + "/" },
+      { find: /^@\/lib\/utils$/, replacement: resolve(registry, "new-york-v4/lib/utils.ts") },
+      { find: /^@\//, replacement: resolve(import.meta.dirname, "src") + "/" }
+    ]
+  },
+  // Bundle the main packages up front so the server does not reload while in use.
+  optimizeDeps: {
+    include: [
+      "react",
+      "react-dom",
+      "react-dom/client",
+      "react/jsx-runtime",
+      "@base-ui/react",
+      "radix-ui",
+      "class-variance-authority",
+      "cn",
+      "cmdk",
+      "embla-carousel-react",
+      "embla-carousel-autoplay",
+      "input-otp",
+      "react-day-picker",
+      "react-resizable-panels",
+      "recharts",
+      "@tanstack/react-table",
+      "sonner",
+      "vaul",
+      "lucide-react",
+      "@phosphor-icons/react/dist/csr/*",
+      "@tabler/icons-react/icons/*",
+      "iconoir-react/regular",
+      "@paper-design/shaders-react",
+      "motion",
+      "zod",
+      "date-fns",
+      "react-textarea-autosize"
+    ]
+  }
+})

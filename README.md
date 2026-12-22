@@ -1,39 +1,89 @@
 # ui-studio
 
-The design system, UI primitives and shell for Studio Admin — by [@navin_hill](https://github.com/navinhill).
+The design system, UI catalog and theme workbench by [@navin_hill](https://github.com/navinhill) —
+the foundation for visually composing, theming and (next) publishing apps and sites.
 
-Published publicly to npm under the `@navin_hill` organization
-(`publishConfig.access: "public"`).
+> **Reset status (2026-12-19):** everything under `apps/studio`, `packages/theme` and
+> `vendor/` is local and uncommitted. Nothing in the reset has been committed,
+> pushed or published. `packages/ui` and `packages/shell` are the previously
+> published packages and are untouched.
 
-## Packages
+## What is here
 
-| Package                       | Contents                                                                                                                                          | Import examples                                                                                                 |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `@navin_hill/ui-studio`       | Theme engine (`theme/*`), theme store (`store/*`), theme customizer panel (`customizer`, `shell-surface-select`), and the UI primitives           | `@navin_hill/ui-studio/button`, `@navin_hill/ui-studio/theme/presets`, `@navin_hill/ui-studio/customizer`       |
-| `@navin_hill/ui-studio-shell` | Workstation shell chrome (`shell/*`), settings sheet, AI/IDE workbench (`ai-elements/*`), dashboards (`dashboard/*`), app registry (`registry/*`) | `@navin_hill/ui-studio-shell/shell/workstation-shell`, `@navin_hill/ui-studio-shell/registry/registry-provider` |
+| Area | Path | Contents |
+| --- | --- | --- |
+| Studio app | `apps/studio` | Catalog showcase (67 components, 70 charts, 15 wedding shells, 4 icon pages) and the docked theme workbench. |
+| Theme engine | `packages/theme` | `@navin_hill/ui-studio-theme` (private): one parametric `ThemeParams` model, validated ranges, 100 presets, 8 style profiles, 43 font families, CSS resolver. |
+| Upstream copy | `vendor/shadcn`, `vendor/base-ui` | Verbatim MIT copies of shadcn/ui (Base UI base) and Base UI. Never hand-edited. |
+| Published packages | `packages/ui`, `packages/shell` | `@navin_hill/ui-studio` and `@navin_hill/ui-studio-shell` (unchanged by the reset). |
+| Docs | `docs/` | Architecture, configuration coverage, catalog coverage and roadmap. |
 
-Dependency direction is one-way: `ui-studio-shell` → `ui-studio` → external npm deps only
-(`@base-ui/react`, `class-variance-authority`, `clsx`, `tailwind-merge`, `lucide-react`,
-`chroma-js`, `zustand`, …). Peers: `react`, `react-dom` (and `next`, optional, for the shell).
+Dependency direction for the published packages stays one-way:
+`ui-studio-shell` → `ui-studio` → external npm deps (`@base-ui/react`,
+`class-variance-authority`, `clsx`, `tailwind-merge`, `lucide-react`, `chroma-js`,
+`zustand`, …). Peers: `react`, `react-dom` (and `next`, optional, for the shell).
+
+The studio app is separate: it consumes `packages/theme`, the vendored shadcn
+Base UI copy, Base UI, and the locally bundled fonts/shaders/icons it needs.
 
 ## Layout
 
 ```
 packages/
-  ui/       @navin_hill/ui-studio      src/admin, src/lib, src/studio (primitives)
-                                  src/theme, src/store, src/customizer (design system)
-  shell/    @navin_hill/ui-studio-shell  src/shell, src/ai-elements, src/dashboard,
-                                  src/registry, src/manifest.ts, src/context.ts, …
+  ui/       @navin_hill/ui-studio        legacy published primitives + theme/customizer
+  shell/    @navin_hill/ui-studio-shell  legacy published workstation shell
+  theme/    @navin_hill/ui-studio-theme  parametric theme engine (schema, ranges, resolver, presets, fonts)
+apps/
+  studio/   local showcase + theme workbench (not published)
+vendor/
+  shadcn/   verbatim MIT copy of shadcn/ui (Base UI base + charts + examples + docs + blocks)
+  base-ui/  verbatim MIT copy of Base UI
+docs/       architecture, configuration, catalog, roadmap
 ```
+
+## Docs
+
+Start at [docs/README.md](./docs/README.md):
+
+- [docs/architecture.md](./docs/architecture.md) — layers, single sources of truth, vendor boundary, extension rules.
+- [docs/configuration.md](./docs/configuration.md) — every workbench option (Theme / Type / Shell / Prefs), the color picker, the field/consumer behind each option, accessibility, auto font pairing, scrollbars and the per-shell showcase configurator.
+- [docs/radius-system.md](./docs/radius-system.md) — confirmed semantic radius mapping (Shell / Panel / Control / Pill 999px full-round) and the vendor bridge.
+- [docs/catalog.md](./docs/catalog.md) — components, charts, tables, shells, icons; mounted vs blocked vs not yet catalogued.
+- [docs/roadmap.md](./docs/roadmap.md) — the next plan (visual app setup + publish flow) and current-phase guardrails.
+- [packages/theme/MAPPING.md](./packages/theme/MAPPING.md) — source → output contract for the theme engine.
+- [apps/studio/README.md](./apps/studio/README.md) — running, navigating and verifying the studio.
 
 ## Develop
 
 ```sh
 pnpm install
 pnpm typecheck
+
+# Studio (catalog command runs automatically before dev/build/typecheck)
+pnpm --filter @navin_hill/studio dev          # http://127.0.0.1:4330
+
+# Engine tests
+pnpm --filter @navin_hill/ui-studio-theme test
 ```
 
+## Verify
+
+```sh
+pnpm --filter @navin_hill/ui-studio-theme test    # 23/23 unit tests
+pnpm --filter @navin_hill/studio test:library    # presets, styles, fonts, catalog integrity
+pnpm --filter @navin_hill/studio typecheck
+pnpm --filter @navin_hill/studio build
+
+# Browser checks (dev server running on :4330)
+pnpm --filter @navin_hill/studio test:e2e         # library + 15 workbench checks
+pnpm --filter @navin_hill/studio walk             # full showcase walk: 157 routes, 598 demos
+```
+
+See [apps/studio/README.md](./apps/studio/README.md) for details and artifacts.
+
 ## Release flow (changelogs every time)
+
+This flow applies to the published packages; the reset work is not released.
 
 1. Add a changeset: `pnpm changeset` → writes `.changeset/<name>.md` (patch/minor/major; both packages are `fixed`, they version together)
 2. CI (`.github/workflows/changeset.yml`) commits the version bump + each package's `CHANGELOG.md` directly to main

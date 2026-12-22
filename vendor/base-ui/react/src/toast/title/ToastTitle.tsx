@@ -1,0 +1,31 @@
+'use client';
+import * as React from 'react';
+import type { BaseUIComponentProps } from '../../internals/types';
+import { useToastLabelPart } from '../utils/useToastLabelPart';
+
+/**
+ * A title that labels the toast.
+ * Renders an `<h2>` element.
+ *
+ * Documentation: [Base UI Toast](https://base-ui.com/react/components/toast)
+ */
+export const ToastTitle = React.forwardRef(function ToastTitle(
+  componentProps: ToastTitle.Props,
+  forwardedRef: React.ForwardedRef<HTMLHeadingElement>,
+) {
+  return useToastLabelPart(componentProps, forwardedRef, 'h2');
+});
+
+export interface ToastTitleState {
+  /**
+   * The type of the toast.
+   */
+  type: string | undefined;
+}
+
+export interface ToastTitleProps extends BaseUIComponentProps<'h2', ToastTitleState> {}
+
+export namespace ToastTitle {
+  export type State = ToastTitleState;
+  export type Props = ToastTitleProps;
+}

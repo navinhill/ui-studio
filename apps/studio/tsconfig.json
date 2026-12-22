@@ -1,0 +1,44 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": [
+      "node",
+      "vite/client"
+    ],
+    "paths": {
+      "react": ["./node_modules/@types/react"],
+      "react/*": ["./node_modules/@types/react/*"],
+      "react-dom": ["./node_modules/@types/react-dom"],
+      "react-dom/*": ["./node_modules/@types/react-dom/*"],
+      "@vendor-shadcn/*": [
+        "./src/vendor/mounted-demo.d.ts"
+      ],
+      "@/*": [
+        "./src/*"
+      ],
+      "@/registry/*": [
+        "../../vendor/shadcn/registry/*"
+      ],
+      "@/styles/*": [
+        "../../vendor/shadcn/registry/bases/base/*"
+      ],
+      "@/app/(create)/components/icon-placeholder": [
+        "./src/vendor/icon-placeholder.tsx"
+      ],
+      "@/components/ui/*": [
+        "../../vendor/shadcn/registry/bases/base/ui/*"
+      ],
+      "@/lib/utils": [
+        "../../vendor/shadcn/registry/new-york-v4/lib/utils.ts"
+      ]
+    }
+  },
+  "include": [
+    "src"
+  ],
+  "exclude": [
+    "src/vendor/chart-radar-label-custom.tsx",
+    "src/vendor/input-otp.tsx",
+    "src/vendor/sidebar-rsc.tsx"
+  ]
+}

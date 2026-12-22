@@ -1,0 +1,719 @@
+@import "./fonts.css";
+
+/* Bridge: utilities and direct radius variables follow semantic roles, never vendor edits. */
+:root {
+  background: var(--ui-background);
+  --radius-sm: var(--ui-radius-control);
+  --radius-md: var(--ui-radius-control);
+  --radius-lg: var(--ui-radius-control);
+  --radius-xl: var(--ui-radius-panel);
+  --radius-2xl: var(--ui-radius-panel);
+  --radius-3xl: var(--ui-radius-shell);
+  --radius-4xl: var(--ui-radius-shell);
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-size-base) * var(--font-ui-scale));
+  font-weight: var(--font-ui-weight);
+  letter-spacing: var(--font-ui-tracking);
+  line-height: var(--font-ui-leading);
+}
+button, input, select, textarea { font: inherit; }
+button, a, input, select { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+h1, h2, .font-heading {
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  letter-spacing: var(--font-display-tracking);
+  line-height: var(--font-display-leading);
+}
+code, pre, .font-mono {
+  font-family: var(--font-mono);
+  letter-spacing: var(--font-mono-tracking);
+}
+
+.studio-shell {
+  --ui-shell-gutter: calc(var(--spacing) * 2);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  height: 100svh;
+  min-height: 100svh;
+  overflow: hidden;
+  background-color: var(--ui-background);
+}
+.studio-shell::before {
+  content: "";
+  position: fixed;
+  z-index: -2;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--ui-background-image);
+  background-size: var(--ui-background-size);
+  opacity: var(--ui-background-opacity);
+}
+.studio-shell::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 0%, color-mix(in oklab, var(--primary) 28%, transparent), transparent 68%);
+  opacity: var(--ui-background-glow);
+}
+.studio-catalog {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  width: var(--ui-shell-sidebar-width);
+  height: 100svh;
+  flex: 0 0 var(--ui-shell-sidebar-width);
+  flex-direction: column;
+  background: var(--ui-rail);
+}
+/* Seam dividers are overlays, not layout borders: adjusting Divider Width never shrinks a
+   panel's inner box, shifts its paddings, or knocks icons off-center. */
+.studio-catalog::after {
+  content: "";
+  position: absolute;
+  z-index: 6;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--ui-divider-width);
+  background: var(--ui-divider);
+  box-shadow: var(--ui-divider-glow-right);
+  pointer-events: none;
+}
+.studio-catalog::before {
+  content: "";
+  position: absolute;
+  z-index: 7;
+  inset: 0;
+  display: none;
+  border: var(--ui-divider-width) solid var(--ui-divider);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.studio-catalog-toolbar {
+  display: flex;
+  height: var(--ui-shell-toolbar-height);
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-bottom: var(--ui-divider-width) solid var(--ui-divider);
+  padding-inline: calc(var(--spacing) * 3);
+  box-shadow: var(--ui-divider-glow-bottom);
+}
+.studio-catalog-nav { flex: 1; overflow-x: hidden; overflow-y: auto; padding-block: calc(var(--spacing) * 3); }
+
+/* Main column: header is a sibling above the page scroller, never inside an overflow clip.
+   The sidebar-only header (right: theme/workbench actions, optional brand rail when hidden)
+   spans the full panel width naturally. Top-rail navigation has no secondary header bar. */
+/* Main column: there is no traditional header row. The page scroller fills the full height,
+   and the theme/workbench icon actions float naturally over the page at the top-right. If the
+   sidebar is hidden, the brand + open-sidebar toggle overlay at the same left coordinates the
+   catalog toolbar used. Top navigation puts its actions in the top rail header instead. */
+.studio-main {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  flex: 1 1 auto;
+  flex-direction: column;
+  overflow: hidden;
+}
+.studio-main-overlay {
+  position: absolute;
+  z-index: 15;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  height: var(--ui-shell-toolbar-height);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing);
+  padding-right: calc(var(--spacing) * 4);
+  pointer-events: none;
+}
+.studio-main-overlay > * { pointer-events: auto; }
+.studio-main-actions { pointer-events: auto; }
+.studio-icon-button {
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--ui-radius-control);
+  background: transparent;
+  color: var(--foreground);
+  transition: background-color 150ms, color 150ms;
+}
+.studio-icon-button:hover { background: var(--ui-control-hover-bg); }
+.studio-icon-button:active { background: var(--ui-control-active-bg); }
+.studio-icon-button[data-active="true"] { background: var(--ui-control-active-bg); color: var(--primary); }
+.studio-content { width: 100%; max-width: var(--ui-shell-content-width); }
+.studio-content-surface { display: flex; min-width: 0; flex: 1 1 auto; flex-direction: column; }
+
+/* Top-rail navigation stacks the rail above the shell body. */
+.studio-shell[data-nav-placement="top"] { flex-direction: column; }
+
+/* Shell body wraps the catalog rail and the resizable workspace. */
+.studio-shell-body {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+/* Top-rail navigation: brand plus horizontal group navigation. */
+.studio-toprail {
+  position: relative;
+  display: flex;
+  height: var(--ui-shell-toolbar-height);
+  flex-shrink: 0;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+  border-bottom: var(--ui-divider-width) solid var(--ui-divider);
+  background: var(--ui-rail);
+  padding-inline: calc(var(--spacing) * 4);
+  box-shadow: var(--ui-divider-glow-bottom);
+}
+.studio-toprail::before {
+  content: "";
+  position: absolute;
+  z-index: 7;
+  inset: 0;
+  display: none;
+  border: var(--ui-divider-width) solid var(--ui-divider);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.studio-toprail-nav {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: calc(var(--spacing) * 1);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.studio-toprail-nav::-webkit-scrollbar { display: none; }
+.studio-toprail-link {
+  display: inline-flex;
+  min-height: 2rem;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.4rem;
+  border: var(--ui-divider-width) solid transparent;
+  border-radius: var(--ui-radius-control);
+  padding: 0 calc(var(--spacing) * 3);
+  color: color-mix(in oklab, var(--foreground) 80%, transparent);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  transition: background-color 150ms, color 150ms, border-color 150ms;
+}
+.studio-toprail-link:hover { background: var(--ui-control-hover-bg); }
+.studio-toprail-link[aria-disabled="true"] { color: var(--muted-foreground); opacity: 0.65; }
+.studio-toprail-link[aria-disabled="true"]:hover { background: transparent; }
+.studio-toprail-link[aria-current="page"] {
+  border-color: var(--primary);
+  background: var(--ui-control-active-bg);
+  color: var(--primary);
+  font-weight: 500;
+}
+/* Collapsed side rail: icon-only rail with a flyout, or fully hidden. */
+.studio-catalog[data-collapsed="true"] {
+  width: 56px;
+  flex: 0 0 56px;
+}
+.studio-catalog-toolbar--rail {
+  justify-content: center;
+  padding-inline: 0;
+}
+.studio-catalog-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--spacing) * 1.5);
+  padding-block: calc(var(--spacing) * 3);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.studio-rail-link {
+  display: inline-flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: var(--ui-divider-width) solid transparent;
+  border-radius: var(--ui-radius-control);
+  color: color-mix(in oklab, var(--foreground) 72%, transparent);
+  transition: background-color 150ms, color 150ms, border-color 150ms;
+}
+.studio-rail-link:hover { background: var(--ui-control-hover-bg); color: var(--foreground); }
+.studio-rail-link[aria-current="page"],
+.studio-rail-link[aria-expanded="true"] {
+  border-color: var(--primary);
+  background: var(--ui-control-active-bg);
+  color: var(--primary);
+}
+.studio-catalog-flyout-backdrop { position: fixed; z-index: 24; inset: 0; cursor: default; background: transparent; }
+.studio-catalog-flyout {
+  position: fixed;
+  z-index: 25;
+  top: 0;
+  bottom: 0;
+  left: 56px;
+  width: 240px;
+  overflow-y: auto;
+  border-right: var(--ui-divider-width) solid var(--ui-divider);
+  background: var(--ui-panel);
+  padding: calc(var(--spacing) * 3);
+  box-shadow: var(--shadow-md);
+}
+
+/* Per-region surface treatment: seamed regions share hairlines, floating regions lift into inset cards. */
+.studio-shell[data-surface-nav="floating"] .studio-catalog {
+  top: var(--ui-shell-gutter);
+  height: calc(100svh - var(--ui-shell-gutter) * 2);
+  margin: var(--ui-shell-gutter);
+  border-radius: var(--ui-radius-shell);
+  background: var(--ui-panel);
+  box-shadow: var(--shadow-md);
+}
+.studio-shell[data-surface-nav="floating"] .studio-catalog::before { display: block; }
+.studio-shell[data-surface-nav="floating"] .studio-catalog::after { display: none; }
+.studio-shell[data-surface-nav="floating"] .studio-toprail {
+  margin: var(--ui-shell-gutter);
+  border: 0;
+  border-radius: var(--ui-radius-shell);
+  background: var(--ui-panel);
+  box-shadow: var(--shadow-md);
+}
+.studio-shell[data-surface-nav="floating"] .studio-toprail::before { display: block; }
+.studio-shell[data-surface-nav="floating"] .studio-catalog-flyout {
+  top: var(--ui-shell-gutter);
+  bottom: var(--ui-shell-gutter);
+  left: calc(var(--ui-shell-gutter) + 56px);
+  border: var(--ui-divider-width) solid var(--ui-divider);
+  border-radius: var(--ui-radius-panel);
+}
+.studio-shell[data-surface-utility="floating"] .studio-workbench {
+  width: auto;
+  margin: var(--ui-shell-gutter);
+  border-radius: var(--ui-radius-shell);
+  background: var(--ui-panel);
+  box-shadow: var(--shadow-md);
+}
+.studio-shell[data-surface-utility="floating"] .studio-workbench::before { display: block; }
+.studio-shell[data-surface-utility="floating"] .studio-workbench[data-placement="right"]::after { display: none; }
+/* Floating content is an inset card with the natural shell gutter on all four sides and
+   full Shell radius on every corner. Adjacent floating sections keep the same gutters. */
+.studio-shell[data-surface-content="floating"] .studio-content-surface {
+  margin: var(--ui-shell-gutter);
+  border-radius: var(--ui-radius-shell);
+  background: var(--ui-panel);
+  box-shadow: var(--shadow-md);
+}
+.studio-shell[data-surface-content="floating"] .studio-content-surface::before { display: block; }
+
+/* Main column: catalog sidebar + resizable workspace (main view + optional workbench). */
+.studio-workspace {
+  position: relative;
+  height: 100% !important;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.studio-workspace-panel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+.studio-workspace-workbench { overflow: hidden !important; }
+/* The page scroller fills the full main column from top to bottom (no header row above it).
+   Scrollbars are native and take zero space when hidden; when shown they take their normal
+   native gutter and the content makes way for them. */
+.studio-workspace-main {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  overflow-x: hidden !important;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.studio-content-surface { position: relative; }
+.studio-content-surface::before {
+  content: "";
+  position: absolute;
+  z-index: 7;
+  inset: 0;
+  display: none;
+  border: var(--ui-divider-width) solid var(--ui-divider);
+  border-radius: inherit;
+  pointer-events: none;
+}
+/* Hidden sidebar: brand and toggle stay on the left at the same coordinates the
+   catalog toolbar used, so only the sidebar and its items disappear. */
+.studio-header-brand-rail {
+  display: flex;
+  /* Seam dividers are overlays, so the catalog toolbar spans the full sidebar width; the hidden
+     overlay matches it and the toggle keeps the exact same x. */
+  width: var(--ui-shell-sidebar-width);
+  height: 100%;
+  flex: 0 0 var(--ui-shell-sidebar-width);
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-inline: calc(var(--spacing) * 3);
+}
+.studio-edge-resize { position: absolute; z-index: 35; touch-action: none; outline: none; }
+.studio-edge-resize::after {
+  content: "";
+  position: absolute;
+  background: transparent;
+  transition: background-color 150ms, width 150ms, height 150ms;
+}
+.studio-edge-resize--vertical { top: 0; right: 0; bottom: 0; width: 8px; cursor: col-resize; }
+.studio-edge-resize--vertical::after { top: 0; right: 0; bottom: 0; width: 1px; }
+.studio-edge-resize--horizontal { right: 0; bottom: 0; left: 0; height: 8px; cursor: row-resize; }
+.studio-edge-resize--horizontal::after { right: 0; bottom: 0; left: 0; height: 1px; }
+.studio-edge-resize:hover::after,
+.studio-edge-resize:focus-visible::after { background: var(--primary); }
+.studio-edge-resize--vertical:hover::after,
+.studio-edge-resize--vertical:focus-visible::after { width: 2px; }
+.studio-edge-resize--horizontal:hover::after,
+.studio-edge-resize--horizontal:focus-visible::after { height: 2px; }
+/* The drag separator takes zero layout space: the panels meet at a single
+   hairline (or the floating region's own gutter), and only the invisible hit
+   area extends past the boundary. */
+.studio-resize-handle {
+  position: relative;
+  z-index: 30;
+  width: 0 !important;
+  min-width: 0 !important;
+  flex: 0 0 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  cursor: col-resize;
+  touch-action: none;
+  background: transparent;
+  outline: none;
+  overflow: visible;
+}
+.studio-resize-handle::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset-block: 0;
+  left: 50%;
+  width: 12px;
+  transform: translateX(-50%);
+  background: transparent;
+  cursor: col-resize;
+}
+.studio-resize-handle::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset-block: 0;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  background: transparent;
+  pointer-events: none;
+  transition: width 150ms, background-color 150ms;
+}
+/* The highlight (and hit strip) trace only the container seam. When the workbench floats,
+   its card is inset by the outer top/bottom gutter, so the bar must not run through the page
+   gutter above/below the container. */
+.studio-shell[data-surface-utility="floating"] .studio-resize-handle::before,
+.studio-shell[data-surface-utility="floating"] .studio-resize-handle::after {
+  top: var(--ui-shell-gutter);
+  bottom: var(--ui-shell-gutter);
+}
+.studio-resize-handle:hover::after,
+.studio-resize-handle:focus-visible::after,
+.studio-resize-handle[data-separator="active"]::after {
+  width: 3px;
+  border-radius: var(--ui-radius-pill);
+  background: var(--primary);
+}
+
+.studio-workbench {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  background: var(--ui-panel);
+}
+.studio-workbench::before {
+  content: "";
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  display: none;
+  border: var(--ui-divider-width) solid var(--ui-divider);
+  border-radius: inherit;
+  pointer-events: none;
+}
+/* Seamed right-docked workbench: left seam overlay line, zero layout width. */
+.studio-workbench[data-placement="right"]::after {
+  content: "";
+  position: absolute;
+  z-index: 7;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--ui-divider-width);
+  background: var(--ui-divider);
+  box-shadow: var(--ui-divider-glow-left);
+  pointer-events: none;
+}
+.studio-workbench-header {
+  display: flex;
+  height: var(--ui-shell-toolbar-height);
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 3);
+  overflow: hidden;
+  border-bottom: var(--ui-divider-width) solid var(--ui-divider);
+  padding: 0 calc(var(--spacing) * 4);
+  box-shadow: var(--ui-divider-glow-bottom);
+}
+.studio-workbench-body {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 3);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: calc(var(--spacing) * 4);
+}
+.studio-workbench-backdrop { display: none; }
+
+.color-alpha-grid {
+  background-color: var(--ui-surface);
+  background-image: conic-gradient(#d4d4d4 25%, transparent 0 50%, #d4d4d4 0 75%, transparent 0);
+  background-size: 10px 10px;
+}
+
+.workbench-label, .workbench-value {
+  font-family: var(--font-label);
+  font-size: calc(var(--font-size-xs) * var(--font-label-scale));
+  font-weight: var(--font-label-weight);
+  letter-spacing: var(--font-label-tracking);
+  line-height: var(--font-label-leading);
+  text-transform: uppercase;
+}
+.workbench-value { color: var(--muted-foreground); }
+.workbench-range {
+  width: 100%;
+  height: 1.25rem;
+  appearance: none;
+  cursor: pointer;
+  background: transparent;
+}
+.workbench-range::-webkit-slider-runnable-track {
+  height: 0.25rem;
+  border-radius: var(--ui-radius-pill);
+  background: var(--ui-surface);
+  box-shadow: inset 0 0 0 var(--ui-divider-width) var(--ui-divider);
+}
+.workbench-range::-webkit-slider-thumb {
+  width: 1rem;
+  height: 1rem;
+  margin-top: -0.375rem;
+  appearance: none;
+  border: var(--ui-divider-width) solid var(--ui-divider);
+  border-radius: var(--ui-radius-pill);
+  background: var(--primary);
+}
+.workbench-range::-moz-range-track { height: 0.25rem; border-radius: var(--ui-radius-pill); background: var(--ui-surface); }
+.workbench-range::-moz-range-thumb { width: 1rem; height: 1rem; border: var(--ui-divider-width) solid var(--ui-divider); border-radius: var(--ui-radius-pill); background: var(--primary); }
+
+/* Scrollbars (native, no reserved gutters):
+   - SHOWN: native scrollbar styled from --ui-scrollbar-size; it takes its normal
+     space and content makes way for it.
+   - HIDDEN (default): the native scrollbar is removed completely (display none /
+     width 0 / scrollbar-width none), so it takes ZERO layout space and leaves no
+     strip anywhere. Scrolling still works. No scrollbar-gutter is ever reserved. */
+::-webkit-scrollbar { width: var(--ui-scrollbar-size, 10px); height: var(--ui-scrollbar-size, 10px); }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  border: calc(var(--ui-scrollbar-size, 10px) * 0.3) solid transparent;
+  border-radius: var(--ui-radius-pill);
+  background: var(--ui-scrollbar-thumb);
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: color-mix(in oklab, var(--ui-ink) 42%, transparent); background-clip: padding-box; }
+::-webkit-scrollbar-corner { background: transparent; }
+html[data-scrollbar="hidden"] ::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+@supports (-moz-appearance: none) {
+  * { scrollbar-width: thin; scrollbar-color: var(--ui-scrollbar-thumb) transparent; }
+  html[data-scrollbar="hidden"], html[data-scrollbar="hidden"] * { scrollbar-width: none !important; }
+}
+
+.font-heading, h1, h2 { font-weight: var(--font-display-weight); letter-spacing: var(--font-display-tracking); line-height: var(--font-display-leading); }
+.font-mono, pre, code { font-weight: var(--font-mono-weight); line-height: var(--font-mono-leading); }
+.font-heading.text-lg { font-size: calc(var(--font-size-lg) * var(--font-display-scale)); }
+.font-heading.text-xl { font-size: calc(var(--font-size-xl) * var(--font-display-scale)); }
+.font-heading.text-2xl { font-size: calc(var(--font-size-2xl) * var(--font-display-scale)); }
+.font-heading.text-3xl { font-size: calc(var(--font-size-3xl) * var(--font-display-scale)); }
+.font-mono.text-xs { font-size: calc(var(--font-size-xs) * var(--font-mono-scale)); }
+.font-mono.text-sm { font-size: calc(var(--font-size-sm) * var(--font-mono-scale)); }
+.font-mono.text-base { font-size: calc(var(--font-size-base) * var(--font-mono-scale)); }
+.studio-page-title { font-size: calc(var(--font-size-3xl) * var(--font-display-scale)); }
+
+/* Overlay workbench: below 1100px the docked workbench becomes an overlay
+   (edge sheet or centered dialogue) unless "Shift Content" keeps it docked. */
+@media (max-width: 1100px) {
+  .studio-shell[data-overlay-mode="sheet"][data-sheet-layout="overlay"] .studio-workspace > [data-panel]:has(> .studio-workspace-workbench),
+  .studio-shell[data-overlay-mode="dialogue"] .studio-workspace > [data-panel]:has(> .studio-workspace-workbench) {
+    max-width: 0 !important;
+    min-width: 0 !important;
+    flex-basis: 0 !important;
+  }
+  .studio-shell[data-overlay-mode="sheet"][data-sheet-layout="overlay"] .studio-workspace > [data-panel] > .studio-workspace-workbench,
+  .studio-shell[data-overlay-mode="dialogue"] .studio-workspace > [data-panel] > .studio-workspace-workbench { overflow: visible !important; }
+  .studio-shell[data-overlay-mode="sheet"][data-sheet-layout="overlay"] .studio-resize-handle,
+  .studio-shell[data-overlay-mode="dialogue"] .studio-resize-handle { display: none; }
+
+  .studio-shell[data-overlay-mode="sheet"][data-sheet-layout="overlay"] .studio-workbench {
+    position: fixed;
+    inset-block: 0;
+    width: var(--ui-shell-utility-width);
+    max-width: 100vw;
+    height: 100svh;
+    margin: 0;
+    border-radius: var(--ui-radius-shell) 0 0 var(--ui-radius-shell);
+    z-index: 50;
+  }
+  .studio-shell[data-overlay-mode="sheet"][data-sheet-layout="overlay"] .studio-workbench[data-placement="left"] { left: 0; }
+  .studio-shell[data-overlay-mode="sheet"][data-sheet-layout="overlay"] .studio-workbench[data-placement="right"] { right: 0; }
+
+  .studio-shell[data-overlay-mode="dialogue"] .studio-workbench {
+    position: fixed;
+    z-index: 50;
+    inset: 3vh 0;
+    width: min(720px, calc(100vw - 2rem));
+    max-width: none;
+    height: 94svh;
+    margin-inline: auto;
+    border: var(--ui-divider-width) solid var(--ui-divider);
+    border-radius: var(--ui-radius-shell);
+    box-shadow: var(--shadow-md);
+  }
+
+  .studio-shell[data-overlay-mode="dialogue"] .studio-workbench-backdrop,
+  .studio-shell[data-overlay-mode="sheet"][data-sheet-layout="overlay"] .studio-workbench-backdrop {
+    position: fixed;
+    z-index: 40;
+    inset: 0;
+    display: block;
+    background: color-mix(in oklab, var(--ui-shade) 32%, transparent);
+  }
+}
+
+@media (max-width: 760px) {
+  /* Phones always overlay: shift-content cannot hold a side-by-side dock. */
+  .studio-shell[data-overlay-mode="sheet"] .studio-workspace > [data-panel]:has(> .studio-workspace-workbench) {
+    max-width: 0 !important;
+    min-width: 0 !important;
+    flex-basis: 0 !important;
+  }
+  .studio-shell[data-overlay-mode="sheet"] .studio-workspace > [data-panel] > .studio-workspace-workbench { overflow: visible !important; }
+  .studio-shell[data-overlay-mode="sheet"] .studio-resize-handle { display: none; }
+  .studio-shell[data-overlay-mode="sheet"] .studio-workbench {
+    position: fixed;
+    inset-block: 0;
+    width: var(--ui-shell-utility-width);
+    max-width: 100vw;
+    height: 100svh;
+    margin: 0;
+    border-radius: var(--ui-radius-shell) 0 0 var(--ui-radius-shell);
+    z-index: 50;
+  }
+  .studio-shell[data-overlay-mode="sheet"] .studio-workbench[data-placement="left"] { left: 0; right: auto; }
+  .studio-shell[data-overlay-mode="sheet"] .studio-workbench[data-placement="right"] { right: 0; left: auto; }
+  .studio-shell[data-overlay-mode="sheet"] .studio-workbench-backdrop {
+    position: fixed;
+    z-index: 40;
+    inset: 0;
+    display: block;
+    background: color-mix(in oklab, var(--ui-shade) 32%, transparent);
+  }
+}
+
+/* Shell showcase: elevated surface adds shadow to card-like blocks inside the preview. */
+[data-shell-preview][data-shell-surface="elevated"] [data-shell-card],
+[data-shell-preview][data-shell-surface="elevated"] .bg-card {
+  box-shadow: var(--shadow-sm);
+}
+[data-shell-preview][data-shell-surface="elevated"] [data-shell-card] {
+  border-color: transparent;
+}
+
+/* Vendor radius bridge: semantic [data-slot] overrides keep vendor/ untouched.
+   Cards, panels, popovers, menus and dialog-like surfaces use Panel Radius; true
+   controls (buttons, inputs, selects, tabs, toggles) stay on Control Radius. */
+[data-slot="card"],
+[data-slot="accordion-item"],
+[data-slot="alert"],
+[data-slot="alert-dialog-content"],
+[data-slot="dialog-content"],
+[data-slot="sheet-content"],
+[data-slot="drawer-content"],
+[data-slot="popover-content"],
+[data-slot="hover-card-content"],
+[data-slot="dropdown-menu-content"],
+[data-slot="dropdown-menu-sub-content"],
+[data-slot="context-menu-content"],
+[data-slot="context-menu-sub-content"],
+[data-slot="menubar-content"],
+[data-slot="menubar-sub-content"],
+[data-slot="select-content"],
+[data-slot="combobox-content"],
+[data-slot="command"],
+[data-slot="navigation-menu-content"],
+[data-slot="empty"],
+[data-slot="item"],
+[data-slot="code-block"],
+[data-slot="table-container"],
+[data-slot="carousel"],
+[data-slot="attachment"],
+[data-slot="bubble"],
+[data-slot="questionnaire"],
+[data-slot="tooltip-content"] { border-radius: var(--ui-radius-panel); }
+
+/* Respect reduced-motion preferences across the studio and its shells. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,131 @@
+'use client';
+import * as React from 'react';
+import { useRenderElement } from '../../internals/useRenderElement';
+import type { BaseUIComponentProps, NativeButtonProps } from '../../internals/types';
+import { useComboboxRootContext } from '../root/ComboboxRootContext';
+import { useComboboxChipContext } from '../chip/ComboboxChipContext';
+import { useButton } from '../../internals/use-button';
+import { stopEvent } from '../../utils/popups/event';
+import { createChangeEventDetails } from '../../internals/createBaseUIEventDetails';
+import { REASONS } from '../../internals/reasons';
+import { getHighlightReason } from '../../utils/getHighlightReason';
+import { findItemIndex } from '../../internals/itemEquality';
+
+/**
+ * A button to remove a chip.
+ * Renders a `<button>` element.
+ *
+ * Documentation: [Base UI Combobox](https://base-ui.com/react/components/combobox)
+ */
+export const ComboboxChipRemove = React.forwardRef(function ComboboxChipRemove(
+  componentProps: ComboboxChipRemove.Props,
+  forwardedRef: React.ForwardedRef<HTMLButtonElement>,
+) {
+  const {
+    render,
+    className,
+    disabled: disabledProp = false,
+    nativeButton = true,
+    style,
+    ...elementProps
+  } = componentProps;
+
+  const store = useComboboxRootContext();
+  const index = useComboboxChipContext();
+
+  const comboboxDisabled = store.useState('disabled');
+  const readOnly = store.useState('readOnly');
+  const selectedValue = store.useState('selectedValue');
+  const isItemEqualToValue = store.useState('isItemEqualToValue');
+
+  const disabled = comboboxDisabled || disabledProp;
+
+  const { buttonRef, getButtonProps } = useButton({
+    native: nativeButton,
+    disabled: disabled || readOnly,
+    focusableWhenDisabled: true,
+  });
+
+  const state: ComboboxChipRemoveState = {
+    disabled,
+  };
+
+  function removeChip(
+    event: React.MouseEvent<HTMLButtonElement> | React.KeyboardEvent<HTMLButtonElement>,
+  ) {
+    const nativeEvent = event.nativeEvent;
+    const eventDetails = createChangeEventDetails(REASONS.chipRemovePress, nativeEvent);
+    const activeIndex = store.state.activeIndex;
+
+    // Clear the highlight if it's on the removed item. An item that is filtered out of the
+    // visible list isn't found, and can't be the highlighted one.
+    if (activeIndex != null) {
+      const removedIndex = findItemIndex(
+        store.context.valuesRef.current,
+        selectedValue[index],
+        isItemEqualToValue,
+      );
+      if (removedIndex !== -1 && activeIndex === removedIndex) {
+        store.context.setIndices({
+          activeIndex: null,
+          type: getHighlightReason(nativeEvent),
+          event: nativeEvent,
+        });
+      }
+    }
+
+    store.context.setSelectedValue(
+      selectedValue.filter((_: any, i: number) => i !== index),
+      eventDetails,
+    );
+
+    store.context.inputRef.current?.focus();
+    return eventDetails;
+  }
+
+  const element = useRenderElement('button', componentProps, {
+    ref: [forwardedRef, buttonRef],
+    state,
+    props: [
+      {
+        tabIndex: -1,
+        onMouseDown(event) {
+          event.preventDefault();
+        },
+        onClick(event) {
+          const eventDetails = removeChip(event);
+          if (!eventDetails.isPropagationAllowed) {
+            event.stopPropagation();
+          }
+        },
+        onKeyDown(event) {
+          if (event.key === 'Enter' || event.key === ' ') {
+            const eventDetails = removeChip(event);
+            if (!eventDetails.isPropagationAllowed) {
+              stopEvent(event);
+            }
+          }
+        },
+      },
+      elementProps,
+      getButtonProps,
+    ],
+  });
+
+  return element;
+});
+
+export interface ComboboxChipRemoveState {
+  /**
+   * Whether the component should ignore user interaction.
+   */
+  disabled: boolean;
+}
+
+export interface ComboboxChipRemoveProps
+  extends NativeButtonProps, BaseUIComponentProps<'button', ComboboxChipRemoveState> {}
+
+export namespace ComboboxChipRemove {
+  export type State = ComboboxChipRemoveState;
+  export type Props = ComboboxChipRemoveProps;
+}

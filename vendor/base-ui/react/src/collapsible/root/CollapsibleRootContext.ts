@@ -1,0 +1,20 @@
+'use client';
+import * as React from 'react';
+import type { UseCollapsibleRootReturnValue } from './useCollapsibleRoot';
+
+export type CollapsibleRootContext = UseCollapsibleRootReturnValue;
+
+export const CollapsibleRootContext = React.createContext<CollapsibleRootContext | undefined>(
+  undefined,
+);
+
+export function useCollapsibleRootContext() {
+  const context = React.useContext(CollapsibleRootContext);
+  if (context === undefined) {
+    throw new Error(
+      'CollapsibleRootContext is missing. Collapsible parts must be placed within <Collapsible.Root>.',
+    );
+  }
+
+  return context;
+}

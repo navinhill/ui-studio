@@ -1,0 +1,331 @@
+{
+  "groups": [
+    {
+      "id": "blocks",
+      "kind": "blocks",
+      "title": "Blocks",
+      "description": "Composed page blocks. No entries yet.",
+      "items": []
+    },
+    {
+      "id": "apps",
+      "kind": "shells",
+      "title": "Apps",
+      "description": "Complete app examples for wedding planning, built from the theme tokens and UI primitives.",
+      "items": [
+        {
+          "name": "eucordia",
+          "title": "Eucordia",
+          "description": "A resizable split workspace: the wedding calendar beside the day's context, with guest, venue and vow details one drag away.",
+          "source": "src/showcase/shells/eucordia.tsx",
+          "docs": false,
+          "demos": [
+            {
+              "id": "shell-eucordia",
+              "file": "showcase/shells#eucordia",
+              "rtl": false,
+              "mountable": true,
+              "blockedBy": []
+            }
+          ]
+        },
+        {
+          "name": "planning-dashboard",
+          "title": "Planning Dashboard",
+          "description": "Countdown, budget, guest and task cards for the wedding planning overview.",
+          "source": "src/showcase/shells/workspace-shells.tsx#PlanningDashboardShell",
+          "docs": false,
+          "demos": [
+            {
+              "id": "shell-planning-dashboard",
+              "file": "showcase/shells#planning-dashboard",
+              "rtl": false,
+              "mountable": true,
+              "blockedBy": []
+            }
+          ]
+        },
+        {
+          "name": "sidebar-workspace",
+          "title": "Sidebar Workspace",
+          "description": "Expanded navigation rail with a planning workspace inset.",
+          "source": "src/showcase/shells/workspace-shells.tsx#SidebarWorkspaceShell",
+          "docs": false,
+          "demos": [
+            {
+              "id": "shell-sidebar-workspace",
+              "file": "showcase/shells#sidebar-workspace",
+              "rtl": false,
+              "mountable": true,
+              "blockedBy": []
+            }
+          ]
+        },
+        {
+          "name": "collapsed-sidebar",
+          "title": "Collapsed Sidebar",
+          "description": "Icon-only rail for compact planning views and quick switchers.",
+          "source": "src/showcase/shells/workspace-shells.tsx#CollapsedSidebarShell",
+          "docs": false,
+          "demos": [
+            {
+              "id": "shell-collapsed-sidebar",
+              "file": "showcase/shells#collapsed-sidebar",
+              "rtl": false,
+              "mountable": true,
+              "blockedBy": []
+            }
+          ]
+        },
+        {
+          "name": "rsvp-tracker",
+          "title": "RSVP Tracker",
+          "description": "Guest list with RSVP statuses, meal choices and dietary notes.",
+          "source": "src/showcase/shells/workspace-shells.tsx#RsvpTrackerShell",
+          "docs": false,
+          "demos": [
+            {
+              "id": "shell-rsvp-tracker",
+              "file": "showcase/shells#rsvp-tracker",
+              "rtl": false,
+              "mountable": true,
+              "blockedBy": []
+            }
+          ]
+        },
+        {
+          "name": "seating-chart",
+          "title": "Seating Chart",
+          "description": "Reception tables with seats filled, open chairs and accessibility notes.",
+          "source": "src/showcase/shells/workspace-shells.tsx#SeatingChartShell",
+          "docs": false,
+          "demos": [
+            {
+              "id": "shell-seating-chart",
+              "file": "showcase/shells#seating-chart",
+              "rtl": false,
+              "mountable": true,
+              "blockedBy": []
+            }
+          ]
+        },
+        {
+          "name": "budget-ledger",
+          "title": "Budget Ledger",
+          "description": "Category budgets, committed spend and remaining balances.",
+          "source": "src/showcase/shells/workspace-shells.tsx#BudgetLedgerShell",
+          "docs": false,
+          "demos": [
+            {
+              "id": "shell-budget-ledger",
+              "file": "showcase/shells#budget-ledger",
+              "rtl": false,
+              "mountable": true,
+              "blockedBy": []
+            }
+          ]
+        },
+        {
+          "name": "vendor-crm",
+          "title": "Vendor CRM",
+          "description": "Photographer, florist, caterer and venue contacts with booking status.",
+          "source": "src/showcase/shells/workspace-shells.tsx#VendorCrmShell",
+          "docs": false,
+          "demos": [
+            {
+              "id": "shell-vendor-crm",
+              "file": "showcase/shells#vendor-crm",
+              "rtl": false,
+              "mountable": true,
+              "blockedBy": []
+            }
+          ]
+        },
+        {
+          "name": "day-timeline",
+          "title": "Day-Of Timeline",
+          "description": "Hour-by-hour run of show from hair and makeup to last dance.",
+          "source": "src/showcase/shells/celebration-shells.tsx#DayTimelineShell",
+          "docs": false,
+          "demos": [
+            {
+              "id": "shell-day-timeline",
+              "file": "showcase/shells#day-timeline",
+              "rtl": false,
+              "mountable": true,
+              "blockedBy": []
+            }
+          ]
+        },
+        {
+          "name": "moodboard",
+          "title": "Moodboard",
+          "description": "Palette, paper, florals and typography pinned in one inspiration board.",
+          "source": "src/showcase/shells/celebration-shells.tsx#MoodboardShell",
+          "docs": false,
+          "demos": [
+            {
+              "id": "shell-moodboard",
+              "file": "showcase/shells#moodboard",
+              "rtl": false,
+              "mountable": true,
+              "blockedBy": []
+            }
+          ]
+        },
+        {
+          "name": "photo-gallery",
+          "title": "Photo Gallery",
+          "description": "Shot-list galleries and engagement photos in a lightbox-ready grid.",
+          "source": "src/showcase/shells/celebration-shells.tsx#PhotoGalleryShell",
+          "docs": false,
+          "demos": [
+            {
+              "id": "shell-photo-gallery",
+              "file": "showcase/shells#photo-gallery",
+              "rtl": false,
+              "mountable": true,
+              "blockedBy": []
+            }
+          ]
+        },
+        {
+          "name": "ceremony-playlist",
+          "title": "Ceremony Playlist",
+          "description": "Processional, recessional and reception tracks with play controls.",
+          "source": "src/showcase/shells/celebration-shells.tsx#CeremonyPlaylistShell",
+          "docs": false,
+          "demos": [
+            {
+              "id": "shell-ceremony-playlist",
+              "file": "showcase/shells#ceremony-playlist",
+              "rtl": false,
+              "mountable": true,
+              "blockedBy": []
+            }
+          ]
+        },
+        {
+          "name": "invitation-studio",
+          "title": "Invitation Studio",
+          "description": "Suite preview with serif, script and sans pairings on paper stock.",
+          "source": "src/showcase/shells/celebration-shells.tsx#InvitationStudioShell",
+          "docs": false,
+          "demos": [
+            {
+              "id": "shell-invitation-studio",
+              "file": "showcase/shells#invitation-studio",
+              "rtl": false,
+              "mountable": true,
+              "blockedBy": []
+            }
+          ]
+        },
+        {
+          "name": "guest-portal-login",
+          "title": "Guest Portal Login",
+          "description": "A refined sign-in for guests to view schedules and RSVP.",
+          "source": "src/showcase/shells/celebration-shells.tsx#GuestPortalLoginShell",
+          "docs": false,
+          "demos": [
+            {
+              "id": "shell-guest-portal-login",
+              "file": "showcase/shells#guest-portal-login",
+              "rtl": false,
+              "mountable": true,
+              "blockedBy": []
+            }
+          ]
+        },
+        {
+          "name": "gift-registry",
+          "title": "Gift Registry",
+          "description": "Registry items, group gifting progress and thank-you tracking.",
+          "source": "src/showcase/shells/celebration-shells.tsx#GiftRegistryShell",
+          "docs": false,
+          "demos": [
+            {
+              "id": "shell-gift-registry",
+              "file": "showcase/shells#gift-registry",
+              "rtl": false,
+              "mountable": true,
+              "blockedBy": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "icons",
+      "kind": "icons",
+      "title": "Icons",
+      "description": "Curated MIT icon libraries for wedding-planning interfaces. Color them with the theme's ink, accent and chart tones.",
+      "items": [
+        {
+          "name": "phosphor",
+          "title": "Phosphor",
+          "description": "Six weights of Phosphor's wedding-planning icon set, colorable with currentColor.",
+          "source": "src/showcase/icons/phosphor-icons.ts",
+          "docs": false,
+          "demos": [
+            {
+              "id": "icons-phosphor",
+              "file": "showcase/icons#phosphor",
+              "rtl": false,
+              "mountable": true,
+              "blockedBy": []
+            }
+          ]
+        },
+        {
+          "name": "tabler",
+          "title": "Tabler",
+          "description": "Tabler's consistent outline icons for stationery, schedules and venues.",
+          "source": "src/showcase/icons/tabler-icons.ts",
+          "docs": false,
+          "demos": [
+            {
+              "id": "icons-tabler",
+              "file": "showcase/icons#tabler",
+              "rtl": false,
+              "mountable": true,
+              "blockedBy": []
+            }
+          ]
+        },
+        {
+          "name": "iconoir",
+          "title": "Iconoir",
+          "description": "Iconoir's crisp regular icons for RSVPs, registries and celebrations.",
+          "source": "src/showcase/icons/iconoir-icons.ts",
+          "docs": false,
+          "demos": [
+            {
+              "id": "icons-iconoir",
+              "file": "showcase/icons#iconoir",
+              "rtl": false,
+              "mountable": true,
+              "blockedBy": []
+            }
+          ]
+        },
+        {
+          "name": "planning-kit",
+          "title": "Planning Kit",
+          "description": "A curated wedding-planning icon set mixing Phosphor, Tabler and Iconoir by task.",
+          "source": "src/showcase/icons/IconPage.tsx",
+          "docs": false,
+          "demos": [
+            {
+              "id": "icons-planning-kit",
+              "file": "showcase/icons#planning-kit",
+              "rtl": false,
+              "mountable": true,
+              "blockedBy": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

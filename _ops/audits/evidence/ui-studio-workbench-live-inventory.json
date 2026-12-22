@@ -1,0 +1,1714 @@
+{
+  "tabs": {
+    "colors": {
+      "text": "Studio Settings\nTheme\nLayout\nNavigation\nCustom\nDefault\nColors\nTypography\nOther\nBrand\nPrimary\nPrimary Foreground\nSecondary\nSecondary Foreground\nDestructive\nBase\nBackground\nForeground\nCard\nCard Foreground\nPopover\nPopover Foreground\nOther\nMuted\nMuted Foreground\nAccent\nAccent Foreground\nBorder\nInput\nRing\nSidebar\nSidebar\nSidebar Foreground\nSidebar Primary\nSidebar Primary Fg\nSidebar Accent\nSidebar Accent Fg\nSidebar Border\nSidebar Ring\nCharts\nChart 1\nChart 2\nChart 3\nChart 4\nChart 5\nClose",
+      "rect": {
+        "x": 928,
+        "y": 0,
+        "width": 672,
+        "height": 1100,
+        "top": 0,
+        "right": 1600,
+        "bottom": 1100,
+        "left": 928
+      },
+      "tabs": [
+        {
+          "text": "Theme",
+          "selected": "true"
+        },
+        {
+          "text": "Layout",
+          "selected": "false"
+        },
+        {
+          "text": "Navigation",
+          "selected": "false"
+        },
+        {
+          "text": "Colors",
+          "selected": "true"
+        },
+        {
+          "text": "Typography",
+          "selected": "false"
+        },
+        {
+          "text": "Other",
+          "selected": "false"
+        }
+      ],
+      "inputs": [
+        {
+          "type": "color",
+          "ariaLabel": "Primary",
+          "value": "#18181b",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Primary",
+          "value": "oklch(0.21 0.006 285.885)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Primary Foreground",
+          "value": "#fafafa",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Primary Foreground",
+          "value": "oklch(0.985 0 0)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Secondary",
+          "value": "#f4f4f5",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Secondary",
+          "value": "oklch(0.967 0.001 286.375)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Secondary Foreground",
+          "value": "#18181b",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Secondary Foreground",
+          "value": "oklch(0.21 0.006 285.885)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Destructive",
+          "value": "#e7000b",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Destructive",
+          "value": "oklch(0.577 0.245 27.325)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Background",
+          "value": "#ffffff",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Background",
+          "value": "oklch(1 0 0)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Foreground",
+          "value": "#09090b",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Foreground",
+          "value": "oklch(0.141 0.005 285.823)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Card",
+          "value": "#ffffff",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Card",
+          "value": "oklch(1 0 0)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Card Foreground",
+          "value": "#09090b",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Card Foreground",
+          "value": "oklch(0.141 0.005 285.823)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Popover",
+          "value": "#ffffff",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Popover",
+          "value": "oklch(1 0 0)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Popover Foreground",
+          "value": "#09090b",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Popover Foreground",
+          "value": "oklch(0.141 0.005 285.823)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Muted",
+          "value": "#f4f4f5",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Muted",
+          "value": "oklch(0.967 0.001 286.375)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Muted Foreground",
+          "value": "#71717b",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Muted Foreground",
+          "value": "oklch(0.552 0.016 285.938)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Accent",
+          "value": "#f4f4f5",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Accent",
+          "value": "oklch(0.967 0.001 286.375)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Accent Foreground",
+          "value": "#18181b",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Accent Foreground",
+          "value": "oklch(0.21 0.006 285.885)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Border",
+          "value": "#e4e4e7",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Border",
+          "value": "oklch(0.92 0.004 286.32)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Input",
+          "value": "#e4e4e7",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Input",
+          "value": "oklch(0.92 0.004 286.32)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Ring",
+          "value": "#9f9fa9",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Ring",
+          "value": "oklch(0.705 0.015 286.067)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Sidebar",
+          "value": "#fafafa",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Sidebar",
+          "value": "oklch(0.985 0 0)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Sidebar Foreground",
+          "value": "#09090b",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Sidebar Foreground",
+          "value": "oklch(0.141 0.005 285.823)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Sidebar Primary",
+          "value": "#18181b",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Sidebar Primary",
+          "value": "oklch(0.21 0.006 285.885)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Sidebar Primary Fg",
+          "value": "#fafafa",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Sidebar Primary Fg",
+          "value": "oklch(0.985 0 0)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Sidebar Accent",
+          "value": "#f4f4f5",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Sidebar Accent",
+          "value": "oklch(0.967 0.001 286.375)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Sidebar Accent Fg",
+          "value": "#18181b",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Sidebar Accent Fg",
+          "value": "oklch(0.21 0.006 285.885)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Sidebar Border",
+          "value": "#e4e4e7",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Sidebar Border",
+          "value": "oklch(0.92 0.004 286.32)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Sidebar Ring",
+          "value": "#9f9fa9",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Sidebar Ring",
+          "value": "oklch(0.705 0.015 286.067)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Chart 1",
+          "value": "#f54900",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Chart 1",
+          "value": "oklch(0.646 0.222 41.116)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Chart 2",
+          "value": "#009689",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Chart 2",
+          "value": "oklch(0.6 0.118 184.704)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Chart 3",
+          "value": "#104e64",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Chart 3",
+          "value": "oklch(0.398 0.07 227.392)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Chart 4",
+          "value": "#ffb900",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Chart 4",
+          "value": "oklch(0.828 0.189 84.429)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Chart 5",
+          "value": "#fe9a00",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Chart 5",
+          "value": "oklch(0.769 0.188 70.08)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Theme name",
+          "value": "",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "Theme name",
+          "cls": "border-input file:text-foreground placeholder:text-muted-for"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Theme",
+          "ariaLabel": null,
+          "pressed": null,
+          "role": "tab"
+        },
+        {
+          "text": "Layout",
+          "ariaLabel": null,
+          "pressed": null,
+          "role": "tab"
+        },
+        {
+          "text": "Navigation",
+          "ariaLabel": null,
+          "pressed": null,
+          "role": "tab"
+        },
+        {
+          "text": "",
+          "ariaLabel": "Light mode",
+          "pressed": "true",
+          "role": null
+        },
+        {
+          "text": "",
+          "ariaLabel": "Dark mode",
+          "pressed": "false",
+          "role": null
+        },
+        {
+          "text": "",
+          "ariaLabel": "System mode",
+          "pressed": "false",
+          "role": null
+        },
+        {
+          "text": "Custom",
+          "ariaLabel": "Style",
+          "pressed": null,
+          "role": "combobox"
+        },
+        {
+          "text": "Default",
+          "ariaLabel": "Theme preset",
+          "pressed": null,
+          "role": "combobox"
+        },
+        {
+          "text": "Colors",
+          "ariaLabel": null,
+          "pressed": null,
+          "role": "tab"
+        },
+        {
+          "text": "Typography",
+          "ariaLabel": null,
+          "pressed": null,
+          "role": "tab"
+        },
+        {
+          "text": "Other",
+          "ariaLabel": null,
+          "pressed": null,
+          "role": "tab"
+        },
+        {
+          "text": "",
+          "ariaLabel": "Save theme",
+          "pressed": null,
+          "role": null
+        },
+        {
+          "text": "",
+          "ariaLabel": "Copy theme CSS",
+          "pressed": null,
+          "role": null
+        },
+        {
+          "text": "",
+          "ariaLabel": "Reset theme to default",
+          "pressed": null,
+          "role": null
+        },
+        {
+          "text": "Close",
+          "ariaLabel": null,
+          "pressed": null,
+          "role": null
+        }
+      ],
+      "selects": [
+        {
+          "text": "Custom",
+          "ariaLabel": "Style"
+        },
+        {
+          "text": "Default",
+          "ariaLabel": "Theme preset"
+        }
+      ]
+    },
+    "typography": {
+      "text": "Studio Settings\nTheme\nLayout\nNavigation\nCustom\nDefault\nColors\nTypography\nOther\nSans\nSystem\nSerif\nSystem\nMono\nSystem\nLetter Spacing\nem\nClose",
+      "rect": {
+        "x": 928,
+        "y": 0,
+        "width": 672,
+        "height": 1100,
+        "top": 0,
+        "right": 1600,
+        "bottom": 1100,
+        "left": 928
+      },
+      "tabs": [
+        {
+          "text": "Theme",
+          "selected": "true"
+        },
+        {
+          "text": "Layout",
+          "selected": "false"
+        },
+        {
+          "text": "Navigation",
+          "selected": "false"
+        },
+        {
+          "text": "Colors",
+          "selected": "false"
+        },
+        {
+          "text": "Typography",
+          "selected": "true"
+        },
+        {
+          "text": "Other",
+          "selected": "false"
+        }
+      ],
+      "inputs": [
+        {
+          "type": "number",
+          "ariaLabel": null,
+          "value": "0",
+          "min": "-0.25",
+          "max": "0.25",
+          "step": "0.025",
+          "placeholder": "",
+          "cls": "border-input file:text-foreground placeholder:text-muted-for"
+        },
+        {
+          "type": "range",
+          "ariaLabel": null,
+          "value": "0",
+          "min": "-0.25",
+          "max": "0.25",
+          "step": "0.025",
+          "placeholder": "",
+          "cls": ""
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Theme name",
+          "value": "",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "Theme name",
+          "cls": "border-input file:text-foreground placeholder:text-muted-for"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Theme",
+          "ariaLabel": null,
+          "pressed": null,
+          "role": "tab"
+        },
+        {
+          "text": "Layout",
+          "ariaLabel": null,
+          "pressed": null,
+          "role": "tab"
+        },
+        {
+          "text": "Navigation",
+          "ariaLabel": null,
+          "pressed": null,
+          "role": "tab"
+        },
+        {
+          "text": "",
+          "ariaLabel": "Light mode",
+          "pressed": "true",
+          "role": null
+        },
+        {
+          "text": "",
+          "ariaLabel": "Dark mode",
+          "pressed": "false",
+          "role": null
+        },
+        {
+          "text": "",
+          "ariaLabel": "System mode",
+          "pressed": "false",
+          "role": null
+        },
+        {
+          "text": "Custom",
+          "ariaLabel": "Style",
+          "pressed": null,
+          "role": "combobox"
+        },
+        {
+          "text": "Default",
+          "ariaLabel": "Theme preset",
+          "pressed": null,
+          "role": "combobox"
+        },
+        {
+          "text": "Colors",
+          "ariaLabel": null,
+          "pressed": null,
+          "role": "tab"
+        },
+        {
+          "text": "Typography",
+          "ariaLabel": null,
+          "pressed": null,
+          "role": "tab"
+        },
+        {
+          "text": "Other",
+          "ariaLabel": null,
+          "pressed": null,
+          "role": "tab"
+        },
+        {
+          "text": "System",
+          "ariaLabel": "Sans font",
+          "pressed": null,
+          "role": "combobox"
+        },
+        {
+          "text": "System",
+          "ariaLabel": "Serif font",
+          "pressed": null,
+          "role": "combobox"
+        },
+        {
+          "text": "System",
+          "ariaLabel": "Mono font",
+          "pressed": null,
+          "role": "combobox"
+        },
+        {
+          "text": "",
+          "ariaLabel": "Save theme",
+          "pressed": null,
+          "role": null
+        },
+        {
+          "text": "",
+          "ariaLabel": "Copy theme CSS",
+          "pressed": null,
+          "role": null
+        },
+        {
+          "text": "",
+          "ariaLabel": "Reset theme to default",
+          "pressed": null,
+          "role": null
+        },
+        {
+          "text": "Close",
+          "ariaLabel": null,
+          "pressed": null,
+          "role": null
+        }
+      ],
+      "selects": [
+        {
+          "text": "Custom",
+          "ariaLabel": "Style"
+        },
+        {
+          "text": "Default",
+          "ariaLabel": "Theme preset"
+        },
+        {
+          "text": "System",
+          "ariaLabel": "Sans font"
+        },
+        {
+          "text": "System",
+          "ariaLabel": "Serif font"
+        },
+        {
+          "text": "System",
+          "ariaLabel": "Mono font"
+        }
+      ]
+    },
+    "other": {
+      "text": "Studio Settings\nTheme\nLayout\nNavigation\nCustom\nDefault\nColors\nTypography\nOther\nRadius\nrem\nSpacing\nrem\nShadow\nColor\nOpacity\nBlur\npx\nOffset Y\npx\nClose",
+      "rect": {
+        "x": 928,
+        "y": 0,
+        "width": 672,
+        "height": 1100,
+        "top": 0,
+        "right": 1600,
+        "bottom": 1100,
+        "left": 928
+      },
+      "tabs": [
+        {
+          "text": "Theme",
+          "selected": "true"
+        },
+        {
+          "text": "Layout",
+          "selected": "false"
+        },
+        {
+          "text": "Navigation",
+          "selected": "false"
+        },
+        {
+          "text": "Colors",
+          "selected": "false"
+        },
+        {
+          "text": "Typography",
+          "selected": "false"
+        },
+        {
+          "text": "Other",
+          "selected": "true"
+        }
+      ],
+      "inputs": [
+        {
+          "type": "number",
+          "ariaLabel": null,
+          "value": "0.625",
+          "min": "0",
+          "max": "2.5",
+          "step": "0.025",
+          "placeholder": "",
+          "cls": "border-input file:text-foreground placeholder:text-muted-for"
+        },
+        {
+          "type": "range",
+          "ariaLabel": null,
+          "value": "0.625",
+          "min": "0",
+          "max": "2.5",
+          "step": "0.025",
+          "placeholder": "",
+          "cls": ""
+        },
+        {
+          "type": "number",
+          "ariaLabel": null,
+          "value": "0.25",
+          "min": "0.15",
+          "max": "0.35",
+          "step": "0.01",
+          "placeholder": "",
+          "cls": "border-input file:text-foreground placeholder:text-muted-for"
+        },
+        {
+          "type": "range",
+          "ariaLabel": null,
+          "value": "0.25",
+          "min": "0.15",
+          "max": "0.35",
+          "step": "0.01",
+          "placeholder": "",
+          "cls": ""
+        },
+        {
+          "type": "color",
+          "ariaLabel": "Color",
+          "value": "#000000",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "absolute inset-0 h-full w-full cursor-pointer opacity-0"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Color",
+          "value": "hsl(0 0% 0%)",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input focus-visible:border-ring focus-visible:ring-ri"
+        },
+        {
+          "type": "number",
+          "ariaLabel": null,
+          "value": "0.1",
+          "min": "0",
+          "max": "1",
+          "step": "0.01",
+          "placeholder": "",
+          "cls": "border-input file:text-foreground placeholder:text-muted-for"
+        },
+        {
+          "type": "range",
+          "ariaLabel": null,
+          "value": "0.1",
+          "min": "0",
+          "max": "1",
+          "step": "0.01",
+          "placeholder": "",
+          "cls": ""
+        },
+        {
+          "type": "number",
+          "ariaLabel": null,
+          "value": "3",
+          "min": "0",
+          "max": "50",
+          "step": "0.5",
+          "placeholder": "",
+          "cls": "border-input file:text-foreground placeholder:text-muted-for"
+        },
+        {
+          "type": "range",
+          "ariaLabel": null,
+          "value": "3",
+          "min": "0",
+          "max": "50",
+          "step": "0.5",
+          "placeholder": "",
+          "cls": ""
+        },
+        {
+          "type": "number",
+          "ariaLabel": null,
+          "value": "1",
+          "min": "-50",
+          "max": "50",
+          "step": "0.5",
+          "placeholder": "",
+          "cls": "border-input file:text-foreground placeholder:text-muted-for"
+        },
+        {
+          "type": "range",
+          "ariaLabel": null,
+          "value": "1",
+          "min": "-50",
+          "max": "50",
+          "step": "0.5",
+          "placeholder": "",
+          "cls": ""
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Theme name",
+          "value": "",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "Theme name",
+          "cls": "border-input file:text-foreground placeholder:text-muted-for"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Theme",
+          "ariaLabel": null,
+          "pressed": null,
+          "role": "tab"
+        },
+        {
+          "text": "Layout",
+          "ariaLabel": null,
+          "pressed": null,
+          "role": "tab"
+        },
+        {
+          "text": "Navigation",
+          "ariaLabel": null,
+          "pressed": null,
+          "role": "tab"
+        },
+        {
+          "text": "",
+          "ariaLabel": "Light mode",
+          "pressed": "true",
+          "role": null
+        },
+        {
+          "text": "",
+          "ariaLabel": "Dark mode",
+          "pressed": "false",
+          "role": null
+        },
+        {
+          "text": "",
+          "ariaLabel": "System mode",
+          "pressed": "false",
+          "role": null
+        },
+        {
+          "text": "Custom",
+          "ariaLabel": "Style",
+          "pressed": null,
+          "role": "combobox"
+        },
+        {
+          "text": "Default",
+          "ariaLabel": "Theme preset",
+          "pressed": null,
+          "role": "combobox"
+        },
+        {
+          "text": "Colors",
+          "ariaLabel": null,
+          "pressed": null,
+          "role": "tab"
+        },
+        {
+          "text": "Typography",
+          "ariaLabel": null,
+          "pressed": null,
+          "role": "tab"
+        },
+        {
+          "text": "Other",
+          "ariaLabel": null,
+          "pressed": null,
+          "role": "tab"
+        },
+        {
+          "text": "",
+          "ariaLabel": "Save theme",
+          "pressed": null,
+          "role": null
+        },
+        {
+          "text": "",
+          "ariaLabel": "Copy theme CSS",
+          "pressed": null,
+          "role": null
+        },
+        {
+          "text": "",
+          "ariaLabel": "Reset theme to default",
+          "pressed": null,
+          "role": null
+        },
+        {
+          "text": "Close",
+          "ariaLabel": null,
+          "pressed": null,
+          "role": null
+        }
+      ],
+      "selects": [
+        {
+          "text": "Custom",
+          "ariaLabel": "Style"
+        },
+        {
+          "text": "Default",
+          "ariaLabel": "Theme preset"
+        }
+      ]
+    },
+    "layout": {
+      "text": "Studio Settings\nTheme\nLayout\nNavigation\nNavigation rail\nSeamed\nFloating\nHeader\nSeamed\nFloating\nChat panel\nSeamed\nFloating\nContent\nSeamed\nFloating\nContext panel\nSeamed\nFloating\nTerminal\nSeamed\nFloating\nStatus bar\nSeamed\nFloating\nContext rail\nSeamed\nFloating\nClose",
+      "rect": {
+        "x": 928,
+        "y": 0,
+        "width": 672,
+        "height": 1100,
+        "top": 0,
+        "right": 1600,
+        "bottom": 1100,
+        "left": 928
+      },
+      "tabs": [
+        {
+          "text": "Theme",
+          "selected": "false"
+        },
+        {
+          "text": "Layout",
+          "selected": "true"
+        },
+        {
+          "text": "Navigation",
+          "selected": "false"
+        }
+      ],
+      "inputs": [],
+      "buttons": [
+        {
+          "text": "Theme",
+          "ariaLabel": null,
+          "pressed": null,
+          "role": "tab"
+        },
+        {
+          "text": "Layout",
+          "ariaLabel": null,
+          "pressed": null,
+          "role": "tab"
+        },
+        {
+          "text": "Navigation",
+          "ariaLabel": null,
+          "pressed": null,
+          "role": "tab"
+        },
+        {
+          "text": "Seamed",
+          "ariaLabel": "Navigation rail: Seamed",
+          "pressed": "true",
+          "role": null
+        },
+        {
+          "text": "Floating",
+          "ariaLabel": "Navigation rail: Floating",
+          "pressed": "false",
+          "role": null
+        },
+        {
+          "text": "Seamed",
+          "ariaLabel": "Header: Seamed",
+          "pressed": "true",
+          "role": null
+        },
+        {
+          "text": "Floating",
+          "ariaLabel": "Header: Floating",
+          "pressed": "false",
+          "role": null
+        },
+        {
+          "text": "Seamed",
+          "ariaLabel": "Chat panel: Seamed",
+          "pressed": "true",
+          "role": null
+        },
+        {
+          "text": "Floating",
+          "ariaLabel": "Chat panel: Floating",
+          "pressed": "false",
+          "role": null
+        },
+        {
+          "text": "Seamed",
+          "ariaLabel": "Content: Seamed",
+          "pressed": "true",
+          "role": null
+        },
+        {
+          "text": "Floating",
+          "ariaLabel": "Content: Floating",
+          "pressed": "false",
+          "role": null
+        },
+        {
+          "text": "Seamed",
+          "ariaLabel": "Context panel: Seamed",
+          "pressed": "true",
+          "role": null
+        },
+        {
+          "text": "Floating",
+          "ariaLabel": "Context panel: Floating",
+          "pressed": "false",
+          "role": null
+        },
+        {
+          "text": "Seamed",
+          "ariaLabel": "Terminal: Seamed",
+          "pressed": "true",
+          "role": null
+        },
+        {
+          "text": "Floating",
+          "ariaLabel": "Terminal: Floating",
+          "pressed": "false",
+          "role": null
+        },
+        {
+          "text": "Seamed",
+          "ariaLabel": "Status bar: Seamed",
+          "pressed": "true",
+          "role": null
+        },
+        {
+          "text": "Floating",
+          "ariaLabel": "Status bar: Floating",
+          "pressed": "false",
+          "role": null
+        },
+        {
+          "text": "Seamed",
+          "ariaLabel": "Context rail: Seamed",
+          "pressed": "true",
+          "role": null
+        },
+        {
+          "text": "Floating",
+          "ariaLabel": "Context rail: Floating",
+          "pressed": "false",
+          "role": null
+        },
+        {
+          "text": "Close",
+          "ariaLabel": null,
+          "pressed": null,
+          "role": null
+        }
+      ],
+      "selects": []
+    },
+    "navigation": {
+      "text": "Studio Settings\nTheme\nLayout\nNavigation\nCommand\nDefault\nPlanning\nDefault\nDefault\nDefault\nStudios\nDefault\nDefault\nClose",
+      "rect": {
+        "x": 928,
+        "y": 0,
+        "width": 672,
+        "height": 1100,
+        "top": 0,
+        "right": 1600,
+        "bottom": 1100,
+        "left": 928
+      },
+      "tabs": [
+        {
+          "text": "Theme",
+          "selected": "false"
+        },
+        {
+          "text": "Layout",
+          "selected": "false"
+        },
+        {
+          "text": "Navigation",
+          "selected": "true"
+        }
+      ],
+      "inputs": [
+        {
+          "type": "text",
+          "ariaLabel": "Rename Home",
+          "value": "Home",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input file:text-foreground placeholder:text-muted-for"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Rename Guests",
+          "value": "Guests",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input file:text-foreground placeholder:text-muted-for"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Rename Vendors",
+          "value": "Vendors",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input file:text-foreground placeholder:text-muted-for"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Rename Messages",
+          "value": "Messages",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input file:text-foreground placeholder:text-muted-for"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Rename Gallery",
+          "value": "Gallery",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input file:text-foreground placeholder:text-muted-for"
+        },
+        {
+          "type": "text",
+          "ariaLabel": "Rename AI & MCP",
+          "value": "AI & MCP",
+          "min": "",
+          "max": "",
+          "step": "",
+          "placeholder": "",
+          "cls": "border-input file:text-foreground placeholder:text-muted-for"
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Theme",
+          "ariaLabel": null,
+          "pressed": null,
+          "role": "tab"
+        },
+        {
+          "text": "Layout",
+          "ariaLabel": null,
+          "pressed": null,
+          "role": "tab"
+        },
+        {
+          "text": "Navigation",
+          "ariaLabel": null,
+          "pressed": null,
+          "role": "tab"
+        },
+        {
+          "text": "",
+          "ariaLabel": "Reorder Home",
+          "pressed": "false",
+          "role": null
+        },
+        {
+          "text": "Default",
+          "ariaLabel": "Icon for Home",
+          "pressed": null,
+          "role": "combobox"
+        },
+        {
+          "text": "",
+          "ariaLabel": "Hide Home",
+          "pressed": null,
+          "role": null
+        },
+        {
+          "text": "",
+          "ariaLabel": "Reorder Guests",
+          "pressed": "false",
+          "role": null
+        },
+        {
+          "text": "Default",
+          "ariaLabel": "Icon for Guests",
+          "pressed": null,
+          "role": "combobox"
+        },
+        {
+          "text": "",
+          "ariaLabel": "Hide Guests",
+          "pressed": null,
+          "role": null
+        },
+        {
+          "text": "",
+          "ariaLabel": "Reorder Vendors",
+          "pressed": "false",
+          "role": null
+        },
+        {
+          "text": "Default",
+          "ariaLabel": "Icon for Vendors",
+          "pressed": null,
+          "role": "combobox"
+        },
+        {
+          "text": "",
+          "ariaLabel": "Hide Vendors",
+          "pressed": null,
+          "role": null
+        },
+        {
+          "text": "",
+          "ariaLabel": "Reorder Messages",
+          "pressed": "false",
+          "role": null
+        },
+        {
+          "text": "Default",
+          "ariaLabel": "Icon for Messages",
+          "pressed": null,
+          "role": "combobox"
+        },
+        {
+          "text": "",
+          "ariaLabel": "Hide Messages",
+          "pressed": null,
+          "role": null
+        },
+        {
+          "text": "",
+          "ariaLabel": "Reorder Gallery",
+          "pressed": "false",
+          "role": null
+        },
+        {
+          "text": "Default",
+          "ariaLabel": "Icon for Gallery",
+          "pressed": null,
+          "role": "combobox"
+        },
+        {
+          "text": "",
+          "ariaLabel": "Hide Gallery",
+          "pressed": null,
+          "role": null
+        },
+        {
+          "text": "",
+          "ariaLabel": "Reorder AI & MCP",
+          "pressed": "false",
+          "role": null
+        },
+        {
+          "text": "Default",
+          "ariaLabel": "Icon for AI & MCP",
+          "pressed": null,
+          "role": "combobox"
+        },
+        {
+          "text": "",
+          "ariaLabel": "Hide AI & MCP",
+          "pressed": null,
+          "role": null
+        },
+        {
+          "text": "",
+          "ariaLabel": "Reset navigation to defaults",
+          "pressed": null,
+          "role": null
+        },
+        {
+          "text": "Close",
+          "ariaLabel": null,
+          "pressed": null,
+          "role": null
+        }
+      ],
+      "selects": [
+        {
+          "text": "Default",
+          "ariaLabel": "Icon for Home"
+        },
+        {
+          "text": "Default",
+          "ariaLabel": "Icon for Guests"
+        },
+        {
+          "text": "Default",
+          "ariaLabel": "Icon for Vendors"
+        },
+        {
+          "text": "Default",
+          "ariaLabel": "Icon for Messages"
+        },
+        {
+          "text": "Default",
+          "ariaLabel": "Icon for Gallery"
+        },
+        {
+          "text": "Default",
+          "ariaLabel": "Icon for AI & MCP"
+        }
+      ]
+    }
+  },
+  "styleOptions": [
+    "Custom",
+    "Vega",
+    "Nova",
+    "Maia",
+    "Lyra",
+    "Mira",
+    "Luma",
+    "Sera",
+    "Rhea"
+  ],
+  "presetOptions": [
+    "Default",
+    "art-deco",
+    "caffeine",
+    "claude",
+    "clean-slate",
+    "corporate",
+    "elegant-luxury",
+    "ghibli-studio",
+    "marshmallow",
+    "marvel",
+    "material-design",
+    "midnight-bloom",
+    "modern-minimal",
+    "nature",
+    "neo-brutalism",
+    "pastel-dreams",
+    "perplexity",
+    "slack",
+    "spotify",
+    "summer",
+    "sunset-horizon",
+    "valorant",
+    "vs-code"
+  ],
+  "copyDialogText": [
+    "Studio Settings\nTheme\nLayout\nNavigation\nCustom\nDefault\nColors\nTypography\nOther\nBrand\nPrimary\nPrimary Foreground\nSecondary\nSecondary Foreground\nDestructive\nBase\nBackground\nForeground\nCard\nCard Foreground\nPopover\nPopover Foreground\nOther\nMuted\nMuted Foreground\nAccent\nAccent Foreground\nBorder\nInput\nRing\nSidebar\nSidebar\nSidebar Foreground\nSidebar Primary\nSidebar Primary Fg\nSidebar Accent\nSidebar Accen",
+    "Theme variables\n\nCopy these CSS variables to use your theme elsewhere.\n\noklch\n:root {\n  --background: oklch(1.00 0 0);\n  --foreground: oklch(0.14 0.00 285.86);\n  --card: oklch(1.00 0 0);\n  --card-foreground: oklch(0.14 0.00 285.86);\n  --popover: oklch(1.00 0 0);\n  --popover-foreground: oklch(0.14 0.00 285.86);\n  --primary: oklch(0.21 0.01 285.93);\n  --primary-foreground: oklch(0.99 0 0);\n  --secon"
+  ],
+  "finalDialogText": "Studio Settings\nTheme\nLayout\nNavigation\nCustom\nDefault\nColors\nTypography\nOther\nBrand\nPrimary\nPrimary Foreground\nSecondary\nSecondary Foreground\nDestructive\nBase\nBackground\nForeground\nCard\nCard Foreground\nPopover\nPopover Foreground\nOther\nMuted\nMuted Foreground\nAccent\nAccent Foreground\nBorder\nInput\nRing\nSidebar\nSidebar\nSidebar Foreground\nSidebar Primary\nSidebar Primary Fg\nSidebar Accent\nSidebar Accent Fg\nSidebar Border\nSidebar Ring\nCharts\nChart 1\nChart 2\nChart 3\nChart 4\nChart 5\nAudit Sample\nClose",
+  "sheetHeader": {
+    "rect": {
+      "x": 928,
+      "y": 0,
+      "width": 672,
+      "height": 1100,
+      "top": 0,
+      "right": 1600,
+      "bottom": 1100,
+      "left": 928
+    },
+    "cls": "text-popover-foreground fixed z-50 flex flex-col bg-clip-padding text-sm shadow-lg transition duration-200 ease-in-out data-ending-style:opacity-0 data-starting-style:opacity-0 data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:max-w-none data-[side=bottom]:border-t data-[side=bottom]:data-ending-style:translate-y-[2.5rem] data-[side=bottom]:data-starting-style:translate-y-[2.5rem] data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=left]:data-ending-style:translate-x-[-2.5rem] data-[side=left]:data-starting-style:translate-x-[-2.5rem] data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=right]:data-ending-style:translate-x-[2.5rem] data-[side=right]:data-starting-style:translate-x-[2.5rem] data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:max-w-none data-[side=top]:border-b data-[side=top]:data-ending-style:translate-y-[-2.5rem] data-[side=top]:data-starting-style:translate-y-[-2.5rem] bg-popover w-full gap-0 p-0 sm:max-w-2xl",
+    "htmlHead": "<div data-slot=\"sheet-header\" class=\"flex p-4 h-10 min-h-0 flex-row items-center gap-2 border-b px-2 py-0 pr-12\"><h2 id=\"base-ui-_r_2_\" data-slot=\"sheet-title\" class=\"font-heading text-foreground text-base font-medium sr-only\">Studio Settings</h2><nav aria-label=\"Settings sections\" role=\"tablist\" class=\"flex min-w-0 items-center gap-0.5 overflow-x-auto\"><button type=\"button\" role=\"tab\" data-test=\"settings-tab-theme\" aria-selected=\"true\" class=\"shrink-0 rounded-md px-2 py-1.5 text-xs transition-colors bg-accent text-accent-foreground\">Theme</button><button type=\"button\" role=\"tab\" data-test=\"se"
+  }
+}

@@ -1,0 +1,61 @@
+'use client';
+import * as React from 'react';
+import type { BaseUIComponentProps } from '../../internals/types';
+import { useRenderElement } from '../../internals/useRenderElement';
+import type { FieldRoot } from '../../field/root/FieldRoot';
+import { useFieldRootContext } from '../../internals/field-root-context/FieldRootContext';
+import { fieldValidityMapping } from '../../internals/field-constants/constants';
+import { useLabel } from '../../internals/labelable-provider/useLabel';
+import { useStoreIdSetter } from '../../utils/useStoreIdSetter';
+import { getDefaultLabelId } from '../../utils/resolveAriaLabelledBy';
+import { useSelectRootContext } from '../root/SelectRootContext';
+
+/**
+ * An accessible label that is automatically associated with the select trigger.
+ * Renders a `<div>` element.
+ *
+ * Documentation: [Base UI Select](https://base-ui.com/react/components/select)
+ */
+export const SelectLabel = React.forwardRef(function SelectLabel(
+  componentProps: SelectLabel.Props,
+  forwardedRef: React.ForwardedRef<HTMLDivElement>,
+) {
+  const { render, className, style, ...elementProps } = componentProps;
+  // Keep label id derived from the root and ignore runtime `id` overrides from untyped consumers.
+  const elementPropsWithoutId = elementProps as typeof elementProps & { id?: string | undefined };
+  delete elementPropsWithoutId.id;
+
+  const fieldRootContext = useFieldRootContext();
+  const store = useSelectRootContext();
+
+  const triggerElement = store.useState('triggerElement');
+  const rootId = store.useState('id');
+  const defaultLabelId = getDefaultLabelId(rootId);
+
+  const setLabelId = useStoreIdSetter(store, 'labelId');
+  const labelProps = useLabel({
+    id: defaultLabelId,
+    render,
+    fallbackControlId: triggerElement?.id ?? rootId,
+    setLabelId,
+  });
+
+  return useRenderElement('div', componentProps, {
+    ref: forwardedRef,
+    state: fieldRootContext.state,
+    props: [labelProps, elementProps],
+    stateAttributesMapping: fieldValidityMapping,
+  });
+});
+
+export type SelectLabelState = FieldRoot.State;
+
+export interface SelectLabelProps extends Omit<
+  BaseUIComponentProps<'div', SelectLabel.State>,
+  'id'
+> {}
+
+export namespace SelectLabel {
+  export type State = SelectLabelState;
+  export type Props = SelectLabelProps;
+}
