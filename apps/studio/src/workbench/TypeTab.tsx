@@ -7,7 +7,8 @@ import {
   type FontProfile, type FontRole, type Mode, type ModeColors, type ThemeParams,
 } from "@navin_hill/ui-studio-theme"
 
-import { MappedRangeField, RangeField, Section, SelectField, SwitchField, WorkbenchButton } from "./controls"
+import { MappedRangeField, RangeField, Section, SwitchField, WorkbenchButton } from "./controls"
+import { FontPickerField } from "./FontPicker"
 import type { UpdateTheme } from "./ThemeTab"
 
 const roleLabels: Record<FontRole, string> = { ui: "UI Text", display: "Display", label: "Labels", mono: "Data Text" }
@@ -59,10 +60,10 @@ export function TypeTab({ theme, savedTheme, mode, syncModes, updateTheme, openS
           checked={theme.typography.autoPairing !== false}
           onChange={(autoPairing) => updateTheme((current) => ({ ...current, typography: { ...current.typography, autoPairing } }))}
         />
-        <SelectField
+        <FontPickerField
           label={roleLabels[role] + " Family"}
           value={theme.typography[role]}
-          options={fontOptionsForRole(role).map((option) => ({ value: option.id, label: option.label }))}
+          options={fontOptionsForRole(role)}
           onValueChange={(family) => {
             updateTheme((current) => ({ ...current, typography: { ...current.typography, [role]: family } }))
           }}

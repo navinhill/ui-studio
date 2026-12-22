@@ -139,6 +139,7 @@ export function DemoBlock({
     demo.file.startsWith("showcase/hooks#") ||
     demo.file.startsWith("showcase/effects#") ||
     demo.file.startsWith("showcase/boardui#") ||
+    demo.file.startsWith("showcase/typography#") ||
     demo.file.startsWith("primitives/") ||
     demo.id.startsWith("chart") ||
     demo.id.startsWith("evil-") ||

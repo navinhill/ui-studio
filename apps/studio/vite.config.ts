@@ -44,7 +44,7 @@ export default defineConfig({
         replacement: resolve(import.meta.dirname, "src/vendor/icon-placeholder.tsx")
       },
       { find: /^@\/components\/ui\//, replacement: resolve(registry, "bases/base/ui") + "/" },
-      { find: /^@\/lib\/utils$/, replacement: resolve(registry, "new-york-v4/lib/utils.ts") },
+      { find: /^@\/lib\/utils$/, replacement: resolve(import.meta.dirname, "src/vendor/utils.ts") },
       { find: /^@\//, replacement: resolve(import.meta.dirname, "src") + "/" }
     ]
   },

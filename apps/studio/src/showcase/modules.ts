@@ -69,6 +69,7 @@ const loadBoardInputs = () => import("./boardui/core-inputs")
 const loadBoardFeedbackActions = () => import("./boardui/core-feedback-actions")
 const loadBoardAi = () => import("./boardui/ai-suite")
 const loadBoardApplication = () => import("./boardui/application-suite")
+const loadTypographyShowcase = () => import("./typography/TypographyShowcase")
 
 const curatedComponents: Record<string, Loader> = {
   // Missing upstream demos (Direction + Sonner)
@@ -288,6 +289,10 @@ const curatedComponents: Record<string, Loader> = {
   "showcase/boardui#auth-card": pickExport(loadBoardApplication, "BoardAuthCardDemo"),
   "showcase/boardui#sidebar": pickExport(loadBoardApplication, "BoardSidebarDemo"),
   "showcase/boardui#settings-modal": pickExport(loadBoardApplication, "BoardSettingsModalDemo"),
+
+  // Typography Scale & Self-Hosted Font Library
+  "showcase/typography#scale": pickExport(loadTypographyShowcase, "TypographyScaleDemo"),
+  "showcase/typography#library": pickExport(loadTypographyShowcase, "FontLibraryBrowserDemo"),
 }
 
 const raw = (loader: () => Promise<{ default: string }>): Loader => () => loader().then((m) => m.default)
@@ -312,6 +317,7 @@ const rawBoardInputs = raw(() => import("./boardui/core-inputs.tsx?raw"))
 const rawBoardFeedbackActions = raw(() => import("./boardui/core-feedback-actions.tsx?raw"))
 const rawBoardAi = raw(() => import("./boardui/ai-suite.tsx?raw"))
 const rawBoardApplication = raw(() => import("./boardui/application-suite.tsx?raw"))
+const rawTypographyShowcase = raw(() => import("./typography/TypographyShowcase.tsx?raw"))
 
 const mapPrefix = (prefix: string, loader: Loader) =>
   Object.fromEntries(Object.keys(curatedComponents).filter((k) => k.startsWith(prefix)).map((k) => [k, loader]))
@@ -404,6 +410,8 @@ const curatedSources: Record<string, Loader> = {
   "showcase/boardui#auth-card": rawBoardApplication,
   "showcase/boardui#sidebar": rawBoardApplication,
   "showcase/boardui#settings-modal": rawBoardApplication,
+  "showcase/typography#scale": rawTypographyShowcase,
+  "showcase/typography#library": rawTypographyShowcase,
 }
 
 const components: Record<string, Loader> = { ...(demoModules as Record<string, Loader>), ...curatedComponents }
@@ -486,6 +494,18 @@ function buildComponentsGroup(upstream: CatalogGroup): { componentsGroup: Studio
         description: "Confirm actions from anywhere in the app with stacked notifications, status icons, live countdown bars, update-in-place lifecycles, and flexible positioning.",
         source: "src/showcase/boardui/core-feedback-actions.tsx",
         demos: [mkDemo("bui-toast", "showcase/boardui#toast")],
+      }
+    }
+    if (item.name === "typography") {
+      return {
+        ...item,
+        title: "Typography",
+        description: "Full 13-step composite type scale across four weights paired with an on-demand self-hosted library of over 250 open-licensed typefaces.",
+        source: "src/showcase/typography/TypographyShowcase.tsx",
+        demos: [
+          mkDemo("typography-type-scale", "showcase/typography#scale"),
+          mkDemo("typography-font-library", "showcase/typography#library"),
+        ],
       }
     }
     return { ...item, title }

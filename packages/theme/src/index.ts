@@ -6,15 +6,16 @@ export { applyTheme, THEME_STYLE_ID } from "./apply.ts"
 export { COLOR_FORMATS, cssColor, formatCssColors, formatTone, parseColor, toneFormats, toneRgb, type ColorFormat, type ToneFormats } from "./color.ts"
 export { CONTROL_RANGES, TONE_RANGE, clampToRange, formatRange, type RangeSpec } from "./control-map.ts"
 export { createDefaultTheme, createDefaultTypography, deriveControls, deriveGraphs, wrapHue } from "./defaults.ts"
+export { buildSelfHostedFontCss, ensureFontLoaded, ensureThemeFontsLoaded } from "./font-loader.ts"
 export { detectFontPairing, FONT_PAIRINGS, type DetectedFontPairing, type FontPairing } from "./font-pairing.ts"
 export { applyPreset, THEME_PRESETS, type ThemePreset } from "./presets.ts"
 export { resolveMode, resolveTheme, themeCss } from "./resolve.ts"
 export { applyStyle, THEME_STYLES, type StyleDefinition } from "./styles.ts"
 export { validateThemeRanges } from "./validate.ts"
 export {
-  FONT_OPTIONS, FONT_SCALE_STEPS, describeFontSize, describeFontWeight,
+  FONT_OPTIONS, FONT_SCALE_STEPS, SELF_HOSTED_FONT_OPTIONS, describeFontSize, describeFontWeight,
   fontIdFromCssStack, fontOptionsForRole, getFontOption, resolveFontSizes, resolveFontWeights, resolveTypography,
-  type FontCategory, type FontOption, type FontSource, type FontWeightScale,
+  type FontCategory, type FontOption, type FontSource, type FontWeightScale, type SelfHostedFontFile, type SelfHostedFontSource,
 } from "./typography.ts"
 export {
   BACKGROUND_VARIANTS, CSS_BACKGROUND_VARIANTS, DITHER_TYPES, FONT_ROLES, GRAPH_HUE_OFFSETS,

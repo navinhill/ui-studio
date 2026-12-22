@@ -28,11 +28,18 @@ const dependencyRoot = path.join(app, "node_modules")
 const fontIds = new Set(FONT_OPTIONS.map((font) => font.id))
 assert.equal(fontIds.size, FONT_OPTIONS.length, "Font IDs must be unique")
 let imports = 0
+let selfHostedFiles = 0
+const publicFontsRoot = path.join(app, "public/fonts")
 for (const font of FONT_OPTIONS) {
   for (const file of font.source?.files ?? []) {
     const asset = path.join(dependencyRoot, font.source.packageName, file)
     assert.ok(fs.existsSync(asset), `Missing local font asset: ${asset}`)
     imports += 1
+  }
+  for (const entry of font.selfHosted?.files ?? []) {
+    const asset = path.join(publicFontsRoot, font.selfHosted.slug, entry.f)
+    assert.ok(fs.existsSync(asset), `Missing self-hosted font asset: ${asset}`)
+    selfHostedFiles += 1
   }
 }
 for (const preset of THEME_PRESETS) {
@@ -78,5 +85,5 @@ const generatedModules = fs.readFileSync(path.join(app, "src/showcase/generated-
 for (const demo of allDemos.filter((demo) => demo.mountable && !demo.rtl)) {
   assert.ok(generatedModules.includes(JSON.stringify(demo.file) + "]: () => import("), "Missing generated import for " + demo.file)
 }
-console.log(`PASS ${THEME_PRESETS.length} presets, ${THEME_STYLES.length} styles, ${FONT_OPTIONS.length} font families, ${imports} verified font assets`)
+console.log(`PASS ${THEME_PRESETS.length} presets, ${THEME_STYLES.length} styles, ${FONT_OPTIONS.length} font families (${imports} bundled + ${selfHostedFiles} self-hosted assets)`)
 console.log(`PASS catalog: ${catalog.summary.components} components, ${catalog.summary.charts} charts, ${catalog.summary.demos} demos (${catalog.summary.mountableDemos} mountable, ${catalog.summary.blockedDemos} listed blockers); all ${documented.size} documented previews catalogued`)

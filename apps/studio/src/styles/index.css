@@ -8,6 +8,7 @@
  */
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./typography.css";
 @import "../../../../vendor/shadcn/reference/shadcn-tailwind.css";
 @import "../../../../vendor/shadcn/registry/styles/style-nova.css" layer(base);
 

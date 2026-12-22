@@ -81,6 +81,20 @@ export default function App() {
   }, [dark])
 
   useEffect(() => { applyTheme(theme) }, [theme])
+  useEffect(() => {
+    const onApplyFont = (event: Event) => {
+      const detail = (event as CustomEvent<{ role?: "ui" | "display" | "label" | "mono"; fontId?: string }>).detail
+      if (!detail?.role || !detail?.fontId) return
+      const { role, fontId } = detail
+      setTheme((current) => ({
+        ...current,
+        library: { preset: null, style: null },
+        typography: { ...current.typography, [role]: fontId },
+      }))
+    }
+    window.addEventListener("ui-studio:apply-font", onApplyFont)
+    return () => window.removeEventListener("ui-studio:apply-font", onApplyFont)
+  }, [])
   useEffect(() => { persistWorkspace(workspace) }, [workspace])
   useEffect(() => { persistModeSync(syncModes) }, [syncModes])
   useEffect(() => { localStorage.setItem(SIDEBAR_COLLAPSED_KEY, sidebarCollapsed ? "on" : "off") }, [sidebarCollapsed])

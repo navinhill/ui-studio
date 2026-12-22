@@ -1,13 +1,21 @@
+import selfHostedData from "./self-hosted-fonts.json" with { type: "json" }
 import type { FontProfile, FontRole, Typography } from "./schema.ts"
 
-export type FontCategory = "sans" | "serif" | "script" | "mono"
+export type FontCategory = "sans" | "serif" | "display" | "script" | "mono"
 export interface FontSource { packageName: string; files: string[] }
+export interface SelfHostedFontFile { w: number; f: string }
+export interface SelfHostedFontSource {
+  slug: string
+  variable?: boolean
+  files: SelfHostedFontFile[]
+}
 export interface FontOption {
   id: string
   label: string
   cssValue: string
   category: FontCategory
   source?: FontSource
+  selfHosted?: SelfHostedFontSource
 }
 
 const staticSource = (packageName: string, weights = [400, 500, 600, 700]): FontSource => ({
@@ -15,7 +23,8 @@ const staticSource = (packageName: string, weights = [400, 500, 600, 700]): Font
   files: weights.map((weight) => `latin-${weight}.css`),
 })
 const variableSource = (packageName: string): FontSource => ({ packageName, files: ["wght.css"] })
-const fallback = (category: FontCategory) => category === "mono" ? "monospace" : category === "serif" ? "serif" : category === "script" ? "cursive" : "sans-serif"
+const fallback = (category: FontCategory) =>
+  category === "mono" ? "monospace" : category === "serif" ? "serif" : category === "script" ? "cursive" : "sans-serif"
 const option = (id: string, label: string, category: FontCategory, source?: FontSource, cssName = label): FontOption => ({
   id, label, category,
   cssValue: `'${cssName}', ${fallback(category)}`,
@@ -24,8 +33,8 @@ const option = (id: string, label: string, category: FontCategory, source?: Font
 const variable = (id: string, label: string, category: FontCategory, packageName: string) =>
   option(id, label, category, variableSource(packageName), label + " Variable")
 
-/** The single role-independent registry. Selector options and CSS imports share it. */
-export const FONT_OPTIONS: FontOption[] = [
+/** Core bundled Fontsource faces (loaded locally via CSS imports). */
+const BUNDLED_FONT_OPTIONS: FontOption[] = [
   { id: "system", label: "System Sans", category: "sans", cssValue: "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif" },
   { id: "system-serif", label: "System Serif", category: "serif", cssValue: "ui-serif, Georgia, \"Times New Roman\", serif" },
   { id: "system-mono", label: "System Mono", category: "mono", cssValue: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" },
@@ -78,6 +87,34 @@ export const FONT_OPTIONS: FontOption[] = [
   option("dm-mono", "DM Mono", "mono", staticSource("@fontsource/dm-mono", [400, 500])),
   option("ibm-plex-mono", "IBM Plex Mono", "mono", staticSource("@fontsource/ibm-plex-mono", [400, 500, 600])),
 ]
+
+interface RawSelfHostedFont {
+  id: string
+  label: string
+  category: FontCategory
+  variable: boolean
+  files: SelfHostedFontFile[]
+}
+
+const bundledIds = new Set(BUNDLED_FONT_OPTIONS.map((f) => f.id))
+const bundledLabels = new Set(BUNDLED_FONT_OPTIONS.map((f) => f.label.toLowerCase()))
+
+export const SELF_HOSTED_FONT_OPTIONS: FontOption[] = (selfHostedData as RawSelfHostedFont[])
+  .filter((entry) => !bundledIds.has(entry.id) && !bundledLabels.has(entry.label.toLowerCase()))
+  .map((entry) => ({
+    id: entry.id,
+    label: entry.label,
+    category: entry.category,
+    cssValue: `'${entry.label}', ${fallback(entry.category)}`,
+    selfHosted: {
+      slug: entry.id,
+      variable: entry.variable,
+      files: entry.files,
+    },
+  }))
+
+/** The single role-independent registry combining core bundled faces + all self-hosted on-demand fonts. */
+export const FONT_OPTIONS: FontOption[] = [...BUNDLED_FONT_OPTIONS, ...SELF_HOSTED_FONT_OPTIONS]
 
 const FONT_BY_ID = new Map(FONT_OPTIONS.map((font) => [font.id, font]))
 export const getFontOption = (id: string) => FONT_BY_ID.get(id) ?? FONT_OPTIONS[0]!
