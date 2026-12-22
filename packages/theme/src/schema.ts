@@ -166,6 +166,10 @@ export interface ShellSettings {
   scrollbar: ScrollbarSettings
   /** Whether dropdown/select triggers display a trailing chevron icon (default false). */
   selectChevrons?: boolean
+  /** Whether the side rail shows section navigation tabs (default true). */
+  sidebarTabs?: boolean
+  /** Whether search is shown inline in the sidebar; when false, the global command search shows in the header (default true). */
+  sidebarSearch?: boolean
 }
 
 export interface LibrarySelection { preset: string | null; style: string | null }

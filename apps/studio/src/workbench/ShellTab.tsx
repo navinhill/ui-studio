@@ -7,6 +7,8 @@ import {
 
 import { ColorPicker } from "./ColorPicker"
 import { MappedRangeField, Section, SegmentedField, SwitchField } from "./controls"
+import { NavCustomizationSection } from "./NavCustomizationSection"
+import type { EffectiveStudioGroup, NavPreferences } from "./nav-preferences"
 import type { UpdateTheme } from "./ThemeTab"
 
 const layoutOptionLabels: Record<string, string> = {
@@ -30,6 +32,10 @@ interface ShellTabProps {
   mode: Mode
   syncModes: boolean
   updateTheme: UpdateTheme
+  navGroups: EffectiveStudioGroup[]
+  navPrefs: NavPreferences
+  onUpdateNavPrefs: (updater: (current: NavPreferences) => NavPreferences) => void
+  onResetNavPrefs: () => void
   openSections: string[]
   toggleSection: (id: string) => void
 }
@@ -47,7 +53,19 @@ const shadowFields = [
   ["offsetX", "Shadow Offset X"], ["offsetY", "Shadow Offset Y"],
 ] as const satisfies readonly (readonly [keyof ShadowSettings, string])[]
 
-export function ShellTab({ theme, savedTheme, mode, syncModes, updateTheme, openSections, toggleSection }: ShellTabProps) {
+export function ShellTab({
+  theme,
+  savedTheme,
+  mode,
+  syncModes,
+  updateTheme,
+  navGroups,
+  navPrefs,
+  onUpdateNavPrefs,
+  onResetNavPrefs,
+  openSections,
+  toggleSection,
+}: ShellTabProps) {
   const colors = theme.colors[mode]
   const updateColors = (updater: (colors: ModeColors, colorsMode: Mode) => ModeColors) => updateTheme((current) => {
     if (!syncModes) return { ...current, colors: { ...current.colors, [mode]: updater(current.colors[mode], mode) } }
@@ -68,7 +86,9 @@ export function ShellTab({ theme, savedTheme, mode, syncModes, updateTheme, open
   const updateShadow = (field: keyof ShadowSettings, value: number | Tone) => updateColors((current) => ({
     ...current, shadow: { ...current.shadow, [field]: value },
   }))
-  const updateLayout = (patch: Partial<Pick<ShellSettings, "navPlacement" | "siderailCollapse" | "overlayMode" | "sheetLayout">>) => updateTheme((current) => ({
+  const updateLayout = (
+    patch: Partial<Pick<ShellSettings, "navPlacement" | "siderailCollapse" | "overlayMode" | "sheetLayout" | "sidebarTabs" | "sidebarSearch">>,
+  ) => updateTheme((current) => ({
     ...current, shell: { ...current.shell, ...patch },
   }))
   const updateResizing = (field: keyof ShellSettings["resizing"], value: boolean) => updateTheme((current) => ({
@@ -91,6 +111,8 @@ export function ShellTab({ theme, savedTheme, mode, syncModes, updateTheme, open
           siderailCollapse: savedTheme.shell.siderailCollapse,
           overlayMode: savedTheme.shell.overlayMode,
           sheetLayout: savedTheme.shell.sheetLayout,
+          sidebarTabs: savedTheme.shell.sidebarTabs !== false,
+          sidebarSearch: savedTheme.shell.sidebarSearch !== false,
           surfaces: { ...savedTheme.shell.surfaces },
           resizing: { ...savedTheme.shell.resizing },
         },
@@ -105,6 +127,23 @@ export function ShellTab({ theme, savedTheme, mode, syncModes, updateTheme, open
         />
         <SegmentedField label="Overlay surface" value={theme.shell.overlayMode} options={OVERLAY_OPTIONS} onChange={(value) => updateLayout({ overlayMode: value as OverlayMode })} />
         <SegmentedField label="Sheet layout" value={theme.shell.sheetLayout} options={SHEET_OPTIONS} onChange={(value) => updateLayout({ sheetLayout: value as SheetLayout })} />
+        <div className="border-t border-border pt-3">
+          <div className="workbench-label mb-3">Sidebar</div>
+          <div className="grid grid-cols-1 gap-2">
+            <SwitchField
+              label="Nav tabs"
+              checked={theme.shell.sidebarTabs !== false}
+              disabled={theme.shell.navPlacement === "top"}
+              onChange={(sidebarTabs) => updateLayout({ sidebarTabs })}
+            />
+            <SwitchField
+              label="Sidebar search"
+              checked={theme.shell.sidebarSearch !== false}
+              disabled={theme.shell.navPlacement === "top"}
+              onChange={(sidebarSearch) => updateLayout({ sidebarSearch })}
+            />
+          </div>
+        </div>
         <div className="border-t border-border pt-3">
           <div className="workbench-label mb-3">Surface Treatment</div>
           <div className="grid gap-3">
@@ -133,6 +172,15 @@ export function ShellTab({ theme, savedTheme, mode, syncModes, updateTheme, open
             ))}
           </div>
         </div>
+      </Section>
+
+      <Section title="Navigation" open={openSections.includes("navigation")} onToggle={() => toggleSection("navigation")} onReset={onResetNavPrefs}>
+        <NavCustomizationSection
+          rows={navGroups}
+          prefs={navPrefs}
+          sidebarTabs={theme.shell.sidebarTabs !== false}
+          onUpdatePrefs={onUpdateNavPrefs}
+        />
       </Section>
 
       <Section title="Geometry" open={openSections.includes("geometry")} onToggle={() => toggleSection("geometry")} onReset={() => updateTheme((current) => ({

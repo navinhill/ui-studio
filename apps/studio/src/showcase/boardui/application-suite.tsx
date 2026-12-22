@@ -533,6 +533,23 @@ export function BoardSidebarDemo() {
         }
       >
         <div className="flex flex-col gap-3">
+          <div className={"flex items-center px-1 " + (collapsed ? "flex-col-reverse gap-2" : "justify-between")}>
+            <div className="flex min-w-0 items-center gap-2">
+              <span className="bg-primary text-primary-foreground flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold">
+                N
+              </span>
+              {!collapsed ? <span className="text-foreground truncate text-xs font-medium">Navin Workspace</span> : null}
+            </div>
+            <button
+              type="button"
+              aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+              onClick={() => setCollapsed((c) => !c)}
+              className="text-muted-foreground hover:bg-muted hover:text-foreground flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-lg transition-colors"
+            >
+              {collapsed ? <PanelLeftOpen className="size-4" /> : <PanelLeftClose className="size-4" />}
+            </button>
+          </div>
+
           {!collapsed ? (
             <div className="bg-muted/70 flex items-center gap-0.5 rounded-2xl p-0.5">
               {tabs.map((t) => {
@@ -558,27 +575,10 @@ export function BoardSidebarDemo() {
             </div>
           ) : null}
 
-          <div className={"flex items-center px-1 " + (collapsed ? "flex-col-reverse gap-2" : "justify-between")}>
-            <div className="flex min-w-0 items-center gap-2">
-              <span className="bg-primary text-primary-foreground flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold">
-                N
-              </span>
-              {!collapsed ? <span className="text-foreground truncate text-xs font-medium">Navin Workspace</span> : null}
-            </div>
-            <button
-              type="button"
-              aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-              onClick={() => setCollapsed((c) => !c)}
-              className="text-muted-foreground hover:bg-muted hover:text-foreground flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-lg transition-colors"
-            >
-              {collapsed ? <PanelLeftOpen className="size-4" /> : <PanelLeftClose className="size-4" />}
-            </button>
-          </div>
-
           {!collapsed ? (
             searchOpen ? (
-              <div className="bg-muted/70 ring-primary/50 flex h-8 items-center gap-2 rounded-full px-2.5 ring-2">
-                <Search className="text-muted-foreground size-3.5 shrink-0" />
+              <div className="border-primary/50 bg-background ring-primary/20 flex h-8.5 w-full min-w-0 items-center gap-2 rounded-[var(--ui-radius-control)] border px-2.5 ring-2">
+                <Search className="text-muted-foreground size-4 shrink-0" />
                 <input
                   autoFocus
                   type="search"
@@ -592,22 +592,22 @@ export function BoardSidebarDemo() {
                   type="button"
                   aria-label="Close search"
                   onClick={() => { setQuery(""); setSearchOpen(false) }}
-                  className="text-muted-foreground hover:text-foreground cursor-pointer"
+                  className="text-muted-foreground hover:text-foreground inline-flex size-4.5 shrink-0 cursor-pointer items-center justify-center"
                 >
-                  <X className="size-3.5" />
+                  <X className="size-3.5 shrink-0" />
                 </button>
               </div>
             ) : (
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="bg-muted/70 text-muted-foreground hover:bg-muted flex h-8 w-full cursor-pointer items-center justify-between rounded-full px-3 text-xs font-medium transition-colors"
+                className="border-border/60 bg-muted/65 text-muted-foreground hover:bg-muted hover:text-foreground flex h-8.5 w-full min-w-0 cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] border px-2.5 text-xs font-medium transition-colors"
               >
-                <span className="flex items-center gap-2">
-                  <Search className="size-3.5" />
-                  <span>Quick Search</span>
-                </span>
-                <kbd className="border-border bg-background rounded border px-1 font-mono text-[10px]">⌘L</kbd>
+                <Search className="size-4 shrink-0" />
+                <span className="min-w-0 flex-1 truncate text-left">Quick Search</span>
+                <kbd className="border-border bg-background inline-flex h-5 shrink-0 items-center rounded border px-1.5 font-mono text-[10px] leading-none">
+                  ⌘K
+                </kbd>
               </button>
             )
           ) : (
@@ -617,7 +617,7 @@ export function BoardSidebarDemo() {
               onClick={() => { setCollapsed(false); setSearchOpen(true) }}
               className="bg-muted/70 text-muted-foreground hover:bg-muted mx-auto flex size-9 cursor-pointer items-center justify-center rounded-full"
             >
-              <Search className="size-4" />
+              <Search className="size-4 shrink-0" />
             </button>
           )}
 

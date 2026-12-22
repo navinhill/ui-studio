@@ -26,6 +26,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
+[data-slot="command-input"]:focus-visible {
+  outline: none;
+}
 h1, h2, .font-heading {
   font-family: var(--font-display);
   font-weight: var(--font-display-weight);

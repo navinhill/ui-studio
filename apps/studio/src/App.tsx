@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react"
 import { Popover } from "@base-ui/react/popover"
 import {
-  LayoutTemplate,
   Moon,
   PanelLeftOpen,
   SlidersHorizontal,
@@ -25,9 +24,9 @@ import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/registry
 import { BuilderWorkspace } from "./builder/BuilderWorkspace"
 import { EdgeResize } from "./components/EdgeResize"
 import { NavinHillLogo } from "./components/NavinHillLogo"
+import { GlobalCommandTrigger, StudioCommandPalette } from "./components/StudioCommandPalette"
 import {
   directItemsOf,
-  GROUP_ICONS,
   SidebarSubgroupTree,
   StudioSidebar,
 } from "./components/StudioSidebar"
@@ -36,8 +35,15 @@ import { IconPage } from "./showcase/icons/IconPage"
 import { LandingPage } from "./showcase/LandingPage"
 import { findSubgroupPath, groups, preloadDemos } from "./showcase/modules"
 import { ShellPage } from "./showcase/ShellPage"
+import {
+  DEFAULT_NAV_PREFERENCES,
+  mergeStudioGroups,
+  readNavPreferences,
+  writeNavPreferences,
+  type NavPreferences,
+} from "./workbench/nav-preferences"
 import { cloneTheme, loadModeSync, loadWorkspace, persistModeSync, persistWorkspace } from "./workbench/storage"
-import { Workbench } from "./workbench/Workbench"
+import { Workbench, type WorkbenchFocusTarget } from "./workbench/Workbench"
 
 const ShaderBackground = lazy(() => import("./styles/ShaderBackground"))
 
@@ -61,12 +67,32 @@ export default function App() {
   const savedTheme = workspace.themes.find((item) => item.id === workspace.activeId) ?? workspace.themes[0]!
   const [theme, setTheme] = useState<ThemeParams>(() => cloneTheme(savedTheme.theme))
   const [workbenchOpen, setWorkbenchOpen] = useState(false)
+  const [workbenchFocusTarget, setWorkbenchFocusTarget] = useState<WorkbenchFocusTarget | null>(null)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() => localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === "on")
   const [expandedGroups, setExpandedGroups] = useState<Set<string>>(() => new Set())
   const [flyoutGroup, setFlyoutGroup] = useState<string | null>(null)
   const [topMenuGroup, setTopMenuGroup] = useState<string | null>(null)
+  const [navPrefs, setNavPrefs] = useState<NavPreferences>(readNavPreferences)
+  const [commandOpen, setCommandOpen] = useState(false)
+  const [sidebarSearchFocusNonce, setSidebarSearchFocusNonce] = useState(0)
   const workbenchPanelRef = useRef<PanelImperativeHandle | null>(null)
   const previousUtilityWidth = useRef(theme.shell.utilityWidth)
+
+  const mergedGroups = useMemo(() => mergeStudioGroups(groups, navPrefs), [navPrefs])
+  const updateNavPrefs = (updater: (current: NavPreferences) => NavPreferences) =>
+    setNavPrefs((current) => {
+      const next = updater(current)
+      writeNavPreferences(next)
+      return next
+    })
+  const resetNavPrefs = () => {
+    writeNavPreferences(DEFAULT_NAV_PREFERENCES)
+    setNavPrefs(DEFAULT_NAV_PREFERENCES)
+  }
+  const openNavigationCustomizer = () => {
+    setWorkbenchOpen(true)
+    setWorkbenchFocusTarget({ tab: "shell", section: "navigation", nonce: Date.now() })
+  }
 
   useEffect(() => {
     const onHashChange = () => setRoute(readHash())
@@ -101,6 +127,8 @@ export default function App() {
 
   const shell = theme.shell
   const anyFloating = SHELL_REGIONS.some((region) => shell.surfaces[region] === "floating")
+  const showSidebarTabs = shell.sidebarTabs !== false
+  const showSidebarSearch = shell.sidebarSearch !== false
 
   // Mirror the layout and surface choices onto <html> as well, so consumers and
   // exported CSS can style shell regions the same way the studio does.
@@ -117,7 +145,9 @@ export default function App() {
     root.setAttribute("data-shell-floating", anyFloating ? "true" : "false")
     root.setAttribute("data-scrollbar", shell.scrollbar.visible ? "visible" : "hidden")
     root.setAttribute("data-select-chevrons", shell.selectChevrons ? "true" : "false")
-  }, [shell, anyFloating])
+    root.setAttribute("data-sidebar-tabs", showSidebarTabs ? "true" : "false")
+    root.setAttribute("data-sidebar-search", showSidebarSearch ? "true" : "false")
+  }, [shell, anyFloating, showSidebarTabs, showSidebarSearch])
 
   // The Shell tab's Utility Dock Width drives the mounted workbench panel live; the drag handle can override it afterwards.
   useEffect(() => {
@@ -230,6 +260,11 @@ export default function App() {
       syncModes={syncModes}
       placement="right"
       dirty={dirty}
+      focusTarget={workbenchFocusTarget}
+      navGroups={mergedGroups.all}
+      navPrefs={navPrefs}
+      onUpdateNavPrefs={updateNavPrefs}
+      onResetNavPrefs={resetNavPrefs}
       updateTheme={updateTheme}
       onSave={saveTheme}
       onRevert={() => setTheme(cloneTheme(savedTheme.theme))}
@@ -269,7 +304,44 @@ export default function App() {
   const sideNav = shell.navPlacement === "side"
   const railCollapsed = sideNav && sidebarCollapsed && shell.siderailCollapse === "icons"
   const sidebarHidden = sideNav && sidebarCollapsed && shell.siderailCollapse === "hidden"
-  const flyout = railCollapsed && flyoutGroup ? groups.find((g) => g.id === flyoutGroup) ?? null : null
+  const sidebarExpandedVisible = sideNav && !railCollapsed && !sidebarHidden
+  const showInlineSidebarSearch = sidebarExpandedVisible && showSidebarSearch
+  const showGlobalCommandTrigger = !showInlineSidebarSearch
+  const flyoutEntry = railCollapsed && flyoutGroup ? mergedGroups.visible.find((g) => g.id === flyoutGroup) ?? null : null
+  const flyout = flyoutEntry?.group ?? null
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!(event.metaKey || event.ctrlKey)) return
+      const key = event.key.toLowerCase()
+      const target = event.target as HTMLElement | null
+      const inEditable = Boolean(target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable))
+
+      if (key === "k") {
+        event.preventDefault()
+        if (event.shiftKey || !showInlineSidebarSearch) {
+          setCommandOpen((open) => !open)
+        } else {
+          setSidebarSearchFocusNonce((n) => n + 1)
+        }
+        return
+      }
+      if (inEditable) return
+      if (key === "b" && sideNav) {
+        event.preventDefault()
+        setSidebarCollapsed((value) => !value)
+        setFlyoutGroup(null)
+      } else if (key === ".") {
+        event.preventDefault()
+        setWorkbenchOpen((open) => !open)
+      } else if (key === "d" && event.shiftKey) {
+        event.preventDefault()
+        setDark((value) => !value)
+      }
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [showInlineSidebarSearch, sideNav])
   const brandLink = (
     <a
       href="#/"
@@ -309,6 +381,9 @@ export default function App() {
   // (side navigation) or sit at the right end of the top rail (top navigation).
   const headerActions = (
     <div className="studio-main-actions flex shrink-0 items-center gap-1.5">
+      {showGlobalCommandTrigger ? (
+        <GlobalCommandTrigger onClick={() => setCommandOpen(true)} compact={shell.navPlacement === "top"} />
+      ) : null}
       {workbenchOpen ? null : (
         <>
           <button
@@ -344,6 +419,8 @@ export default function App() {
       data-siderail-collapse={shell.siderailCollapse}
       data-sidebar-collapsed={sidebarCollapsed ? "true" : "false"}
       data-sidebar-hidden={sidebarHidden ? "true" : "false"}
+      data-sidebar-tabs={showSidebarTabs ? "true" : "false"}
+      data-sidebar-search={showSidebarSearch ? "true" : "false"}
       data-overlay-mode={shell.overlayMode}
       data-sheet-layout={shell.sheetLayout}
       data-workbench-open={workbenchOpen ? "true" : "false"}
@@ -364,13 +441,14 @@ export default function App() {
         <header className="studio-toprail">
           {brandLink}
           <nav aria-label="Component catalog" className="studio-toprail-nav">
-            {groups.map((g) => {
-              const Icon = GROUP_ICONS[g.id] ?? LayoutTemplate
+            {mergedGroups.visible.map((entry) => {
+              const g = entry.group
+              const Icon = entry.icon
               if (!g.items.length) {
                 return (
                   <span key={g.id} className="studio-toprail-link" aria-disabled="true">
                     <Icon className="size-3.5 shrink-0" />
-                    {g.title}
+                    {entry.title}
                   </span>
                 )
               }
@@ -383,25 +461,25 @@ export default function App() {
                     className="studio-toprail-link"
                   >
                     <Icon className="size-3.5 shrink-0" />
-                    {g.title}
+                    {entry.title}
                   </Popover.Trigger>
                   <Popover.Portal>
                     <Popover.Positioner side="bottom" align="start" sideOffset={6} className="isolate z-[70]">
                       <Popover.Popup
-                        aria-label={g.title + " menu"}
+                        aria-label={entry.title + " menu"}
                         className="max-h-[min(32rem,var(--available-height))] w-72 overflow-y-auto rounded-[var(--ui-radius-panel)] border border-border bg-[var(--popover)] p-1 text-popover-foreground shadow-[var(--shadow-md)] outline-none"
                       >
-                        <div className="workbench-label px-2.5 pt-2 pb-1 text-[10px] text-muted-foreground">{g.title}</div>
-                        <nav className="grid gap-0.5" aria-label={g.title + " items"}>
-                          {directItems.map((entry) => (
+                        <div className="workbench-label px-2.5 pt-2 pb-1 text-[10px] text-muted-foreground">{entry.title}</div>
+                        <nav className="grid gap-0.5" aria-label={entry.title + " items"}>
+                          {directItems.map((itemEntry) => (
                             <a
-                              key={entry.name}
-                              href={"#/" + g.id + "/" + entry.name}
-                              aria-current={entry === item ? "page" : undefined}
+                              key={itemEntry.name}
+                              href={"#/" + g.id + "/" + itemEntry.name}
+                              aria-current={itemEntry === item ? "page" : undefined}
                               onClick={() => setTopMenuGroup(null)}
-                              className={"block rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-sm " + (entry === item ? "bg-[var(--ui-control-active-bg)] font-medium text-primary" : "text-foreground/80 hover:bg-[var(--ui-control-hover-bg)]")}
+                              className={"block rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-sm " + (itemEntry === item ? "bg-[var(--ui-control-active-bg)] font-medium text-primary" : "text-foreground/80 hover:bg-[var(--ui-control-hover-bg)]")}
                             >
-                              {entry.title}
+                              {itemEntry.title}
                             </a>
                           ))}
                           {g.subgroups?.length ? (
@@ -452,11 +530,12 @@ export default function App() {
               >
                 <NavinHillLogo variant="icon" className="size-4" />
               </a>
-              {groups.map((g) => {
-                const Icon = GROUP_ICONS[g.id] ?? LayoutTemplate
+              {mergedGroups.visible.map((entry) => {
+                const g = entry.group
+                const Icon = entry.icon
                 if (!g.items.length) {
                   return (
-                    <span key={g.id} className="studio-rail-link" aria-disabled="true" title={g.title}>
+                    <span key={g.id} className="studio-rail-link" aria-disabled="true" title={entry.title}>
                       <Icon className="size-4" />
                     </span>
                   )
@@ -465,8 +544,8 @@ export default function App() {
                   <a
                     key={g.id}
                     href={"#/" + g.id + "/" + (g.items[0]?.name ?? "")}
-                    title={g.title}
-                    aria-label={g.title}
+                    title={entry.title}
+                    aria-label={entry.title}
                     aria-current={g === group ? "page" : undefined}
                     aria-expanded={flyoutGroup === g.id}
                     onClick={() => setFlyoutGroup((current) => current === g.id ? null : g.id)}
@@ -479,14 +558,18 @@ export default function App() {
             </nav>
           </aside>
         ) : null}
-        {sideNav && !railCollapsed && !sidebarHidden ? (
+        {sidebarExpandedVisible ? (
           <StudioSidebar
-            groups={groups}
+            groups={mergedGroups.visible}
             activeGroup={group}
             activeItem={item}
             expandedGroups={expandedGroups}
             onToggleGroup={toggleSidebarGroup}
             onCollapse={() => { setSidebarCollapsed(true); setFlyoutGroup(null) }}
+            showTabs={showSidebarTabs}
+            showSearch={showSidebarSearch}
+            searchFocusNonce={sidebarSearchFocusNonce}
+            onOpenCommand={() => setCommandOpen(true)}
             savedThemes={workspace.themes}
             activeThemeId={savedTheme.id}
             activeThemeName={savedTheme.name}
@@ -494,24 +577,25 @@ export default function App() {
             dark={dark}
             onToggleDark={() => setDark((value) => !value)}
             onOpenWorkbench={() => setWorkbenchOpen(true)}
+            onCustomizeNavigation={openNavigationCustomizer}
             resizeHandle={sidebarResize}
           />
         ) : null}
-        {flyout ? (
+        {flyout && flyoutEntry ? (
           <>
             <button type="button" className="studio-catalog-flyout-backdrop" aria-label="Close catalog menu" onClick={() => setFlyoutGroup(null)} />
-            <div className="studio-catalog-flyout" role="dialog" aria-label={flyout.title + " items"}>
-              <div className="workbench-label px-3 pb-2 text-muted-foreground">{flyout.title}</div>
-              <nav className="grid gap-0.5" aria-label={flyout.title + " items"}>
-                {directItemsOf(flyout).map((entry) => (
+            <div className="studio-catalog-flyout" role="dialog" aria-label={flyoutEntry.title + " items"}>
+              <div className="workbench-label px-3 pb-2 text-muted-foreground">{flyoutEntry.title}</div>
+              <nav className="grid gap-0.5" aria-label={flyoutEntry.title + " items"}>
+                {directItemsOf(flyout).map((itemEntry) => (
                   <a
-                    key={entry.name}
-                    href={"#/" + flyout.id + "/" + entry.name}
-                    aria-current={entry === item ? "page" : undefined}
+                    key={itemEntry.name}
+                    href={"#/" + flyout.id + "/" + itemEntry.name}
+                    aria-current={itemEntry === item ? "page" : undefined}
                     onClick={() => setFlyoutGroup(null)}
-                    className={"block rounded-[var(--ui-radius-control)] px-3 py-1.5 text-sm " + (entry === item ? "bg-[var(--ui-control-active-bg)] font-medium text-primary" : "text-foreground/80 hover:bg-[var(--ui-control-hover-bg)]")}
+                    className={"block rounded-[var(--ui-radius-control)] px-3 py-1.5 text-sm " + (itemEntry === item ? "bg-[var(--ui-control-active-bg)] font-medium text-primary" : "text-foreground/80 hover:bg-[var(--ui-control-hover-bg)]")}
                   >
-                    {entry.title}
+                    {itemEntry.title}
                   </a>
                 ))}
                 {flyout.subgroups?.length ? (
@@ -576,6 +660,8 @@ export default function App() {
                         workbenchOpen={workbenchOpen}
                         onToggleWorkbench={() => setWorkbenchOpen((open) => !open)}
                         showShellToggles={sideNav && !workbenchOpen}
+                        showCommandTrigger={sideNav && showGlobalCommandTrigger}
+                        onOpenCommand={() => setCommandOpen(true)}
                         sidebarHidden={sideNav && sidebarHidden}
                         onOpenSidebar={() => { setSidebarCollapsed(false); setFlyoutGroup(null) }}
                       />
@@ -598,6 +684,22 @@ export default function App() {
       </div>
       {workbenchOverlay ? workbench : null}
       {workbenchOpen ? <button type="button" className="studio-workbench-backdrop" aria-label="Close workbench overlay" onClick={() => setWorkbenchOpen(false)} /> : null}
+      <StudioCommandPalette
+        open={commandOpen}
+        onOpenChange={setCommandOpen}
+        groups={mergedGroups.visible}
+        dark={dark}
+        sidebarCollapsed={sidebarCollapsed}
+        sidebarTabs={showSidebarTabs}
+        sidebarSearch={showSidebarSearch}
+        onNavigate={(hash) => { window.location.hash = hash }}
+        onToggleDark={() => setDark((value) => !value)}
+        onToggleWorkbench={() => setWorkbenchOpen((open) => !open)}
+        onCustomizeNavigation={openNavigationCustomizer}
+        onToggleSidebar={() => { setSidebarCollapsed((value) => !value); setFlyoutGroup(null) }}
+        onToggleSidebarTabs={() => updateTheme((current) => ({ ...current, shell: { ...current.shell, sidebarTabs: current.shell.sidebarTabs === false } }))}
+        onToggleSidebarSearch={() => updateTheme((current) => ({ ...current, shell: { ...current.shell, sidebarSearch: current.shell.sidebarSearch === false } }))}
+      />
     </div>
   )
 }

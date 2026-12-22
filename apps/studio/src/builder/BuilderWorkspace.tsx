@@ -669,6 +669,8 @@ export function BuilderWorkspace({
   workbenchOpen,
   onToggleWorkbench,
   showShellToggles = false,
+  showCommandTrigger = false,
+  onOpenCommand,
   sidebarHidden = false,
   onOpenSidebar,
 }: {
@@ -681,6 +683,8 @@ export function BuilderWorkspace({
   workbenchOpen: boolean
   onToggleWorkbench: () => void
   showShellToggles?: boolean
+  showCommandTrigger?: boolean
+  onOpenCommand?: () => void
   sidebarHidden?: boolean
   onOpenSidebar?: () => void
 }) {
@@ -1442,6 +1446,21 @@ export function BuilderWorkspace({
           >
             <PanelRight className="size-4" />
           </button>
+
+          {showCommandTrigger && onOpenCommand ? (
+            <button
+              type="button"
+              onClick={onOpenCommand}
+              aria-label="Open command search"
+              data-global-command-trigger=""
+              title="Search Studio · ⌘K"
+              className="border-border bg-[var(--ui-control-bg)] text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground inline-flex h-8 cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] border px-2.5 text-xs font-medium transition-colors"
+            >
+              <Search className="size-3.5 shrink-0" />
+              <span className="hidden xl:inline">Search</span>
+              <kbd className="border-border bg-background/80 rounded border px-1 font-mono text-[10px]">⌘K</kbd>
+            </button>
+          ) : null}
 
           {showShellToggles ? (
             <>

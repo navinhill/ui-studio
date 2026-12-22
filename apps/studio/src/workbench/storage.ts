@@ -7,7 +7,7 @@ const pickOption = <T extends string>(options: readonly T[], value: T | undefine
   value && (options as readonly string[]).includes(value) ? value : fallback
 
 export const THEME_WORKSPACE_KEY = "ui-studio-theme-workspace-v1"
-export const WORKSPACE_REVISION = 2
+export const WORKSPACE_REVISION = 3
 export const MODE_SYNC_KEY = "ui-studio-mode-sync"
 export interface NamedTheme { id: string; name: string; theme: ThemeParams }
 export interface ThemeWorkspace { revision: number; activeId: string; themes: NamedTheme[] }
@@ -107,7 +107,13 @@ export function hydrateTheme(value: DeepPartial<ThemeParams>, legacyWorkspace = 
       sheetLayout: pickOption(SHEET_LAYOUTS, value.shell?.sheetLayout, fallback.shell.sheetLayout),
       surfaces: Object.fromEntries(SHELL_REGIONS.map((region) => [
         region,
-        value.shell?.surfaces?.[region] === "floating" ? "floating" : "seamed",
+        legacyWorkspace
+          ? fallback.shell.surfaces[region]
+          : value.shell?.surfaces?.[region] === "floating"
+            ? "floating"
+            : value.shell?.surfaces?.[region] === "seamed"
+              ? "seamed"
+              : fallback.shell.surfaces[region],
       ])) as ThemeParams["shell"]["surfaces"],
       resizing: {
         sidebar: value.shell?.resizing?.sidebar !== false,
@@ -115,13 +121,15 @@ export function hydrateTheme(value: DeepPartial<ThemeParams>, legacyWorkspace = 
         panel: value.shell?.resizing?.panel !== false,
       },
       scrollbar: {
-        // Older workspaces shipped scrollbars visible; revision 2 starts hidden.
+        // Older workspaces shipped scrollbars visible; revision 2+ starts hidden.
         visible: legacyWorkspace ? false : typeof value.shell?.scrollbar?.visible === "boolean" ? value.shell.scrollbar.visible : fallback.shell.scrollbar.visible,
         size: typeof value.shell?.scrollbar?.size === "number" && Number.isFinite(value.shell.scrollbar.size)
           ? Math.min(24, Math.max(4, value.shell.scrollbar.size))
           : fallback.shell.scrollbar.size,
       },
       selectChevrons: value.shell?.selectChevrons === true,
+      sidebarTabs: value.shell?.sidebarTabs !== false,
+      sidebarSearch: value.shell?.sidebarSearch !== false,
     },
     accessibility: { autoInk: value.accessibility?.autoInk !== false },
     library: { preset: value.library?.preset ?? null, style: value.library?.style ?? null },

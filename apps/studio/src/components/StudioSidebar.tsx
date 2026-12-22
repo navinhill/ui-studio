@@ -12,78 +12,34 @@ import {
 } from "react"
 import { Popover } from "@base-ui/react/popover"
 import {
-  Bot,
-  Boxes,
-  ChartColumn,
   Check,
   ChevronDown,
   ChevronRight,
-  ClipboardList,
-  Component as ComponentIcon,
+  Command as CommandIcon,
   Home,
-  LayoutGrid,
-  LayoutTemplate,
+  LayoutList,
   Moon,
   PanelLeftClose,
-  PanelTop,
   Search,
-  Shapes,
   SlidersHorizontal,
-  Sparkles,
   Sun,
-  Table2,
-  Wand2,
   X,
-  type LucideIcon,
 } from "lucide-react"
 
 import type { CatalogItem, CatalogSubgroup } from "../catalog/types"
 import type { StudioGroup } from "../showcase/modules"
+import {
+  DEFAULT_GROUP_ICON_KEYS,
+  NAV_ICONS,
+  SIDEBAR_TABS,
+  type EffectiveStudioGroup,
+} from "../workbench/nav-preferences"
 import type { NamedTheme } from "../workbench/storage"
 import { NavinHillLogo } from "./NavinHillLogo"
 
-export const GROUP_ICONS: Record<string, LucideIcon> = {
-  builders: LayoutGrid,
-  components: ComponentIcon,
-  tables: Table2,
-  charts: ChartColumn,
-  ai: Bot,
-  motion: Sparkles,
-  backgrounds: Wand2,
-  forms: ClipboardList,
-  blocks: Boxes,
-  shells: PanelTop,
-  apps: LayoutTemplate,
-  icons: Shapes,
-}
-
-interface SidebarTabDef {
-  key: string
-  label: string
-  icon: LucideIcon
-  groupIds: string[]
-}
-
-const SIDEBAR_TABS: SidebarTabDef[] = [
-  {
-    key: "build",
-    label: "Build",
-    icon: LayoutGrid,
-    groupIds: ["builders", "blocks", "shells", "apps"],
-  },
-  {
-    key: "ui",
-    label: "UI",
-    icon: ComponentIcon,
-    groupIds: ["components", "forms", "motion", "backgrounds", "icons"],
-  },
-  {
-    key: "data",
-    label: "Data",
-    icon: ChartColumn,
-    groupIds: ["charts", "tables", "ai"],
-  },
-]
+export const GROUP_ICONS = Object.fromEntries(
+  Object.entries(DEFAULT_GROUP_ICON_KEYS).map(([groupId, iconKey]) => [groupId, NAV_ICONS[iconKey]!]),
+)
 
 const TAB_OPEN_WIDTH = 78
 const TAB_OPEN_INSET = 8
@@ -374,12 +330,16 @@ function SmoothTabBar({
 }
 
 export interface StudioSidebarProps {
-  groups: StudioGroup[]
+  groups: EffectiveStudioGroup[]
   activeGroup: StudioGroup | undefined
   activeItem: CatalogItem | undefined
   expandedGroups: Set<string>
   onToggleGroup: (key: string) => void
   onCollapse: () => void
+  showTabs: boolean
+  showSearch: boolean
+  searchFocusNonce: number
+  onOpenCommand: () => void
   savedThemes: NamedTheme[]
   activeThemeId: string
   activeThemeName: string
@@ -387,6 +347,7 @@ export interface StudioSidebarProps {
   dark: boolean
   onToggleDark: () => void
   onOpenWorkbench: () => void
+  onCustomizeNavigation: () => void
   resizeHandle?: ReactNode
 }
 
@@ -404,6 +365,10 @@ export function StudioSidebar({
   expandedGroups,
   onToggleGroup,
   onCollapse,
+  showTabs,
+  showSearch,
+  searchFocusNonce,
+  onOpenCommand,
   savedThemes,
   activeThemeId,
   activeThemeName,
@@ -411,6 +376,7 @@ export function StudioSidebar({
   dark,
   onToggleDark,
   onOpenWorkbench,
+  onCustomizeNavigation,
   resizeHandle,
 }: StudioSidebarProps) {
   const baseId = useId()
@@ -424,8 +390,8 @@ export function StudioSidebar({
   const [searchActive, setSearchActive] = useState(false)
   const [query, setQuery] = useState("")
   const searchTriggerRef = useRef<HTMLButtonElement>(null)
-  const searchFieldRef = useRef<HTMLDivElement>(null)
   const searchInputRef = useRef<HTMLInputElement>(null)
+  const lastNonceRef = useRef(searchFocusNonce)
 
   const idFor = (part: "tab" | "panel", key: string) => `${baseId}-${part}-${key}`
 
@@ -442,43 +408,42 @@ export function StudioSidebar({
   }, [])
 
   useEffect(() => {
+    if (!showSearch && searchActive) {
+      setQuery("")
+      setSearchActive(false)
+    }
+  }, [showSearch, searchActive])
+
+  useEffect(() => {
+    if (searchFocusNonce !== lastNonceRef.current) {
+      lastNonceRef.current = searchFocusNonce
+      if (showSearch) setSearchActive(true)
+    }
+  }, [searchFocusNonce, showSearch])
+
+  useEffect(() => {
     if (!searchActive) return
     const frame = window.requestAnimationFrame(() => searchInputRef.current?.focus())
     return () => window.cancelAnimationFrame(frame)
   }, [searchActive])
 
-  useEffect(() => {
-    const onShortcut = (event: KeyboardEvent) => {
-      if ((event.key.toLowerCase() === "k" || event.key.toLowerCase() === "l") && (event.metaKey || event.ctrlKey)) {
-        const tag = (event.target as HTMLElement | null)?.tagName
-        if (tag === "INPUT" || tag === "TEXTAREA" || (event.target as HTMLElement | null)?.isContentEditable) {
-          if (event.target !== searchInputRef.current) return
-        }
-        event.preventDefault()
-        activateSearch()
-      }
-    }
-    window.addEventListener("keydown", onShortcut)
-    return () => window.removeEventListener("keydown", onShortcut)
-  }, [activateSearch])
-
   const allSearchItems = useMemo<SearchHit[]>(() => {
     const hits: SearchHit[] = []
-    const walk = (group: StudioGroup, subs: CatalogSubgroup[] | undefined, trail: string[]) => {
+    const walk = (entry: EffectiveStudioGroup, subs: CatalogSubgroup[] | undefined, trail: string[]) => {
       if (!subs) return
       for (const s of subs) {
         const nextTrail = [...trail, s.title]
         for (const it of s.items ?? []) {
-          hits.push({ groupId: group.id, groupTitle: group.title, subgroupPath: nextTrail.join(" · "), item: it })
+          hits.push({ groupId: entry.id, groupTitle: entry.title, subgroupPath: nextTrail.join(" · "), item: it })
         }
-        walk(group, s.subgroups, nextTrail)
+        walk(entry, s.subgroups, nextTrail)
       }
     }
-    for (const g of groups) {
-      for (const it of directItemsOf(g)) {
-        hits.push({ groupId: g.id, groupTitle: g.title, subgroupPath: g.title, item: it })
+    for (const entry of groups) {
+      for (const it of directItemsOf(entry.group)) {
+        hits.push({ groupId: entry.id, groupTitle: entry.title, subgroupPath: entry.title, item: it })
       }
-      walk(g, g.subgroups, [g.title])
+      walk(entry, entry.group.subgroups, [entry.title])
     }
     return hits
   }, [groups])
@@ -497,103 +462,100 @@ export function StudioSidebar({
       .slice(0, 40)
   }, [allSearchItems, normalizedQuery])
 
-  const groupsById = useMemo(() => new Map(groups.map((g) => [g.id, g])), [groups])
+  const renderGroupList = (entries: EffectiveStudioGroup[]) => {
+    if (!entries.length) {
+      return <p className="text-muted-foreground px-2.5 py-4 text-xs">All groups in this section are hidden.</p>
+    }
+    return (
+      <div className="flex flex-col gap-1">
+        {entries.map((entry) => {
+          const g = entry.group
+          const isOpen = expandedGroups.has(g.id)
+          const directItems = directItemsOf(g)
+          const Icon = entry.icon
+          const isCurrentGroup = activeGroup?.id === g.id
 
-  const renderGroupList = (groupIds: string[]) => (
-    <div className="flex flex-col gap-1">
-      {groupIds.map((id) => {
-        const g = groupsById.get(id)
-        if (!g) return null
-        const isOpen = expandedGroups.has(g.id)
-        const directItems = directItemsOf(g)
-        const Icon = GROUP_ICONS[g.id] ?? LayoutTemplate
-        const isCurrentGroup = activeGroup?.id === g.id
+          return (
+            <div key={g.id}>
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                onClick={() => onToggleGroup(g.id)}
+                className={
+                  "flex min-h-8.5 w-full cursor-pointer items-center justify-between gap-2 rounded-[var(--ui-radius-control)] px-2 py-1.5 text-left transition-colors hover:bg-[var(--ui-control-hover-bg)] " +
+                  (isCurrentGroup ? "text-foreground" : "text-muted-foreground")
+                }
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <Icon className={"size-4 shrink-0 " + (isCurrentGroup ? "text-primary" : "text-muted-foreground/80")} />
+                  <span className="truncate text-[13px] font-medium">{entry.title}</span>
+                </span>
+                <span className="flex shrink-0 items-center gap-1.5">
+                  <span className="text-muted-foreground/70 font-mono text-[10px]">{g.items.length}</span>
+                  {isOpen ? (
+                    <ChevronDown className="text-muted-foreground size-3.5 shrink-0" />
+                  ) : (
+                    <ChevronRight className="text-muted-foreground size-3.5 shrink-0" />
+                  )}
+                </span>
+              </button>
 
-        return (
-          <div key={g.id}>
-            <button
-              type="button"
-              aria-expanded={isOpen}
-              onClick={() => onToggleGroup(g.id)}
-              className={
-                "flex min-h-8.5 w-full cursor-pointer items-center justify-between gap-2 rounded-[var(--ui-radius-control)] px-2 py-1.5 text-left transition-colors hover:bg-[var(--ui-control-hover-bg)] " +
-                (isCurrentGroup ? "text-foreground" : "text-muted-foreground")
-              }
-            >
-              <span className="flex min-w-0 items-center gap-2">
-                <Icon className={"size-4 shrink-0 " + (isCurrentGroup ? "text-primary" : "text-muted-foreground/80")} />
-                <span className="truncate text-[13px] font-medium">{g.title}</span>
-              </span>
-              <span className="flex shrink-0 items-center gap-1.5">
-                <span className="text-muted-foreground/70 font-mono text-[10px]">{g.items.length}</span>
-                {isOpen ? (
-                  <ChevronDown className="text-muted-foreground size-3.5 shrink-0" />
-                ) : (
-                  <ChevronRight className="text-muted-foreground size-3.5 shrink-0" />
-                )}
-              </span>
-            </button>
-
-            <div
-              className={
-                "grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none " +
-                (isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")
-              }
-            >
-              <div className="min-h-0 overflow-hidden">
-                <div className="flex flex-col gap-0.5 pt-0.5 pb-1">
-                  {directItems.map((entry) => {
-                    const active = entry === activeItem
-                    return (
-                      <a
-                        key={entry.name}
-                        href={"#/" + g.id + "/" + entry.name}
-                        aria-current={active ? "page" : undefined}
-                        className={
-                          "block rounded-[var(--ui-radius-control)] py-1.5 pr-2.5 pl-7 text-[13px] transition-colors " +
-                          (active
-                            ? "bg-primary text-primary-foreground font-medium shadow-[var(--shadow-xs)]"
-                            : "text-foreground/80 hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
-                        }
-                      >
-                        <span className="block truncate">{entry.title}</span>
-                      </a>
-                    )
-                  })}
-                  {g.subgroups?.length ? (
-                    <SidebarSubgroupTree
-                      groupId={g.id}
-                      subgroups={g.subgroups}
-                      depth={0}
-                      activeItem={activeItem}
-                      expandedKeys={expandedGroups}
-                      onToggle={onToggleGroup}
-                    />
-                  ) : null}
+              <div
+                className={
+                  "grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none " +
+                  (isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")
+                }
+              >
+                <div className="min-h-0 overflow-hidden">
+                  <div className="flex flex-col gap-0.5 pt-0.5 pb-1">
+                    {directItems.map((itemEntry) => {
+                      const active = itemEntry === activeItem
+                      return (
+                        <a
+                          key={itemEntry.name}
+                          href={"#/" + g.id + "/" + itemEntry.name}
+                          aria-current={active ? "page" : undefined}
+                          className={
+                            "block rounded-[var(--ui-radius-control)] py-1.5 pr-2.5 pl-7 text-[13px] transition-colors " +
+                            (active
+                              ? "bg-primary text-primary-foreground font-medium shadow-[var(--shadow-xs)]"
+                              : "text-foreground/80 hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
+                          }
+                        >
+                          <span className="block truncate">{itemEntry.title}</span>
+                        </a>
+                      )
+                    })}
+                    {g.subgroups?.length ? (
+                      <SidebarSubgroupTree
+                        groupId={g.id}
+                        subgroups={g.subgroups}
+                        depth={0}
+                        activeItem={activeItem}
+                        expandedKeys={expandedGroups}
+                        onToggle={onToggleGroup}
+                      />
+                    ) : null}
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        )
-      })}
-    </div>
-  )
+          )
+        })}
+      </div>
+    )
+  }
 
   return (
     <aside className="studio-catalog">
       <div className="flex flex-col gap-2.5 px-2.5 pt-2.5 pb-2">
-        <SmoothTabBar
-          activeTabKey={activeTabKey}
-          onSelect={(key) => setPickedTab({ tab: key, groupId: activeGroup?.id })}
-          idFor={idFor}
-        />
-
-        <div className="flex items-center justify-between gap-2 px-0.5">
+        {/* Top row: workspace/profile selector and sidebar collapse toggle */}
+        <div className="flex items-center justify-between gap-2 px-0.5" data-sidebar-header-top="">
           <Popover.Root open={selectorOpen} onOpenChange={setSelectorOpen}>
             <Popover.Trigger
               type="button"
               aria-label="Workspace and theme selector"
-              className="hover:bg-[var(--ui-control-hover-bg)] relative flex min-w-0 cursor-pointer items-center gap-2 rounded-full py-1 pr-2.5 pl-1 text-left transition-colors outline-none"
+              className="hover:bg-[var(--ui-control-hover-bg)] relative flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-full py-1 pr-2.5 pl-1 text-left transition-colors outline-none"
             >
               <span className="bg-primary/12 text-primary flex size-6.5 shrink-0 items-center justify-center rounded-full">
                 <NavinHillLogo variant="icon" className="size-3.5" />
@@ -611,9 +573,34 @@ export function StudioSidebar({
                     onClick={() => setSelectorOpen(false)}
                     className="hover:bg-[var(--ui-control-hover-bg)] flex w-full items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-xs font-medium transition-colors"
                   >
-                    <Home className="text-muted-foreground size-3.5" />
+                    <Home className="text-muted-foreground size-3.5 shrink-0" />
                     Studio Overview
                   </a>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectorOpen(false)
+                      onOpenCommand()
+                    }}
+                    className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center justify-between gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium transition-colors"
+                  >
+                    <span className="flex items-center gap-2">
+                      <CommandIcon className="text-muted-foreground size-3.5 shrink-0" />
+                      Command Palette
+                    </span>
+                    <kbd className="text-muted-foreground font-mono text-[10px]">⌘K</kbd>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectorOpen(false)
+                      onCustomizeNavigation()
+                    }}
+                    className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium transition-colors"
+                  >
+                    <LayoutList className="text-muted-foreground size-3.5 shrink-0" />
+                    Customize Navigation
+                  </button>
 
                   <div className="bg-border my-1.5 h-px" />
 
@@ -656,7 +643,7 @@ export function StudioSidebar({
                       }}
                       className="border-border bg-background hover:bg-[var(--ui-control-hover-bg)] flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[var(--ui-radius-control)] border px-2 py-1.5 text-xs font-medium transition-colors"
                     >
-                      {dark ? <Sun className="size-3.5" /> : <Moon className="size-3.5" />}
+                      {dark ? <Sun className="size-3.5 shrink-0" /> : <Moon className="size-3.5 shrink-0" />}
                       {dark ? "Light" : "Dark"}
                     </button>
                     <button
@@ -667,7 +654,7 @@ export function StudioSidebar({
                       }}
                       className="border-border bg-background hover:bg-[var(--ui-control-hover-bg)] flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[var(--ui-radius-control)] border px-2 py-1.5 text-xs font-medium transition-colors"
                     >
-                      <SlidersHorizontal className="size-3.5" />
+                      <SlidersHorizontal className="size-3.5 shrink-0" />
                       Customize
                     </button>
                   </div>
@@ -681,69 +668,77 @@ export function StudioSidebar({
             onClick={onCollapse}
             aria-label="Collapse sidebar"
             title="Collapse sidebar"
-            className="studio-icon-button size-7"
+            className="studio-icon-button size-7 shrink-0"
           >
             <PanelLeftClose className="size-4" />
           </button>
         </div>
 
-        <div className="px-0.5">
-          {searchActive ? (
-            <div
-              ref={searchFieldRef}
-              className="bg-muted/80 ring-primary/60 flex h-9 w-full items-center gap-2 rounded-full px-3 ring-2 ring-inset transition-all"
-            >
-              <Search className="text-muted-foreground size-4 shrink-0" aria-hidden="true" />
-              <input
-                ref={searchInputRef}
-                type="search"
-                aria-label="Search catalog"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                onKeyDown={(event) => {
-                  if (event.key === "Escape") {
-                    event.preventDefault()
-                    deactivateSearch(true)
-                  } else if (event.key === "Enter" && searchResults[0]) {
-                    event.preventDefault()
-                    window.location.hash = `#/${searchResults[0].groupId}/${searchResults[0].item.name}`
-                    deactivateSearch(false)
-                  }
-                }}
-                placeholder="Search catalog..."
-                className="text-foreground placeholder:text-muted-foreground min-w-0 flex-1 bg-transparent text-xs font-medium outline-none [&::-webkit-search-cancel-button]:hidden"
-              />
+        {/* Section tabs row (optional via Workbench -> Shell -> Layout -> Nav tabs) */}
+        {showTabs ? (
+          <SmoothTabBar
+            activeTabKey={activeTabKey}
+            onSelect={(key) => setPickedTab({ tab: key, groupId: activeGroup?.id })}
+            idFor={idFor}
+          />
+        ) : null}
+
+        {/* Inline sidebar search row (optional via Workbench -> Shell -> Layout -> Sidebar search) */}
+        {showSearch ? (
+          <div>
+            {searchActive ? (
+              <div className="border-primary/50 bg-background ring-primary/20 flex h-9 w-full min-w-0 items-center gap-2 rounded-[var(--ui-radius-control)] border px-2.5 ring-2 transition-all">
+                <Search className="text-muted-foreground size-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                <input
+                  ref={searchInputRef}
+                  type="search"
+                  aria-label="Search catalog"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape") {
+                      event.preventDefault()
+                      deactivateSearch(true)
+                    } else if (event.key === "Enter" && searchResults[0]) {
+                      event.preventDefault()
+                      window.location.hash = `#/${searchResults[0].groupId}/${searchResults[0].item.name}`
+                      deactivateSearch(false)
+                    }
+                  }}
+                  placeholder="Search catalog..."
+                  className="text-foreground placeholder:text-muted-foreground min-w-0 flex-1 bg-transparent text-xs font-medium outline-none [&::-webkit-search-cancel-button]:hidden"
+                />
+                <button
+                  type="button"
+                  aria-label="Clear search"
+                  onClick={() => deactivateSearch(true)}
+                  className="text-muted-foreground hover:bg-muted hover:text-foreground inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors"
+                >
+                  <X className="size-3.5 shrink-0" />
+                </button>
+              </div>
+            ) : (
               <button
+                ref={searchTriggerRef}
                 type="button"
-                aria-label="Clear search"
-                onClick={() => deactivateSearch(true)}
-                className="bg-background/80 text-muted-foreground hover:text-foreground flex size-4.5 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors"
+                onClick={activateSearch}
+                aria-label="Quick Search"
+                data-sidebar-search-trigger=""
+                className="border-border/60 bg-muted/65 text-muted-foreground hover:bg-muted hover:text-foreground flex h-9 w-full min-w-0 cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] border px-2.5 text-xs font-medium transition-colors"
               >
-                <X className="size-3" />
+                <Search className="size-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                <span className="min-w-0 flex-1 truncate text-left">Quick Search</span>
+                <kbd className="border-border bg-background/90 text-muted-foreground inline-flex h-5 shrink-0 items-center rounded border px-1.5 font-mono text-[10px] leading-none">
+                  ⌘K
+                </kbd>
               </button>
-            </div>
-          ) : (
-            <button
-              ref={searchTriggerRef}
-              type="button"
-              onClick={activateSearch}
-              aria-label="Quick Search"
-              className="bg-muted/70 text-muted-foreground hover:bg-muted flex h-9 w-full cursor-pointer items-center justify-between gap-2 rounded-full px-3 text-xs font-medium transition-colors"
-            >
-              <span className="flex items-center gap-2">
-                <Search className="size-4 shrink-0" aria-hidden="true" />
-                <span>Quick Search</span>
-              </span>
-              <kbd className="border-border bg-background/80 text-muted-foreground rounded px-1.5 py-0.5 font-mono text-[10px] border">
-                ⌘K
-              </kbd>
-            </button>
-          )}
-        </div>
+            )}
+          </div>
+        ) : null}
       </div>
 
       <nav className="studio-catalog-nav px-2 pt-1 pb-3" aria-label="Component catalog">
-        {normalizedQuery ? (
+        {showSearch && normalizedQuery ? (
           searchResults.length === 0 ? (
             <p className="text-muted-foreground px-2.5 py-4 text-xs">No matching items found.</p>
           ) : (
@@ -777,10 +772,11 @@ export function StudioSidebar({
               })}
             </div>
           )
-        ) : (
+        ) : showTabs ? (
           <div className="grid w-full">
             {SIDEBAR_TABS.map((tab) => {
               const isCurrent = tab.key === activeTabKey
+              const tabGroups = groups.filter((entry) => entry.tabKey === tab.key)
               return (
                 <div
                   key={tab.key}
@@ -793,13 +789,16 @@ export function StudioSidebar({
                     (isCurrent ? "opacity-100 delay-75 duration-200" : "pointer-events-none opacity-0 duration-150")
                   }
                 >
-                  {renderGroupList(tab.groupIds)}
+                  {renderGroupList(tabGroups)}
                 </div>
               )
             })}
           </div>
+        ) : (
+          renderGroupList(groups)
         )}
       </nav>
+
       {resizeHandle}
     </aside>
   )

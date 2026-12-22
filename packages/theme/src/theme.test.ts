@@ -38,13 +38,15 @@ test("default theme colors are Rosewood Manor's palette while the preset stays i
   assert.match(resolveTheme(fallback).root["--ui-radius-pill"]!, /^999px$/)
 })
 
-test("shell layout defaults: side rail, icon collapse, sheet overlay and seamed surfaces", () => {
+test("shell layout defaults: side rail, icon collapse, sheet overlay, floating nav/workbench and seamed content", () => {
   const theme = createDefaultTheme()
   assert.equal(theme.shell.navPlacement, "side")
   assert.equal(theme.shell.siderailCollapse, "icons")
   assert.equal(theme.shell.overlayMode, "sheet")
   assert.equal(theme.shell.sheetLayout, "push")
-  for (const region of SHELL_REGIONS) assert.equal(theme.shell.surfaces[region], "seamed", region)
+  assert.deepEqual(theme.shell.surfaces, { nav: "floating", utility: "floating", content: "seamed" })
+  assert.equal(theme.shell.sidebarTabs, true)
+  assert.equal(theme.shell.sidebarSearch, true)
   assert.deepEqual(theme.shell.scrollbar, { visible: false, size: 10 })
   assert.deepEqual(theme.shell.resizing, { sidebar: true, footer: true, panel: true })
   assert.deepEqual(theme.accessibility, { autoInk: true })
