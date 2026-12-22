@@ -32,6 +32,14 @@ export interface ShellDefinition {
  * live values through ShellConfigContext, so each shell can be dialed in place.
  */
 export const SHELL_DEFINITIONS: Record<string, ShellDefinition> = {
+  "mail-app": { hasHeader: false, hasNav: false, sections: [] },
+  "messages-app": { hasHeader: false, hasNav: false, sections: [] },
+  "ide-workbench-app": { hasHeader: false, hasNav: false, sections: [] },
+  "kanban-tasks-app": { hasHeader: false, hasNav: false, sections: [] },
+  "invoice-builder-app": { hasHeader: false, hasNav: false, sections: [] },
+  "analytics-crm-app": { hasHeader: false, hasNav: false, sections: [] },
+  "finance-ops-app": { hasHeader: false, hasNav: false, sections: [] },
+  "workflow-graph-studio-app": { hasHeader: false, hasNav: false, sections: [] },
   eucordia: {
     hasHeader: false,
     hasNav: false,

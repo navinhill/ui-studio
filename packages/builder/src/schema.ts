@@ -27,6 +27,17 @@ export type MotionPreset = (typeof MOTION_PRESETS)[number]
 export const SURFACE_OVERRIDES = ["transparent", "shell", "rail", "panel", "surface"] as const
 export type SurfaceOverride = (typeof SURFACE_OVERRIDES)[number]
 
+export const SHELL_VARIANTS = [
+  "sidebar",
+  "inset",
+  "dual-rail",
+  "top-nav",
+  "hybrid",
+  "workstation",
+  "minimal",
+] as const
+export type ShellVariant = (typeof SHELL_VARIANTS)[number]
+
 /** Industry-standard bento column presets. */
 export const BENTO_COLUMN_PRESETS = [
   { id: "12-col", label: "12", cols: { sm: 1, md: 6, lg: 12 } },
@@ -70,6 +81,7 @@ export interface HeaderActionConfig {
 }
 
 export interface ShellChromeConfig {
+  shellVariant?: ShellVariant
   brandTitle: string
   brandBadge?: string
   showHeader: boolean

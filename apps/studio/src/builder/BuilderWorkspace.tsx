@@ -2,11 +2,17 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
   closestCenter,
   DndContext,
+  DragOverlay,
   KeyboardSensor,
   PointerSensor,
+  pointerWithin,
+  useDraggable,
+  useDroppable,
   useSensor,
   useSensors,
+  type CollisionDetection,
   type DragEndEvent,
+  type DragStartEvent,
 } from "@dnd-kit/core"
 import { rectSortingStrategy, SortableContext, sortableKeyboardCoordinates, useSortable } from "@dnd-kit/sortable"
 import { CSS } from "@dnd-kit/utilities"
@@ -72,6 +78,7 @@ import {
   type NodeId,
   type ParentTarget,
   type ScreenId,
+  type ShellVariant,
   type StudioDocument,
   type WidgetNode,
 } from "@navin_hill/ui-studio-builder"
@@ -95,6 +102,16 @@ const VIEWPORT_WIDTHS: Record<Breakpoint, string> = {
   md: "768px",
   sm: "410px",
 }
+
+const SHELL_VARIANT_OPTIONS: Array<{ value: ShellVariant; label: string }> = [
+  { value: "sidebar", label: "Sidebar Shell" },
+  { value: "inset", label: "Inset Floating" },
+  { value: "dual-rail", label: "Dual Rail" },
+  { value: "top-nav", label: "Top Navigation" },
+  { value: "hybrid", label: "Hybrid Shell" },
+  { value: "workstation", label: "Workstation Split" },
+  { value: "minimal", label: "Minimal Focus" },
+]
 
 /**
  * Uniform floating action toolbar pinned cleanly to the top-right corner
@@ -193,8 +210,197 @@ function ItemActionBar({
   )
 }
 
+const smartCollisionDetection: CollisionDetection = (args) => {
+  const pointerCollisions = pointerWithin(args)
+  if (pointerCollisions.length > 0) return pointerCollisions
+  return closestCenter(args)
+}
+
+function DraggablePaletteCard({
+  entry,
+  previewSpan,
+  onClick,
+  onHover,
+}: {
+  entry: PaletteEntry
+  previewSpan: string | null
+  onClick: () => void
+  onHover: (id: string | null) => void
+}) {
+  const { attributes, listeners, setNodeRef, isDragging } = useDraggable({
+    id: `palette:${entry.id}`,
+    data: { source: "palette", entry },
+  })
+  return (
+    <button
+      ref={setNodeRef}
+      type="button"
+      data-builder-block={entry.id}
+      onClick={onClick}
+      onMouseEnter={() => onHover(entry.id)}
+      onMouseLeave={() => onHover(null)}
+      onFocus={() => onHover(entry.id)}
+      onBlur={() => onHover(null)}
+      {...attributes}
+      {...listeners}
+      className={
+        "group/item border-border/80 bg-card/60 hover:border-primary/60 hover:bg-[var(--ui-control-hover-bg)] flex shrink-0 cursor-grab flex-col gap-1.5 rounded-[var(--ui-radius-control)] border p-1.5 text-left transition-all active:cursor-grabbing " +
+        (isDragging ? "opacity-40" : "")
+      }
+    >
+      <LiveElementPreview entry={entry} />
+      <div className="flex items-center justify-between gap-2 px-1 pb-0.5">
+        <span className="truncate text-xs font-medium">{entry.title}</span>
+        <span className="flex shrink-0 items-center gap-1">
+          {previewSpan ? (
+            <span className="text-muted-foreground font-mono text-[10px]">{previewSpan}</span>
+          ) : null}
+          <Plus className="text-muted-foreground group-hover/item:text-primary size-3.5 transition-colors" />
+        </span>
+      </div>
+    </button>
+  )
+}
+
+function DroppableNextGhost({
+  id,
+  data,
+  colSpan,
+  rowSpan,
+  isEmpty,
+  previewEntry,
+  isPaletteDragging,
+  onClick,
+  labelFallback,
+}: {
+  id: string
+  data: Record<string, unknown>
+  colSpan?: number
+  rowSpan?: number
+  isEmpty: boolean
+  previewEntry?: PaletteEntry
+  isPaletteDragging: boolean
+  onClick: () => void
+  labelFallback: string
+}) {
+  const { setNodeRef, isOver } = useDroppable({ id, data })
+  const active = isOver || Boolean(previewEntry)
+  return (
+    <button
+      ref={setNodeRef}
+      type="button"
+      data-builder-ghost="next"
+      data-drop-over={isOver ? "true" : "false"}
+      onClick={(e) => {
+        e.stopPropagation()
+        onClick()
+      }}
+      style={
+        colSpan && rowSpan
+          ? {
+              gridColumn: `span ${colSpan} / span ${colSpan}`,
+              gridRow: `span ${rowSpan} / span ${rowSpan}`,
+            }
+          : undefined
+      }
+      className={
+        "group/ghost flex min-h-[120px] flex-col items-center justify-center gap-2 rounded-[var(--ui-radius-panel)] border-2 border-dashed px-4 py-5 text-center transition-all " +
+        (isOver
+          ? "border-primary bg-primary/12 text-primary ring-2 ring-primary/30 shadow-sm"
+          : active
+            ? "border-primary/70 bg-primary/[0.06] text-primary shadow-sm"
+            : isEmpty
+              ? "border-primary/45 bg-primary/[0.03] text-foreground hover:border-primary/70 hover:bg-primary/[0.06]"
+              : "border-border/80 bg-muted/15 text-muted-foreground hover:border-primary/50 hover:bg-primary/[0.04] hover:text-foreground")
+      }
+    >
+      <span
+        className={
+          "inline-flex size-8 items-center justify-center rounded-full border border-dashed transition-colors " +
+          (active ? "border-primary/60 bg-primary/10 text-primary" : "border-border bg-background/80")
+        }
+      >
+        <Plus className="size-4" />
+      </span>
+      <div className="space-y-0.5">
+        <div className="text-xs font-medium">
+          {isOver && previewEntry
+            ? `Drop ${previewEntry.title} here`
+            : previewEntry
+              ? `Place ${previewEntry.title}`
+              : labelFallback}
+        </div>
+        {colSpan && rowSpan ? (
+          <div className="text-muted-foreground font-mono text-[10px]">
+            {colSpan}×{rowSpan} · {isPaletteDragging ? "Drop into this slot" : previewEntry ? "Click or drag to place" : "Drag or click from Elements"}
+          </div>
+        ) : null}
+      </div>
+    </button>
+  )
+}
+
+function DroppableBlueprintSlot({
+  id,
+  gridId,
+  colSpan,
+  rowSpan,
+  activeEntry,
+}: {
+  id: string
+  gridId: NodeId
+  colSpan: number
+  rowSpan: number
+  activeEntry?: PaletteEntry
+}) {
+  const { setNodeRef, isOver } = useDroppable({
+    id,
+    data: { kind: "bento-blueprint", gridId, colSpan, rowSpan },
+  })
+  return (
+    <div
+      ref={setNodeRef}
+      data-builder-ghost="blueprint"
+      data-drop-over={isOver ? "true" : "false"}
+      style={{
+        gridColumn: `span ${colSpan} / span ${colSpan}`,
+        gridRow: `span ${rowSpan} / span ${rowSpan}`,
+      }}
+      className={
+        "flex flex-col justify-between rounded-[var(--ui-radius-panel)] border border-dashed p-4 transition-all " +
+        (isOver
+          ? "border-primary bg-primary/12 text-primary border-2 opacity-100 ring-2 ring-primary/30"
+          : activeEntry
+            ? "border-primary/35 bg-primary/[0.03] opacity-85"
+            : "border-border/60 bg-muted/10 opacity-70")
+      }
+    >
+      {isOver && activeEntry ? (
+        <div className="m-auto flex flex-col items-center gap-1 text-center">
+          <Plus className="size-4" />
+          <span className="text-xs font-medium">Drop {activeEntry.title}</span>
+          <span className="font-mono text-[10px] opacity-80">{colSpan}×{rowSpan}</span>
+        </div>
+      ) : (
+        <>
+          <div className="flex items-center justify-between">
+            <span className="bg-muted-foreground/15 h-2 w-20 rounded-full" />
+            <span className="text-muted-foreground/60 font-mono text-[10px]">{colSpan}×{rowSpan}</span>
+          </div>
+          <div className="space-y-2">
+            <span className="bg-muted-foreground/10 block h-2 w-3/4 rounded-full" />
+            <span className="bg-muted-foreground/10 block h-2 w-1/2 rounded-full" />
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
+
 function SortableBentoTile({
   tile,
+  gridId,
+  index,
   doc,
   breakpoint,
   maxCols,
@@ -202,6 +408,7 @@ function SortableBentoTile({
   rowHeight,
   gap,
   selected,
+  paletteDragging,
   onSelect,
   onResize,
   onResizeEnd,
@@ -209,6 +416,8 @@ function SortableBentoTile({
   onRemove,
 }: {
   tile: BentoTileNode
+  gridId: NodeId
+  index: number
   doc: StudioDocument
   breakpoint: Breakpoint
   maxCols: number
@@ -216,13 +425,17 @@ function SortableBentoTile({
   rowHeight: number
   gap: number
   selected: boolean
+  paletteDragging: boolean
   onSelect: () => void
   onResize: (patch: { colSpan?: number; rowSpan?: number }, dragging?: boolean) => void
   onResizeEnd: () => void
   onDuplicate: () => void
   onRemove: () => void
 }) {
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: tile.id })
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging, isOver } = useSortable({
+    id: tile.id,
+    data: { source: "tile", gridId, tileId: tile.id, index },
+  })
   const span = tile.span[breakpoint]
   const childId = tile.children[0]
   const child = childId ? doc.nodes[childId] : null
@@ -268,14 +481,17 @@ function SortableBentoTile({
         ? "ring-1 ring-primary/50"
         : ""
 
+  const showPaletteDropTarget = paletteDragging && isOver
+
   return (
     <div
       ref={setNodeRef}
       data-builder-tile={tile.id}
+      data-drop-over={showPaletteDropTarget ? "true" : "false"}
       onClick={(e) => { e.stopPropagation(); onSelect() }}
       style={{
-        transform: CSS.Transform.toString(transform),
-        transition,
+        transform: paletteDragging ? undefined : CSS.Transform.toString(transform),
+        transition: paletteDragging ? undefined : transition,
         gridColumn: `span ${Math.min(maxCols, span.colSpan)} / span ${Math.min(maxCols, span.colSpan)}`,
         gridRow: `span ${span.rowSpan} / span ${span.rowSpan}`,
       }}
@@ -283,9 +499,18 @@ function SortableBentoTile({
         "group relative min-w-0 rounded-[var(--ui-radius-panel)] transition-shadow " +
         variantRing +
         (isDragging ? " z-30 opacity-80 shadow-xl" : "") +
-        (selected ? " ring-2 ring-primary ring-offset-2 ring-offset-background" : " hover:ring-1 hover:ring-primary/40")
+        (showPaletteDropTarget
+          ? " ring-2 ring-primary ring-offset-2 ring-offset-background"
+          : selected
+            ? " ring-2 ring-primary ring-offset-2 ring-offset-background"
+            : " hover:ring-1 hover:ring-primary/40")
       }
     >
+      {showPaletteDropTarget ? (
+        <div className="bg-primary text-primary-foreground pointer-events-none absolute -top-3 left-3 z-30 rounded-full px-2.5 py-0.5 text-[10px] font-medium shadow-sm">
+          Insert here
+        </div>
+      ) : null}
       <ItemActionBar
         visible={selected}
         dragAttributes={attributes as unknown as Record<string, unknown>}
@@ -323,32 +548,53 @@ function SortableBentoTile({
 
 function SortableSectionCard({
   nodeId,
+  index,
   selected,
+  paletteDragging,
   onSelect,
   onDuplicate,
   onRemove,
   children,
 }: {
   nodeId: NodeId
+  index: number
   selected: boolean
+  paletteDragging: boolean
   onSelect: () => void
   onDuplicate: () => void
   onRemove: () => void
   children: React.ReactNode
 }) {
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: nodeId })
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging, isOver } = useSortable({
+    id: nodeId,
+    data: { source: "section", nodeId, index },
+  })
+  const showPaletteDropTarget = paletteDragging && isOver
   return (
     <div
       ref={setNodeRef}
       data-builder-section={nodeId}
+      data-drop-over={showPaletteDropTarget ? "true" : "false"}
       onClick={(e) => { e.stopPropagation(); onSelect() }}
-      style={{ transform: CSS.Transform.toString(transform), transition }}
+      style={{
+        transform: paletteDragging ? undefined : CSS.Transform.toString(transform),
+        transition: paletteDragging ? undefined : transition,
+      }}
       className={
         "group relative rounded-[var(--ui-radius-panel)] " +
         (isDragging ? "z-30 opacity-80" : "") +
-        (selected ? " ring-2 ring-primary ring-offset-2 ring-offset-background" : " hover:ring-1 hover:ring-primary/40")
+        (showPaletteDropTarget
+          ? " ring-2 ring-primary ring-offset-2 ring-offset-background"
+          : selected
+            ? " ring-2 ring-primary ring-offset-2 ring-offset-background"
+            : " hover:ring-1 hover:ring-primary/40")
       }
     >
+      {showPaletteDropTarget ? (
+        <div className="bg-primary text-primary-foreground pointer-events-none absolute -top-3 left-3 z-30 rounded-full px-2.5 py-0.5 text-[10px] font-medium shadow-sm">
+          Insert here
+        </div>
+      ) : null}
       <ItemActionBar
         visible={selected}
         dragAttributes={attributes as unknown as Record<string, unknown>}
@@ -439,6 +685,7 @@ export function BuilderWorkspace({
   const [inspectorOpen, setInspectorOpen] = useState(true)
   const [exportOpen, setExportOpen] = useState(false)
   const [hoveredEntryId, setHoveredEntryId] = useState<string | null>(null)
+  const [activeDragEntry, setActiveDragEntry] = useState<PaletteEntry | null>(null)
   const [blockQuery, setBlockQuery] = useState("")
   const [openSections, setOpenSections] = useState<Set<PaletteSectionId>>(
     () => new Set(mode === "bento" ? ["core", "charts"] : ["core", "components", "charts"]),
@@ -531,7 +778,14 @@ export function BuilderWorkspace({
     [doc, activeTheme],
   )
 
-  const handleAddEntry = (entry: PaletteEntry) => {
+  const handleAddEntry = (
+    entry: PaletteEntry,
+    placement?: {
+      gridId?: NodeId
+      index?: number
+      spanOverride?: { colSpan: number; rowSpan: number }
+    },
+  ) => {
     const def = getBlockDefinition(entry.blockType)
     if (!def) return
     const innerId = createNodeId(def.kind === "marketing" ? "m" : "w")
@@ -541,30 +795,42 @@ export function BuilderWorkspace({
         ? { id: innerId, kind: "marketing", label: entry.title, blockType: def.type, props: mergedProps }
         : { id: innerId, kind: "widget", label: entry.title, blockType: def.type, props: mergedProps }
 
-    if (primaryBentoGrid) {
+    const targetGridNode = placement?.gridId ? doc.nodes[placement.gridId] : primaryBentoGrid
+    const grid = targetGridNode?.kind === "bento-grid" ? targetGridNode : null
+
+    if (grid) {
       const tileId = createNodeId("t")
-      const cols = primaryBentoGrid.cols
+      const cols = grid.cols
+      const span = {
+        sm: { colSpan: Math.min(cols.sm, entry.defaultSpan.sm.colSpan), rowSpan: entry.defaultSpan.sm.rowSpan },
+        md: { colSpan: Math.min(cols.md, entry.defaultSpan.md.colSpan), rowSpan: entry.defaultSpan.md.rowSpan },
+        lg: { colSpan: Math.min(cols.lg, entry.defaultSpan.lg.colSpan), rowSpan: entry.defaultSpan.lg.rowSpan },
+      }
+      if (placement?.spanOverride) {
+        span[breakpoint] = {
+          colSpan: Math.max(1, Math.min(cols[breakpoint], placement.spanOverride.colSpan)),
+          rowSpan: Math.max(1, Math.min(4, placement.spanOverride.rowSpan)),
+        }
+      }
       const tile: BentoTileNode = {
         id: tileId,
         kind: "bento-tile",
         label: entry.title,
-        span: {
-          sm: { colSpan: Math.min(cols.sm, entry.defaultSpan.sm.colSpan), rowSpan: entry.defaultSpan.sm.rowSpan },
-          md: { colSpan: Math.min(cols.md, entry.defaultSpan.md.colSpan), rowSpan: entry.defaultSpan.md.rowSpan },
-          lg: { colSpan: Math.min(cols.lg, entry.defaultSpan.lg.colSpan), rowSpan: entry.defaultSpan.lg.rowSpan },
-        },
+        span,
         variant: defaultBentoTileVariant(def.type),
         padding: "none",
         children: [innerId],
       }
       pendingScrollIdRef.current = tileId
-      commit((current) => addNode(current, { kind: "node", nodeId: primaryBentoGrid.id }, tile, undefined, { [innerId]: innerNode }))
+      commit((current) =>
+        addNode(current, { kind: "node", nodeId: grid.id }, tile, placement?.index, { [innerId]: innerNode }),
+      )
       setSelectedId(tileId)
       return
     }
 
     pendingScrollIdRef.current = innerId
-    commit((current) => addNode(current, { kind: "screen", screenId: activeScreen.id }, innerNode))
+    commit((current) => addNode(current, { kind: "screen", screenId: activeScreen.id }, innerNode, placement?.index))
     setSelectedId(innerId)
   }
 
@@ -574,22 +840,87 @@ export function BuilderWorkspace({
     requestAnimationFrame(() => blockSearchRef.current?.focus())
   }
 
-  const handleBentoDragEnd = (grid: BentoGridNode, event: DragEndEvent) => {
-    const { active, over } = event
-    if (!over || active.id === over.id) return
-    const from = grid.children.indexOf(String(active.id))
-    const to = grid.children.indexOf(String(over.id))
-    if (from === -1 || to === -1) return
-    commit((current) => reorderChildren(current, { kind: "node", nodeId: grid.id }, from, to))
+  const handleDragStart = (event: DragStartEvent) => {
+    const data = event.active.data.current as { source?: string; entry?: PaletteEntry } | undefined
+    if (data?.source === "palette" && data.entry) {
+      setActiveDragEntry(data.entry)
+    } else {
+      setActiveDragEntry(null)
+    }
   }
 
-  const handleScreenDragEnd = (event: DragEndEvent) => {
+  const handleDragEnd = (event: DragEndEvent) => {
     const { active, over } = event
-    if (!over || active.id === over.id) return
-    const from = activeScreen.rootIds.indexOf(String(active.id))
-    const to = activeScreen.rootIds.indexOf(String(over.id))
-    if (from === -1 || to === -1) return
-    commit((current) => reorderChildren(current, { kind: "screen", screenId: activeScreen.id }, from, to))
+    const activeData = active.data.current as
+      | { source: "palette"; entry: PaletteEntry }
+      | { source: "tile"; gridId: NodeId; tileId: NodeId; index: number }
+      | { source: "section"; nodeId: NodeId; index: number }
+      | undefined
+
+    setActiveDragEntry(null)
+    if (!over || !activeData) return
+
+    // 1. Drag from Elements palette onto a specific slot (blueprint slot, end ghost, existing tile, or screen section)
+    if (activeData.source === "palette") {
+      const overData = over.data.current as
+        | { kind: "bento-blueprint"; gridId: NodeId; colSpan: number; rowSpan: number }
+        | { kind: "bento-end"; gridId: NodeId }
+        | { kind: "screen-end"; screenId: ScreenId }
+        | { source: "tile"; gridId: NodeId; tileId: NodeId; index: number }
+        | { source: "section"; nodeId: NodeId; index: number }
+        | undefined
+      if (!overData) return
+
+      if ("kind" in overData && overData.kind === "bento-blueprint") {
+        handleAddEntry(activeData.entry, {
+          gridId: overData.gridId,
+          spanOverride: { colSpan: overData.colSpan, rowSpan: overData.rowSpan },
+        })
+        return
+      }
+      if ("kind" in overData && overData.kind === "bento-end") {
+        handleAddEntry(activeData.entry, { gridId: overData.gridId })
+        return
+      }
+      if ("kind" in overData && overData.kind === "screen-end") {
+        handleAddEntry(activeData.entry)
+        return
+      }
+      if ("source" in overData && overData.source === "tile") {
+        handleAddEntry(activeData.entry, { gridId: overData.gridId, index: overData.index })
+        return
+      }
+      if ("source" in overData && overData.source === "section") {
+        handleAddEntry(activeData.entry, { index: overData.index })
+        return
+      }
+      return
+    }
+
+    if (active.id === over.id) return
+
+    // 2. Reordering existing Bento tiles
+    if (activeData.source === "tile") {
+      const gridNode = doc.nodes[activeData.gridId]
+      if (!gridNode || gridNode.kind !== "bento-grid") return
+      const from = gridNode.children.indexOf(String(active.id))
+      const overId = String(over.id)
+      const to =
+        overId === `drop:bento-end:${gridNode.id}`
+          ? gridNode.children.length - 1
+          : gridNode.children.indexOf(overId)
+      if (from === -1 || to === -1 || from === to) return
+      commit((current) => reorderChildren(current, { kind: "node", nodeId: gridNode.id }, from, to))
+      return
+    }
+
+    // 3. Reordering existing Screen sections
+    if (activeData.source === "section") {
+      const from = activeScreen.rootIds.indexOf(String(active.id))
+      const to = activeScreen.rootIds.indexOf(String(over.id))
+      if (from === -1 || to === -1 || from === to) return
+      commit((current) => reorderChildren(current, { kind: "screen", screenId: activeScreen.id }, from, to))
+    }
   }
 
   const handleShuffle = () => {
@@ -654,7 +985,8 @@ export function BuilderWorkspace({
     [mode],
   )
 
-  const hoveredEntry = hoveredEntryId ? PALETTE_ENTRY_MAP.get(hoveredEntryId) : undefined
+  const hoveredEntry = activeDragEntry ?? (hoveredEntryId ? PALETTE_ENTRY_MAP.get(hoveredEntryId) : undefined)
+  const paletteDragging = activeDragEntry !== null
 
   const renderBentoGrid = (grid: BentoGridNode) => {
     const cols = grid.cols[breakpoint]
@@ -667,125 +999,89 @@ export function BuilderWorkspace({
     const ghostRowSpan = hoveredEntry ? hoveredEntry.defaultSpan[breakpoint].rowSpan : defaultGhostRows
 
     return (
-      <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={(e) => handleBentoDragEnd(grid, e)}>
-        <SortableContext items={grid.children} strategy={rectSortingStrategy}>
-          <div
-            ref={gridRef}
-            data-builder-bento={grid.id}
-            style={{
-              display: "grid",
-              gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
-              gap: `${grid.gap}px`,
-              gridAutoRows: `minmax(${grid.rowHeight}px, auto)`,
-              gridAutoFlow: grid.dense ? "dense" : "row",
-            }}
-          >
-            {grid.children.map((childId) => {
-              const tile = doc.nodes[childId]
-              if (!tile || tile.kind !== "bento-tile") return null
-              return (
-                <SortableBentoTile
-                  key={tile.id}
-                  tile={tile}
-                  doc={doc}
-                  breakpoint={breakpoint}
-                  maxCols={cols}
-                  gridRef={gridRef}
-                  rowHeight={grid.rowHeight}
-                  gap={grid.gap}
-                  selected={selectedId === tile.id}
-                  onSelect={() => setSelectedId(tile.id)}
-                  onResize={(patch, dragging) =>
-                    commit(
-                      (c) => resizeBentoTile(c, tile.id, breakpoint, patch),
-                      dragging ? { groupKey: `resize:${tile.id}`, windowMs: 10000 } : undefined,
-                    )
-                  }
-                  onResizeEnd={() => setHistory((h) => flushHistoryGroup(h))}
-                  onDuplicate={() => {
-                    commit((c) => {
-                      const res = duplicateNode(c, tile.id)
-                      if (res.newId) {
-                        pendingScrollIdRef.current = res.newId
-                        setSelectedId(res.newId)
-                      }
-                      return res.doc
-                    })
-                  }}
-                  onRemove={() => {
-                    commit((c) => removeNode(c, tile.id))
-                    if (selectedId === tile.id) setSelectedId(null)
-                  }}
-                />
-              )
-            })}
-
-            {/* Active Empty Space Ghost indicating exact placement for the next selected element */}
-            <button
-              type="button"
-              data-builder-ghost="next"
-              onClick={(e) => {
-                e.stopPropagation()
-                focusElementsPanel()
-              }}
-              style={{
-                gridColumn: `span ${ghostColSpan} / span ${ghostColSpan}`,
-                gridRow: `span ${ghostRowSpan} / span ${ghostRowSpan}`,
-              }}
-              className={
-                "group/ghost flex min-h-[120px] flex-col items-center justify-center gap-2 rounded-[var(--ui-radius-panel)] border-2 border-dashed px-4 py-5 text-center transition-all " +
-                (hoveredEntry
-                  ? "border-primary/70 bg-primary/[0.06] text-primary shadow-sm"
-                  : isEmpty
-                    ? "border-primary/45 bg-primary/[0.03] text-foreground hover:border-primary/70 hover:bg-primary/[0.06]"
-                    : "border-border/80 bg-muted/15 text-muted-foreground hover:border-primary/50 hover:bg-primary/[0.04] hover:text-foreground")
-              }
-            >
-              <span
-                className={
-                  "inline-flex size-8 items-center justify-center rounded-full border border-dashed transition-colors " +
-                  (hoveredEntry ? "border-primary/60 bg-primary/10 text-primary" : "border-border bg-background/80")
+      <SortableContext items={grid.children} strategy={rectSortingStrategy}>
+        <div
+          ref={gridRef}
+          data-builder-bento={grid.id}
+          style={{
+            display: "grid",
+            gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
+            gap: `${grid.gap}px`,
+            gridAutoRows: `minmax(${grid.rowHeight}px, auto)`,
+            gridAutoFlow: grid.dense ? "dense" : "row",
+          }}
+        >
+          {grid.children.map((childId, idx) => {
+            const tile = doc.nodes[childId]
+            if (!tile || tile.kind !== "bento-tile") return null
+            return (
+              <SortableBentoTile
+                key={tile.id}
+                tile={tile}
+                gridId={grid.id}
+                index={idx}
+                doc={doc}
+                breakpoint={breakpoint}
+                maxCols={cols}
+                gridRef={gridRef}
+                rowHeight={grid.rowHeight}
+                gap={grid.gap}
+                selected={selectedId === tile.id}
+                paletteDragging={paletteDragging}
+                onSelect={() => setSelectedId(tile.id)}
+                onResize={(patch, dragging) =>
+                  commit(
+                    (c) => resizeBentoTile(c, tile.id, breakpoint, patch),
+                    dragging ? { groupKey: `resize:${tile.id}`, windowMs: 10000 } : undefined,
+                  )
                 }
-              >
-                <Plus className="size-4" />
-              </span>
-              <div className="space-y-0.5">
-                <div className="text-xs font-medium">
-                  {hoveredEntry ? `Place ${hoveredEntry.title}` : "Next element places here"}
-                </div>
-                <div className="text-muted-foreground font-mono text-[10px]">
-                  {ghostColSpan}×{ghostRowSpan} · {hoveredEntry ? "Click element to insert" : "Pick from Elements panel"}
-                </div>
-              </div>
-            </button>
+                onResizeEnd={() => setHistory((h) => flushHistoryGroup(h))}
+                onDuplicate={() => {
+                  commit((c) => {
+                    const res = duplicateNode(c, tile.id)
+                    if (res.newId) {
+                      pendingScrollIdRef.current = res.newId
+                      setSelectedId(res.newId)
+                    }
+                    return res.doc
+                  })
+                }}
+                onRemove={() => {
+                  commit((c) => removeNode(c, tile.id))
+                  if (selectedId === tile.id) setSelectedId(null)
+                }}
+              />
+            )
+          })}
 
-            {/* Ambient ghost blueprint slots when starting on a Blank Page */}
-            {isEmpty
-              ? getBlankBlueprintSlots(cols).map((slot, idx) => (
-                  <div
-                    key={idx}
-                    data-builder-ghost="blueprint"
-                    aria-hidden="true"
-                    style={{
-                      gridColumn: `span ${Math.min(cols, slot.colSpan)} / span ${Math.min(cols, slot.colSpan)}`,
-                      gridRow: `span ${slot.rowSpan} / span ${slot.rowSpan}`,
-                    }}
-                    className="border-border/60 bg-muted/10 pointer-events-none flex flex-col justify-between rounded-[var(--ui-radius-panel)] border border-dashed p-4 opacity-70"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="bg-muted-foreground/15 h-2 w-20 rounded-full" />
-                      <span className="bg-muted-foreground/15 h-2 w-8 rounded-full" />
-                    </div>
-                    <div className="space-y-2">
-                      <span className="bg-muted-foreground/10 block h-2 w-3/4 rounded-full" />
-                      <span className="bg-muted-foreground/10 block h-2 w-1/2 rounded-full" />
-                    </div>
-                  </div>
-                ))
-              : null}
-          </div>
-        </SortableContext>
-      </DndContext>
+          {/* Active Empty Space Ghost droppable slot */}
+          <DroppableNextGhost
+            id={`drop:bento-end:${grid.id}`}
+            data={{ kind: "bento-end", gridId: grid.id }}
+            colSpan={ghostColSpan}
+            rowSpan={ghostRowSpan}
+            isEmpty={isEmpty}
+            previewEntry={hoveredEntry}
+            isPaletteDragging={paletteDragging}
+            onClick={focusElementsPanel}
+            labelFallback="Next element places here"
+          />
+
+          {/* Individual droppable blueprint slots when starting on a Blank Page */}
+          {isEmpty
+            ? getBlankBlueprintSlots(cols).map((slot, idx) => (
+                <DroppableBlueprintSlot
+                  key={idx}
+                  id={`drop:blueprint:${grid.id}:${idx}`}
+                  gridId={grid.id}
+                  colSpan={Math.min(cols, slot.colSpan)}
+                  rowSpan={slot.rowSpan}
+                  activeEntry={activeDragEntry ?? undefined}
+                />
+              ))
+            : null}
+        </div>
+      </SortableContext>
     )
   }
 
@@ -905,6 +1201,36 @@ export function BuilderWorkspace({
               ))}
             </SelectContent>
           </Select>
+
+          {mode === "app" ? (
+            <Select
+              value={doc.chrome.shellVariant ?? "sidebar"}
+              onValueChange={(val) => {
+                if (!val) return
+                const next = val as ShellVariant
+                commit((c) =>
+                  updateChrome(c, {
+                    shellVariant: next,
+                    showNav: next !== "minimal" && next !== "top-nav",
+                    showHeader: next !== "minimal",
+                  }),
+                )
+              }}
+            >
+              <SelectTrigger className="hidden h-8 w-36 text-xs xl:inline-flex" aria-label="App shell layout">
+                <SelectValue>
+                  {SHELL_VARIANT_OPTIONS.find((o) => o.value === (doc.chrome.shellVariant ?? "sidebar"))?.label ?? "Sidebar Shell"}
+                </SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                {SHELL_VARIANT_OPTIONS.map((opt) => (
+                  <SelectItem key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          ) : null}
 
           {primaryBentoGrid ? (
             <div
@@ -1063,7 +1389,14 @@ export function BuilderWorkspace({
         </div>
       </header>
 
-      {/* Main 3-Pane Independently Scrolling Builder Body */}
+      {/* Main 3-Pane Independently Scrolling Builder Body (unified DndContext for drag-from-palette + reorder) */}
+      <DndContext
+        sensors={sensors}
+        collisionDetection={smartCollisionDetection}
+        onDragStart={handleDragStart}
+        onDragCancel={() => setActiveDragEntry(null)}
+        onDragEnd={handleDragEnd}
+      >
       <div className="flex min-h-0 flex-1 overflow-hidden">
         {/* Left Elements / Screens Panel */}
         {leftOpen ? (
@@ -1148,6 +1481,36 @@ export function BuilderWorkspace({
                   <Separator />
                   <div className="flex flex-col gap-3">
                     <span className="workbench-label text-muted-foreground">App Shell Chrome</span>
+                    <div className="flex flex-col gap-1">
+                      <span className="text-muted-foreground text-[11px]">Shell Layout</span>
+                      <Select
+                        value={doc.chrome.shellVariant ?? "sidebar"}
+                        onValueChange={(val) => {
+                          if (!val) return
+                          const next = val as ShellVariant
+                          commit((c) =>
+                            updateChrome(c, {
+                              shellVariant: next,
+                              showNav: next !== "minimal" && next !== "top-nav",
+                              showHeader: next !== "minimal",
+                            }),
+                          )
+                        }}
+                      >
+                        <SelectTrigger className="h-8 text-xs">
+                          <SelectValue>
+                            {SHELL_VARIANT_OPTIONS.find((o) => o.value === (doc.chrome.shellVariant ?? "sidebar"))?.label ?? "Sidebar Shell"}
+                          </SelectValue>
+                        </SelectTrigger>
+                        <SelectContent>
+                          {SHELL_VARIANT_OPTIONS.map((opt) => (
+                            <SelectItem key={opt.value} value={opt.value}>
+                              {opt.label}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
                     <div className="flex items-center justify-between">
                       <span>Sidebar Navigation</span>
                       <Switch checked={doc.chrome.showNav} onCheckedChange={(v) => commit((c) => updateChrome(c, { showNav: Boolean(v) }))} />
@@ -1217,28 +1580,15 @@ export function BuilderWorkspace({
                                   ? `${Math.min(primaryBentoGrid.cols[breakpoint], entry.defaultSpan[breakpoint].colSpan)}×${entry.defaultSpan[breakpoint].rowSpan}`
                                   : null
                                 return (
-                                  <button
+                                  <DraggablePaletteCard
                                     key={entry.id}
-                                    type="button"
-                                    data-builder-block={entry.id}
+                                    entry={entry}
+                                    previewSpan={previewSpan}
                                     onClick={() => handleAddEntry(entry)}
-                                    onMouseEnter={() => setHoveredEntryId(entry.id)}
-                                    onMouseLeave={() => setHoveredEntryId((cur) => (cur === entry.id ? null : cur))}
-                                    onFocus={() => setHoveredEntryId(entry.id)}
-                                    onBlur={() => setHoveredEntryId((cur) => (cur === entry.id ? null : cur))}
-                                    className="group/item border-border/80 bg-card/60 hover:border-primary/60 hover:bg-[var(--ui-control-hover-bg)] flex shrink-0 flex-col gap-1.5 rounded-[var(--ui-radius-control)] border p-1.5 text-left transition-all"
-                                  >
-                                    <LiveElementPreview entry={entry} />
-                                    <div className="flex items-center justify-between gap-2 px-1 pb-0.5">
-                                      <span className="truncate text-xs font-medium">{entry.title}</span>
-                                      <span className="flex shrink-0 items-center gap-1">
-                                        {previewSpan ? (
-                                          <span className="text-muted-foreground font-mono text-[10px]">{previewSpan}</span>
-                                        ) : null}
-                                        <Plus className="text-muted-foreground group-hover/item:text-primary size-3.5 transition-colors" />
-                                      </span>
-                                    </div>
-                                  </button>
+                                    onHover={(id) =>
+                                      setHoveredEntryId((cur) => (id ? id : cur === entry.id ? null : cur))
+                                    }
+                                  />
                                 )
                               })}
                             </div>
@@ -1260,15 +1610,48 @@ export function BuilderWorkspace({
           className="min-w-0 min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-5 pb-10"
           onClick={() => setSelectedId(null)}
         >
+            {(() => {
+              const shellVariant: ShellVariant = doc.chrome.shellVariant ?? "sidebar"
+              const isInset = mode === "app" && shellVariant === "inset"
+              const isDualRail = mode === "app" && shellVariant === "dual-rail"
+              const isTopNav = mode === "app" && shellVariant === "top-nav"
+              const isHybrid = mode === "app" && shellVariant === "hybrid"
+              const isWorkstation = mode === "app" && shellVariant === "workstation"
+              const isMinimal = mode === "app" && shellVariant === "minimal"
+              const showLeftNav = mode === "app" && doc.chrome.showNav && breakpoint !== "sm" && !isTopNav && !isMinimal
+
+              return (
             <div
+              data-app-shell-variant={mode === "app" ? shellVariant : "bento"}
               style={{ width: VIEWPORT_WIDTHS[breakpoint], maxWidth: "100%" }}
-              className="border-[var(--ui-divider)] bg-background mx-auto flex min-h-[600px] flex-col rounded-[var(--ui-radius-shell)] border shadow-sm transition-[width] duration-200"
+              className={
+                "border-[var(--ui-divider)] mx-auto flex min-h-[600px] flex-col overflow-hidden rounded-[var(--ui-radius-shell)] border shadow-sm transition-[width] duration-200 " +
+                (isInset ? "bg-[var(--ui-rail,var(--muted)/40)]" : "bg-background")
+              }
             >
-              {mode === "app" && doc.chrome.showHeader ? (
-                <div className="border-[var(--ui-divider)] bg-card/70 flex items-center justify-between rounded-t-[var(--ui-radius-shell)] border-b px-4 py-2.5">
-                  <div className="flex items-center gap-2">
+              {mode === "app" && (doc.chrome.showHeader || isTopNav || isHybrid || isWorkstation) ? (
+                <div className="border-[var(--ui-divider)] bg-card/80 flex items-center justify-between gap-3 border-b px-4 py-2.5">
+                  <div className="flex items-center gap-3">
                     <span className="font-heading text-sm font-semibold">{doc.chrome.brandTitle || doc.name}</span>
-                    <Badge variant="outline" className="text-[10px]">{activeScreen.title}</Badge>
+                    {isTopNav || isHybrid ? (
+                      <nav className="hidden items-center gap-1 sm:flex" aria-label="Top app navigation">
+                        {doc.screens.map((s) => (
+                          <button
+                            key={s.id}
+                            type="button"
+                            onClick={(e) => { e.stopPropagation(); setActiveScreenId(s.id); setSelectedId(null) }}
+                            className={
+                              "rounded-[var(--ui-radius-control)] px-2 py-1 text-xs transition-colors " +
+                              (s.id === activeScreen.id ? "bg-[var(--ui-control-active-bg)] text-primary font-medium" : "text-muted-foreground hover:text-foreground")
+                            }
+                          >
+                            {s.title}
+                          </button>
+                        ))}
+                      </nav>
+                    ) : (
+                      <Badge variant="outline" className="text-[10px]">{activeScreen.title}</Badge>
+                    )}
                   </div>
                   <span className="text-muted-foreground font-mono text-[11px]">
                     {doc.app.baseRoute}{activeScreen.route === "/" ? "" : activeScreen.route}
@@ -1277,12 +1660,39 @@ export function BuilderWorkspace({
               ) : null}
 
               <div className="flex min-h-0 flex-1">
-                {mode === "app" && doc.chrome.showNav && breakpoint !== "sm" ? (
+                {isDualRail && breakpoint !== "sm" ? (
+                  <div className="border-[var(--ui-divider)] bg-[var(--ui-rail,var(--muted)/40)] flex w-11 shrink-0 flex-col items-center gap-2 border-r py-3">
+                    <span className="bg-primary text-primary-foreground flex size-6 items-center justify-center rounded text-[10px] font-bold">
+                      {(doc.chrome.brandTitle || doc.name).slice(0, 1).toUpperCase()}
+                    </span>
+                    {doc.screens.map((s, idx) => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        title={s.title}
+                        onClick={(e) => { e.stopPropagation(); setActiveScreenId(s.id); setSelectedId(null) }}
+                        className={
+                          "flex size-7 items-center justify-center rounded-[var(--ui-radius-control)] font-mono text-[10px] " +
+                          (s.id === activeScreen.id ? "bg-[var(--ui-control-active-bg)] text-primary font-semibold" : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)]")
+                        }
+                      >
+                        {idx + 1}
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+
+                {showLeftNav ? (
                   <nav
-                    className="border-[var(--ui-divider)] bg-sidebar text-sidebar-foreground flex w-48 shrink-0 flex-col gap-1 border-r p-3"
+                    className={
+                      "border-[var(--ui-divider)] bg-sidebar text-sidebar-foreground flex w-44 shrink-0 flex-col gap-1 p-3 " +
+                      (isInset ? "" : "border-r")
+                    }
                     aria-label="Composed app navigation"
                   >
-                    <span className="workbench-label text-muted-foreground px-2 pb-1">Workspace</span>
+                    <span className="workbench-label text-muted-foreground px-2 pb-1">
+                      {isWorkstation ? "Explorer" : "Workspace"}
+                    </span>
                     {doc.screens.map((s) => (
                       <button
                         key={s.id}
@@ -1299,74 +1709,99 @@ export function BuilderWorkspace({
                   </nav>
                 ) : null}
 
-                <div className="min-w-0 flex-1 px-5 pt-6 pb-6">
+                <div
+                  className={
+                    "min-w-0 flex-1 " +
+                    (isInset
+                      ? "p-2.5 pl-0"
+                      : isMinimal
+                        ? "mx-auto w-full max-w-3xl px-6 py-8"
+                        : "px-5 pt-6 pb-6")
+                  }
+                >
+                  <div
+                    className={
+                      isInset
+                        ? "border-[var(--ui-divider)] bg-background h-full rounded-[var(--ui-radius-panel)] border px-5 pt-6 pb-6 shadow-xs"
+                        : "h-full"
+                    }
+                  >
                   {activeScreen.rootIds.length === 1 && primaryBentoGrid ? (
                     renderBentoGrid(primaryBentoGrid)
                   ) : (
-                    <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleScreenDragEnd}>
-                      <SortableContext items={activeScreen.rootIds} strategy={rectSortingStrategy}>
-                        <div className="flex flex-col gap-7">
-                          {activeScreen.rootIds.map((rootId) => {
-                            const node = doc.nodes[rootId]
-                            if (!node) return null
-                            if (node.kind === "bento-grid") {
-                              return <div key={rootId}>{renderBentoGrid(node)}</div>
-                            }
-                            return (
-                              <SortableSectionCard
-                                key={rootId}
-                                nodeId={rootId}
-                                selected={selectedId === rootId}
-                                onSelect={() => setSelectedId(rootId)}
-                                onDuplicate={() => {
-                                  commit((c) => {
-                                    const res = duplicateNode(c, rootId)
-                                    if (res.newId) {
-                                      pendingScrollIdRef.current = res.newId
-                                      setSelectedId(res.newId)
-                                    }
-                                    return res.doc
-                                  })
-                                }}
-                                onRemove={() => {
-                                  commit((c) => removeNode(c, rootId))
-                                  if (selectedId === rootId) setSelectedId(null)
-                                }}
-                              >
-                                {renderRootNode(rootId)}
-                              </SortableSectionCard>
-                            )
-                          })}
-
-                          {/* Empty Space Ghost for non-bento screens */}
-                          {!primaryBentoGrid ? (
-                            <button
-                              type="button"
-                              data-builder-ghost="next"
-                              onClick={(e) => {
-                                e.stopPropagation()
-                                focusElementsPanel()
+                    <SortableContext items={activeScreen.rootIds} strategy={rectSortingStrategy}>
+                      <div className="flex flex-col gap-7">
+                        {activeScreen.rootIds.map((rootId, idx) => {
+                          const node = doc.nodes[rootId]
+                          if (!node) return null
+                          if (node.kind === "bento-grid") {
+                            return <div key={rootId}>{renderBentoGrid(node)}</div>
+                          }
+                          return (
+                            <SortableSectionCard
+                              key={rootId}
+                              nodeId={rootId}
+                              index={idx}
+                              selected={selectedId === rootId}
+                              paletteDragging={paletteDragging}
+                              onSelect={() => setSelectedId(rootId)}
+                              onDuplicate={() => {
+                                commit((c) => {
+                                  const res = duplicateNode(c, rootId)
+                                  if (res.newId) {
+                                    pendingScrollIdRef.current = res.newId
+                                    setSelectedId(res.newId)
+                                  }
+                                  return res.doc
+                                })
                               }}
-                              className={
-                                "flex min-h-24 flex-col items-center justify-center gap-1.5 rounded-[var(--ui-radius-panel)] border-2 border-dashed px-4 py-4 text-center transition-all " +
-                                (hoveredEntry
-                                  ? "border-primary/70 bg-primary/[0.06] text-primary"
-                                  : "border-border/80 bg-muted/15 text-muted-foreground hover:border-primary/50 hover:bg-primary/[0.04] hover:text-foreground")
-                              }
+                              onRemove={() => {
+                                commit((c) => removeNode(c, rootId))
+                                if (selectedId === rootId) setSelectedId(null)
+                              }}
                             >
-                              <Plus className="size-4" />
-                              <span className="text-xs font-medium">
-                                {hoveredEntry ? `Place ${hoveredEntry.title}` : "Next section places here"}
-                              </span>
-                            </button>
-                          ) : null}
-                        </div>
-                      </SortableContext>
-                    </DndContext>
+                              {renderRootNode(rootId)}
+                            </SortableSectionCard>
+                          )
+                        })}
+
+                        {/* Empty Space Ghost for non-bento screens */}
+                        {!primaryBentoGrid ? (
+                          <DroppableNextGhost
+                            id={`drop:screen-end:${activeScreen.id}`}
+                            data={{ kind: "screen-end", screenId: activeScreen.id }}
+                            isEmpty={activeScreen.rootIds.length === 0}
+                            previewEntry={hoveredEntry}
+                            isPaletteDragging={paletteDragging}
+                            onClick={focusElementsPanel}
+                            labelFallback="Next section places here"
+                          />
+                        ) : null}
+                      </div>
+                    </SortableContext>
                   )}
+                  </div>
                 </div>
+
+                {isHybrid && breakpoint === "lg" ? (
+                  <aside className="border-[var(--ui-divider)] bg-[var(--ui-panel,var(--card))] hidden w-44 shrink-0 flex-col gap-2 border-l p-3 text-[11px] xl:flex">
+                    <span className="workbench-label text-[10px] text-muted-foreground">Context</span>
+                    <div className="border-border text-muted-foreground rounded-[var(--ui-radius-control)] border border-dashed p-2.5">
+                      Hybrid shell right context drawer
+                    </div>
+                  </aside>
+                ) : null}
               </div>
+
+              {isWorkstation ? (
+                <footer className="border-[var(--ui-divider)] bg-[var(--ui-panel,var(--card))] text-muted-foreground flex h-6 shrink-0 items-center justify-between border-t px-3 font-mono text-[10px]">
+                  <span>Workstation Chrome · {activeScreen.title}</span>
+                  <span>Ready</span>
+                </footer>
+              ) : null}
             </div>
+              )
+            })()}
           </section>
 
         {/* Right Contextual Inspector Panel */}
@@ -1430,6 +1865,53 @@ export function BuilderWorkspace({
           </aside>
         ) : null}
       </div>
+      <DragOverlay dropAnimation={null}>
+        {activeDragEntry ? (
+          <div className="border-primary bg-[var(--ui-panel)] text-foreground pointer-events-none flex w-56 items-center justify-between gap-2 rounded-[var(--ui-radius-control)] border px-3 py-2 shadow-[var(--shadow-lg)]">
+            <div className="flex min-w-0 items-center gap-2">
+              <GripVertical className="text-primary size-3.5 shrink-0" />
+              <span className="truncate text-xs font-medium">{activeDragEntry.title}</span>
+            </div>
+            {mode === "app" ? (
+            <Select
+              value={doc.chrome.shellVariant ?? "sidebar"}
+              onValueChange={(val) => {
+                if (!val) return
+                const next = val as ShellVariant
+                commit((c) =>
+                  updateChrome(c, {
+                    shellVariant: next,
+                    showNav: next !== "minimal" && next !== "top-nav",
+                    showHeader: next !== "minimal",
+                  }),
+                )
+              }}
+            >
+              <SelectTrigger className="hidden h-8 w-36 text-xs xl:inline-flex" aria-label="App shell layout">
+                <SelectValue>
+                  {SHELL_VARIANT_OPTIONS.find((o) => o.value === (doc.chrome.shellVariant ?? "sidebar"))?.label ?? "Sidebar Shell"}
+                </SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                {SHELL_VARIANT_OPTIONS.map((opt) => (
+                  <SelectItem key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          ) : null}
+
+          {primaryBentoGrid ? (
+              <span className="bg-primary/15 text-primary shrink-0 rounded px-1.5 py-0.5 font-mono text-[10px] font-medium">
+                {Math.min(primaryBentoGrid.cols[breakpoint], activeDragEntry.defaultSpan[breakpoint].colSpan)}×
+                {activeDragEntry.defaultSpan[breakpoint].rowSpan}
+              </span>
+            ) : null}
+          </div>
+        ) : null}
+      </DragOverlay>
+      </DndContext>
 
       <ExportDialog
         open={exportOpen}

@@ -55,7 +55,7 @@ interface StageSpec {
 }
 
 function getStageSpec(entry: PaletteEntry): StageSpec {
-  if (entry.sectionId === "apps") {
+  if (entry.sectionId === "apps" || entry.sectionId === "shells" || entry.sectionId === "blocks") {
     return { width: 880, height: 480, centered: false }
   }
   if (entry.sectionId === "charts") {
@@ -66,7 +66,20 @@ function getStageSpec(entry: PaletteEntry): StageSpec {
   }
   if (entry.sectionId === "components") {
     const slug = entry.id.replace(/^component:/, "")
-    if (slug === "sidebar" || slug === "data-table") {
+    if (
+      [
+        "sidebar",
+        "data-table",
+        "pro-data-table",
+        "media-primitives",
+        "node-workflow-canvas",
+        "network-graph",
+        "code-editor",
+        "terminal-surface",
+        "ai-chat-primitives",
+        "rich-text-editor",
+      ].includes(slug)
+    ) {
       return { width: 780, height: 420, centered: false }
     }
     if (COMPACT_COMPONENTS.has(slug)) {

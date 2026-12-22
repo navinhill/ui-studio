@@ -108,7 +108,9 @@ function CatalogPartRenderer({
   const inner = ShellComponent ? (
     <ShellConfigProvider config={defaultShellConfig(shellName)}>
       <div className="w-full overflow-hidden rounded-[var(--ui-radius-panel)]">
-        <ShellComponent />
+        <Suspense fallback={<div className="bg-muted/30 h-48 w-full animate-pulse rounded-md" />}>
+          <ShellComponent />
+        </Suspense>
       </div>
     </ShellConfigProvider>
   ) : error ? (

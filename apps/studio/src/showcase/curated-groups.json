@@ -1,6 +1,431 @@
 {
   "groups": [
     {
+      "id": "forms",
+      "title": "Forms & Hooks",
+      "description": "Production React Hook Form + Zod v4 form patterns and reusable form hooks, built on Base UI primitives.",
+      "items": [
+        {
+          "name": "registration-form",
+          "title": "Registration Form",
+          "description": "Full production form with password strength, role select, multi-select focus areas, radio preferences, switches, terms checkbox and draft persistence.",
+          "source": "src/showcase/forms/forms-demos.tsx#RegistrationFormDemo",
+          "docs": false,
+          "demos": [
+            { "id": "form-registration", "file": "showcase/forms#registration", "rtl": false, "mountable": true, "blockedBy": [] }
+          ]
+        },
+        {
+          "name": "validation-modes",
+          "title": "Validation Modes",
+          "description": "Interactive comparison of onChange, onBlur, onSubmit and onTouched validation modes.",
+          "source": "src/showcase/forms/forms-demos.tsx#ValidationModesDemo",
+          "docs": false,
+          "demos": [
+            { "id": "form-validation-modes", "file": "showcase/forms#validation-modes", "rtl": false, "mountable": true, "blockedBy": [] }
+          ]
+        },
+        {
+          "name": "multi-step-wizard",
+          "title": "Multi-Step Wizard",
+          "description": "Three-step wizard validating each step slice via useMultiStepForm before advancing.",
+          "source": "src/showcase/forms/forms-demos.tsx#MultiStepWizardDemo",
+          "docs": false,
+          "demos": [
+            { "id": "form-multi-step-wizard", "file": "showcase/forms#multi-step-wizard", "rtl": false, "mountable": true, "blockedBy": [] }
+          ]
+        },
+        {
+          "name": "dynamic-field-array",
+          "title": "Dynamic Field Array",
+          "description": "Repeatable team-invite rows with useFieldArray and Zod array validation.",
+          "source": "src/showcase/forms/forms-demos.tsx#DynamicFieldArrayDemo",
+          "docs": false,
+          "demos": [
+            { "id": "form-dynamic-field-array", "file": "showcase/forms#dynamic-field-array", "rtl": false, "mountable": true, "blockedBy": [] }
+          ]
+        },
+        {
+          "name": "form-hooks",
+          "title": "Form Hooks",
+          "description": "Live sandbox for useZodForm, useFormPersist, useUnsavedChanges and useAsyncSubmit.",
+          "source": "src/showcase/forms/hooks.ts",
+          "docs": false,
+          "demos": [
+            { "id": "form-hooks-sandbox", "file": "showcase/forms#hooks-sandbox", "rtl": false, "mountable": true, "blockedBy": [] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blocks",
+      "kind": "blocks",
+      "title": "Blocks",
+      "description": "Layer 2 composed product, data, AI, canvas, auth, and marketing blocks built on ui-studio primitives.",
+      "items": [
+        {
+          "name": "pro-data-table-crud",
+          "title": "Pro Data Table CRUD",
+          "description": "Full CRUD inventory table with drag column reorder, resize, pinning, faceted filters, bulk delete, add modal, and CSV export.",
+          "source": "src/showcase/blocks/pro-data-table-crud.tsx",
+          "docs": false,
+          "demos": [
+            { "id": "block-pro-data-table-crud", "file": "showcase/blocks#pro-data-table-crud", "rtl": false, "mountable": true, "blockedBy": [] }
+          ]
+        },
+        {
+          "name": "media-gallery",
+          "title": "Media Gallery & Assets",
+          "description": "Folder-filtered media gallery with grid/list toggle, keyboard lightbox, and transport-agnostic file upload modal.",
+          "source": "src/showcase/blocks/media-gallery-block.tsx",
+          "docs": false,
+          "demos": [
+            { "id": "block-media-gallery", "file": "showcase/blocks#media-gallery", "rtl": false, "mountable": true, "blockedBy": [] }
+          ]
+        },
+        {
+          "name": "changelog",
+          "title": "Changelog",
+          "description": "Clean sticky-date vertical release changelog with semantic badges and token-reactive artwork.",
+          "source": "src/showcase/blocks/changelog-block.tsx",
+          "docs": false,
+          "demos": [
+            { "id": "block-changelog", "file": "showcase/blocks#changelog", "rtl": false, "mountable": true, "blockedBy": [] }
+          ]
+        },
+        {
+          "name": "ai-chat-workspace",
+          "title": "AI Chat Workspace",
+          "description": "Multi-thread AI chat workspace with collapsible reasoning steps, code artifact cards, and prompt composer.",
+          "source": "src/showcase/blocks/ai-chat-workspace.tsx",
+          "docs": false,
+          "demos": [
+            { "id": "block-ai-chat-workspace", "file": "showcase/blocks#ai-chat-workspace", "rtl": false, "mountable": true, "blockedBy": [] }
+          ]
+        },
+        {
+          "name": "node-workflow",
+          "title": "Node Workflow Canvas",
+          "description": "MIT @xyflow/react automation workflow canvas with custom token-styled nodes, live simulation, and inspector.",
+          "source": "src/showcase/blocks/canvas-blocks.tsx",
+          "docs": false,
+          "demos": [
+            { "id": "block-node-workflow", "file": "showcase/blocks#node-workflow", "rtl": false, "mountable": true, "blockedBy": [] }
+          ]
+        },
+        {
+          "name": "network-graph",
+          "title": "Network Graph Explorer",
+          "description": "MIT D3 v7 relationship graph combining Sherlock's deterministic hub/tier layout with live force physics.",
+          "source": "src/showcase/blocks/canvas-blocks.tsx",
+          "docs": false,
+          "demos": [
+            { "id": "block-network-graph", "file": "showcase/blocks#network-graph", "rtl": false, "mountable": true, "blockedBy": [] }
+          ]
+        },
+        {
+          "name": "kanban-board",
+          "title": "Kanban Board",
+          "description": "Drag-and-drop Kanban board standardized on @dnd-kit/core with priority filters and inline task creation.",
+          "source": "src/showcase/blocks/kanban-board-block.tsx",
+          "docs": false,
+          "demos": [
+            { "id": "block-kanban-board", "file": "showcase/blocks#kanban-board", "rtl": false, "mountable": true, "blockedBy": [] }
+          ]
+        },
+        {
+          "name": "auth-screens",
+          "title": "Auth Screens",
+          "description": "Split sign-in and centered sign-up blocks built on Base UI primitives.",
+          "source": "src/showcase/blocks/auth-blocks.tsx",
+          "docs": false,
+          "demos": [
+            { "id": "block-auth-screens", "file": "showcase/blocks#auth-screens", "rtl": false, "mountable": true, "blockedBy": [] }
+          ]
+        },
+        {
+          "name": "marketing-sections",
+          "title": "Marketing Sections",
+          "description": "Hero, feature grid, pricing tiers, newsletter CTA, and footer cleaned up from studio-admin.",
+          "source": "src/showcase/blocks/marketing-blocks.tsx",
+          "docs": false,
+          "demos": [
+            { "id": "block-marketing-sections", "file": "showcase/blocks#marketing-sections", "rtl": false, "mountable": true, "blockedBy": [] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shells",
+      "kind": "app-shells",
+      "title": "Shells",
+      "description": "Layer 3 pure content-agnostic structural application shells ready for App Builder and standalone projects.",
+      "items": [
+        {
+          "name": "sidebar-shell",
+          "title": "Sidebar Shell",
+          "description": "Collapsible sidebar shell with animated active pill, workspace switcher, breadcrumbs, and user menu.",
+          "source": "src/showcase/app-shells/structural-shells.tsx#SidebarApplicationShell",
+          "docs": false,
+          "demos": [
+            { "id": "app-shell-sidebar", "file": "showcase/app-shells#sidebar", "rtl": false, "mountable": true, "blockedBy": [] }
+          ]
+        },
+        {
+          "name": "inset-sidebar-shell",
+          "title": "Inset Floating Shell",
+          "description": "Floating rounded main canvas inset cleanly inside the sidebar chrome.",
+          "source": "src/showcase/app-shells/structural-shells.tsx#InsetFloatingShell",
+          "docs": false,
+          "demos": [
+            { "id": "app-shell-inset", "file": "showcase/app-shells#inset", "rtl": false, "mountable": true, "blockedBy": [] }
+          ]
+        },
+        {
+          "name": "dual-rail-shell",
+          "title": "Dual-Rail Shell",
+          "description": "Slim primary icon rail paired with a contextual secondary navigation list.",
+          "source": "src/showcase/app-shells/structural-shells.tsx#DualRailShell",
+          "docs": false,
+          "demos": [
+            { "id": "app-shell-dual-rail", "file": "showcase/app-shells#dual-rail", "rtl": false, "mountable": true, "blockedBy": [] }
+          ]
+        },
+        {
+          "name": "top-nav-shell",
+          "title": "Top Navigation Shell",
+          "description": "Clean horizontal topbar with grouped navigation, quick search, and centered viewport.",
+          "source": "src/showcase/app-shells/structural-shells.tsx#TopNavShell",
+          "docs": false,
+          "demos": [
+            { "id": "app-shell-top-nav", "file": "showcase/app-shells#top-nav", "rtl": false, "mountable": true, "blockedBy": [] }
+          ]
+        },
+        {
+          "name": "hybrid-nav-shell",
+          "title": "Hybrid Shell",
+          "description": "Global module topbar, scoped left sidebar, and toggleable contextual right inspector.",
+          "source": "src/showcase/app-shells/structural-shells.tsx#HybridNavShell",
+          "docs": false,
+          "demos": [
+            { "id": "app-shell-hybrid", "file": "showcase/app-shells#hybrid", "rtl": false, "mountable": true, "blockedBy": [] }
+          ]
+        },
+        {
+          "name": "workstation-split-shell",
+          "title": "Workstation Split Shell",
+          "description": "Resizable IDE workstation chrome with explorer slot, tabbed stage, bottom drawer, and status bar.",
+          "source": "src/showcase/app-shells/structural-shells.tsx#WorkstationSplitShell",
+          "docs": false,
+          "demos": [
+            { "id": "app-shell-workstation", "file": "showcase/app-shells#workstation", "rtl": false, "mountable": true, "blockedBy": [] }
+          ]
+        },
+        {
+          "name": "minimal-focus-shell",
+          "title": "Minimal Focus Shell",
+          "description": "Distraction-free centered shell for auth, onboarding, and checkout flows.",
+          "source": "src/showcase/app-shells/structural-shells.tsx#MinimalFocusShell",
+          "docs": false,
+          "demos": [
+            { "id": "app-shell-minimal", "file": "showcase/app-shells#minimal", "rtl": false, "mountable": true, "blockedBy": [] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apps",
+      "kind": "shells",
+      "title": "Apps",
+      "description": "Complete SaaS, productivity, developer, and celebration apps built from ui-studio theme tokens and primitives.",
+      "items": [
+        {
+          "name": "mail-app",
+          "title": "Mail",
+          "description": "Three-pane inbox with folders, labels, search, star/archive actions, reading pane, and quick composer.",
+          "source": "src/showcase/apps/mail-app.tsx",
+          "docs": false,
+          "demos": [{ "id": "shell-mail-app", "file": "showcase/shells#mail-app", "rtl": false, "mountable": true, "blockedBy": [] }]
+        },
+        {
+          "name": "messages-app",
+          "title": "Messages",
+          "description": "Team channels and direct messages with live reactions, message composer, and collapsible thread details.",
+          "source": "src/showcase/apps/messages-app.tsx",
+          "docs": false,
+          "demos": [{ "id": "shell-messages-app", "file": "showcase/shells#messages-app", "rtl": false, "mountable": true, "blockedBy": [] }]
+        },
+        {
+          "name": "ide-workbench-app",
+          "title": "IDE & AI Workbench",
+          "description": "Resizable FileTree, CodeMirror 6 editor with file tabs, xterm.js terminal, and AI code assistant.",
+          "source": "src/showcase/apps/ide-workbench-app.tsx",
+          "docs": false,
+          "demos": [{ "id": "shell-ide-workbench-app", "file": "showcase/shells#ide-workbench-app", "rtl": false, "mountable": true, "blockedBy": [] }]
+        },
+        {
+          "name": "kanban-tasks-app",
+          "title": "Kanban & Tasks",
+          "description": "Sprint metrics with live drag-and-drop Kanban board and compact list view switcher.",
+          "source": "src/showcase/apps/kanban-tasks-app.tsx",
+          "docs": false,
+          "demos": [{ "id": "shell-kanban-tasks-app", "file": "showcase/shells#kanban-tasks-app", "rtl": false, "mountable": true, "blockedBy": [] }]
+        },
+        {
+          "name": "invoice-builder-app",
+          "title": "Invoice Builder",
+          "description": "Split invoice editor with dynamic line items, tax/discount math, and live A4 paper preview.",
+          "source": "src/showcase/apps/invoice-builder-app.tsx",
+          "docs": false,
+          "demos": [{ "id": "shell-invoice-builder-app", "file": "showcase/shells#invoice-builder-app", "rtl": false, "mountable": true, "blockedBy": [] }]
+        },
+        {
+          "name": "analytics-crm-app",
+          "title": "Analytics & CRM",
+          "description": "Executive KPIs, EvilCharts + TanStack chart switcher, and Pro DataTable account pipeline.",
+          "source": "src/showcase/apps/analytics-crm-app.tsx",
+          "docs": false,
+          "demos": [{ "id": "shell-analytics-crm-app", "file": "showcase/shells#analytics-crm-app", "rtl": false, "mountable": true, "blockedBy": [] }]
+        },
+        {
+          "name": "finance-ops-app",
+          "title": "Finance & Billing",
+          "description": "Treasury balances, ECharts cashflow chart, and exportable transaction ledger.",
+          "source": "src/showcase/apps/finance-ops-app.tsx",
+          "docs": false,
+          "demos": [{ "id": "shell-finance-ops-app", "file": "showcase/shells#finance-ops-app", "rtl": false, "mountable": true, "blockedBy": [] }]
+        },
+        {
+          "name": "workflow-graph-studio-app",
+          "title": "Workflow & Graph Studio",
+          "description": "Tabbed studio uniting @xyflow/react automation workflows with the Sherlock-ported D3 NetworkGraph.",
+          "source": "src/showcase/apps/workflow-graph-studio-app.tsx",
+          "docs": false,
+          "demos": [{ "id": "shell-workflow-graph-studio-app", "file": "showcase/shells#workflow-graph-studio-app", "rtl": false, "mountable": true, "blockedBy": [] }]
+        },
+        {
+          "name": "eucordia",
+          "title": "Eucordia",
+          "description": "A resizable split workspace: the wedding calendar beside the day's context, with guest, venue and vow details one drag away.",
+          "source": "src/showcase/shells/eucordia.tsx",
+          "docs": false,
+          "demos": [{ "id": "shell-eucordia", "file": "showcase/shells#eucordia", "rtl": false, "mountable": true, "blockedBy": [] }]
+        },
+        {
+          "name": "planning-dashboard",
+          "title": "Planning Dashboard",
+          "description": "Countdown, budget, guest and task cards for the wedding planning overview.",
+          "source": "src/showcase/shells/workspace-shells.tsx#PlanningDashboardShell",
+          "docs": false,
+          "demos": [{ "id": "shell-planning-dashboard", "file": "showcase/shells#planning-dashboard", "rtl": false, "mountable": true, "blockedBy": [] }]
+        },
+        {
+          "name": "sidebar-workspace",
+          "title": "Sidebar Workspace",
+          "description": "Expanded navigation rail with a planning workspace inset.",
+          "source": "src/showcase/shells/workspace-shells.tsx#SidebarWorkspaceShell",
+          "docs": false,
+          "demos": [{ "id": "shell-sidebar-workspace", "file": "showcase/shells#sidebar-workspace", "rtl": false, "mountable": true, "blockedBy": [] }]
+        },
+        {
+          "name": "collapsed-sidebar",
+          "title": "Collapsed Sidebar",
+          "description": "Icon-only rail for compact planning views and quick switchers.",
+          "source": "src/showcase/shells/workspace-shells.tsx#CollapsedSidebarShell",
+          "docs": false,
+          "demos": [{ "id": "shell-collapsed-sidebar", "file": "showcase/shells#collapsed-sidebar", "rtl": false, "mountable": true, "blockedBy": [] }]
+        },
+        {
+          "name": "rsvp-tracker",
+          "title": "RSVP Tracker",
+          "description": "Guest list with RSVP statuses, meal choices and dietary notes.",
+          "source": "src/showcase/shells/workspace-shells.tsx#RsvpTrackerShell",
+          "docs": false,
+          "demos": [{ "id": "shell-rsvp-tracker", "file": "showcase/shells#rsvp-tracker", "rtl": false, "mountable": true, "blockedBy": [] }]
+        },
+        {
+          "name": "seating-chart",
+          "title": "Seating Chart",
+          "description": "Reception tables with seats filled, open chairs and accessibility notes.",
+          "source": "src/showcase/shells/workspace-shells.tsx#SeatingChartShell",
+          "docs": false,
+          "demos": [{ "id": "shell-seating-chart", "file": "showcase/shells#seating-chart", "rtl": false, "mountable": true, "blockedBy": [] }]
+        },
+        {
+          "name": "budget-ledger",
+          "title": "Budget Ledger",
+          "description": "Category budgets, committed spend and remaining balances.",
+          "source": "src/showcase/shells/workspace-shells.tsx#BudgetLedgerShell",
+          "docs": false,
+          "demos": [{ "id": "shell-budget-ledger", "file": "showcase/shells#budget-ledger", "rtl": false, "mountable": true, "blockedBy": [] }]
+        },
+        {
+          "name": "vendor-crm",
+          "title": "Vendor CRM",
+          "description": "Photographer, florist, caterer and venue contacts with booking status.",
+          "source": "src/showcase/shells/workspace-shells.tsx#VendorCrmShell",
+          "docs": false,
+          "demos": [{ "id": "shell-vendor-crm", "file": "showcase/shells#vendor-crm", "rtl": false, "mountable": true, "blockedBy": [] }]
+        },
+        {
+          "name": "day-timeline",
+          "title": "Day-Of Timeline",
+          "description": "Hour-by-hour run of show from hair and makeup to last dance.",
+          "source": "src/showcase/shells/celebration-shells.tsx#DayTimelineShell",
+          "docs": false,
+          "demos": [{ "id": "shell-day-timeline", "file": "showcase/shells#day-timeline", "rtl": false, "mountable": true, "blockedBy": [] }]
+        },
+        {
+          "name": "moodboard",
+          "title": "Moodboard",
+          "description": "Palette, paper, florals and typography pinned in one inspiration board.",
+          "source": "src/showcase/shells/celebration-shells.tsx#MoodboardShell",
+          "docs": false,
+          "demos": [{ "id": "shell-moodboard", "file": "showcase/shells#moodboard", "rtl": false, "mountable": true, "blockedBy": [] }]
+        },
+        {
+          "name": "photo-gallery",
+          "title": "Photo Gallery",
+          "description": "Shot-list galleries and engagement photos in a lightbox-ready grid.",
+          "source": "src/showcase/shells/celebration-shells.tsx#PhotoGalleryShell",
+          "docs": false,
+          "demos": [{ "id": "shell-photo-gallery", "file": "showcase/shells#photo-gallery", "rtl": false, "mountable": true, "blockedBy": [] }]
+        },
+        {
+          "name": "ceremony-playlist",
+          "title": "Ceremony Playlist",
+          "description": "Processional, recessional and reception tracks with play controls.",
+          "source": "src/showcase/shells/celebration-shells.tsx#CeremonyPlaylistShell",
+          "docs": false,
+          "demos": [{ "id": "shell-ceremony-playlist", "file": "showcase/shells#ceremony-playlist", "rtl": false, "mountable": true, "blockedBy": [] }]
+        },
+        {
+          "name": "invitation-studio",
+          "title": "Invitation Studio",
+          "description": "Suite preview with serif, script and sans pairings on paper stock.",
+          "source": "src/showcase/shells/celebration-shells.tsx#InvitationStudioShell",
+          "docs": false,
+          "demos": [{ "id": "shell-invitation-studio", "file": "showcase/shells#invitation-studio", "rtl": false, "mountable": true, "blockedBy": [] }]
+        },
+        {
+          "name": "guest-portal-login",
+          "title": "Guest Portal Login",
+          "description": "A refined sign-in for guests to view schedules and RSVP.",
+          "source": "src/showcase/shells/celebration-shells.tsx#GuestPortalLoginShell",
+          "docs": false,
+          "demos": [{ "id": "shell-guest-portal-login", "file": "showcase/shells#guest-portal-login", "rtl": false, "mountable": true, "blockedBy": [] }]
+        },
+        {
+          "name": "gift-registry",
+          "title": "Gift Registry",
+          "description": "Registry items, group gifting progress and thank-you tracking.",
+          "source": "src/showcase/shells/celebration-shells.tsx#GiftRegistryShell",
+          "docs": false,
+          "demos": [{ "id": "shell-gift-registry", "file": "showcase/shells#gift-registry", "rtl": false, "mountable": true, "blockedBy": [] }]
+        }
+      ]
+    },
+    {
       "id": "builders",
       "kind": "builders",
       "title": "Builders",
@@ -13,13 +438,7 @@
           "source": "src/builder/BuilderWorkspace.tsx",
           "docs": false,
           "demos": [
-            {
-              "id": "builder-app",
-              "file": "builder#app",
-              "rtl": false,
-              "mountable": true,
-              "blockedBy": []
-            }
+            { "id": "builder-app", "file": "builder#app", "rtl": false, "mountable": true, "blockedBy": [] }
           ]
         },
         {
@@ -29,355 +448,7 @@
           "source": "src/builder/BuilderWorkspace.tsx",
           "docs": false,
           "demos": [
-            {
-              "id": "builder-bento",
-              "file": "builder#bento",
-              "rtl": false,
-              "mountable": true,
-              "blockedBy": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "forms",
-      "title": "Forms & Hooks",
-      "description": "Production React Hook Form + Zod v4 form patterns and reusable form hooks (inspired by shadcn-forms-masterclass), built on Base UI primitives.",
-      "items": [
-        {
-          "name": "registration-form",
-          "title": "Registration Form",
-          "description": "Full production form with password strength, role select, multi-select focus areas, radio preferences, switches, terms checkbox and draft persistence.",
-          "source": "src/showcase/forms/forms-demos.tsx#RegistrationFormDemo",
-          "docs": false,
-          "demos": [
-            {
-              "id": "form-registration",
-              "file": "showcase/forms#registration",
-              "rtl": false,
-              "mountable": true,
-              "blockedBy": []
-            }
-          ]
-        },
-        {
-          "name": "validation-modes",
-          "title": "Validation Modes",
-          "description": "Interactive comparison of onChange, onBlur, onSubmit and onTouched validation modes.",
-          "source": "src/showcase/forms/forms-demos.tsx#ValidationModesDemo",
-          "docs": false,
-          "demos": [
-            {
-              "id": "form-validation-modes",
-              "file": "showcase/forms#validation-modes",
-              "rtl": false,
-              "mountable": true,
-              "blockedBy": []
-            }
-          ]
-        },
-        {
-          "name": "multi-step-wizard",
-          "title": "Multi-Step Wizard",
-          "description": "Three-step wizard validating each step slice via useMultiStepForm before advancing.",
-          "source": "src/showcase/forms/forms-demos.tsx#MultiStepWizardDemo",
-          "docs": false,
-          "demos": [
-            {
-              "id": "form-multi-step-wizard",
-              "file": "showcase/forms#multi-step-wizard",
-              "rtl": false,
-              "mountable": true,
-              "blockedBy": []
-            }
-          ]
-        },
-        {
-          "name": "dynamic-field-array",
-          "title": "Dynamic Field Array",
-          "description": "Repeatable team-invite rows with useFieldArray and Zod array validation.",
-          "source": "src/showcase/forms/forms-demos.tsx#DynamicFieldArrayDemo",
-          "docs": false,
-          "demos": [
-            {
-              "id": "form-dynamic-field-array",
-              "file": "showcase/forms#dynamic-field-array",
-              "rtl": false,
-              "mountable": true,
-              "blockedBy": []
-            }
-          ]
-        },
-        {
-          "name": "form-hooks",
-          "title": "Form Hooks",
-          "description": "Live sandbox for useZodForm, useFormPersist, useUnsavedChanges and useAsyncSubmit.",
-          "source": "src/showcase/forms/hooks.ts",
-          "docs": false,
-          "demos": [
-            {
-              "id": "form-hooks-sandbox",
-              "file": "showcase/forms#hooks-sandbox",
-              "rtl": false,
-              "mountable": true,
-              "blockedBy": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "blocks",
-      "kind": "blocks",
-      "title": "Blocks",
-      "description": "Composed page blocks. No entries yet.",
-      "items": []
-    },
-    {
-      "id": "apps",
-      "kind": "shells",
-      "title": "Apps",
-      "description": "Complete app examples for wedding planning, built from the theme tokens and UI primitives.",
-      "items": [
-        {
-          "name": "eucordia",
-          "title": "Eucordia",
-          "description": "A resizable split workspace: the wedding calendar beside the day's context, with guest, venue and vow details one drag away.",
-          "source": "src/showcase/shells/eucordia.tsx",
-          "docs": false,
-          "demos": [
-            {
-              "id": "shell-eucordia",
-              "file": "showcase/shells#eucordia",
-              "rtl": false,
-              "mountable": true,
-              "blockedBy": []
-            }
-          ]
-        },
-        {
-          "name": "planning-dashboard",
-          "title": "Planning Dashboard",
-          "description": "Countdown, budget, guest and task cards for the wedding planning overview.",
-          "source": "src/showcase/shells/workspace-shells.tsx#PlanningDashboardShell",
-          "docs": false,
-          "demos": [
-            {
-              "id": "shell-planning-dashboard",
-              "file": "showcase/shells#planning-dashboard",
-              "rtl": false,
-              "mountable": true,
-              "blockedBy": []
-            }
-          ]
-        },
-        {
-          "name": "sidebar-workspace",
-          "title": "Sidebar Workspace",
-          "description": "Expanded navigation rail with a planning workspace inset.",
-          "source": "src/showcase/shells/workspace-shells.tsx#SidebarWorkspaceShell",
-          "docs": false,
-          "demos": [
-            {
-              "id": "shell-sidebar-workspace",
-              "file": "showcase/shells#sidebar-workspace",
-              "rtl": false,
-              "mountable": true,
-              "blockedBy": []
-            }
-          ]
-        },
-        {
-          "name": "collapsed-sidebar",
-          "title": "Collapsed Sidebar",
-          "description": "Icon-only rail for compact planning views and quick switchers.",
-          "source": "src/showcase/shells/workspace-shells.tsx#CollapsedSidebarShell",
-          "docs": false,
-          "demos": [
-            {
-              "id": "shell-collapsed-sidebar",
-              "file": "showcase/shells#collapsed-sidebar",
-              "rtl": false,
-              "mountable": true,
-              "blockedBy": []
-            }
-          ]
-        },
-        {
-          "name": "rsvp-tracker",
-          "title": "RSVP Tracker",
-          "description": "Guest list with RSVP statuses, meal choices and dietary notes.",
-          "source": "src/showcase/shells/workspace-shells.tsx#RsvpTrackerShell",
-          "docs": false,
-          "demos": [
-            {
-              "id": "shell-rsvp-tracker",
-              "file": "showcase/shells#rsvp-tracker",
-              "rtl": false,
-              "mountable": true,
-              "blockedBy": []
-            }
-          ]
-        },
-        {
-          "name": "seating-chart",
-          "title": "Seating Chart",
-          "description": "Reception tables with seats filled, open chairs and accessibility notes.",
-          "source": "src/showcase/shells/workspace-shells.tsx#SeatingChartShell",
-          "docs": false,
-          "demos": [
-            {
-              "id": "shell-seating-chart",
-              "file": "showcase/shells#seating-chart",
-              "rtl": false,
-              "mountable": true,
-              "blockedBy": []
-            }
-          ]
-        },
-        {
-          "name": "budget-ledger",
-          "title": "Budget Ledger",
-          "description": "Category budgets, committed spend and remaining balances.",
-          "source": "src/showcase/shells/workspace-shells.tsx#BudgetLedgerShell",
-          "docs": false,
-          "demos": [
-            {
-              "id": "shell-budget-ledger",
-              "file": "showcase/shells#budget-ledger",
-              "rtl": false,
-              "mountable": true,
-              "blockedBy": []
-            }
-          ]
-        },
-        {
-          "name": "vendor-crm",
-          "title": "Vendor CRM",
-          "description": "Photographer, florist, caterer and venue contacts with booking status.",
-          "source": "src/showcase/shells/workspace-shells.tsx#VendorCrmShell",
-          "docs": false,
-          "demos": [
-            {
-              "id": "shell-vendor-crm",
-              "file": "showcase/shells#vendor-crm",
-              "rtl": false,
-              "mountable": true,
-              "blockedBy": []
-            }
-          ]
-        },
-        {
-          "name": "day-timeline",
-          "title": "Day-Of Timeline",
-          "description": "Hour-by-hour run of show from hair and makeup to last dance.",
-          "source": "src/showcase/shells/celebration-shells.tsx#DayTimelineShell",
-          "docs": false,
-          "demos": [
-            {
-              "id": "shell-day-timeline",
-              "file": "showcase/shells#day-timeline",
-              "rtl": false,
-              "mountable": true,
-              "blockedBy": []
-            }
-          ]
-        },
-        {
-          "name": "moodboard",
-          "title": "Moodboard",
-          "description": "Palette, paper, florals and typography pinned in one inspiration board.",
-          "source": "src/showcase/shells/celebration-shells.tsx#MoodboardShell",
-          "docs": false,
-          "demos": [
-            {
-              "id": "shell-moodboard",
-              "file": "showcase/shells#moodboard",
-              "rtl": false,
-              "mountable": true,
-              "blockedBy": []
-            }
-          ]
-        },
-        {
-          "name": "photo-gallery",
-          "title": "Photo Gallery",
-          "description": "Shot-list galleries and engagement photos in a lightbox-ready grid.",
-          "source": "src/showcase/shells/celebration-shells.tsx#PhotoGalleryShell",
-          "docs": false,
-          "demos": [
-            {
-              "id": "shell-photo-gallery",
-              "file": "showcase/shells#photo-gallery",
-              "rtl": false,
-              "mountable": true,
-              "blockedBy": []
-            }
-          ]
-        },
-        {
-          "name": "ceremony-playlist",
-          "title": "Ceremony Playlist",
-          "description": "Processional, recessional and reception tracks with play controls.",
-          "source": "src/showcase/shells/celebration-shells.tsx#CeremonyPlaylistShell",
-          "docs": false,
-          "demos": [
-            {
-              "id": "shell-ceremony-playlist",
-              "file": "showcase/shells#ceremony-playlist",
-              "rtl": false,
-              "mountable": true,
-              "blockedBy": []
-            }
-          ]
-        },
-        {
-          "name": "invitation-studio",
-          "title": "Invitation Studio",
-          "description": "Suite preview with serif, script and sans pairings on paper stock.",
-          "source": "src/showcase/shells/celebration-shells.tsx#InvitationStudioShell",
-          "docs": false,
-          "demos": [
-            {
-              "id": "shell-invitation-studio",
-              "file": "showcase/shells#invitation-studio",
-              "rtl": false,
-              "mountable": true,
-              "blockedBy": []
-            }
-          ]
-        },
-        {
-          "name": "guest-portal-login",
-          "title": "Guest Portal Login",
-          "description": "A refined sign-in for guests to view schedules and RSVP.",
-          "source": "src/showcase/shells/celebration-shells.tsx#GuestPortalLoginShell",
-          "docs": false,
-          "demos": [
-            {
-              "id": "shell-guest-portal-login",
-              "file": "showcase/shells#guest-portal-login",
-              "rtl": false,
-              "mountable": true,
-              "blockedBy": []
-            }
-          ]
-        },
-        {
-          "name": "gift-registry",
-          "title": "Gift Registry",
-          "description": "Registry items, group gifting progress and thank-you tracking.",
-          "source": "src/showcase/shells/celebration-shells.tsx#GiftRegistryShell",
-          "docs": false,
-          "demos": [
-            {
-              "id": "shell-gift-registry",
-              "file": "showcase/shells#gift-registry",
-              "rtl": false,
-              "mountable": true,
-              "blockedBy": []
-            }
+            { "id": "builder-bento", "file": "builder#bento", "rtl": false, "mountable": true, "blockedBy": [] }
           ]
         }
       ]
@@ -386,71 +457,39 @@
       "id": "icons",
       "kind": "icons",
       "title": "Icons",
-      "description": "Curated MIT icon libraries for wedding-planning interfaces. Color them with the theme's ink, accent and chart tones.",
+      "description": "Curated MIT icon libraries. Color them with the theme's ink, accent and chart tones.",
       "items": [
         {
           "name": "phosphor",
           "title": "Phosphor",
-          "description": "Six weights of Phosphor's wedding-planning icon set, colorable with currentColor.",
+          "description": "Six weights of Phosphor icons, colorable with currentColor.",
           "source": "src/showcase/icons/phosphor-icons.ts",
           "docs": false,
-          "demos": [
-            {
-              "id": "icons-phosphor",
-              "file": "showcase/icons#phosphor",
-              "rtl": false,
-              "mountable": true,
-              "blockedBy": []
-            }
-          ]
+          "demos": [{ "id": "icons-phosphor", "file": "showcase/icons#phosphor", "rtl": false, "mountable": true, "blockedBy": [] }]
         },
         {
           "name": "tabler",
           "title": "Tabler",
-          "description": "Tabler's consistent outline icons for stationery, schedules and venues.",
+          "description": "Tabler's consistent outline icons for apps, schedules and interfaces.",
           "source": "src/showcase/icons/tabler-icons.ts",
           "docs": false,
-          "demos": [
-            {
-              "id": "icons-tabler",
-              "file": "showcase/icons#tabler",
-              "rtl": false,
-              "mountable": true,
-              "blockedBy": []
-            }
-          ]
+          "demos": [{ "id": "icons-tabler", "file": "showcase/icons#tabler", "rtl": false, "mountable": true, "blockedBy": [] }]
         },
         {
           "name": "iconoir",
           "title": "Iconoir",
-          "description": "Iconoir's crisp regular icons for RSVPs, registries and celebrations.",
+          "description": "Iconoir's crisp regular icons for product UI.",
           "source": "src/showcase/icons/iconoir-icons.ts",
           "docs": false,
-          "demos": [
-            {
-              "id": "icons-iconoir",
-              "file": "showcase/icons#iconoir",
-              "rtl": false,
-              "mountable": true,
-              "blockedBy": []
-            }
-          ]
+          "demos": [{ "id": "icons-iconoir", "file": "showcase/icons#iconoir", "rtl": false, "mountable": true, "blockedBy": [] }]
         },
         {
           "name": "planning-kit",
           "title": "Planning Kit",
-          "description": "A curated wedding-planning icon set mixing Phosphor, Tabler and Iconoir by task.",
+          "description": "Curated icon set mixing Phosphor, Tabler and Iconoir by task.",
           "source": "src/showcase/icons/IconPage.tsx",
           "docs": false,
-          "demos": [
-            {
-              "id": "icons-planning-kit",
-              "file": "showcase/icons#planning-kit",
-              "rtl": false,
-              "mountable": true,
-              "blockedBy": []
-            }
-          ]
+          "demos": [{ "id": "icons-planning-kit", "file": "showcase/icons#planning-kit", "rtl": false, "mountable": true, "blockedBy": [] }]
         }
       ]
     }

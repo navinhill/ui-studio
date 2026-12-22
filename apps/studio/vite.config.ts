@@ -80,7 +80,17 @@ export default defineConfig({
       "motion",
       "zod",
       "date-fns",
-      "react-textarea-autosize"
+      "react-textarea-autosize",
+      "@xyflow/react",
+      "d3-force",
+      "d3-selection",
+      "d3-zoom",
+      "d3-drag",
+      "codemirror",
+      "@codemirror/state",
+      "@codemirror/view",
+      "@xterm/xterm",
+      "@xterm/addon-fit"
     ]
   }
 })

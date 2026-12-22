@@ -6,6 +6,7 @@ import {
   DOCUMENT_MODES,
   MOTION_PRESETS,
   PADDING_SCALES,
+  SHELL_VARIANTS,
   SURFACE_OVERRIDES,
   type BuilderNode,
   type StudioDocument,
@@ -153,6 +154,7 @@ export const studioDocumentSchema = z.object({
     capabilities: z.array(z.enum(["data", "storage", "chat"])),
   }),
   chrome: z.object({
+    shellVariant: z.enum(SHELL_VARIANTS).optional(),
     brandTitle: z.string(),
     brandBadge: z.string().optional(),
     showHeader: z.boolean(),

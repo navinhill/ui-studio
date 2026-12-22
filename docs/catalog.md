@@ -9,13 +9,14 @@ missing. Source of the upstream groups: `apps/studio/scripts/build-catalog.mjs`
 
 | Group | Pages | Options / setups shown |
 | --- | --- | --- |
-| Components | 67 | 64 Base UI primitives + 3 documented compositions (Data Table, Date Picker, Typography). |
+| Components (Layer 1) | 76 | 64 Base UI primitives + 3 documented compositions (Data Table, Date Picker, Typography) + 9 Studio Primitives (`Pro Data Table`, `Media & Uploader`, `Code Editor`, `File Tree`, `Terminal Surface`, `AI Chat Primitives`, `Node Workflow Canvas`, `Network Graph`, `Rich Text Editor`). |
 | Charts | 74 | All Charts overview + EvilCharts (Recharts, 9 charts) + EvilCharts (ECharts, 9 charts) + TanStack Charts (5 charts) + 70 shadcn Recharts examples. |
 | Forms & Hooks (curated) | 5 | Registration Form, Validation Modes, Multi-Step Wizard, Dynamic Field Array, and reusable Form Hooks (`useZodForm`, `useFormPersist`, `useUnsavedChanges`, `useMultiStepForm`, `useAsyncSubmit`). |
-| Blocks (curated) | 0 entries | Section below Forms & Hooks in the sidebar/top rail; no entries yet. |
-| Apps (curated, renamed from Shells) | 15 | Wedding-planning full-page app examples built from theme tokens and primitives. |
+| Blocks (Layer 2) | 9 | Pro Data Table CRUD, Media Gallery & Assets, Changelog, AI Chat Workspace, Node Workflow Canvas, Network Graph Explorer, Kanban Board, Auth Screens, and Marketing Sections. |
+| Shells (Layer 3) | 7 | Pure content-agnostic structural shells (`Sidebar`, `Inset Floating`, `Dual-Rail`, `Top Navigation`, `Hybrid`, `Workstation Split`, `Minimal Focus`) also wired into App Builder's live Shell Switcher. |
+| Apps (Layer 4) | 23 | 8 curated generic apps (`Mail`, `Messages`, `IDE & AI Workbench`, `Kanban & Tasks`, `Invoice Builder`, `Analytics & CRM`, `Finance & Billing`, `Workflow & Graph Studio`) alongside the 15 wedding-planning app examples. |
+| Builders | 2 | Visual App Builder (multi-screen, live 7-shell switcher, drag-from-palette) and 12-column Bento Builder with 5 export targets. |
 | Icons (curated) | 4 | Phosphor, Tabler, Iconoir galleries + Planning Kit. |
-| **Total routes** | **157** | 67 components + 70 charts + 1 All Charts overview + 15 apps + 4 icon pages; the walker expects 598 demos (Blocks has no entries). |
 
 Catalog totals from `validate-library`: **67 components, 70 charts, 601 demos
 (509 mountable, 92 listed blockers); all 499 documented upstream previews catalogued.**
@@ -105,9 +106,28 @@ Five curated pages under `apps/studio/src/showcase/forms/` (catalog group **Form
 - **Dynamic Field Array** (`#/forms/dynamic-field-array`) — repeatable rows via `useFieldArray` + Zod array validation.
 - **Form Hooks** (`#/forms/form-hooks`) — live sandbox for `useZodForm`, `useFormPersist`, `useUnsavedChanges`, `useMultiStepForm`, and `useAsyncSubmit` (`src/showcase/forms/hooks.ts`).
 
-## Apps (curated; folder still `shells/`)
+## Layer 1 Studio Primitives (`apps/studio/src/primitives/`)
 
-15 complete wedding-planning app examples under `apps/studio/src/showcase/shells/` (catalog group `apps`, route `#/apps/<name>`):
+Nine framework-agnostic, MIT-licensed foundation primitives surfaced under **Components**, wired into **Builders**, and exported in `apps/studio/public/r/`:
+
+- **Pro Data Table** (`primitives/data-table/pro-data-table.tsx`) — TanStack Table v9 (`useTable` + `tableFeatures`) with `@dnd-kit` drag column reorder, drag column resize, logical left/right column pinning, header options dropdowns, faceted filters, global search, density toggle, pagination, and CSV export.
+- **Media & Uploader** (`primitives/media/media-primitives.tsx`) — `MediaCard`, `MediaGrid`, keyboard-navigable `MediaLightbox`, and transport-agnostic `FileDropzone`.
+- **IDE Primitives** (`primitives/ide/`) — `CodeEditor` (CodeMirror 6 synced to ThemeParams), `FileTree` (pluggable explorer with search & dirty dots), and `TerminalSurface` (`@xterm/xterm` synced live to CSS tokens).
+- **AI Chat Primitives** (`primitives/ai/ai-chat-primitives.tsx`) — `ChatMessageItem`, collapsible `ReasoningTrace`, `ArtifactCard`, and `PromptComposer`.
+- **Canvas & Graph Primitives** (`primitives/canvas/`) — `NodeWorkflowCanvas` (MIT `@xyflow/react`) and `NetworkGraph` (MIT D3 v7 combining Sherlock's deterministic hub/tier `computeStructuredGraphLayout` with force physics).
+- **Rich Text Editor** (`primitives/editor/rich-text-editor.tsx`) — Token-themed markdown editor with toolbar shortcuts, live preview, and word/reading-time counter.
+
+## Layer 2 Blocks (`apps/studio/src/showcase/blocks/`)
+
+Nine composed blocks under **Blocks** (`#/blocks/<name>`): Pro Data Table CRUD, Media Gallery & Assets, Changelog, AI Chat Workspace, Node Workflow Canvas, Network Graph Explorer, Kanban Board (`@dnd-kit/core`), Auth Screens, and Marketing Sections.
+
+## Layer 3 Shells (`apps/studio/src/showcase/app-shells/`)
+
+Seven pure content-agnostic structural shells under **Shells** (`#/shells/<name>`): Sidebar Shell, Inset Floating Shell, Dual-Rail Shell, Top Navigation Shell, Hybrid Shell, Workstation Split Shell, and Minimal Focus Shell. The same 7 shell layouts power App Builder's live Shell Switcher (`chrome.shellVariant`).
+
+## Layer 4 Apps (`apps/studio/src/showcase/apps/` + `shells/`)
+
+8 curated generic SaaS/productivity apps (**Mail**, **Messages**, **IDE & AI Workbench**, **Kanban & Tasks**, **Invoice Builder**, **Analytics & CRM**, **Finance & Billing**, **Workflow & Graph Studio**) alongside the 15 wedding-planning app examples under `apps/studio/src/showcase/shells/` (catalog group `apps`, route `#/apps/<name>`):
 Eucordia, Planning Dashboard, Sidebar Workspace, Collapsed Sidebar, RSVP Tracker,
 Seating Chart, Budget Ledger, Vendor CRM, Day Timeline, Moodboard, Photo Gallery,
 Ceremony Playlist, Invitation Studio, Guest Portal Login, Gift Registry.

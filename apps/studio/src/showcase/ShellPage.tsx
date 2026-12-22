@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react"
+import { Suspense, useState, type CSSProperties } from "react"
 import { RotateCcw } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -132,7 +132,9 @@ export function ShellPage({ item }: { item: CatalogItem }) {
               style={previewStyle}
             >
               <ShellConfigProvider config={config}>
-                <Shell />
+                <Suspense fallback={<div className="bg-muted/30 min-h-[420px] w-full animate-pulse" />}>
+                  <Shell />
+                </Suspense>
               </ShellConfigProvider>
             </div>
           </section>

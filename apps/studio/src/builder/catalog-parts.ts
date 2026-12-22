@@ -2,7 +2,15 @@ import { BLOCK_DEFINITIONS, type BentoTilePlacement, type Breakpoint } from "@na
 
 import { groups } from "../showcase/modules"
 
-export type PaletteSectionId = "core" | "components" | "charts" | "forms" | "apps" | "marketing"
+export type PaletteSectionId =
+  | "core"
+  | "components"
+  | "blocks"
+  | "shells"
+  | "charts"
+  | "forms"
+  | "apps"
+  | "marketing"
 
 export interface PaletteEntry {
   id: string
@@ -34,7 +42,21 @@ const span = (lg: number, lgRows: number, md = Math.min(6, lg), sm = 1): Record<
 })
 
 function componentSpan(name: string): Record<Breakpoint, BentoTilePlacement> {
-  if (["sidebar", "data-table", "calendar", "carousel", "resizable", "command", "questionnaire", "trace"].includes(name)) {
+  if (
+    [
+      "pro-data-table",
+      "media-primitives",
+      "node-workflow-canvas",
+      "network-graph",
+      "code-editor",
+      "terminal-surface",
+      "ai-chat-primitives",
+      "rich-text-editor",
+    ].includes(name)
+  ) {
+    return span(12, 3, 6)
+  }
+  if (["sidebar", "data-table", "calendar", "carousel", "resizable", "command", "questionnaire", "trace", "file-tree"].includes(name)) {
     return span(6, 2, 6)
   }
   if (["accordion", "card", "chart", "code-block", "date-picker", "dialog", "drawer", "empty", "field", "form", "item", "menubar", "message", "message-scroller", "scroll-area", "sheet", "table", "tabs", "typography"].includes(name)) {
@@ -44,18 +66,17 @@ function componentSpan(name: string): Record<Breakpoint, BentoTilePlacement> {
 }
 
 function componentPreviewKind(name: string): string {
-  if (["sidebar", "menubar", "breadcrumb", "pagination", "tabs"].includes(name)) return "nav"
-  if (["table", "data-table", "item"].includes(name)) return "data-table-card"
+  if (["sidebar", "menubar", "breadcrumb", "pagination", "tabs", "file-tree"].includes(name)) return "nav"
+  if (["table", "data-table", "pro-data-table", "item"].includes(name)) return "data-table-card"
   if (["calendar", "date-picker"].includes(name)) return "calendar"
-  if (["code-block", "kbd", "trace"].includes(name)) return "code"
-  if (["chart"].includes(name)) return "chart-evil-area"
+  if (["code-block", "code-editor", "terminal-surface", "kbd", "trace"].includes(name)) return "code"
+  if (["chart", "network-graph", "node-workflow-canvas"].includes(name)) return "chart-evil-area"
   if (["progress", "slider", "spinner", "skeleton"].includes(name)) return "stat-progress"
-  if (["input", "textarea", "input-group", "input-otp", "field", "select", "native-select", "combobox", "checkbox", "radio-group", "switch", "label", "questionnaire"].includes(name)) return "form-card"
+  if (["input", "textarea", "rich-text-editor", "input-group", "input-otp", "field", "select", "native-select", "combobox", "checkbox", "radio-group", "switch", "label", "questionnaire"].includes(name)) return "form-card"
   if (["button", "button-group", "toggle", "toggle-group", "badge", "avatar", "marker"].includes(name)) return "controls"
   if (["dialog", "alert-dialog", "drawer", "sheet", "popover", "hover-card", "dropdown-menu", "context-menu", "command", "tooltip"].includes(name)) return "overlay"
-  if (["bubble", "message", "message-scroller", "attachment"].includes(name)) return "ai-chat-card"
-  if (["accordion", "collapsible", "alert", "toast", "empty", "card", "carousel", "resizable", "scroll-area", "separator", "typography"].includes(name)) return "bento-feature-card"
-  return "controls"
+  if (["bubble", "message", "message-scroller", "attachment", "ai-chat-primitives"].includes(name)) return "ai-chat-card"
+  return "bento-feature-card"
 }
 
 function chartPreviewKind(name: string): string {
@@ -91,7 +112,7 @@ const TANSTACK_DEMO_LABELS: Record<string, string> = {
 }
 
 function buildPaletteSections(): PaletteSection[] {
-  // 1. Core editable app/bento blocks (excluding catalog-part & marketing)
+  // 1. Core editable app/bento blocks
   const coreDefs = BLOCK_DEFINITIONS.filter(
     (d) => d.type !== "catalog-part" && d.category !== "marketing" && d.category !== "charts",
   )
@@ -115,7 +136,7 @@ function buildPaletteSections(): PaletteSection[] {
     defaultSpan: def.defaultBentoSpan,
   }))
 
-  // 3. All mountable Base UI Components from catalog
+  // 3. All mountable Components (Base UI + Layer 1 Primitives)
   const compGroup = groups.find((g) => g.id === "components")
   const componentEntries: PaletteEntry[] = []
   for (const item of compGroup?.items ?? []) {
@@ -143,7 +164,63 @@ function buildPaletteSections(): PaletteSection[] {
     })
   }
 
-  // 4. All Charts: EvilCharts Recharts (9), EvilCharts ECharts (9), TanStack Charts (5), Shadcn Recharts (70)
+  // 4. All Layer 2 Composed Blocks
+  const blocksGroup = groups.find((g) => g.id === "blocks")
+  const blockEntries: PaletteEntry[] = []
+  for (const item of blocksGroup?.items ?? []) {
+    const demo = item.demos.find((d) => d.mountable && !d.rtl)
+    if (!demo) continue
+    const cleanTitle = stripParens(item.title)
+    blockEntries.push({
+      id: `block:${item.name}`,
+      sectionId: "blocks",
+      title: cleanTitle,
+      subtitle: "Block",
+      previewKind: "bento-feature-card",
+      blockType: "catalog-part",
+      defaultProps: {
+        partId: `blocks/${item.name}`,
+        demoFile: demo.file,
+        shellName: "",
+        title: cleanTitle,
+        subtitle: "",
+        group: "blocks",
+        registryItem: `block-${item.name}`,
+        showFrame: false,
+      },
+      defaultSpan: span(12, 3, 6),
+    })
+  }
+
+  // 5. All Layer 3 Pure Structural Shells
+  const shellsGroup = groups.find((g) => g.id === "shells")
+  const shellEntries: PaletteEntry[] = []
+  for (const item of shellsGroup?.items ?? []) {
+    const demo = item.demos.find((d) => d.mountable && !d.rtl)
+    if (!demo) continue
+    const cleanTitle = stripParens(item.title)
+    shellEntries.push({
+      id: `shell:${item.name}`,
+      sectionId: "shells",
+      title: cleanTitle,
+      subtitle: "Shell",
+      previewKind: "app-shell",
+      blockType: "catalog-part",
+      defaultProps: {
+        partId: `shells/${item.name}`,
+        demoFile: demo.file,
+        shellName: "",
+        title: cleanTitle,
+        subtitle: "",
+        group: "shells",
+        registryItem: `shell-${item.name}`,
+        showFrame: false,
+      },
+      defaultSpan: span(12, 3, 6),
+    })
+  }
+
+  // 6. All Charts
   const chartsGroup = groups.find((g) => g.id === "charts")
   const chartEntries: PaletteEntry[] = []
   for (const item of chartsGroup?.items ?? []) {
@@ -229,7 +306,7 @@ function buildPaletteSections(): PaletteSection[] {
     })
   }
 
-  // 5. All Forms & Hooks
+  // 7. All Forms & Hooks
   const formsGroup = groups.find((g) => g.id === "forms")
   const formEntries: PaletteEntry[] = []
   for (const item of formsGroup?.items ?? []) {
@@ -257,7 +334,7 @@ function buildPaletteSections(): PaletteSection[] {
     })
   }
 
-  // 6. All Curated App Shells / Modules
+  // 8. All Curated Apps
   const appsGroup = groups.find((g) => g.id === "apps")
   const appEntries: PaletteEntry[] = []
   for (const item of appsGroup?.items ?? []) {
@@ -286,9 +363,11 @@ function buildPaletteSections(): PaletteSection[] {
   return [
     { id: "core", title: "Core Blocks", entries: coreEntries },
     { id: "components", title: "Components", entries: componentEntries },
+    { id: "blocks", title: "Blocks", entries: blockEntries },
+    { id: "shells", title: "Shells", entries: shellEntries },
     { id: "charts", title: "Charts", entries: chartEntries },
     { id: "forms", title: "Forms & Hooks", entries: formEntries },
-    { id: "apps", title: "Apps & Shells", entries: appEntries },
+    { id: "apps", title: "Apps", entries: appEntries },
     { id: "marketing", title: "Marketing & Bento", entries: marketingEntries },
   ]
 }
