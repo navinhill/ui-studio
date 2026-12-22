@@ -10,8 +10,9 @@ missing. Source of the upstream groups: `apps/studio/scripts/build-catalog.mjs`
 | Group | Pages | Options / setups shown |
 | --- | --- | --- |
 | Components | 67 | 64 Base UI primitives + 3 documented compositions (Data Table, Date Picker, Typography). |
-| Charts | 70 + 1 "All Charts" page | Area, bar, line, pie, radar, radial and tooltip examples. |
-| Blocks (curated) | 0 entries | Section below Charts in the sidebar/top rail; no entries yet. |
+| Charts | 74 | All Charts overview + EvilCharts (Recharts, 9 charts) + EvilCharts (ECharts, 9 charts) + TanStack Charts (5 charts) + 70 shadcn Recharts examples. |
+| Forms & Hooks (curated) | 5 | Registration Form, Validation Modes, Multi-Step Wizard, Dynamic Field Array, and reusable Form Hooks (`useZodForm`, `useFormPersist`, `useUnsavedChanges`, `useMultiStepForm`, `useAsyncSubmit`). |
+| Blocks (curated) | 0 entries | Section below Forms & Hooks in the sidebar/top rail; no entries yet. |
 | Apps (curated, renamed from Shells) | 15 | Wedding-planning full-page app examples built from theme tokens and primitives. |
 | Icons (curated) | 4 | Phosphor, Tabler, Iconoir galleries + Planning Kit. |
 | **Total routes** | **157** | 67 components + 70 charts + 1 All Charts overview + 15 apps + 4 icon pages; the walker expects 598 demos (Blocks has no entries). |
@@ -89,12 +90,20 @@ These exist in the vendored copy but are not surfaced as catalog pages:
 
 ## Charts
 
-- 70 chart examples live under `vendor/shadcn/registry/new-york-v4/charts`, plus an
-  "All Charts" overview page.
-- All 70 are mountable and pass the walk (title check, `data-state="ready"` visible
-  preview, zero console/network errors).
-- Chart colors come from `--chart-1..5`, so the theme's Graphs section restyles
-  every chart live.
+- **shadcn Recharts**: 70 chart examples live under `vendor/shadcn/registry/new-york-v4/charts`, plus an "All Charts" overview page.
+- **EvilCharts (Recharts & ECharts)**: 18 compound chart primitives (Area, Bar, Line, Composed, Pie, Radar, Radial, Heatmap, Sankey) copied verbatim from `jamesnavinhill/evilcharts` into `vendor/evilcharts/`, mounted in two grid pages (`#/charts/evilcharts-recharts` and `#/charts/evilcharts-echarts`) with live OKLCH theme syncing via `useThemeRevision()`.
+- **TanStack Charts**: Framework-agnostic D3 visualization grammar (`@tanstack/charts` + `@tanstack/react-charts`) mounted at `#/charts/tanstack-charts` (Area, Multi-Series Line/Stacked/Share switcher, Grouped Bar, Horizontal Bar, Binned Histogram).
+- All three chart families read `--chart-1..5`, so the theme's Graphs section restyles every chart live.
+
+## Forms & Hooks
+
+Five curated pages under `apps/studio/src/showcase/forms/` (catalog group **Forms & Hooks**, route `#/forms/<name>`), inspired by `jamesnavinhill/shadcn-forms-masterclass` and built on Base UI primitives + React Hook Form + Zod v4:
+
+- **Registration Form** (`#/forms/registration-form`) — full field suite with password strength, role select, multi-select focus areas, bio counter, radio cadence, switches, terms checkbox, and auto-saved drafts.
+- **Validation Modes** (`#/forms/validation-modes`) — interactive side-by-side comparison of `onChange`, `onBlur`, `onSubmit`, and `onTouched`.
+- **Multi-Step Wizard** (`#/forms/multi-step-wizard`) — 3-step wizard validating per-step field slices via `useMultiStepForm`.
+- **Dynamic Field Array** (`#/forms/dynamic-field-array`) — repeatable rows via `useFieldArray` + Zod array validation.
+- **Form Hooks** (`#/forms/form-hooks`) — live sandbox for `useZodForm`, `useFormPersist`, `useUnsavedChanges`, `useMultiStepForm`, and `useAsyncSubmit` (`src/showcase/forms/hooks.ts`).
 
 ## Apps (curated; folder still `shells/`)
 

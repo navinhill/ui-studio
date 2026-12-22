@@ -7,3 +7,4 @@ dist/
 .env
 *.local
 artifacts/
+apps/studio/public/r/

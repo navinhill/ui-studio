@@ -1,0 +1,13 @@
+{
+  "name": "@navin_hill/ui-studio-evilcharts",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Verbatim MIT copy of EvilCharts Recharts + ECharts primitives. Declares the runtime dependencies imported by the copied files so they resolve inside this workspace. See UPSTREAM.md.",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "echarts": "^6.1.0",
+    "motion": "^12.12.1",
+    "recharts": "3.8.0"
+  }
+}

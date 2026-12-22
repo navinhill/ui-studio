@@ -10,7 +10,8 @@ the workbench, and where the product is heading.
 | [architecture.md](./architecture.md) | Layers, source-of-truth rules, vendor boundary, how the theme flows from `ThemeParams` to CSS, how to extend. |
 | [configuration.md](./configuration.md) | Every option exposed in the workbench (Theme / Type / Shell / Prefs), the color picker, the source field behind each option, and what it emits. |
 | [radius-system.md](./radius-system.md) | Confirmed radius mapping, industry-standard 999px pill, and the vendor bridge (token remap + semantic `[data-slot]` overrides). |
-| [catalog.md](./catalog.md) | What the showcase contains: components, charts, tables, shells, icons, demos, what is mounted, what is listed as blocked, what is not catalogued yet. |
+| [catalog.md](./catalog.md) | What the showcase contains: components, charts (shadcn, EvilCharts, TanStack Charts), forms & hooks, tables, shells, icons, demos, what is mounted, what is listed as blocked. |
+| [publishing.md](./publishing.md) | Framework-agnostic publishing architecture: compiled theme package, standalone CSS, open-code registry (`/r/*.json`), and preserving `packages/ui` & `packages/shell` for `studio-admin`. |
 | [roadmap.md](./roadmap.md) | The next plan (visual app setup + publish flow) and the foundation rules that keep it adaptable. |
 | [../packages/theme/MAPPING.md](../packages/theme/MAPPING.md) | Exact source → output contract for the theme engine, preset and font adapters. |
 | [../apps/studio/README.md](../apps/studio/README.md) | How to run, verify and navigate the studio app. |

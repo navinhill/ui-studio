@@ -35,8 +35,18 @@ export function DemoBlock({ demo, inColumns = false }: { demo: Demo; inColumns?:
   // Demos off screen stay as light placeholders until they come within 2 screens.
   const [visible, setVisible] = useState(false)
   const sectionRef = useRef<HTMLElement | null>(null)
-  // Chart, data table and typography demos size themselves against their parent; a shrink-wrapped flex row collapses them.
-  const wide = demo.file.includes("/charts/") || demo.id.startsWith("chart") || demo.id.startsWith("data-table") || demo.id.startsWith("typography")
+  // Chart, data table, form and typography demos size themselves against their parent; a shrink-wrapped flex row collapses them.
+  const wide =
+    demo.file.includes("/charts/") ||
+    demo.file.startsWith("showcase/forms#") ||
+    demo.id.startsWith("chart") ||
+    demo.id.startsWith("evil-") ||
+    demo.id.startsWith("tanstack-") ||
+    demo.id.startsWith("form-") ||
+    demo.id.startsWith("data-table") ||
+    demo.id.startsWith("typography")
+  // Viewport-framed demos (e.g. Sidebar) use fixed positioning + full-viewport heights; trap them in a bounded preview frame.
+  const viewportFrame = demo.id.startsWith("sidebar")
 
   useEffect(() => {
     const node = sectionRef.current
@@ -95,7 +105,7 @@ export function DemoBlock({ demo, inColumns = false }: { demo: Demo; inColumns?:
     ? Promise.resolve(code)
     : loadSource(demo.file).then((text) => { setCode(text); return text })
   const copyButton = (
-    <CopyIconButton label="Copy code" resolveValue={copySource} className="absolute top-1.5 right-1.5 z-10" />
+    <CopyIconButton label="Copy code" resolveValue={copySource} className="absolute top-1.5 right-1.5 z-20" />
   )
   const pendingCode = view === "code" && !code && !error
   const state = pendingCode ? "code" : error ? "error" : view === "code" ? "code" : Demo ? "ready" : "loading"
@@ -118,17 +128,18 @@ export function DemoBlock({ demo, inColumns = false }: { demo: Demo; inColumns?:
         visible ? (
           <div
             className={
-              "relative border-border bg-background rounded-md border p-6 " +
-              (wide ? "" : "flex min-h-44 flex-wrap items-center justify-center gap-4")
+              "relative border-border bg-background rounded-md border " +
+              (viewportFrame ? "" : wide ? "p-6" : "flex min-h-44 flex-wrap items-center justify-center gap-4 p-6")
             }
             data-preview=""
+            data-preview-frame={viewportFrame ? "viewport" : undefined}
           >
             {copyButton}
             {error ? (
               <pre className="text-destructive text-xs whitespace-pre-wrap">{error}</pre>
             ) : Demo ? (
               <DemoBoundary key={demo.file} onError={(reason) => setError(reason.message)}>
-                {wide ? <div className="mx-auto w-full max-w-3xl"><Demo /></div> : <Demo />}
+                {viewportFrame ? <Demo /> : wide ? <div className="mx-auto w-full max-w-3xl"><Demo /></div> : <Demo />}
               </DemoBoundary>
             ) : null}
           </div>
@@ -136,7 +147,7 @@ export function DemoBlock({ demo, inColumns = false }: { demo: Demo; inColumns?:
           <div
             className={
               "border-border bg-muted/30 rounded-md border " +
-              (wide ? "h-[460px]" : "min-h-44")
+              (viewportFrame ? "h-[520px]" : wide ? "h-[460px]" : "min-h-44")
             }
             aria-hidden="true"
           />

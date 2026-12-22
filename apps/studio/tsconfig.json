@@ -16,6 +16,21 @@
       "@/*": [
         "./src/*"
       ],
+      "@/registry/ui/recharts-*": [
+        "./src/vendor/evilcharts.d.ts"
+      ],
+      "@/registry/ui/echarts-*": [
+        "./src/vendor/evilcharts.d.ts"
+      ],
+      "@/registry/charts/recharts-*": [
+        "./src/vendor/evilcharts.d.ts"
+      ],
+      "@/registry/charts/echarts-*": [
+        "./src/vendor/evilcharts.d.ts"
+      ],
+      "@vendor-evilcharts/*": [
+        "./src/vendor/evilcharts.d.ts"
+      ],
       "@/registry/*": [
         "../../vendor/shadcn/registry/*"
       ],

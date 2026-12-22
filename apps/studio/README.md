@@ -9,6 +9,7 @@ From the repository root:
 ```sh
 pnpm dev
 # or: pnpm --filter @navin_hill/studio dev
+# or double-click Start Studio.cmd in the repository root on Windows
 ```
 
 Open http://127.0.0.1:4330. `node scripts/build-catalog.mjs` runs automatically before

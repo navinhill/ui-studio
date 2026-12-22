@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react"
 import { Popover } from "@base-ui/react/popover"
-import { Boxes, ChartColumn, ChevronDown, ChevronRight, Component as ComponentIcon, LayoutTemplate, Moon, PanelLeftClose, PanelLeftOpen, Shapes, SlidersHorizontal, Sun, type LucideIcon } from "lucide-react"
+import { Boxes, ChartColumn, ChevronDown, ChevronRight, ClipboardList, Component as ComponentIcon, LayoutTemplate, Moon, PanelLeftClose, PanelLeftOpen, Shapes, SlidersHorizontal, Sun, type LucideIcon } from "lucide-react"
 import type { PanelImperativeHandle } from "react-resizable-panels"
 
 import { applyPreset, applyStyle, applyTheme, autoInkColor, CONTROL_RANGES, detectFontPairing, SHADER_BACKGROUND_VARIANTS, SHELL_REGIONS, type ThemeParams } from "@navin_hill/ui-studio-theme"
@@ -21,6 +21,7 @@ const SIDEBAR_COLLAPSED_KEY = "ui-studio-sidebar-collapsed"
 const GROUP_ICONS: Record<string, LucideIcon> = {
   components: ComponentIcon,
   charts: ChartColumn,
+  forms: ClipboardList,
   blocks: Boxes,
   apps: LayoutTemplate,
   icons: Shapes,

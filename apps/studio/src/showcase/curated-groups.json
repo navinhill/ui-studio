@@ -1,6 +1,93 @@
 {
   "groups": [
     {
+      "id": "forms",
+      "title": "Forms & Hooks",
+      "description": "Production React Hook Form + Zod v4 form patterns and reusable form hooks (inspired by shadcn-forms-masterclass), built on Base UI primitives.",
+      "items": [
+        {
+          "name": "registration-form",
+          "title": "Registration Form",
+          "description": "Full production form with password strength, role select, multi-select focus areas, radio preferences, switches, terms checkbox and draft persistence.",
+          "source": "src/showcase/forms/forms-demos.tsx#RegistrationFormDemo",
+          "docs": false,
+          "demos": [
+            {
+              "id": "form-registration",
+              "file": "showcase/forms#registration",
+              "rtl": false,
+              "mountable": true,
+              "blockedBy": []
+            }
+          ]
+        },
+        {
+          "name": "validation-modes",
+          "title": "Validation Modes",
+          "description": "Interactive comparison of onChange, onBlur, onSubmit and onTouched validation modes.",
+          "source": "src/showcase/forms/forms-demos.tsx#ValidationModesDemo",
+          "docs": false,
+          "demos": [
+            {
+              "id": "form-validation-modes",
+              "file": "showcase/forms#validation-modes",
+              "rtl": false,
+              "mountable": true,
+              "blockedBy": []
+            }
+          ]
+        },
+        {
+          "name": "multi-step-wizard",
+          "title": "Multi-Step Wizard",
+          "description": "Three-step wizard validating each step slice via useMultiStepForm before advancing.",
+          "source": "src/showcase/forms/forms-demos.tsx#MultiStepWizardDemo",
+          "docs": false,
+          "demos": [
+            {
+              "id": "form-multi-step-wizard",
+              "file": "showcase/forms#multi-step-wizard",
+              "rtl": false,
+              "mountable": true,
+              "blockedBy": []
+            }
+          ]
+        },
+        {
+          "name": "dynamic-field-array",
+          "title": "Dynamic Field Array",
+          "description": "Repeatable team-invite rows with useFieldArray and Zod array validation.",
+          "source": "src/showcase/forms/forms-demos.tsx#DynamicFieldArrayDemo",
+          "docs": false,
+          "demos": [
+            {
+              "id": "form-dynamic-field-array",
+              "file": "showcase/forms#dynamic-field-array",
+              "rtl": false,
+              "mountable": true,
+              "blockedBy": []
+            }
+          ]
+        },
+        {
+          "name": "form-hooks",
+          "title": "Form Hooks",
+          "description": "Live sandbox for useZodForm, useFormPersist, useUnsavedChanges and useAsyncSubmit.",
+          "source": "src/showcase/forms/hooks.ts",
+          "docs": false,
+          "demos": [
+            {
+              "id": "form-hooks-sandbox",
+              "file": "showcase/forms#hooks-sandbox",
+              "rtl": false,
+              "mountable": true,
+              "blockedBy": []
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "blocks",
       "kind": "blocks",
       "title": "Blocks",

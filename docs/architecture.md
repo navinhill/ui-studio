@@ -81,7 +81,10 @@ packages/theme   ──►  schema.ts → defaults.ts → presets/styles → res
 
 `DemoBlock` mounts a demo only once it is within 640px of the workspace scroller
 (IntersectionObserver rooted on `.studio-workspace-main`); until then it is a light
-placeholder. `showcase/modules.ts` caches resolved components and source text for the
+placeholder. Viewport-framed demos such as Sidebar (`data-preview-frame="viewport"`)
+are isolated inside a bounded preview frame (`transform: translateZ(0)`, `contain: layout paint`,
+scoped `100%` sidebar heights in `studio.css`) so fixed-positioned sidebars never escape
+onto the full Studio app page. `showcase/modules.ts` caches resolved components and source text for the
 session, source text loads only when **Code** is opened (or the in-block copy button is
 clicked), and `App` preloads the current page's demo modules while idle. Every demo
 block has an icon-only copy button in the top-right corner of both the preview and code
@@ -103,13 +106,13 @@ roadmap item (see [roadmap.md](./roadmap.md)).
 
 ## Vendor boundary
 
-- `vendor/shadcn` and `vendor/base-ui` are copied whole and kept verbatim.
-  The upstream commit, license and copy date are recorded in
-  `src/catalog/generated.json` (`upstream`).
-- `pnpm-workspace.yaml` explicitly lists `vendor/shadcn` rather than a `vendor/*`
-  wildcard so only the manifest-backed shadcn copy participates in the workspace;
-  other reference clones placed under `vendor/` (such as `vendor/base-ui` or a
-  local `vendor/daisyui` checkout) stay out of `pnpm-lock.yaml`.
+- `vendor/shadcn`, `vendor/evilcharts`, and `vendor/base-ui` are copied whole and kept verbatim.
+  Upstream commits, licenses and copy dates are recorded in `src/catalog/generated.json`
+  and each vendor folder's `UPSTREAM.md`.
+- `pnpm-workspace.yaml` explicitly lists `vendor/shadcn` and `vendor/evilcharts`
+  rather than a `vendor/*` wildcard so only manifest-backed vendor copies participate
+  in the workspace; other reference clones placed under `vendor/` (such as
+  `vendor/base-ui` or a local `vendor/daisyui` checkout) stay out of `pnpm-lock.yaml`.
 - `apps/studio/vite.config.ts` maps upstream import aliases
   (`@/styles/<style>/ui/*`, `@/registry/*`, `@/components/ui/*`, `@/lib/utils`,
   `@vendor-shadcn/*`) onto the copy. All style names resolve to the authored Base UI

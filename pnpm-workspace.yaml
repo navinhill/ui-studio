@@ -2,6 +2,7 @@ packages:
   - packages/*
   - apps/*
   - vendor/shadcn
+  - vendor/evilcharts
 minimumReleaseAgeExclude:
   - '@tabler/icons-react@3.60.0'
   - '@tabler/icons@3.60.0'

@@ -5,6 +5,7 @@ import { defineConfig } from "vite"
 
 const vendor = resolve(import.meta.dirname, "../../vendor/shadcn")
 const registry = resolve(vendor, "registry")
+const evilcharts = resolve(import.meta.dirname, "../../vendor/evilcharts")
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
@@ -25,6 +26,10 @@ export default defineConfig({
       { find: /^@\/registry\/new-york-v4/, replacement: resolve(registry, "new-york-v4") },
       { find: /^@\/registry\/styles/, replacement: resolve(registry, "styles") },
       { find: /^@\/registry\/fonts$/, replacement: resolve(registry, "fonts.ts") },
+      // Verbatim EvilCharts primitives (Recharts + ECharts); matched before generic @/registry/.
+      { find: /^@\/registry\/ui\/((?:recharts|echarts)-.+)$/, replacement: resolve(evilcharts, "registry/ui/$1") },
+      { find: /^@\/registry\/charts\/((?:recharts|echarts)-.+)$/, replacement: resolve(evilcharts, "registry/charts/$1") },
+      { find: "@vendor-evilcharts/", replacement: evilcharts + "/" },
       { find: /^@\/registry\//, replacement: registry + "/" },
       // The one docs-app helper the copied components import.
       {
@@ -54,7 +59,16 @@ export default defineConfig({
       "react-day-picker",
       "react-resizable-panels",
       "recharts",
+      "echarts",
+      "echarts/core",
+      "echarts/charts",
+      "echarts/components",
+      "echarts/renderers",
+      "@tanstack/charts",
+      "@tanstack/react-charts",
       "@tanstack/react-table",
+      "react-hook-form",
+      "@hookform/resolvers/zod",
       "sonner",
       "vaul",
       "lucide-react",

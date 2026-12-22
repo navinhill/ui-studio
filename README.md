@@ -12,9 +12,9 @@ the foundation for visually composing, theming and (next) publishing apps and si
 
 | Area | Path | Contents |
 | --- | --- | --- |
-| Studio app | `apps/studio` | Catalog showcase (67 components, 70 charts, 15 wedding shells, 4 icon pages) and the docked theme workbench. |
-| Theme engine | `packages/theme` | `@navin_hill/ui-studio-theme` (private): one parametric `ThemeParams` model, validated ranges, 100 presets, 8 style profiles, 43 font families, CSS resolver. |
-| Upstream copy | `vendor/shadcn`, `vendor/base-ui` | Verbatim MIT copies of shadcn/ui (Base UI base) and Base UI. Never hand-edited. |
+| Studio app | `apps/studio` | Catalog showcase (67 components, 70 shadcn charts + EvilCharts Recharts/ECharts + TanStack Charts, 5 Forms & Hooks pages, 15 wedding apps, 4 icon pages) and the docked theme workbench. |
+| Theme engine | `packages/theme` | `@navin_hill/ui-studio-theme`: framework-agnostic parametric `ThemeParams` model, validated ranges, 100 presets, 8 style profiles, 43 font families, CSS resolver, and compiled ESM + standalone CSS build (`dist/`). |
+| Upstream copy | `vendor/shadcn`, `vendor/evilcharts`, `vendor/base-ui` | Verbatim MIT copies of shadcn/ui (Base UI base), EvilCharts (Recharts + ECharts primitives), and Base UI. Never hand-edited. |
 | Published packages | `packages/ui`, `packages/shell` | `@navin_hill/ui-studio` and `@navin_hill/ui-studio-shell` (unchanged by the reset). |
 | Docs | `docs/` | Architecture, configuration coverage, catalog coverage and roadmap. |
 
@@ -48,7 +48,8 @@ Start at [docs/README.md](./docs/README.md):
 - [docs/architecture.md](./docs/architecture.md) — layers, single sources of truth, vendor boundary, extension rules.
 - [docs/configuration.md](./docs/configuration.md) — every workbench option (Theme / Type / Shell / Prefs), the color picker, the field/consumer behind each option, accessibility, auto font pairing, scrollbars and the per-shell showcase configurator.
 - [docs/radius-system.md](./docs/radius-system.md) — confirmed semantic radius mapping (Shell / Panel / Control / Pill 999px full-round) and the vendor bridge.
-- [docs/catalog.md](./docs/catalog.md) — components, charts, tables, shells, icons; mounted vs blocked vs not yet catalogued.
+- [docs/catalog.md](./docs/catalog.md) — components, charts, tables, forms & hooks, shells, icons; mounted vs blocked vs not yet catalogued.
+- [docs/publishing.md](./docs/publishing.md) — agnostic publishing architecture (compiled theme ESM + standalone CSS + open-code registry) and `studio-admin` preservation plan.
 - [docs/roadmap.md](./docs/roadmap.md) — the next plan (visual app setup + publish flow) and current-phase guardrails.
 - [packages/theme/MAPPING.md](./packages/theme/MAPPING.md) — source → output contract for the theme engine.
 - [apps/studio/README.md](./apps/studio/README.md) — running, navigating and verifying the studio.
@@ -62,6 +63,10 @@ pnpm typecheck
 # Studio (catalog command runs automatically before dev/build/typecheck)
 pnpm dev                                      # http://127.0.0.1:4330
 # equivalent: pnpm --filter @navin_hill/studio dev
+# Windows double-click launcher: Start Studio.cmd
+
+# Build theme package + agnostic open-code registry (apps/studio/public/r/)
+pnpm build:registry
 
 # Engine tests
 pnpm --filter @navin_hill/ui-studio-theme test
