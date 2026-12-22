@@ -1,0 +1,521 @@
+# Color
+
+Color
+The semantic color tokens every BoardUI component is built from - foreground, text, background, and border roles, named 1:1 with the Figma variables.
+
+How the system works
+Colors are layered in two tiers. Primitives are the raw palette - Tailwind's default OKLCH scales plus a handful of Figma-tuned overrides in styles/theme.css. Semantic tokens sit on top and reference those primitives by purpose - what the color is for, never what it looks like. --color-text-secondary says “supporting copy”, not “neutral 500”.
+
+Components consume only the semantic layer. That single indirection is what makes the system maintainable: retune a primitive or remap a semantic token and every component updates at once - no component files change. It's also the path to dark mode: the .dark block in theme.css re-points the same tokens at dark values, so components never need dark: prefixes.
+
+Token names mirror the Figma variable paths (text/primary → --color-text-primary), so a design spec translates to code without a lookup table. Note the doubled prefix in class names - text-text-primary, bg-background-primary-default - the first segment is the Tailwind utility, the rest is the token's full semantic path.
+
+One token system, two themes
+Add .dark to the root element. BoardUI remaps the same semantic tokens, so every component changes with it.
+
+
+
+01
+Map each theme
+Keep light values in :root and dark values in .dark.
+
+02
+Use semantic colors
+Use tokens like bg-background-primary-default, not raw colors.
+
+03
+Keep it centralized
+Avoid component-level dark: overrides so changes stay predictable.
+
+Includes persistence and a no-flash initialization script.
+
+View installation guide
+One accent, every CTA
+Every interactive surface - primary button gradients, checkboxes, radios, switches, sliders, tabs, the selected sidebar item, focus rings - reads from a single --color-accent-50…950 ramp that defaults to blue. Pick any hue below (or a fully custom color) and watch this page re-tint live; charts and status colors deliberately stay put.
+
+A custom color lands exactly on --color-accent-500, the stop primary buttons start their gradient on and focus rings use; the other ten stops are built around it. Buttons put white text on it, so pick a color dark enough to read.
+
+
+
+
+
+
+
+
+
+
+Reset
+Take it home: copy the eleven-variable override and paste it after your theme.css import.
+
+Copy theme CSS
+Installation guide
+Foreground
+Icon fills and inverse/on-color foregrounds - everything drawn on top of a surface that isn't running text.
+
+Token
+Tailwind class
+Light
+Dark
+--color-foreground-full
+text-foreground-full
+white
+neutral-700
+--color-foreground-icon-primary
+text-foreground-icon-primary
+neutral-950
+neutral-50
+--color-foreground-icon-hover
+text-foreground-icon-hover
+black
+white
+--color-foreground-icon-secondary
+text-foreground-icon-secondary
+neutral-500
+neutral-500
+--color-foreground-icon-tertiary
+text-foreground-icon-tertiary
+neutral-400
+neutral-600
+--color-foreground-icon-sidebar-tab
+text-foreground-icon-sidebar-tab
+neutral-400
+neutral-400
+--color-foreground-icon-quaternary
+text-foreground-icon-quaternary
+neutral-300
+neutral-700
+--color-foreground-icon-error
+text-foreground-icon-error
+red-600
+red-400
+--color-foreground-icon-disabled
+text-foreground-icon-disabled
+neutral-300
+neutral-800
+--color-foreground-disabled
+text-foreground-disabled
+neutral-400
+neutral-700
+--color-foreground-disabled-danger
+text-foreground-disabled-danger
+red-300
+red-400
+--color-input-disabled-foreground
+text-input-disabled-foreground
+neutral-300
+neutral-600
+--color-icon-button-disabled-foreground
+text-icon-button-disabled-foreground
+neutral-300
+neutral-500
+Text
+The type hierarchy: primary for headings and key values, secondary for supporting copy, tertiary for hints, plus disabled and error states.
+
+Token
+Tailwind class
+Light
+Dark
+--color-text-primary
+text-text-primary
+neutral-950
+neutral-50
+--color-text-secondary
+text-text-secondary
+neutral-500
+neutral-500
+--color-text-tertiary
+text-text-tertiary
+neutral-400
+neutral-600
+--color-text-disabled
+text-text-disabled
+neutral-300
+neutral-800
+--color-text-disabled-danger
+text-text-disabled-danger
+red-300
+red-300
+--color-text-error-primary
+text-text-error-primary
+red-500
+red-400
+--color-input-disabled-text
+text-input-disabled-text
+neutral-300
+neutral-500 / 40%
+--color-text-placeholder
+placeholder:text-text-placeholder
+neutral-400
+neutral-400
+--color-text-white
+text-text-white
+white
+white
+--color-text-error-placeholder
+text-text-error-placeholder
+red-400
+red-400
+Background
+Surface fills. Full is the outer canvas; primary, secondary, and tertiary describe progressively nested surfaces and their interaction states.
+
+Token
+Tailwind class
+Light
+Dark
+--color-background-full
+bg-background-full
+white
+neutral-925 (#121212)
+--color-background-primary-default
+bg-background-primary-default
+white
+neutral-800
+--color-background-inner-default
+bg-background-inner-default
+white
+neutral-800 / 60%
+--color-background-primary-hover
+bg-background-primary-hover
+neutral-100
+neutral-700 / 60%
+--color-background-primary-active
+bg-background-primary-active
+neutral-200
+neutral-800
+--color-background-primary-disabled
+bg-background-primary-disabled
+neutral-100
+neutral-800
+--color-input-disabled-background
+bg-input-disabled-background
+neutral-100
+neutral-800 / 30%
+--color-background-secondary-default
+bg-background-secondary-default
+neutral-100
+neutral-900
+--color-background-secondary-hover
+bg-background-secondary-hover
+neutral-200
+neutral-800
+--color-background-tertiary-default
+bg-background-tertiary-default
+neutral-200
+neutral-800
+--color-background-tertiary-hover
+bg-background-tertiary-hover
+neutral-300
+neutral-700
+--color-background-tertiary-error
+bg-background-tertiary-error
+red-100
+red-950 / 60%
+--color-avatar-neutral-background
+bg-avatar-neutral-background
+neutral-300
+background/primary/default
+--color-background-quaternary-default
+bg-background-quaternary-default
+neutral-300
+neutral-300
+--color-background-quaternary-hover
+bg-background-quaternary-hover
+neutral-400
+neutral-400
+--color-background-quaternary-error
+bg-background-quaternary-error
+red-200
+red-200
+--color-notification-center-background
+bg-notification-center-background
+white
+neutral-900
+--color-segmented-control-background
+bg-segmented-control-background
+neutral-100
+neutral-925 (#121212)
+--color-theme-toggle-sidebar-background
+bg-theme-toggle-sidebar-background
+neutral-200
+neutral-800
+--color-theme-toggle-sidebar-selected-background
+bg-theme-toggle-sidebar-selected-background
+white
+neutral-700
+Border
+Hairlines and focus rings. Button borders step darker through hover and active; the focus ring is the single blue accent.
+
+Token
+Tailwind class
+Light
+Dark
+--color-border-button-default
+border-border-button-default
+neutral-200
+neutral-700
+--color-border-button-hover
+border-border-button-hover
+neutral-300
+neutral-500
+--color-border-button-active
+border-border-button-active
+neutral-400
+neutral-600
+--color-border-button-white
+border-border-button-white
+white
+zinc-800
+--color-border-checkbox-default
+border-border-checkbox-default
+neutral-300
+neutral-700
+--color-border-checkbox-hover
+border-border-checkbox-hover
+neutral-400
+neutral-500
+--color-border-checkbox-active
+border-border-checkbox-active
+neutral-400
+neutral-500
+--color-border-component-detail-container
+border-border-component-detail-container
+neutral-200
+neutral-800
+--color-border-ai-profile-card
+border-border-ai-profile-card
+neutral-200
+neutral-800
+--color-border-table
+border-border-table
+neutral-200
+neutral-800
+--color-border-button-group
+border-border-button-group
+neutral-200
+neutral-600 / 60%
+--color-border-sidebar-profile-hover
+border-border-sidebar-profile-hover
+neutral-300
+neutral-600
+--color-separator-border
+border-separator-border
+neutral-200
+neutral-800
+--color-separator-border-strong
+border-separator-border-strong
+neutral-200
+neutral-700 / 60%
+--color-border-focus-ring
+ring-border-focus-ring
+blue-500
+blue-500
+Graphs
+Chart colors. Track is the background bar/ring behind a series, cursor the hover outline and dashed reference line, neutral an “other”-style data slice. The numbered accents are a categorical ramp — each pairs a base fill with a one-tone-darker active used for hover emphasis (the 400 → 500 recipe every chart follows). In charts these are consumed as CSS variables (e.g. fill=“var(--color-chart-1)”) rather than classes.
+
+Token
+Tailwind class
+Light
+Dark
+--color-chart-track
+bg-chart-track
+neutral-200
+neutral-800
+--color-chart-cursor
+bg-chart-cursor
+neutral-300
+neutral-700
+--color-chart-neutral
+bg-chart-neutral
+neutral-300
+neutral-800
+--color-chart-1
+bg-chart-1
+teal-400
+teal-400
+--color-chart-1-active
+bg-chart-1-active
+teal-500
+teal-500
+--color-chart-2
+bg-chart-2
+lime-400
+lime-400
+--color-chart-2-active
+bg-chart-2-active
+lime-500
+lime-500
+--color-chart-3
+bg-chart-3
+pink-400
+pink-400
+--color-chart-3-active
+bg-chart-3-active
+pink-500
+pink-500
+--color-chart-4
+bg-chart-4
+sky-400
+sky-400
+--color-chart-4-active
+bg-chart-4-active
+sky-500
+sky-500
+--color-chart-5
+bg-chart-5
+purple-400
+purple-400
+--color-chart-5-active
+bg-chart-5-active
+purple-500
+purple-500
+--color-chart-6
+bg-chart-6
+blue-400
+blue-400
+--color-chart-6-active
+bg-chart-6-active
+blue-500
+blue-500
+--color-chart-7
+bg-chart-7
+emerald-400
+emerald-400
+--color-chart-7-active
+bg-chart-7-active
+emerald-500
+emerald-500
+--color-chart-8
+bg-chart-8
+yellow-400
+yellow-400
+--color-chart-8-active
+bg-chart-8-active
+yellow-500
+yellow-500
+--color-chart-agents-bar
+bg-chart-agents-bar
+purple-300
+purple-500
+--color-chart-agents-bar-active
+bg-chart-agents-bar-active
+purple-400
+purple-600
+State
+Semantic feedback colors whose meaning stays stable across themes.
+
+Token
+Tailwind class
+Light
+Dark
+--color-state-success-text
+text-state-success-text
+lime-800
+lime-800
+--color-state-success-base
+bg-state-success-base
+lime-200
+lime-200
+--color-button-ghost-background
+bg-button-ghost-background
+blue-100
+blue-900
+--color-button-ghost-hover
+bg-button-ghost-hover
+blue-200
+blue-800
+--color-button-ghost-active
+bg-button-ghost-active
+blue-300
+blue-700
+--color-button-ghost-foreground
+text-button-ghost-foreground
+blue-700
+blue-300
+--color-notification-information-background
+bg-notification-information-background
+blue-100
+blue-800 / 50%
+--color-notification-success-background
+bg-notification-success-background
+lime-100
+lime-800 / 50%
+--color-notification-error-background
+bg-notification-error-background
+rose-100
+rose-800 / 50%
+--color-badge-neutral-background
+bg-badge-neutral-background
+neutral-200
+neutral-800
+--color-team-menu-count-background
+bg-team-menu-count-background
+neutral-200
+neutral-700
+--color-team-menu-count-foreground
+text-team-menu-count-foreground
+neutral-500
+neutral-400
+--color-tab-count-selected-background
+bg-tab-count-selected-background
+blue-100
+blue-800 / 60%
+--color-status-lime-background
+bg-status-lime-background
+lime-200
+lime-950 / 60%
+--color-status-lime-text
+text-status-lime-text
+lime-800
+lime-500
+--color-status-yellow-background
+bg-status-yellow-background
+yellow-200
+yellow-950 / 60%
+--color-status-yellow-text
+text-status-yellow-text
+yellow-800
+yellow-500
+--color-status-rose-background
+bg-status-rose-background
+rose-200
+rose-950 / 60%
+--color-status-rose-text
+text-status-rose-text
+rose-800
+rose-500
+--color-status-cyan-background
+bg-status-cyan-background
+cyan-200
+cyan-950 / 60%
+--color-status-cyan-text
+text-status-cyan-text
+cyan-800
+cyan-400
+--color-status-blue-background
+bg-status-blue-background
+blue-200
+blue-950 / 60%
+--color-status-blue-text
+text-status-blue-text
+blue-800
+blue-300
+--color-status-purple-background
+bg-status-purple-background
+purple-100
+purple-900 / 50%
+--color-status-purple-text
+text-status-purple-text
+purple-600
+purple-300
+--color-status-dot-green-halo
+bg-status-dot-green-halo
+green-100
+green-800 / 40%
+--color-status-dot-yellow-halo
+bg-status-dot-yellow-halo
+yellow-200
+yellow-800 / 40%
+--color-status-dot-indigo-halo
+bg-status-dot-indigo-halo
+indigo-100
+indigo-800 / 40%

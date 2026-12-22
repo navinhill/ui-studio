@@ -1,0 +1,92 @@
+# RTL
+
+<page url="/rtl">
+# RTL Support
+
+**Category**: docs
+**URL**: https://www.boardui.com/rtl
+**MCP server**: `npx -y boardui@latest mcp`
+**Agent skill**: `npx boardui@latest skill`
+> Configure BoardUI RTL layouts with DirectionProvider, logical styles, and live examples.
+
+***
+
+BoardUI fully supports RTL for Arabic, Hebrew, and other right-to-left languages across free components, Pro blocks, and templates.
+
+## Component examples
+
+Switch languages and try the controls. Layout, text alignment, spacing, navigation arrows, slider behavior, and overlay placement follow the selected direction. The examples include a Pro chart card.
+
+### Sign in to BoardUI Pro
+
+Your license unlocks every Pro component and template.
+
+New here? Create an account
+
+Edit your account preferences
+
+### Date range picker
+
+Choose a start and end date, or use one of the preset ranges.
+
+### Visitors by country
+
+Manage your account and preferences in one place. sara@example.com
+
+## Template examples
+
+Explore the actual templates with Arabic, Hebrew, and English sample content. Switch languages to see the copy, layout, and interactions together.
+
+## Direction Provider
+
+An explicit locale keeps CSS direction, keyboard navigation, calendars, and portalled menus in sync. Nest providers for mixed-language regions; the default contents wrapper preserves your layout.
+
+## تسجيل الدخول إلى BoardUI Pro
+
+يتيح لك ترخيصك الوصول إلى جميع مكونات وقوالب Pro.
+
+جديد هنا؟ إنشاء حساب
+
+## Set up RTL
+
+Install the `DirectionProvider`, then set your application’s language and direction. No RTL CLI flag or separate component version is needed.
+
+app/layout.tsx
+
+`locale="ar"` resolves to RTL. Use `he` for Hebrew, `en-US` for English, or `zh-CN` for Chinese, which remains LTR. Setting `dir` alone updates CSS; the provider also configures React Aria keyboard navigation, calendars, and portalled menus.
+
+Mixed-language regions
+
+For manual installation, complete the BoardUI setup, install `react-aria-components`, and copy the provider source below.
+
+components/foundations/direction/direction.tsx
+
+## Existing projects
+
+BoardUI installs source into your project. Add the provider, then refresh components installed before RTL support. Back up your customizations before using `--overwrite`, or merge the current source into your edited files. Refresh shared dependencies such as buttons, menu styles, icons, and global CSS as well as your template.
+
+Pro components and templates use the same provider and logical styles. Install updates through your licensed CLI, or download the updated source package. Your application can switch locale at runtime without reinstalling components.
+
+## Directional styles
+
+Use `ps / pe`, `ms / me`, `start / end`, and `text-start / text-end` in custom layouts. Flex and grid follow the region’s direction automatically. Navigation glyphs use `rtl:rotate-180`; icons passed to BoardUI buttons are mirrored when they are navigation arrows.
+
+Keep email addresses, URLs, OTP digits, and source code in their natural LTR order. Use `inputDir` to control a field’s value independently of its label, and `bdi` to isolate mixed text. Chart axes and data retain their coordinate order; their card layout and controls follow RTL.
+
+Mixed content
+
+BoardUI overlays preserve their locale. When you write a custom portal, carry direction onto its root so it can render correctly outside the original DOM region.
+
+Custom portals
+
+Notification stacks default to `bottom-end`. Use `top-start`, `top-end`, or `bottom-start` for logical corners. Explicit `left` and `right` positions retain their physical meaning.
+
+## Localization & fonts
+
+RTL support handles layout and interactions. The examples above include Arabic and Hebrew sample translations. Your application labels, accessible names, currencies, and messages belong to your translation layer. React Aria supplies locale-aware interaction strings; use `Intl.NumberFormat` and `Intl.DateTimeFormat` for application data.
+
+Choose a font with coverage for your language, such as Noto Sans Arabic or Noto Sans Hebrew. Load it with your framework’s font tools and add it to BoardUI’s `--font-sans` stack. Arabic text needs connected shaping and comfortable line height; avoid extra letter spacing. Chinese uses the same locale foundation with an LTR layout.
+
+The approach follows the logical-style principle used by shadcn/ui and uses React Aria’s locale provider for BoardUI’s existing interaction primitives.
+
+</page>
