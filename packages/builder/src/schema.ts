@@ -1,0 +1,234 @@
+import type { ThemeParams } from "@navin_hill/ui-studio-theme"
+
+export const BUILDER_SCHEMA_VERSION = 1 as const
+
+export type NodeId = string
+export type ScreenId = string
+export type OverlayId = string
+
+export const BREAKPOINTS = ["sm", "md", "lg"] as const
+export type Breakpoint = (typeof BREAKPOINTS)[number]
+
+export const DOCUMENT_MODES = ["app", "site", "bento"] as const
+export type DocumentMode = (typeof DOCUMENT_MODES)[number]
+
+export const NODE_KINDS = ["container", "bento-grid", "bento-tile", "widget", "marketing", "slot"] as const
+export type NodeKind = (typeof NODE_KINDS)[number]
+
+export const BENTO_TILE_VARIANTS = ["card", "elevated", "outline", "accent", "flush"] as const
+export type BentoTileVariant = (typeof BENTO_TILE_VARIANTS)[number]
+
+export const PADDING_SCALES = ["none", "sm", "md", "lg"] as const
+export type PaddingScale = (typeof PADDING_SCALES)[number]
+
+export const MOTION_PRESETS = ["none", "fade-up", "scale-in", "slide-in"] as const
+export type MotionPreset = (typeof MOTION_PRESETS)[number]
+
+export const SURFACE_OVERRIDES = ["transparent", "shell", "rail", "panel", "surface"] as const
+export type SurfaceOverride = (typeof SURFACE_OVERRIDES)[number]
+
+/** Industry-standard bento column presets (12-col foundation + quick column grids). */
+export const BENTO_COLUMN_PRESETS = [
+  { id: "12-col", label: "12-col (Pro)", cols: { sm: 1, md: 6, lg: 12 } },
+  { id: "4-col", label: "4-col", cols: { sm: 1, md: 2, lg: 4 } },
+  { id: "3-col", label: "3-col", cols: { sm: 1, md: 2, lg: 3 } },
+  { id: "2-col", label: "2-col", cols: { sm: 1, md: 2, lg: 2 } },
+] as const
+
+export type Responsive<T> = T | Partial<Record<Breakpoint, T>>
+
+export interface AppProjectMeta {
+  /** Slug matching ^[a-z0-9][a-z0-9-]*$ (maps to packages/shell AppManifest.appId). */
+  slug: string
+  title: string
+  icon?: string
+  baseRoute: string
+  mount: "content-panel" | "full-bleed" | "route"
+  capabilities: Array<"data" | "storage" | "chat">
+}
+
+export interface NavItemConfig {
+  id: string
+  label: string
+  icon?: string
+  screenId: ScreenId
+  badge?: string
+}
+
+export interface NavGroupConfig {
+  id: string
+  label: string
+  items: NavItemConfig[]
+}
+
+export interface HeaderActionConfig {
+  id: string
+  label: string
+  icon?: string
+  variant?: "default" | "outline" | "ghost"
+  action: ActionBinding
+}
+
+export interface ShellChromeConfig {
+  brandTitle: string
+  brandBadge?: string
+  showHeader: boolean
+  headerMode: "full" | "minimal" | "hidden"
+  showNav: boolean
+  navMode: "full" | "compact" | "hidden"
+  showFooter: boolean
+  navGroups: NavGroupConfig[]
+  headerActions: HeaderActionConfig[]
+}
+
+export interface ScreenLayoutOverrides {
+  surface?: "flat" | "elevated"
+  density?: "comfortable" | "compact"
+  maxWidth?: "full" | "content" | "narrow"
+  padding?: PaddingScale
+}
+
+export interface ScreenNode {
+  id: ScreenId
+  slug: string
+  title: string
+  route: string
+  icon?: string
+  rootIds: NodeId[]
+  layout?: ScreenLayoutOverrides
+  state?: Record<string, unknown>
+}
+
+export interface OverlayNode {
+  id: OverlayId
+  title: string
+  description?: string
+  kind: "dialog" | "sheet" | "drawer"
+  side?: "left" | "right" | "bottom"
+  rootIds: NodeId[]
+}
+
+export interface BaseNode {
+  id: NodeId
+  kind: NodeKind
+  label?: string
+  hidden?: Responsive<boolean>
+  surface?: SurfaceOverride
+  motion?: {
+    preset: MotionPreset
+    delayMs?: number
+  }
+}
+
+export type ContainerLayout =
+  | {
+      type: "stack"
+      direction: Responsive<"vertical" | "horizontal">
+      gap: number
+      align?: "start" | "center" | "end" | "stretch"
+      justify?: "start" | "center" | "end" | "between"
+      wrap?: boolean
+    }
+  | { type: "grid"; cols: Responsive<number>; gap: number }
+  | { type: "split"; orientation: "horizontal" | "vertical"; defaultSizes: number[]; minSizes?: number[] }
+  | { type: "tabs"; tabs: Array<{ id: string; label: string; childId: NodeId }> }
+  | { type: "section"; maxWidth: "full" | "content" | "narrow"; paddingY: PaddingScale; anchor?: string }
+
+export interface ContainerNode extends BaseNode {
+  kind: "container"
+  layout: ContainerLayout
+  children: NodeId[]
+}
+
+export interface BentoTilePlacement {
+  colSpan: number
+  rowSpan: number
+  colStart?: number
+  rowStart?: number
+}
+
+export interface BentoGridNode extends BaseNode {
+  kind: "bento-grid"
+  cols: Record<Breakpoint, number>
+  rowHeight: number
+  gap: number
+  dense: boolean
+  children: NodeId[]
+}
+
+export interface BentoTileNode extends BaseNode {
+  kind: "bento-tile"
+  span: Record<Breakpoint, BentoTilePlacement>
+  variant: BentoTileVariant
+  padding: PaddingScale
+  children: NodeId[]
+}
+
+export interface DataBinding {
+  sourceId: string
+  fieldMap?: Record<string, string>
+}
+
+export type DataSource =
+  | { id: string; label: string; kind: "static"; data: unknown[] }
+  | { id: string; label: string; kind: "resource"; resource: string; sampleData: unknown[] }
+  | { id: string; label: string; kind: "http"; url: string; method?: "GET" | "POST"; sampleData: unknown[] }
+
+export type ActionBinding =
+  | { kind: "navigate"; screenId: ScreenId }
+  | { kind: "open-overlay"; overlayId: OverlayId }
+  | { kind: "close-overlay" }
+  | { kind: "set-state"; key: string; value: unknown }
+  | { kind: "mutate-resource"; resource: string; op: "put" | "remove" }
+  | { kind: "external-link"; href: string }
+  | { kind: "custom"; handlerName: string }
+
+export interface WidgetNode extends BaseNode {
+  kind: "widget"
+  blockType: string
+  props: Record<string, unknown>
+  dataBinding?: DataBinding
+  actions?: Record<string, ActionBinding>
+}
+
+export interface MarketingNode extends BaseNode {
+  kind: "marketing"
+  blockType: string
+  props: Record<string, unknown>
+  actions?: Record<string, ActionBinding>
+}
+
+export interface SlotNode extends BaseNode {
+  kind: "slot"
+  slotName: string
+  description?: string
+}
+
+export type BuilderNode =
+  | ContainerNode
+  | BentoGridNode
+  | BentoTileNode
+  | WidgetNode
+  | MarketingNode
+  | SlotNode
+
+export interface StudioDocument {
+  version: typeof BUILDER_SCHEMA_VERSION
+  id: string
+  name: string
+  description?: string
+  mode: DocumentMode
+  theme: ThemeParams
+  app: AppProjectMeta
+  chrome: ShellChromeConfig
+  screens: ScreenNode[]
+  overlays: OverlayNode[]
+  nodes: Record<NodeId, BuilderNode>
+  dataSources: Record<string, DataSource>
+  updatedAt: string
+}
+
+export type ParentTarget =
+  | { kind: "screen"; screenId: ScreenId }
+  | { kind: "overlay"; overlayId: OverlayId }
+  | { kind: "node"; nodeId: NodeId }

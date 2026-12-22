@@ -1,11 +1,12 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react"
 import { Popover } from "@base-ui/react/popover"
-import { Boxes, ChartColumn, ChevronDown, ChevronRight, ClipboardList, Component as ComponentIcon, LayoutTemplate, Moon, PanelLeftClose, PanelLeftOpen, Shapes, SlidersHorizontal, Sun, type LucideIcon } from "lucide-react"
+import { Boxes, ChartColumn, ChevronDown, ChevronRight, ClipboardList, Component as ComponentIcon, LayoutGrid, LayoutTemplate, Moon, PanelLeftClose, PanelLeftOpen, Shapes, SlidersHorizontal, Sun, type LucideIcon } from "lucide-react"
 import type { PanelImperativeHandle } from "react-resizable-panels"
 
 import { applyPreset, applyStyle, applyTheme, autoInkColor, CONTROL_RANGES, detectFontPairing, SHADER_BACKGROUND_VARIANTS, SHELL_REGIONS, type ThemeParams } from "@navin_hill/ui-studio-theme"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/registry/bases/base/ui/resizable"
 
+import { BuilderWorkspace } from "./builder/BuilderWorkspace"
 import { EdgeResize } from "./components/EdgeResize"
 import { groups, preloadDemos } from "./showcase/modules"
 import { ComponentPage } from "./showcase/ComponentPage"
@@ -21,6 +22,7 @@ const SIDEBAR_COLLAPSED_KEY = "ui-studio-sidebar-collapsed"
 const GROUP_ICONS: Record<string, LucideIcon> = {
   components: ComponentIcon,
   charts: ChartColumn,
+  builders: LayoutGrid,
   forms: ClipboardList,
   blocks: Boxes,
   apps: LayoutTemplate,
@@ -467,9 +469,17 @@ export default function App() {
               <div className="studio-workspace-main">
                 <div className="studio-content-surface">
                   {item ? (
-                    group.kind === "shells" ? <ShellPage item={item} />
-                      : group.kind === "icons" ? <IconPage item={item} />
-                        : <ComponentPage item={item} />
+                    group.kind === "builders" ? (
+                      <BuilderWorkspace
+                        key={item.name}
+                        mode={item.name === "bento-builder" ? "bento" : "app"}
+                        activeTheme={theme}
+                        dark={dark}
+                      />
+                    )
+                      : group.kind === "shells" ? <ShellPage item={item} />
+                        : group.kind === "icons" ? <IconPage item={item} />
+                          : <ComponentPage item={item} />
                   ) : null}
                 </div>
               </div>

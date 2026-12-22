@@ -75,26 +75,27 @@ Already in place:
   catalog entry or shell setting; if something new is needed, add it to the model
   first so the visual editor and the code export stay in lockstep.
 
-## Candidate next steps (not started)
+## Candidate next steps
 
 In rough dependency order, to be picked deliberately:
 
 0. ~~Radius system reset~~ — implemented (2026-12-19).
-1. **Ship the contract**: make the theme package consumable outside the studio
-   (published or copied output), decide what a "generated app" receives:
-   `themeCss()` output + font imports + the shell runtime.
-2. **Shell runtime packaging**: layout choices currently live in the studio's
-   `App.tsx` / `studio.css`. A generated app needs the same rules; likely emit
-   layout data attributes/CSS or a small shell runtime alongside the tokens.
-3. **Catalog breadth**: surface upstream blocks (dashboard, login/signup, sidebar
-   layouts) as a group; consider rendering MDX docs prose; icon search/name copy
-   and larger/opt-in icon sets.
-4. **Composition model**: pages/screens assembled from shells + components, stored
-   in one project document, still driven by `ThemeParams`.
-5. **Preview + code + export**: view the composed app with its theme, inspect the
-   backing code, export a project.
-6. **Publish flow**: a clean way to publish for yourself; needs decisions on target
-   (static site, app scaffold, repo), hosting and accounts — deliberately open.
+1. ~~Multi-library charts, forms/hooks & agnostic publish foundation~~ — implemented (2026-12-22):
+   sidebar viewport preview containment, EvilCharts (Recharts + ECharts), TanStack Charts,
+   Forms & Hooks (`react-hook-form` + Zod v4), compiled `@navin_hill/ui-studio-theme`
+   (`dist/` ESM + `.d.ts` + standalone `default/tokens/shell.css`), and agnostic open-code
+   registry (`pnpm build:registry` → `apps/studio/public/r/`). See [publishing.md](./publishing.md).
+2. ~~Phase 2 — Visual App Builder & Bento Grid Builder (clean-room in Studio)~~ — implemented (2026-12-22):
+   `packages/builder` (`@navin_hill/ui-studio-builder`) pure-TS normalized document model,
+   Zod/graph validators, drag/resize/shuffle/undo-redo operations, block registry, starter presets,
+   and 5 exporters (React TSX, zero-JS static HTML+CSS, CLI/Registry, `AppManifest` for `studio-admin`,
+   and portable `.ui-studio.json`); plus Studio's interactive **App Builder** (`#/builders/app-builder`)
+   and **Bento Builder** (`#/builders/bento-builder`) powered by `@dnd-kit` and live `ThemeParams`.
+3. **Catalog breadth**: surface upstream blocks (`dashboard-01`, `login-01..05`, `signup-01..05`,
+   `sidebar-01..16`) plus open-source marketing blocks/animations; icon search & copy-name.
+4. **v1.0.0 package consolidation & publish flow**: publish `@navin_hill/ui-studio-theme`
+   and consolidate `@navin_hill/ui-studio` while preserving all `studio-admin` modules from
+   `packages/shell` (see [publishing.md](./publishing.md)).
 
 ## Explicitly out of scope for now
 

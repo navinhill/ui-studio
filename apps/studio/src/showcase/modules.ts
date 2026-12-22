@@ -180,7 +180,7 @@ export function preloadDemos(files: string[], timeout = 1800) {
   else window.setTimeout(run, 250)
 }
 
-export type CuratedKind = "shells" | "icons"
+export type CuratedKind = "builders" | "shells" | "icons"
 export type StudioGroup = CatalogGroup & { kind?: CuratedKind }
 
 const upstreamGroups = (catalog.groups as StudioGroup[]).map((group) =>

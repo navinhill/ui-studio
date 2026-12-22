@@ -12,7 +12,8 @@ the foundation for visually composing, theming and (next) publishing apps and si
 
 | Area | Path | Contents |
 | --- | --- | --- |
-| Studio app | `apps/studio` | Catalog showcase (67 components, 70 shadcn charts + EvilCharts Recharts/ECharts + TanStack Charts, 5 Forms & Hooks pages, 15 wedding apps, 4 icon pages) and the docked theme workbench. |
+| Studio app | `apps/studio` | Catalog showcase (67 components, 70 shadcn charts + EvilCharts Recharts/ECharts + TanStack Charts, 2 visual Builders, 5 Forms & Hooks pages, 15 wedding apps, 4 icon pages) and the docked theme workbench. |
+| Builder engine | `packages/builder` | `@navin_hill/ui-studio-builder`: pure-TS normalized document schema (`StudioDocument` v1), Zod validators, drag/resize/shuffle/undo-redo ops, block registry, starter presets, and 5 exporters (React TSX, static HTML+CSS, CLI/Registry, `AppManifest`, JSON). |
 | Theme engine | `packages/theme` | `@navin_hill/ui-studio-theme`: framework-agnostic parametric `ThemeParams` model, validated ranges, 100 presets, 8 style profiles, 43 font families, CSS resolver, and compiled ESM + standalone CSS build (`dist/`). |
 | Upstream copy | `vendor/shadcn`, `vendor/evilcharts`, `vendor/base-ui` | Verbatim MIT copies of shadcn/ui (Base UI base), EvilCharts (Recharts + ECharts primitives), and Base UI. Never hand-edited. |
 | Published packages | `packages/ui`, `packages/shell` | `@navin_hill/ui-studio` and `@navin_hill/ui-studio-shell` (unchanged by the reset). |
@@ -70,6 +71,7 @@ pnpm build:registry
 
 # Engine tests
 pnpm --filter @navin_hill/ui-studio-theme test
+pnpm --filter @navin_hill/ui-studio-builder test
 ```
 
 ## Verify

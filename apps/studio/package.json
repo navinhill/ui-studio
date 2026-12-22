@@ -60,6 +60,7 @@
     "@fontsource/prata": "^5.3.1",
     "@fontsource/sacramento": "^5.3.1",
     "@hookform/resolvers": "^7.0.24",
+    "@navin_hill/ui-studio-builder": "workspace:*",
     "@navin_hill/ui-studio-theme": "workspace:*",
     "@paper-design/shaders-react": "^0.0.84",
     "@phosphor-icons/react": "^2.1.10",

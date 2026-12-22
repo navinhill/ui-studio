@@ -1,6 +1,46 @@
 {
   "groups": [
     {
+      "id": "builders",
+      "kind": "builders",
+      "title": "Builders",
+      "description": "Drag-and-drop Visual App Builder and Responsive Bento Grid Builder backed by ThemeParams and multi-target export.",
+      "items": [
+        {
+          "name": "app-builder",
+          "title": "App Builder",
+          "description": "Compose multi-screen apps, shells, dashboards, charts, tables, forms, and marketing pages visually with live ThemeParams and 5 export targets.",
+          "source": "src/builder/BuilderWorkspace.tsx",
+          "docs": false,
+          "demos": [
+            {
+              "id": "builder-app",
+              "file": "builder#app",
+              "rtl": false,
+              "mountable": true,
+              "blockedBy": []
+            }
+          ]
+        },
+        {
+          "name": "bento-builder",
+          "title": "Bento Builder",
+          "description": "Industry-standard 12-column responsive Bento Grid builder with drag-to-reorder, corner-drag span resizing, column presets, shuffle, and clean TSX / static HTML+CSS export.",
+          "source": "src/builder/BuilderWorkspace.tsx",
+          "docs": false,
+          "demos": [
+            {
+              "id": "builder-bento",
+              "file": "builder#bento",
+              "rtl": false,
+              "mountable": true,
+              "blockedBy": []
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "forms",
       "title": "Forms & Hooks",
       "description": "Production React Hook Form + Zod v4 form patterns and reusable form hooks (inspired by shadcn-forms-masterclass), built on Base UI primitives.",
