@@ -144,6 +144,8 @@ export interface AccessibilitySettings {
 export interface ShellSettings {
   sidebarWidth: number
   utilityWidth: number
+  builderElementsWidth: number
+  builderInspectorWidth: number
   toolbarHeight: number
   contentWidth: number
   density: number

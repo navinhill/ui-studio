@@ -177,6 +177,8 @@ export function resolveTheme(theme: ThemeParams): { root: Record<string, string>
     "--radius": "var(--ui-radius-control)",
     "--ui-shell-sidebar-width": `${Math.round(theme.shell.sidebarWidth)}px`,
     "--ui-shell-utility-width": `${Math.round(theme.shell.utilityWidth)}px`,
+    "--ui-shell-builder-elements-width": `${Math.round(theme.shell.builderElementsWidth)}px`,
+    "--ui-shell-builder-inspector-width": `${Math.round(theme.shell.builderInspectorWidth)}px`,
     "--ui-shell-toolbar-height": `${Math.round(theme.shell.toolbarHeight)}px`,
     "--ui-shell-content-width": `${Math.round(theme.shell.contentWidth)}px`,
     "--ui-density": String(theme.shell.density),

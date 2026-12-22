@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react"
 import { Moon, SlidersHorizontal, Sun } from "lucide-react"
 
-import { auditMode, auditSummary, THEME_PRESETS, THEME_STYLES, type Mode, type ThemeParams } from "@navin_hill/ui-studio-theme"
+import { auditMode, auditSummary, CONTROL_RANGES, THEME_PRESETS, THEME_STYLES, type Mode, type ThemeParams } from "@navin_hill/ui-studio-theme"
 
+import { EdgeResize } from "../components/EdgeResize"
 import { SelectField } from "./controls"
 import { PrefsTab } from "./PrefsTab"
 import { ShellTab } from "./ShellTab"
@@ -45,22 +46,44 @@ const themeGroups = [
   })),
 ]
 
+let persistedActiveTab: TabId = "theme"
+let persistedOpenSections: Record<TabId, string[]> = { theme: [], type: [], shell: [], prefs: [] }
+
 export function Workbench({ theme, savedTheme, activeName, mode, syncModes, placement, dirty, updateTheme, onSave, onRevert, onPreset, onPreviewPreset, onRestoreTheme, onStyle, onSyncModes, onToggleMode, onClose }: WorkbenchProps) {
-  const [activeTab, setActiveTab] = useState<TabId>("theme")
+  const [activeTab, setActiveTabState] = useState<TabId>(() => persistedActiveTab)
   const [name, setName] = useState(activeName)
-  const [openSections, setOpenSections] = useState<Record<TabId, string[]>>({ theme: [], type: [], shell: [], prefs: [] })
+  const [openSections, setOpenSectionsState] = useState<Record<TabId, string[]>>(() => persistedOpenSections)
   const snapshot = useRef<ThemeParams | null>(null)
   const accessibility = auditSummary(auditMode(theme, mode))
   useEffect(() => setName(activeName), [activeName])
-  const toggleSection = (tab: TabId, id: string) => setOpenSections((current) => ({
-    ...current,
-    [tab]: current[tab].includes(id) ? current[tab].filter((item) => item !== id) : [...current[tab], id],
-  }))
+  const setActiveTab = (next: TabId) => {
+    persistedActiveTab = next
+    setActiveTabState(next)
+  }
+  const toggleSection = (tab: TabId, id: string) => setOpenSectionsState((current) => {
+    const next = {
+      ...current,
+      [tab]: current[tab].includes(id) ? current[tab].filter((item) => item !== id) : [...current[tab], id],
+    }
+    persistedOpenSections = next
+    return next
+  })
   const presetValue = theme.library.preset ?? ""
   const themeLabel = presetValue === "" ? "Custom" : presetValue === "default" ? "Default" : THEME_PRESETS.find((preset) => preset.id === presetValue)?.title ?? "Custom"
 
   return (
     <aside className="studio-workbench" data-workbench="" data-placement={placement} aria-label="Theme workbench">
+      {theme.shell.overlayMode === "sheet" && theme.shell.sheetLayout === "overlay" && theme.shell.resizing.panel ? (
+        <EdgeResize
+          axis="vertical"
+          edge="left"
+          label="Resize workbench"
+          value={theme.shell.utilityWidth}
+          min={CONTROL_RANGES.shell.utilityWidth.min}
+          max={CONTROL_RANGES.shell.utilityWidth.max}
+          onChange={(utilityWidth) => updateTheme((current) => ({ ...current, shell: { ...current.shell, utilityWidth } }))}
+        />
+      ) : null}
       <header className="studio-workbench-header">
         <span className="truncate font-heading text-sm font-semibold">Workbench</span>
         <div className="flex shrink-0 items-center gap-1.5">
@@ -127,7 +150,7 @@ export function Workbench({ theme, savedTheme, activeName, mode, syncModes, plac
         </nav>
         <div className="grid gap-3">
           {activeTab === "theme" ? <ThemeTab theme={theme} savedTheme={savedTheme} mode={mode} syncModes={syncModes} updateTheme={updateTheme} openSections={openSections.theme} toggleSection={(id) => toggleSection("theme", id)} /> : null}
-          {activeTab === "type" ? <TypeTab theme={theme} savedTheme={savedTheme} updateTheme={updateTheme} openSections={openSections.type} toggleSection={(id) => toggleSection("type", id)} /> : null}
+          {activeTab === "type" ? <TypeTab theme={theme} savedTheme={savedTheme} mode={mode} syncModes={syncModes} updateTheme={updateTheme} openSections={openSections.type} toggleSection={(id) => toggleSection("type", id)} /> : null}
           {activeTab === "shell" ? <ShellTab theme={theme} savedTheme={savedTheme} mode={mode} syncModes={syncModes} updateTheme={updateTheme} openSections={openSections.shell} toggleSection={(id) => toggleSection("shell", id)} /> : null}
           {activeTab === "prefs" ? (
             <PrefsTab

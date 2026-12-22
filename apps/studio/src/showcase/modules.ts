@@ -16,7 +16,7 @@ const loadEvilVariants = () => import("./charts/evilcharts-variants")
 const loadTanStackCharts = () => import("./charts/tanstack-charts")
 const loadShadcnAdvancedCharts = () => import("./charts/shadcn-advanced-charts")
 
-// Data Tables (tablecn)
+// Data Tables
 const loadTablecnDataTable = () => import("./tables/tablecn-data-table")
 const loadTablecnDataGrid = () => import("./tables/tablecn-data-grid")
 
@@ -32,13 +32,14 @@ const loadAiChatWorkspace = () => import("./blocks/ai-chat-workspace")
 const loadMotionPrimitives = () => import("./motion/motion-primitives")
 const loadBackgrounds = () => import("./backgrounds/backgrounds-suite")
 
-// Forms, Hooks, Examples, Alerts, UI Effects, Galleries
+// Forms, Hooks, Examples, Alerts, UI Effects, Galleries, Missing Demos
 const loadFormsDemos = () => import("./forms/forms-demos")
 const loadHooksDemos = () => import("./hooks/hooks-demos")
 const loadInputsDropdowns = () => import("./examples/inputs-dropdowns")
 const loadFormsTabsAccordions = () => import("./examples/forms-tabs-accordions")
 const loadAlertsSuite = () => import("./examples/alerts-suite")
 const loadUiEffects = () => import("./examples/ui-effects")
+const loadMissingDemos = () => import("./examples/missing-component-demos")
 const loadGalleryBlocks = () => import("./blocks/gallery-blocks")
 
 // Layer 1 Primitives
@@ -64,7 +65,11 @@ const loadMarketingBlocks = () => import("./blocks/marketing-blocks")
 const loadStructuralShells = () => import("./app-shells/structural-shells")
 
 const curatedComponents: Record<string, Loader> = {
-  // EvilCharts (Recharts + ECharts unified)
+  // Missing upstream demos (Direction + Sonner)
+  "showcase/examples#direction": pickExport(loadMissingDemos, "DirectionDemo"),
+  "showcase/examples#sonner": pickExport(loadMissingDemos, "SonnerDemo"),
+
+  // EvilCharts
   "showcase/charts/evilcharts-recharts#area": pickExport(loadEvilRecharts, "EvilRechartsAreaDemo"),
   "showcase/charts/evilcharts-recharts#bar": pickExport(loadEvilRecharts, "EvilRechartsBarDemo"),
   "showcase/charts/evilcharts-recharts#line": pickExport(loadEvilRecharts, "EvilRechartsLineDemo"),
@@ -102,7 +107,7 @@ const curatedComponents: Record<string, Loader> = {
   "showcase/charts/evilcharts-variants#sankey-gradient": pickExport(loadEvilVariants, "EvilSankeyGradientDemo"),
   "showcase/charts/evilcharts-variants#sankey-solid-echarts": pickExport(loadEvilVariants, "EvilSankeySolidEChartsDemo"),
 
-  // TanStack Charts (complete suite)
+  // TanStack Charts
   "showcase/charts/tanstack#area": pickExport(loadTanStackCharts, "TanStackAreaDemo"),
   "showcase/charts/tanstack#multi-series": pickExport(loadTanStackCharts, "TanStackMultiSeriesDemo"),
   "showcase/charts/tanstack#difference": pickExport(loadTanStackCharts, "TanStackDifferenceDemo"),
@@ -129,7 +134,7 @@ const curatedComponents: Record<string, Loader> = {
   "showcase/charts/tanstack#candlestick": pickExport(loadTanStackCharts, "TanStackCandlestickDemo"),
   "showcase/charts/tanstack#gantt": pickExport(loadTanStackCharts, "TanStackGanttDemo"),
 
-  // shadcn.io Advanced & Geo Charts
+  // shadcn Advanced & Geo Charts
   "showcase/charts/shadcn-adv#vector-field": pickExport(loadShadcnAdvancedCharts, "ShadcnVectorFieldDemo"),
   "showcase/charts/shadcn-adv#radial": pickExport(loadShadcnAdvancedCharts, "ShadcnRadialDemo"),
   "showcase/charts/shadcn-adv#density": pickExport(loadShadcnAdvancedCharts, "ShadcnDensityDemo"),
@@ -151,7 +156,7 @@ const curatedComponents: Record<string, Loader> = {
   "showcase/charts/shadcn-adv#route-map": pickExport(loadShadcnAdvancedCharts, "ShadcnRouteMapDemo"),
   "showcase/charts/shadcn-adv#bubble-map": pickExport(loadShadcnAdvancedCharts, "ShadcnBubbleMapDemo"),
 
-  // Data Tables (tablecn + Pro)
+  // Data Tables
   "showcase/tables#tablecn-data-table": pickExport(loadTablecnDataTable, "TablecnDataTableDemo"),
   "showcase/tables#tablecn-data-grid": pickExport(loadTablecnDataGrid, "TablecnDataGridDemo"),
   "primitives/pro-data-table#demo": pickExport(loadProDataTable, "ProDataTableDemo"),
@@ -178,7 +183,7 @@ const curatedComponents: Record<string, Loader> = {
   "showcase/motion#interactive-surfaces": pickExport(loadMotionPrimitives, "MotionInteractiveSurfacesDemo"),
   "showcase/motion#layout-primitives": pickExport(loadMotionPrimitives, "MotionLayoutPrimitivesDemo"),
 
-  // Backgrounds (11)
+  // Backgrounds
   "showcase/backgrounds#background-canvas": pickExport(loadBackgrounds, "BackgroundCanvasDemo"),
   "showcase/backgrounds#aurora": pickExport(loadBackgrounds, "AuroraBackgroundDemo"),
   "showcase/backgrounds#beams": pickExport(loadBackgrounds, "BeamsBackgroundDemo"),
@@ -206,7 +211,7 @@ const curatedComponents: Record<string, Loader> = {
   "showcase/hooks#dom-viewport": pickExport(loadHooksDemos, "HooksDomViewportDemo"),
   "showcase/hooks#browser-lifecycle": pickExport(loadHooksDemos, "HooksBrowserLifecycleDemo"),
 
-  // shadcn.io Examples (Dropdowns, Inputs, Tabs, Accordions, Alerts, AlertDialog, UI Effects)
+  // Examples & Effects
   "showcase/examples#account-settings-dropdown": pickExport(loadInputsDropdowns, "AccountSettingsDropdownDemo"),
   "showcase/examples#block-type-selector": pickExport(loadInputsDropdowns, "BlockTypeSelectorDropdownDemo"),
   "showcase/examples#date-input": pickExport(loadInputsDropdowns, "DateInputDemo"),
@@ -225,7 +230,7 @@ const curatedComponents: Record<string, Loader> = {
   "showcase/effects#animated-testimonials": pickExport(loadUiEffects, "AnimatedTestimonialsDemo"),
   "showcase/effects#micro-effects": pickExport(loadUiEffects, "AnimatedMicroEffectsDemo"),
 
-  // Layer 1 Primitives
+  // Developer & Media Primitives
   "primitives/media#demo": pickExport(loadMediaPrimitives, "MediaPrimitivesDemo"),
   "primitives/code-editor#demo": pickExport(loadCodeEditor, "CodeEditorDemo"),
   "primitives/file-tree#demo": pickExport(loadFileTree, "FileTreeDemo"),
@@ -234,7 +239,7 @@ const curatedComponents: Record<string, Loader> = {
   "primitives/network-graph#demo": pickExport(loadNetworkGraph, "NetworkGraphDemo"),
   "primitives/rich-text-editor#demo": pickExport(loadRichTextEditor, "RichTextEditorDemo"),
 
-  // Layer 2 Composed Blocks + Galleries
+  // Blocks & Galleries
   "showcase/blocks#media-gallery": pickExport(loadMediaGalleryBlock, "MediaGalleryBlock"),
   "showcase/blocks#changelog": pickExport(loadChangelogBlock, "ChangelogBlock"),
   "showcase/blocks#node-workflow": pickExport(loadCanvasBlocks, "NodeWorkflowBlock"),
@@ -248,7 +253,7 @@ const curatedComponents: Record<string, Loader> = {
   "showcase/blocks#gallery-carousel": pickExport(loadGalleryBlocks, "GalleryCarouselDemo"),
   "showcase/blocks#gallery-coverflow": pickExport(loadGalleryBlocks, "GalleryCoverflowDemo"),
 
-  // Layer 3 Structural Shells
+  // Structural Shells
   "showcase/app-shells#sidebar": pickExport(loadStructuralShells, "SidebarApplicationShell"),
   "showcase/app-shells#inset": pickExport(loadStructuralShells, "InsetFloatingShell"),
   "showcase/app-shells#dual-rail": pickExport(loadStructuralShells, "DualRailShell"),
@@ -271,6 +276,7 @@ const rawInputsDropdowns = raw(() => import("./examples/inputs-dropdowns.tsx?raw
 const rawFormsTabsAccordions = raw(() => import("./examples/forms-tabs-accordions.tsx?raw"))
 const rawAlertsSuite = raw(() => import("./examples/alerts-suite.tsx?raw"))
 const rawUiEffects = raw(() => import("./examples/ui-effects.tsx?raw"))
+const rawMissingDemos = raw(() => import("./examples/missing-component-demos.tsx?raw"))
 const rawMotion = raw(() => import("./motion/motion-primitives.tsx?raw"))
 const rawBackgrounds = raw(() => import("./backgrounds/backgrounds-suite.tsx?raw"))
 const rawGallery = raw(() => import("./blocks/gallery-blocks.tsx?raw"))
@@ -289,6 +295,8 @@ const curatedSources: Record<string, Loader> = {
   ...mapPrefix("showcase/backgrounds#", rawBackgrounds),
   ...mapPrefix("showcase/hooks#", rawShadcnHooks),
   ...mapPrefix("showcase/effects#", rawUiEffects),
+  "showcase/examples#direction": rawMissingDemos,
+  "showcase/examples#sonner": rawMissingDemos,
   "showcase/tables#tablecn-data-table": raw(() => import("./tables/tablecn-data-table.tsx?raw")),
   "showcase/tables#tablecn-data-grid": raw(() => import("./tables/tablecn-data-grid.tsx?raw")),
   "showcase/ai#chat-bubble-scroller": raw(() => import("./ai/ai-conversation.tsx?raw")),
@@ -378,109 +386,238 @@ function collectItems(subgroups: CatalogSubgroup[]): CatalogItem[] {
   return out
 }
 
-// ---------------------------------------------------------------------------
-// Extra Components (IDE/Canvas/Media + shadcn.io Examples, Alerts & UI Effects)
-// ---------------------------------------------------------------------------
+const CLEAN_TITLES: Record<string, string> = {
+  kbd: "Keyboard Key",
+  "input-otp": "One-Time Passcode",
+  sonner: "Toast Notifications",
+  "alert-dialog": "Alert Dialog",
+  "button-group": "Button Group",
+  "context-menu": "Context Menu",
+  "data-table": "Data Table",
+  "date-picker": "Date Picker",
+  "dropdown-menu": "Dropdown Menu",
+  "hover-card": "Hover Card",
+  "input-group": "Input Group",
+  "native-select": "Native Select",
+  "navigation-menu": "Navigation Menu",
+  "radio-group": "Radio Group",
+  "scroll-area": "Scroll Area",
+  "toggle-group": "Toggle Group",
+  "aspect-ratio": "Aspect Ratio",
+  "code-block": "Code Block",
+  "message-scroller": "Message Scroller",
+}
 
-const extraPrimitiveItems: CatalogItem[] = [
-  mkItem("media-primitives", "Media & Uploader", "MediaCard, MediaGrid, keyboard MediaLightbox, and transport-agnostic FileDropzone.", "src/primitives/media/media-primitives.tsx", [mkDemo("primitive-media", "primitives/media#demo")]),
-  mkItem("code-editor", "Code Editor", "Token-synced CodeMirror 6 editor with language resolution, word wrap, and Mod-S save bindings.", "src/primitives/ide/code-editor.tsx", [mkDemo("primitive-code-editor", "primitives/code-editor#demo")]),
-  mkItem("file-tree", "File Tree", "Pluggable workspace explorer with search filtering, folder collapse, and unsaved indicators.", "src/primitives/ide/file-tree.tsx", [mkDemo("primitive-file-tree", "primitives/file-tree#demo")]),
-  mkItem("terminal-surface", "Terminal Surface", "Live xterm.js terminal automatically synced to ThemeParams CSS variables.", "src/primitives/ide/terminal-surface.tsx", [mkDemo("primitive-terminal-surface", "primitives/terminal-surface#demo")]),
-  mkItem("node-workflow-canvas", "Node Workflow Canvas", "MIT @xyflow/react interactive node workflow canvas with custom token-styled nodes.", "src/primitives/canvas/node-workflow-canvas.tsx", [mkDemo("primitive-node-workflow", "primitives/node-workflow#demo")]),
-  mkItem("network-graph", "Network Graph", "MIT D3 v7 relationship graph with deterministic hub/tier layout, force physics, and zoom.", "src/primitives/canvas/network-graph.tsx", [mkDemo("primitive-network-graph", "primitives/network-graph#demo")]),
-  mkItem("rich-text-editor", "Rich Text Editor", "Token-themed rich markdown document editor with toolbar shortcuts and live preview.", "src/primitives/editor/rich-text-editor.tsx", [mkDemo("primitive-rich-text-editor", "primitives/rich-text-editor#demo")]),
-  // shadcn.io Dropdowns, Inputs, Tabs, Accordions, Alerts, AlertDialog
-  mkItem("dropdown-menu-examples", "Dropdown Menu Patterns", "Account Settings dropdown and Notion-style Block Type Selector without default chevrons.", "src/showcase/examples/inputs-dropdowns.tsx", [
-    mkDemo("ex-account-dropdown", "showcase/examples#account-settings-dropdown"),
-    mkDemo("ex-block-type-selector", "showcase/examples#block-type-selector"),
-  ]),
-  mkItem("input-patterns", "Input Patterns", "Date input, password input with visibility toggle, number stepper with controls, and international phone input.", "src/showcase/examples/inputs-dropdowns.tsx", [
-    mkDemo("ex-date-input", "showcase/examples#date-input"),
-    mkDemo("ex-password-toggle", "showcase/examples#password-input-toggle"),
-    mkDemo("ex-number-controls", "showcase/examples#number-input-controls"),
-    mkDemo("ex-phone-input", "showcase/examples#phone-input"),
-  ]),
-  mkItem("tabs-patterns", "Tabs Patterns", "Controlled tabs, full-width equal-column tabs, and nested multi-level tabs.", "src/showcase/examples/forms-tabs-accordions.tsx", [
-    mkDemo("ex-tabs-suite", "showcase/examples#tabs-suite"),
-  ]),
-  mkItem("accordion-patterns", "Accordion (+/- Toggle)", "Accordion form with plus/minus toggles and icon-prefixed plus/minus accordion.", "src/showcase/examples/forms-tabs-accordions.tsx", [
-    mkDemo("ex-plus-minus-accordions", "showcase/examples#plus-minus-accordions"),
-  ]),
-  mkItem("alert-examples", "Alert Examples (All Free)", "All 25 free shadcn.io alert variants across Standard, Info, Success, Warning, and Error.", "src/showcase/examples/alerts-suite.tsx", [
-    mkDemo("ex-alerts-featured", "showcase/examples#alerts-featured"),
-    mkDemo("ex-alerts-all", "showcase/examples#alerts-all"),
-  ]),
-  mkItem("alert-dialog-confirmation", "Alert Dialog Centered Icon", "Destructive confirmation Alert Dialog with centered icon badge.", "src/showcase/examples/forms-tabs-accordions.tsx", [
-    mkDemo("ex-alert-dialog-centered", "showcase/examples#alert-dialog-centered"),
-  ]),
-  // shadcn.io UI Effects
-  mkItem("card-3d", "3D Card", "Perspective-tilting 3D card with elevated Z-depth layers.", "src/showcase/examples/ui-effects.tsx", [mkDemo("fx-card-3d", "showcase/effects#card-3d")]),
-  mkItem("marquee-3d", "3D Marquee", "Tilted multi-column 3D scrolling marquee wall.", "src/showcase/examples/ui-effects.tsx", [mkDemo("fx-marquee-3d", "showcase/effects#marquee-3d")]),
-  mkItem("pin-3d", "3D Pin", "Perspective hover pin card with animated beacon stem.", "src/showcase/examples/ui-effects.tsx", [mkDemo("fx-pin-3d", "showcase/effects#pin-3d")]),
-  mkItem("animated-beam", "Animated Beam", "Animated SVG glowing energy beams linking source, hub, and destination nodes.", "src/showcase/examples/ui-effects.tsx", [mkDemo("fx-animated-beam", "showcase/effects#animated-beam")]),
-  mkItem("animated-testimonials", "Animated Testimonials", "Stacked card-deck animated testimonials with prev/next cycling.", "src/showcase/examples/ui-effects.tsx", [mkDemo("fx-animated-testimonials", "showcase/effects#animated-testimonials")]),
-  mkItem("animated-cursor-tooltip-hello", "Cursor, Tooltip, Hello & Highlight", "Animated cursor, spring avatar tooltip, calligraphy Hello effect, and Motion Highlight.", "src/showcase/examples/ui-effects.tsx", [mkDemo("fx-micro-effects", "showcase/effects#micro-effects")]),
-]
+const AI_UPSTREAM_NAMES = new Set(["attachment", "bubble", "message", "message-scroller", "trace"])
 
 // ---------------------------------------------------------------------------
-// Data Tables Group (tablecn + Pro)
+// Component Subgroups (Industry-Standard Taxonomy)
+// ---------------------------------------------------------------------------
+
+function buildComponentsGroup(upstream: CatalogGroup): { componentsGroup: StudioGroup; aiUpstreamItems: CatalogItem[] } {
+  const enrichedUpstream: CatalogItem[] = upstream.items.map((item) => {
+    const title = CLEAN_TITLES[item.name] ?? item.title
+    if (item.name === "direction") {
+      return { ...item, title, demos: [...item.demos, mkDemo("direction-demo", "showcase/examples#direction")] }
+    }
+    if (item.name === "sonner") {
+      return { ...item, title, demos: [...item.demos, mkDemo("sonner-demo", "showcase/examples#sonner")] }
+    }
+    return { ...item, title }
+  })
+
+  const byName = new Map(enrichedUpstream.map((i) => [i.name, i]))
+  const pick = (...names: string[]) => names.map((n) => byName.get(n)).filter((i): i is CatalogItem => Boolean(i))
+
+  const aiUpstreamItems = pick("attachment", "bubble", "message", "message-scroller", "trace")
+
+  const extraByCategory = {
+    inputs: [
+      mkItem("input-patterns", "Input Patterns", "Date picker input, password visibility toggle, numeric stepper controls, and formatted international phone input.", "src/showcase/examples/inputs-dropdowns.tsx", [
+        mkDemo("ex-date-input", "showcase/examples#date-input"),
+        mkDemo("ex-password-toggle", "showcase/examples#password-input-toggle"),
+        mkDemo("ex-number-controls", "showcase/examples#number-input-controls"),
+        mkDemo("ex-phone-input", "showcase/examples#phone-input"),
+      ]),
+    ],
+    navigation: [
+      mkItem("tabs-patterns", "Tabs Patterns", "Controlled tab panels, equal-width tab bars, and nested multi-level tab hierarchies.", "src/showcase/examples/forms-tabs-accordions.tsx", [
+        mkDemo("ex-tabs-suite", "showcase/examples#tabs-suite"),
+      ]),
+    ],
+    overlays: [
+      mkItem("dropdown-menu-examples", "Dropdown Menu Patterns", "Account settings menu and rich block-type selector dropdowns wired to theme surface tokens.", "src/showcase/examples/inputs-dropdowns.tsx", [
+        mkDemo("ex-account-dropdown", "showcase/examples#account-settings-dropdown"),
+        mkDemo("ex-block-type-selector", "showcase/examples#block-type-selector"),
+      ]),
+      mkItem("alert-dialog-confirmation", "Centered Confirmation Dialog", "Destructive confirmation modal featuring a centered icon badge and dual action controls.", "src/showcase/examples/forms-tabs-accordions.tsx", [
+        mkDemo("ex-alert-dialog-centered", "showcase/examples#alert-dialog-centered"),
+      ]),
+    ],
+    layout: [
+      mkItem("accordion-patterns", "Accordion Toggle Patterns", "Expandable accordion forms and icon-prefixed disclosures using clean plus and minus indicators.", "src/showcase/examples/forms-tabs-accordions.tsx", [
+        mkDemo("ex-plus-minus-accordions", "showcase/examples#plus-minus-accordions"),
+      ]),
+    ],
+    feedback: [
+      mkItem("alert-examples", "Alert Patterns", "Complete collection of standard, informational, success, warning, and error alert banners.", "src/showcase/examples/alerts-suite.tsx", [
+        mkDemo("ex-alerts-featured", "showcase/examples#alerts-featured"),
+        mkDemo("ex-alerts-all", "showcase/examples#alerts-all"),
+      ]),
+    ],
+    developer: [
+      mkItem("media-primitives", "Media & Uploader", "Responsive media cards, grid galleries, keyboard lightbox viewer, and transport-agnostic file dropzone.", "src/primitives/media/media-primitives.tsx", [mkDemo("primitive-media", "primitives/media#demo")]),
+      mkItem("code-editor", "Code Editor", "Theme-synchronized CodeMirror 6 editor with syntax highlighting, word wrap, and keyboard save bindings.", "src/primitives/ide/code-editor.tsx", [mkDemo("primitive-code-editor", "primitives/code-editor#demo")]),
+      mkItem("file-tree", "File Tree", "Workspace file explorer with live search filtering, collapsible folders, and unsaved indicators.", "src/primitives/ide/file-tree.tsx", [mkDemo("primitive-file-tree", "primitives/file-tree#demo")]),
+      mkItem("terminal-surface", "Terminal Surface", "Interactive xterm.js terminal surface synchronized automatically with light and dark theme tokens.", "src/primitives/ide/terminal-surface.tsx", [mkDemo("primitive-terminal-surface", "primitives/terminal-surface#demo")]),
+      mkItem("node-workflow-canvas", "Node Workflow Canvas", "Interactive automation flow canvas built on React Flow with custom theme-styled nodes and edge connectors.", "src/primitives/canvas/node-workflow-canvas.tsx", [mkDemo("primitive-node-workflow", "primitives/node-workflow#demo")]),
+      mkItem("network-graph", "Network Graph", "Interactive D3 relationship graph with deterministic hub layouts, force physics, and pan-zoom controls.", "src/primitives/canvas/network-graph.tsx", [mkDemo("primitive-network-graph", "primitives/network-graph#demo")]),
+      mkItem("rich-text-editor", "Rich Text Editor", "Structured markdown document editor with formatting toolbar shortcuts and live split preview.", "src/primitives/editor/rich-text-editor.tsx", [mkDemo("primitive-rich-text-editor", "primitives/rich-text-editor#demo")]),
+    ],
+  }
+
+  const subgroups: CatalogSubgroup[] = [
+    {
+      id: "comp-actions",
+      title: "Actions & Triggers",
+      items: pick("button", "button-group", "toggle", "toggle-group"),
+    },
+    {
+      id: "comp-inputs",
+      title: "Inputs & Selection",
+      items: [
+        ...pick("checkbox", "combobox", "date-picker", "input", "input-group", "input-otp", "label", "native-select", "radio-group", "select", "slider", "switch", "textarea"),
+        ...extraByCategory.inputs,
+      ].sort((a, b) => a.title.localeCompare(b.title)),
+    },
+    {
+      id: "comp-forms",
+      title: "Form & Field",
+      items: pick("field", "form", "questionnaire"),
+    },
+    {
+      id: "comp-navigation",
+      title: "Navigation",
+      items: [
+        ...pick("breadcrumb", "command", "menubar", "navigation-menu", "pagination", "sidebar", "tabs"),
+        ...extraByCategory.navigation,
+      ].sort((a, b) => a.title.localeCompare(b.title)),
+    },
+    {
+      id: "comp-overlays",
+      title: "Overlays & Menus",
+      items: [
+        ...pick("alert-dialog", "context-menu", "dialog", "drawer", "dropdown-menu", "hover-card", "popover", "sheet", "tooltip"),
+        ...extraByCategory.overlays,
+      ].sort((a, b) => a.title.localeCompare(b.title)),
+    },
+    {
+      id: "comp-layout",
+      title: "Layout & Structure",
+      items: [
+        ...pick("accordion", "aspect-ratio", "card", "collapsible", "direction", "resizable", "scroll-area", "separator"),
+        ...extraByCategory.layout,
+      ].sort((a, b) => a.title.localeCompare(b.title)),
+    },
+    {
+      id: "comp-display",
+      title: "Data Display",
+      items: pick("avatar", "badge", "calendar", "carousel", "chart", "data-table", "empty", "item", "kbd", "marker", "table", "typography")
+        .sort((a, b) => a.title.localeCompare(b.title)),
+    },
+    {
+      id: "comp-feedback",
+      title: "Feedback & Status",
+      items: [
+        ...pick("alert", "progress", "skeleton", "sonner", "spinner"),
+        ...extraByCategory.feedback,
+      ].sort((a, b) => a.title.localeCompare(b.title)),
+    },
+    {
+      id: "comp-developer",
+      title: "Developer & Media",
+      items: [
+        ...pick("code-block"),
+        ...extraByCategory.developer,
+      ].sort((a, b) => a.title.localeCompare(b.title)),
+    },
+  ]
+
+  // Catch any newly added upstream component so nothing is ever silently dropped
+  const placed = new Set([...collectItems(subgroups).map((i) => i.name), ...AI_UPSTREAM_NAMES])
+  const unplaced = enrichedUpstream.filter((i) => !placed.has(i.name))
+  if (unplaced.length) {
+    subgroups.push({ id: "comp-additional", title: "Additional", items: unplaced })
+  }
+
+  return {
+    componentsGroup: {
+      id: "components",
+      title: "Components",
+      description: "Accessible UI primitives and interactive interface patterns built on Base UI and semantic design tokens.",
+      subgroups,
+      items: collectItems(subgroups),
+    },
+    aiUpstreamItems,
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Data Tables Group
 // ---------------------------------------------------------------------------
 
 const tablesGroup: StudioGroup = {
   id: "tables",
   title: "Data Tables",
-  description: "Production tablecn data tables, spreadsheet data grids, and CRUD workspaces on TanStack Table v9.",
+  description: "Production data tables, keyboard-navigable data grids, and inventory CRUD workspaces powered by TanStack Table.",
   items: [
-    mkItem("tablecn-data-table", "tablecn Data Table", "Faceted filters with counts, slider range, date filter, multi-column sort, view options, bulk action bar, and CSV export.", "src/showcase/tables/tablecn-data-table.tsx", [
+    mkItem("tablecn-data-table", "Faceted Data Table", "Faceted filters with live counts, numeric range sliders, date filtering, multi-column sorting, view presets, bulk actions, and CSV export.", "src/showcase/tables/tablecn-data-table.tsx", [
       mkDemo("tablecn-data-table", "showcase/tables#tablecn-data-table"),
     ]),
-    mkItem("tablecn-data-grid", "tablecn Data Grid", "Spreadsheet-grade keyboard-navigable Data Grid with inline cell editing, row heights, search, and TSV clipboard copy.", "src/showcase/tables/tablecn-data-grid.tsx", [
+    mkItem("tablecn-data-grid", "Spreadsheet Data Grid", "Spreadsheet-style keyboard-navigable data grid with inline cell editing, configurable row density, instant search, and clipboard copy.", "src/showcase/tables/tablecn-data-grid.tsx", [
       mkDemo("tablecn-data-grid", "showcase/tables#tablecn-data-grid"),
     ]),
-    mkItem("pro-data-table", "Pro Data Table", "TanStack Table v9 with drag column reorder, drag resize, column pinning, header menus, and CSV export.", "src/primitives/data-table/pro-data-table.tsx", [
+    mkItem("pro-data-table", "Pro Data Table", "Column drag reordering, interactive width resizing, sticky column pinning, contextual header menus, and CSV export.", "src/primitives/data-table/pro-data-table.tsx", [
       mkDemo("primitive-pro-data-table", "primitives/pro-data-table#demo"),
     ]),
-    mkItem("pro-data-table-crud", "CRUD Inventory Table", "Full CRUD inventory table with bulk delete, add modal, and live search.", "src/showcase/blocks/pro-data-table-crud.tsx", [
+    mkItem("pro-data-table-crud", "Inventory CRUD Workspace", "End-to-end inventory management table with item creation modal, faceted filtering, bulk deletion, and live search.", "src/showcase/blocks/pro-data-table-crud.tsx", [
       mkDemo("block-pro-data-table-crud", "showcase/blocks#pro-data-table-crud"),
     ]),
   ],
 }
 
 // ---------------------------------------------------------------------------
-// Charts Group — Hierarchically Grouped by OG Vendor -> Chart Type
+// Charts Group — Grouped by Library & Chart Type with Exact Individual Counts
 // ---------------------------------------------------------------------------
 
 function buildChartsGroup(upstreamCharts: CatalogGroup): StudioGroup {
-  const allChartsPage = upstreamCharts.items.find((i) => i.name === "all")!
   const shadcnUpstream = upstreamCharts.items.filter((i) => i.name !== "all")
-
   const byPrefix = (prefix: string) => shadcnUpstream.filter((i) => i.name.startsWith(prefix))
 
   const shadcnAdv = {
-    stream: mkItem("shadcn-stream", "Streamgraph", "Organic silhouette flow chart across surfaces.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-stream", "showcase/charts/shadcn-adv#stream")]),
-    diverging: mkItem("shadcn-diverging", "Diverging Bar", "Centered positive vs negative sentiment balance chart.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-diverging", "showcase/charts/shadcn-adv#diverging")]),
-    marimekko: mkItem("shadcn-marimekko", "Marimekko Mosaic", "Variable-width stacked mosaic encoding market size & mix.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-marimekko", "showcase/charts/shadcn-adv#marimekko")]),
-    waffle: mkItem("shadcn-waffle", "Waffle Grid", "10×10 unit grid for proportional plan composition.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-waffle", "showcase/charts/shadcn-adv#waffle")]),
-    funnel: mkItem("shadcn-funnel", "Funnel", "Stage-by-stage conversion retention funnel.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-funnel", "showcase/charts/shadcn-adv#funnel")]),
-    gantt: mkItem("shadcn-gantt", "Gantt Timeline", "Milestone schedule bars with completion progress.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-gantt", "showcase/charts/shadcn-adv#gantt")]),
-    liveLine: mkItem("shadcn-live-line", "Live Streaming Line", "Real-time streaming line chart with Pause/Resume controls.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-live-line", "showcase/charts/shadcn-adv#live-line")]),
-    composed: mkItem("shadcn-composed", "Composed Chart", "Layered bars, area baseline, and trend line.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-composed", "showcase/charts/shadcn-adv#composed")]),
-    candlestick: mkItem("shadcn-candlestick", "Candlestick OHLC", "Interactive financial OHLC candles with hover readout.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-candlestick", "showcase/charts/shadcn-adv#candlestick")]),
-    scatter: mkItem("shadcn-scatter", "Scatter Plot", "Multi-series bubble scatter chart.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-scatter", "showcase/charts/shadcn-adv#scatter")]),
-    density: mkItem("shadcn-density", "Density Estimate", "Kernel density bimodal distribution curves.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-density", "showcase/charts/shadcn-adv#density")]),
-    hexbin: mkItem("shadcn-hexbin", "Hexbin Density", "Interactive hexagonal spatial aggregation grid.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-hexbin", "showcase/charts/shadcn-adv#hexbin")]),
-    ridgeline: mkItem("shadcn-ridgeline", "Ridgeline Joyplot", "Overlapping profile shifts across quarters.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-ridgeline", "showcase/charts/shadcn-adv#ridgeline")]),
-    vectorField: mkItem("shadcn-vector-field", "Vector Field", "Interactive directional flow arrow field.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-vector-field", "showcase/charts/shadcn-adv#vector-field")]),
-    treemap: mkItem("shadcn-treemap", "Treemap", "Proportional module footprint treemap.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-treemap", "showcase/charts/shadcn-adv#treemap")]),
-    radial: mkItem("shadcn-radial", "Radial Rings", "Multi-ring SLA progress radial chart.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-radial", "showcase/charts/shadcn-adv#radial")]),
-    choropleth: mkItem("shadcn-choropleth", "Choropleth Map", "Interactive regional intensity choropleth map.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-choropleth", "showcase/charts/shadcn-adv#choropleth")]),
-    globe: mkItem("shadcn-globe", "Interactive Globe", "Orthographic rotating 3D edge network globe.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-globe", "showcase/charts/shadcn-adv#globe")]),
-    routeMap: mkItem("shadcn-route-map", "Route Map", "Geodesic flight & edge latency route map.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-route-map", "showcase/charts/shadcn-adv#route-map")]),
-    bubbleMap: mkItem("shadcn-bubble-map", "Bubble Map", "Proportional symbol deployment bubble map.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-bubble-map", "showcase/charts/shadcn-adv#bubble-map")]),
+    stream: mkItem("shadcn-stream", "Streamgraph", "Organic silhouette flow chart tracking multi-series proportions over time.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-stream", "showcase/charts/shadcn-adv#stream")]),
+    diverging: mkItem("shadcn-diverging", "Diverging Bar", "Centered bidirectional bar chart comparing positive and negative balance metrics.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-diverging", "showcase/charts/shadcn-adv#diverging")]),
+    marimekko: mkItem("shadcn-marimekko", "Marimekko Mosaic", "Variable-width stacked mosaic encoding market share alongside category composition.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-marimekko", "showcase/charts/shadcn-adv#marimekko")]),
+    waffle: mkItem("shadcn-waffle", "Waffle Grid", "Hundred-cell proportional unit grid for clear percentage breakdowns.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-waffle", "showcase/charts/shadcn-adv#waffle")]),
+    funnel: mkItem("shadcn-funnel", "Conversion Funnel", "Stage-by-stage retention funnel illustrating drop-off and conversion rates.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-funnel", "showcase/charts/shadcn-adv#funnel")]),
+    gantt: mkItem("shadcn-gantt", "Gantt Timeline", "Project schedule timeline with milestone bars and live completion indicators.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-gantt", "showcase/charts/shadcn-adv#gantt")]),
+    liveLine: mkItem("shadcn-live-line", "Live Streaming Line", "Real-time telemetry line chart with interactive pause and resume controls.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-live-line", "showcase/charts/shadcn-adv#live-line")]),
+    composed: mkItem("shadcn-composed", "Composed Bar & Trend", "Layered categorical bars, filled area baseline, and trend line in one view.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-composed", "showcase/charts/shadcn-adv#composed")]),
+    candlestick: mkItem("shadcn-candlestick", "Candlestick Financial", "Interactive open-high-low-close financial candlesticks with hover readouts.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-candlestick", "showcase/charts/shadcn-adv#candlestick")]),
+    scatter: mkItem("shadcn-scatter", "Scatter Plot", "Multi-series proportional bubble scatter plot with coordinate tooltips.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-scatter", "showcase/charts/shadcn-adv#scatter")]),
+    density: mkItem("shadcn-density", "Density Estimate", "Smooth kernel density estimation curves comparing bimodal distributions.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-density", "showcase/charts/shadcn-adv#density")]),
+    hexbin: mkItem("shadcn-hexbin", "Hexbin Density", "Interactive hexagonal spatial aggregation grid for high-density coordinates.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-hexbin", "showcase/charts/shadcn-adv#hexbin")]),
+    ridgeline: mkItem("shadcn-ridgeline", "Ridgeline Distribution", "Overlapping density profiles highlighting seasonal shifts across periods.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-ridgeline", "showcase/charts/shadcn-adv#ridgeline")]),
+    vectorField: mkItem("shadcn-vector-field", "Vector Field", "Directional flow arrow grid visualizing magnitude and angle across two axes.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-vector-field", "showcase/charts/shadcn-adv#vector-field")]),
+    treemap: mkItem("shadcn-treemap", "Treemap", "Proportional nested rectangle treemap displaying relative module footprint.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-treemap", "showcase/charts/shadcn-adv#treemap")]),
+    radial: mkItem("shadcn-radial", "Radial SLA Rings", "Concentric multi-ring progress chart for service-level targets.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-radial", "showcase/charts/shadcn-adv#radial")]),
+    choropleth: mkItem("shadcn-choropleth", "Choropleth Map", "Interactive regional intensity map shaded smoothly by metric density.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-choropleth", "showcase/charts/shadcn-adv#choropleth")]),
+    globe: mkItem("shadcn-globe", "Interactive Globe", "Orthographic rotating globe showcasing global edge nodes and regions.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-globe", "showcase/charts/shadcn-adv#globe")]),
+    routeMap: mkItem("shadcn-route-map", "Route Map", "Geodesic arc map illustrating flight corridors and regional latency routes.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-route-map", "showcase/charts/shadcn-adv#route-map")]),
+    bubbleMap: mkItem("shadcn-bubble-map", "Bubble Map", "Geographic proportional symbol map plotting deployment volume by city.", "src/showcase/charts/shadcn-advanced-charts.tsx", [mkDemo("shadcn-bubble-map", "showcase/charts/shadcn-adv#bubble-map")]),
   }
 
-  // Vendor 1: shadcn Charts (grouped by chart TYPE)
+  // Library 1: shadcn Charts (90 charts)
   const shadcnSubgroup: CatalogSubgroup = {
     id: "vendor-shadcn",
     title: "shadcn Charts",
@@ -498,7 +635,7 @@ function buildChartsGroup(upstreamCharts: CatalogGroup): StudioGroup {
     ],
   }
 
-  // Vendor 2: EvilCharts (COMBINED Recharts + ECharts under ONE vendor, grouped by chart TYPE)
+  // Library 2: EvilCharts (36 individual charts across Recharts & ECharts engines)
   const evilSubgroup: CatalogSubgroup = {
     id: "vendor-evilcharts",
     title: "EvilCharts",
@@ -507,114 +644,96 @@ function buildChartsGroup(upstreamCharts: CatalogGroup): StudioGroup {
         id: "evil-area",
         title: "Area",
         items: [
-          mkItem("evil-area-suite", "Area (Recharts + ECharts)", "Stacked gradient, hatched, dotted, and animated dashed area charts across Recharts and ECharts.", "src/showcase/charts/evilcharts-variants.tsx", [
-            mkDemo("evil-recharts-area", "showcase/charts/evilcharts-recharts#area"),
-            mkDemo("evil-echarts-area", "showcase/charts/evilcharts-echarts#area"),
-            mkDemo("evil-area-hatched", "showcase/charts/evilcharts-variants#area-hatched"),
-            mkDemo("evil-area-dashed-bump", "showcase/charts/evilcharts-variants#area-dashed-bump"),
-          ], "grid"),
+          mkItem("evil-recharts-area", "Gradient Area · Recharts", "Stacked gradient area chart with interactive brush powered by Recharts.", "src/showcase/charts/evilcharts-recharts.tsx", [mkDemo("evil-recharts-area", "showcase/charts/evilcharts-recharts#area")]),
+          mkItem("evil-echarts-area", "Gradient Area · ECharts", "Smooth multi-series gradient area rendered with ECharts canvas engine.", "src/showcase/charts/evilcharts-echarts.tsx", [mkDemo("evil-echarts-area", "showcase/charts/evilcharts-echarts#area")]),
+          mkItem("evil-area-hatched", "Hatched Area", "Diagonal hatched pattern fill area chart for distinctive visual separation.", "src/showcase/charts/evilcharts-variants.tsx", [mkDemo("evil-area-hatched", "showcase/charts/evilcharts-variants#area-hatched")]),
+          mkItem("evil-area-dashed-bump", "Dashed Bump Area", "Animated dashed stroke area with highlighted point markers.", "src/showcase/charts/evilcharts-variants.tsx", [mkDemo("evil-area-dashed-bump", "showcase/charts/evilcharts-variants#area-dashed-bump")]),
         ],
       },
       {
         id: "evil-bar",
         title: "Bar",
         items: [
-          mkItem("evil-bar-suite", "Bar (Recharts + ECharts)", "Default, hatched, duotone, gradient stacked, and horizontal striped bars across Recharts and ECharts.", "src/showcase/charts/evilcharts-variants.tsx", [
-            mkDemo("evil-recharts-bar", "showcase/charts/evilcharts-recharts#bar"),
-            mkDemo("evil-echarts-bar", "showcase/charts/evilcharts-echarts#bar"),
-            mkDemo("evil-bar-hatched", "showcase/charts/evilcharts-variants#bar-hatched"),
-            mkDemo("evil-bar-glowing-stacked", "showcase/charts/evilcharts-variants#bar-glowing-stacked"),
-            mkDemo("evil-bar-horizontal-striped", "showcase/charts/evilcharts-variants#bar-horizontal-striped"),
-          ], "grid"),
+          mkItem("evil-recharts-bar", "Rounded Bar · Recharts", "Clean rounded bar chart with dynamic hover highlight on Recharts.", "src/showcase/charts/evilcharts-recharts.tsx", [mkDemo("evil-recharts-bar", "showcase/charts/evilcharts-recharts#bar")]),
+          mkItem("evil-echarts-bar", "Rounded Bar · ECharts", "High-contrast categorical bar comparison rendered on ECharts.", "src/showcase/charts/evilcharts-echarts.tsx", [mkDemo("evil-echarts-bar", "showcase/charts/evilcharts-echarts#bar")]),
+          mkItem("evil-bar-hatched", "Hatched Bar", "Textured SVG hatch pattern bars bound directly to theme chart variables.", "src/showcase/charts/evilcharts-variants.tsx", [mkDemo("evil-bar-hatched", "showcase/charts/evilcharts-variants#bar-hatched")]),
+          mkItem("evil-bar-glowing-stacked", "Glowing Stacked Bar", "Layered stacked bars with subtle glow accents and interactive totals.", "src/showcase/charts/evilcharts-variants.tsx", [mkDemo("evil-bar-glowing-stacked", "showcase/charts/evilcharts-variants#bar-glowing-stacked")]),
+          mkItem("evil-bar-horizontal-striped", "Horizontal Striped Bar", "Horizontal ranking bars paired with striped tracks for rapid comparison.", "src/showcase/charts/evilcharts-variants.tsx", [mkDemo("evil-bar-horizontal-striped", "showcase/charts/evilcharts-variants#bar-horizontal-striped")]),
         ],
       },
       {
         id: "evil-line",
         title: "Line",
         items: [
-          mkItem("evil-line-suite", "Line (Recharts + ECharts)", "Solid, animated dashed, ping dot, and frosted tooltip lines across Recharts and ECharts.", "src/showcase/charts/evilcharts-variants.tsx", [
-            mkDemo("evil-recharts-line", "showcase/charts/evilcharts-recharts#line"),
-            mkDemo("evil-echarts-line", "showcase/charts/evilcharts-echarts#line"),
-            mkDemo("evil-line-animated-dashed", "showcase/charts/evilcharts-variants#line-animated-dashed"),
-            mkDemo("evil-line-step-echarts", "showcase/charts/evilcharts-variants#line-step-echarts"),
-          ], "grid"),
+          mkItem("evil-recharts-line", "Glowing Line · Recharts", "Multi-series trend lines with subtle glow filters powered by Recharts.", "src/showcase/charts/evilcharts-recharts.tsx", [mkDemo("evil-recharts-line", "showcase/charts/evilcharts-recharts#line")]),
+          mkItem("evil-echarts-line", "Glowing Line · ECharts", "Smooth multi-series trend lines with rich crosshair tooltips on ECharts.", "src/showcase/charts/evilcharts-echarts.tsx", [mkDemo("evil-echarts-line", "showcase/charts/evilcharts-echarts#line")]),
+          mkItem("evil-line-animated-dashed", "Animated Dashed Line", "Flowing animated dash-offset line emphasizing projected or live series.", "src/showcase/charts/evilcharts-variants.tsx", [mkDemo("evil-line-animated-dashed", "showcase/charts/evilcharts-variants#line-animated-dashed")]),
+          mkItem("evil-line-step-echarts", "Step Line · ECharts", "Discrete step-transition line chart rendered with ECharts.", "src/showcase/charts/evilcharts-variants.tsx", [mkDemo("evil-line-step-echarts", "showcase/charts/evilcharts-variants#line-step-echarts")]),
         ],
       },
       {
         id: "evil-composed",
         title: "Composed",
         items: [
-          mkItem("evil-composed-suite", "Composed (Recharts + ECharts)", "Revenue bars paired with profit lines in default, hatched, and duotone variants.", "src/showcase/charts/evilcharts-variants.tsx", [
-            mkDemo("evil-recharts-composed", "showcase/charts/evilcharts-recharts#composed"),
-            mkDemo("evil-echarts-composed", "showcase/charts/evilcharts-echarts#composed"),
-            mkDemo("evil-composed-hatched", "showcase/charts/evilcharts-variants#composed-hatched"),
-            mkDemo("evil-composed-duotone-echarts", "showcase/charts/evilcharts-variants#composed-duotone-echarts"),
-          ], "grid"),
+          mkItem("evil-recharts-composed", "Revenue & Profit · Recharts", "Combined bar volume and profit trend line built with Recharts.", "src/showcase/charts/evilcharts-recharts.tsx", [mkDemo("evil-recharts-composed", "showcase/charts/evilcharts-recharts#composed")]),
+          mkItem("evil-echarts-composed", "Revenue & Profit · ECharts", "Dual-series composed bar and line visualization rendered on ECharts.", "src/showcase/charts/evilcharts-echarts.tsx", [mkDemo("evil-echarts-composed", "showcase/charts/evilcharts-echarts#composed")]),
+          mkItem("evil-composed-hatched", "Hatched Composed", "Hatched revenue bars layered beneath a smooth margin trend line.", "src/showcase/charts/evilcharts-variants.tsx", [mkDemo("evil-composed-hatched", "showcase/charts/evilcharts-variants#composed-hatched")]),
+          mkItem("evil-composed-duotone-echarts", "Duotone Composed · ECharts", "Two-tone composed columns and spline overlay built on ECharts.", "src/showcase/charts/evilcharts-variants.tsx", [mkDemo("evil-composed-duotone-echarts", "showcase/charts/evilcharts-variants#composed-duotone-echarts")]),
         ],
       },
       {
         id: "evil-pie",
         title: "Pie & Donut",
         items: [
-          mkItem("evil-pie-suite", "Pie & Donut (Recharts + ECharts)", "Solid pie and padded rounded donuts across Recharts and ECharts.", "src/showcase/charts/evilcharts-variants.tsx", [
-            mkDemo("evil-recharts-pie", "showcase/charts/evilcharts-recharts#pie"),
-            mkDemo("evil-echarts-pie", "showcase/charts/evilcharts-echarts#pie"),
-            mkDemo("evil-pie-donut-padded", "showcase/charts/evilcharts-variants#pie-donut-padded"),
-            mkDemo("evil-pie-donut-echarts", "showcase/charts/evilcharts-variants#pie-donut-echarts"),
-          ], "grid"),
+          mkItem("evil-recharts-pie", "Solid Pie · Recharts", "Proportional pie slices with crisp theme borders on Recharts.", "src/showcase/charts/evilcharts-recharts.tsx", [mkDemo("evil-recharts-pie", "showcase/charts/evilcharts-recharts#pie")]),
+          mkItem("evil-echarts-pie", "Solid Pie · ECharts", "Interactive proportional pie chart with animated hover emphasis on ECharts.", "src/showcase/charts/evilcharts-echarts.tsx", [mkDemo("evil-echarts-pie", "showcase/charts/evilcharts-echarts#pie")]),
+          mkItem("evil-pie-donut-padded", "Padded Donut", "Spaced rounded-corner donut segments with centered summary readout.", "src/showcase/charts/evilcharts-variants.tsx", [mkDemo("evil-pie-donut-padded", "showcase/charts/evilcharts-variants#pie-donut-padded")]),
+          mkItem("evil-pie-donut-echarts", "Rounded Donut · ECharts", "Rounded arc donut chart with interactive legend toggles on ECharts.", "src/showcase/charts/evilcharts-variants.tsx", [mkDemo("evil-pie-donut-echarts", "showcase/charts/evilcharts-variants#pie-donut-echarts")]),
         ],
       },
       {
         id: "evil-radar",
         title: "Radar",
         items: [
-          mkItem("evil-radar-suite", "Radar (Recharts + ECharts)", "Filled polygon, circle grid, and lines-only radar charts across both engines.", "src/showcase/charts/evilcharts-variants.tsx", [
-            mkDemo("evil-recharts-radar", "showcase/charts/evilcharts-recharts#radar"),
-            mkDemo("evil-echarts-radar", "showcase/charts/evilcharts-echarts#radar"),
-            mkDemo("evil-radar-lines", "showcase/charts/evilcharts-variants#radar-lines"),
-            mkDemo("evil-radar-circle-echarts", "showcase/charts/evilcharts-variants#radar-circle-echarts"),
-          ], "grid"),
+          mkItem("evil-recharts-radar", "Filled Radar · Recharts", "Translucent multi-axis polygon comparison powered by Recharts.", "src/showcase/charts/evilcharts-recharts.tsx", [mkDemo("evil-recharts-radar", "showcase/charts/evilcharts-recharts#radar")]),
+          mkItem("evil-echarts-radar", "Filled Radar · ECharts", "Multi-dimensional spider radar visualization rendered on ECharts.", "src/showcase/charts/evilcharts-echarts.tsx", [mkDemo("evil-echarts-radar", "showcase/charts/evilcharts-echarts#radar")]),
+          mkItem("evil-radar-lines", "Lines Only Radar", "Crisp stroked radar contours without interior fill for clean overlays.", "src/showcase/charts/evilcharts-variants.tsx", [mkDemo("evil-radar-lines", "showcase/charts/evilcharts-variants#radar-lines")]),
+          mkItem("evil-radar-circle-echarts", "Circular Radar · ECharts", "Concentric circular radar web rendered smoothly on ECharts.", "src/showcase/charts/evilcharts-variants.tsx", [mkDemo("evil-radar-circle-echarts", "showcase/charts/evilcharts-variants#radar-circle-echarts")]),
         ],
       },
       {
         id: "evil-radial",
         title: "Radial",
         items: [
-          mkItem("evil-radial-suite", "Radial (Recharts + ECharts)", "Full concentric and semi-gauge radial bars across Recharts and ECharts.", "src/showcase/charts/evilcharts-variants.tsx", [
-            mkDemo("evil-recharts-radial", "showcase/charts/evilcharts-recharts#radial"),
-            mkDemo("evil-echarts-radial", "showcase/charts/evilcharts-echarts#radial"),
-            mkDemo("evil-radial-semi", "showcase/charts/evilcharts-variants#radial-semi"),
-            mkDemo("evil-radial-semi-echarts", "showcase/charts/evilcharts-variants#radial-semi-echarts"),
-          ], "grid"),
+          mkItem("evil-recharts-radial", "Concentric Radial · Recharts", "Multi-ring radial progress bars styled with theme chart hues on Recharts.", "src/showcase/charts/evilcharts-recharts.tsx", [mkDemo("evil-recharts-radial", "showcase/charts/evilcharts-recharts#radial")]),
+          mkItem("evil-echarts-radial", "Concentric Radial · ECharts", "Animated polar radial rings with smooth rounded caps on ECharts.", "src/showcase/charts/evilcharts-echarts.tsx", [mkDemo("evil-echarts-radial", "showcase/charts/evilcharts-echarts#radial")]),
+          mkItem("evil-radial-semi", "Semi-Gauge Radial", "Half-circle radial KPI gauge displaying utilization against target.", "src/showcase/charts/evilcharts-variants.tsx", [mkDemo("evil-radial-semi", "showcase/charts/evilcharts-variants#radial-semi")]),
+          mkItem("evil-radial-semi-echarts", "Semi-Gauge Radial · ECharts", "Semicircular progress gauge rendered with ECharts.", "src/showcase/charts/evilcharts-variants.tsx", [mkDemo("evil-radial-semi-echarts", "showcase/charts/evilcharts-variants#radial-semi-echarts")]),
         ],
       },
       {
         id: "evil-heatmap",
         title: "Heatmap",
         items: [
-          mkItem("evil-heatmap-suite", "Heatmap (Recharts + ECharts)", "Contribution calendars and rounded workout grids across both engines.", "src/showcase/charts/evilcharts-variants.tsx", [
-            mkDemo("evil-recharts-heatmap", "showcase/charts/evilcharts-recharts#heatmap"),
-            mkDemo("evil-echarts-heatmap", "showcase/charts/evilcharts-echarts#heatmap"),
-            mkDemo("evil-heatmap-rounded", "showcase/charts/evilcharts-variants#heatmap-rounded"),
-          ], "grid"),
+          mkItem("evil-recharts-heatmap", "Activity Heatmap · Recharts", "Calendar activity intensity matrix styled with theme color steps.", "src/showcase/charts/evilcharts-recharts.tsx", [mkDemo("evil-recharts-heatmap", "showcase/charts/evilcharts-recharts#heatmap")]),
+          mkItem("evil-echarts-heatmap", "Activity Heatmap · ECharts", "High-density time-slot heatmap matrix rendered with ECharts.", "src/showcase/charts/evilcharts-echarts.tsx", [mkDemo("evil-echarts-heatmap", "showcase/charts/evilcharts-echarts#heatmap")]),
+          mkItem("evil-heatmap-rounded", "Rounded Grid Heatmap", "Soft rounded matrix cells visualizing daily engagement intensity.", "src/showcase/charts/evilcharts-variants.tsx", [mkDemo("evil-heatmap-rounded", "showcase/charts/evilcharts-variants#heatmap-rounded")]),
         ],
       },
       {
         id: "evil-sankey",
         title: "Sankey",
         items: [
-          mkItem("evil-sankey-suite", "Sankey (Recharts + ECharts)", "Source-colored, gradient, and solid link flow diagrams across Recharts and ECharts.", "src/showcase/charts/evilcharts-variants.tsx", [
-            mkDemo("evil-recharts-sankey", "showcase/charts/evilcharts-recharts#sankey"),
-            mkDemo("evil-echarts-sankey", "showcase/charts/evilcharts-echarts#sankey"),
-            mkDemo("evil-sankey-gradient", "showcase/charts/evilcharts-variants#sankey-gradient"),
-            mkDemo("evil-sankey-solid-echarts", "showcase/charts/evilcharts-variants#sankey-solid-echarts"),
-          ], "grid"),
+          mkItem("evil-recharts-sankey", "Flow Sankey · Recharts", "Multi-stage resource allocation diagram rendered with Recharts.", "src/showcase/charts/evilcharts-recharts.tsx", [mkDemo("evil-recharts-sankey", "showcase/charts/evilcharts-recharts#sankey")]),
+          mkItem("evil-echarts-sankey", "Flow Sankey · ECharts", "Interactive node-and-link flow diagram rendered on ECharts.", "src/showcase/charts/evilcharts-echarts.tsx", [mkDemo("evil-echarts-sankey", "showcase/charts/evilcharts-echarts#sankey")]),
+          mkItem("evil-sankey-gradient", "Gradient Link Sankey", "Smooth gradient ribbon transitions linking source and target nodes.", "src/showcase/charts/evilcharts-variants.tsx", [mkDemo("evil-sankey-gradient", "showcase/charts/evilcharts-variants#sankey-gradient")]),
+          mkItem("evil-sankey-solid-echarts", "Solid Link Sankey · ECharts", "High-contrast solid flow ribbons rendered with ECharts.", "src/showcase/charts/evilcharts-variants.tsx", [mkDemo("evil-sankey-solid-echarts", "showcase/charts/evilcharts-variants#sankey-solid-echarts")]),
         ],
       },
     ],
   }
 
-  // Vendor 3: TanStack Charts (complete suite grouped by chart TYPE)
+  // Library 3: TanStack Charts (25 individual charts)
   const tanstackSubgroup: CatalogSubgroup = {
     id: "vendor-tanstack",
     title: "TanStack Charts",
@@ -623,158 +742,162 @@ function buildChartsGroup(upstreamCharts: CatalogGroup): StudioGroup {
         id: "ts-area-line",
         title: "Area & Line",
         items: [
-          mkItem("tanstack-area-line", "Area, Multi-Series, Difference & Step", "Area, interactive Line/Stacked/Share switcher, Difference area, and Step line with SLA rule.", "src/showcase/charts/tanstack-charts.tsx", [
-            mkDemo("tanstack-area", "showcase/charts/tanstack#area"),
-            mkDemo("tanstack-multi-series", "showcase/charts/tanstack#multi-series"),
-            mkDemo("tanstack-difference", "showcase/charts/tanstack#difference"),
-            mkDemo("tanstack-step-line", "showcase/charts/tanstack#step-line"),
-          ], "grid"),
+          mkItem("tanstack-area", "Area Chart", "Smooth area mark with declarative scales and gradient fill.", "src/showcase/charts/tanstack-charts.tsx", [mkDemo("tanstack-area", "showcase/charts/tanstack#area")]),
+          mkItem("tanstack-multi-series", "Multi-Series Switcher", "Interactive switcher toggling between line, stacked area, and normalized share views.", "src/showcase/charts/tanstack-charts.tsx", [mkDemo("tanstack-multi-series", "showcase/charts/tanstack#multi-series")]),
+          mkItem("tanstack-difference", "Difference Area", "Dual-series comparison shading positive and negative variance bands.", "src/showcase/charts/tanstack-charts.tsx", [mkDemo("tanstack-difference", "showcase/charts/tanstack#difference")]),
+          mkItem("tanstack-step-line", "Step Line", "Discrete step-interpolated curve paired with an SLA threshold rule.", "src/showcase/charts/tanstack-charts.tsx", [mkDemo("tanstack-step-line", "showcase/charts/tanstack#step-line")]),
         ],
       },
       {
         id: "ts-bar",
         title: "Bar & Waterfall",
         items: [
-          mkItem("tanstack-bar", "Grouped, Horizontal & Waterfall", "Grouped ARR bars, horizontal latency rankings, and MRR waterfall bridge.", "src/showcase/charts/tanstack-charts.tsx", [
-            mkDemo("tanstack-grouped-bar", "showcase/charts/tanstack#grouped-bar"),
-            mkDemo("tanstack-horizontal-bar", "showcase/charts/tanstack#horizontal-bar"),
-            mkDemo("tanstack-waterfall", "showcase/charts/tanstack#waterfall"),
-          ], "grid"),
+          mkItem("tanstack-grouped-bar", "Grouped Bar", "Side-by-side grouped columns comparing quarterly metrics across tiers.", "src/showcase/charts/tanstack-charts.tsx", [mkDemo("tanstack-grouped-bar", "showcase/charts/tanstack#grouped-bar")]),
+          mkItem("tanstack-horizontal-bar", "Horizontal Bar", "Ranked horizontal latency bars with crisp direct value readouts.", "src/showcase/charts/tanstack-charts.tsx", [mkDemo("tanstack-horizontal-bar", "showcase/charts/tanstack#horizontal-bar")]),
+          mkItem("tanstack-waterfall", "Waterfall Bridge", "Cumulative financial bridge breaking down net monthly recurring revenue changes.", "src/showcase/charts/tanstack-charts.tsx", [mkDemo("tanstack-waterfall", "showcase/charts/tanstack#waterfall")]),
         ],
       },
       {
         id: "ts-scatter-vector",
         title: "Scatter & Vector",
         items: [
-          mkItem("tanstack-scatter-vector", "Scatter Regression & Vector Field", "Multi-cluster scatter with 95% CI linear regression and directional flow vector field.", "src/showcase/charts/tanstack-charts.tsx", [
-            mkDemo("tanstack-scatter-regression", "showcase/charts/tanstack#scatter-regression"),
-            mkDemo("tanstack-vector-field", "showcase/charts/tanstack#vector-field"),
-          ], "grid"),
+          mkItem("tanstack-scatter-regression", "Scatter Regression", "Multi-cluster scatter points overlaid with a linear regression confidence band.", "src/showcase/charts/tanstack-charts.tsx", [mkDemo("tanstack-scatter-regression", "showcase/charts/tanstack#scatter-regression")]),
+          mkItem("tanstack-vector-field", "Vector Field", "Directional arrow matrix representing two-dimensional flow velocity.", "src/showcase/charts/tanstack-charts.tsx", [mkDemo("tanstack-vector-field", "showcase/charts/tanstack#vector-field")]),
         ],
       },
       {
         id: "ts-distribution",
         title: "Distribution",
         items: [
-          mkItem("tanstack-distribution", "Histogram, Box, Violin, Ridgeline & Waffle", "Statistical distribution encodings powered by native TanStack Charts marks.", "src/showcase/charts/tanstack-charts.tsx", [
-            mkDemo("tanstack-histogram", "showcase/charts/tanstack#histogram"),
-            mkDemo("tanstack-boxplot", "showcase/charts/tanstack#boxplot"),
-            mkDemo("tanstack-violin", "showcase/charts/tanstack#violin"),
-            mkDemo("tanstack-ridgeline", "showcase/charts/tanstack#ridgeline"),
-            mkDemo("tanstack-waffle", "showcase/charts/tanstack#waffle"),
-          ], "grid"),
+          mkItem("tanstack-histogram", "Histogram", "Binned frequency distribution histogram built with native TanStack marks.", "src/showcase/charts/tanstack-charts.tsx", [mkDemo("tanstack-histogram", "showcase/charts/tanstack#histogram")]),
+          mkItem("tanstack-boxplot", "Box Plot", "Quartile whisker box plots highlighting medians, interquartile spread, and outliers.", "src/showcase/charts/tanstack-charts.tsx", [mkDemo("tanstack-boxplot", "showcase/charts/tanstack#boxplot")]),
+          mkItem("tanstack-violin", "Violin Plot", "Mirrored kernel density shapes illustrating continuous distribution density.", "src/showcase/charts/tanstack-charts.tsx", [mkDemo("tanstack-violin", "showcase/charts/tanstack#violin")]),
+          mkItem("tanstack-ridgeline", "Ridgeline Plot", "Stacked density ridgelines comparing cohort response profiles.", "src/showcase/charts/tanstack-charts.tsx", [mkDemo("tanstack-ridgeline", "showcase/charts/tanstack#ridgeline")]),
+          mkItem("tanstack-waffle", "Waffle Chart", "Grid-based proportional unit squares communicating share at a glance.", "src/showcase/charts/tanstack-charts.tsx", [mkDemo("tanstack-waffle", "showcase/charts/tanstack#waffle")]),
         ],
       },
       {
         id: "ts-spatial",
         title: "Spatial & Density",
         items: [
-          mkItem("tanstack-spatial", "Hexbin, Density Contour & Voronoi", "Screen-space spatial aggregation, kernel density contours, and Voronoi tessellation.", "src/showcase/charts/tanstack-charts.tsx", [
-            mkDemo("tanstack-hexbin", "showcase/charts/tanstack#hexbin"),
-            mkDemo("tanstack-density", "showcase/charts/tanstack#density"),
-            mkDemo("tanstack-voronoi", "showcase/charts/tanstack#voronoi"),
-          ], "grid"),
+          mkItem("tanstack-hexbin", "Hexbin Grid", "Screen-space hexagonal binning aggregating dense point clouds.", "src/showcase/charts/tanstack-charts.tsx", [mkDemo("tanstack-hexbin", "showcase/charts/tanstack#hexbin")]),
+          mkItem("tanstack-density", "Density Contour", "Topographic kernel density contour bands over two-dimensional coordinates.", "src/showcase/charts/tanstack-charts.tsx", [mkDemo("tanstack-density", "showcase/charts/tanstack#density")]),
+          mkItem("tanstack-voronoi", "Voronoi Diagram", "Nearest-neighbor Voronoi cell tessellation for spatial proximity inspection.", "src/showcase/charts/tanstack-charts.tsx", [mkDemo("tanstack-voronoi", "showcase/charts/tanstack#voronoi")]),
         ],
       },
       {
         id: "ts-hierarchy",
         title: "Hierarchy & Flow",
         items: [
-          mkItem("tanstack-hierarchy", "Treemap, Sunburst & Sankey", "Hierarchical tiling, radial sunburst partitioning, and Sankey flow layout.", "src/showcase/charts/tanstack-charts.tsx", [
-            mkDemo("tanstack-treemap", "showcase/charts/tanstack#treemap"),
-            mkDemo("tanstack-sunburst", "showcase/charts/tanstack#sunburst"),
-            mkDemo("tanstack-sankey", "showcase/charts/tanstack#sankey"),
-          ], "grid"),
+          mkItem("tanstack-treemap", "Treemap", "Hierarchical squarified tiling displaying nested size proportions.", "src/showcase/charts/tanstack-charts.tsx", [mkDemo("tanstack-treemap", "showcase/charts/tanstack#treemap")]),
+          mkItem("tanstack-sunburst", "Sunburst", "Radial hierarchical ring partitioning from root category to leaf segments.", "src/showcase/charts/tanstack-charts.tsx", [mkDemo("tanstack-sunburst", "showcase/charts/tanstack#sunburst")]),
+          mkItem("tanstack-sankey", "Sankey Flow", "Directed multi-stage energy and budget flow diagram.", "src/showcase/charts/tanstack-charts.tsx", [mkDemo("tanstack-sankey", "showcase/charts/tanstack#sankey")]),
         ],
       },
       {
         id: "ts-polar",
         title: "Polar & Radar",
         items: [
-          mkItem("tanstack-polar", "Pie/Donut, Radial Bar & Radar", "Opt-in polar coordinate container with pie, rose radial bars, and polygon radar.", "src/showcase/charts/tanstack-charts.tsx", [
-            mkDemo("tanstack-polar-pie", "showcase/charts/tanstack#polar-pie"),
-            mkDemo("tanstack-radial-bar", "showcase/charts/tanstack#radial-bar"),
-            mkDemo("tanstack-polar-radar", "showcase/charts/tanstack#polar-radar"),
-          ], "grid"),
+          mkItem("tanstack-polar-pie", "Polar Pie & Donut", "Polar coordinate pie and donut partition with interactive slice labels.", "src/showcase/charts/tanstack-charts.tsx", [mkDemo("tanstack-polar-pie", "showcase/charts/tanstack#polar-pie")]),
+          mkItem("tanstack-radial-bar", "Radial Bar", "Nightingale rose radial bars scaling outward from a shared center.", "src/showcase/charts/tanstack-charts.tsx", [mkDemo("tanstack-radial-bar", "showcase/charts/tanstack#radial-bar")]),
+          mkItem("tanstack-polar-radar", "Polar Radar", "Multi-metric polar polygon chart comparing capability dimensions.", "src/showcase/charts/tanstack-charts.tsx", [mkDemo("tanstack-polar-radar", "showcase/charts/tanstack#polar-radar")]),
         ],
       },
       {
         id: "ts-financial",
         title: "Financial & Timeline",
         items: [
-          mkItem("tanstack-financial", "Candlestick OHLC & Gantt Timeline", "Financial OHLC candlesticks and interval Gantt sprint schedules.", "src/showcase/charts/tanstack-charts.tsx", [
-            mkDemo("tanstack-candlestick", "showcase/charts/tanstack#candlestick"),
-            mkDemo("tanstack-gantt", "showcase/charts/tanstack#gantt"),
-          ], "grid"),
+          mkItem("tanstack-candlestick", "Candlestick Financial", "Trading session open-high-low-close candlesticks with gain and loss coloring.", "src/showcase/charts/tanstack-charts.tsx", [mkDemo("tanstack-candlestick", "showcase/charts/tanstack#candlestick")]),
+          mkItem("tanstack-gantt", "Gantt Timeline", "Interval schedule bars tracking sprint milestones across teams.", "src/showcase/charts/tanstack-charts.tsx", [mkDemo("tanstack-gantt", "showcase/charts/tanstack#gantt")]),
         ],
       },
     ],
   }
 
   const subgroups = [shadcnSubgroup, evilSubgroup, tanstackSubgroup]
+  const allIndividualCharts = collectItems(subgroups)
+  const allChartsPage: CatalogItem = {
+    name: "all",
+    title: "All Charts",
+    description: "Every chart across shadcn Charts, EvilCharts, and TanStack Charts rendered together in a responsive gallery.",
+    source: "src/showcase/charts",
+    docs: false,
+    layout: "grid",
+    demos: allIndividualCharts.flatMap((c) => c.demos),
+  }
+
   return {
     id: "charts",
     title: "Charts",
-    description: "Complete multi-engine charts grouped by vendor (shadcn, EvilCharts, TanStack) and chart type.",
+    description: "Multi-engine data visualizations organized by library and chart type across shadcn Charts, EvilCharts, and TanStack Charts.",
     subgroups,
-    items: [allChartsPage, ...collectItems(subgroups)],
+    items: [allChartsPage, ...allIndividualCharts],
   }
 }
 
 // ---------------------------------------------------------------------------
-// Dedicated AI Group (all AI primitives & workspaces organized together)
+// AI Group (All AI Primitives, Conversation, Agents, Sandbox & Voice)
 // ---------------------------------------------------------------------------
 
-const aiSubgroups: CatalogSubgroup[] = [
-  {
-    id: "ai-conversation",
-    title: "Conversation & Messaging",
-    items: [
-      mkItem("ai-chat-workspace", "AI Chat Workspace", "Multi-thread AI chat workspace with collapsible reasoning steps, artifact cards, and prompt composer.", "src/showcase/blocks/ai-chat-workspace.tsx", [mkDemo("block-ai-chat-workspace", "showcase/blocks#ai-chat-workspace")]),
-      mkItem("ai-chat-primitives", "AI Chat Primitives", "Framework-agnostic conversation stream, collapsible reasoning trace, artifact card, and prompt composer.", "src/primitives/ai/ai-chat-primitives.tsx", [mkDemo("primitive-ai-chat", "primitives/ai-chat#demo")]),
-      mkItem("ai-chat-bubble-scroller", "Chat, Message, Bubble & Scroller", "Interactive message bubbles with auto-scroll and jump-to-latest scroller.", "src/showcase/ai/ai-conversation.tsx", [mkDemo("ai-chat-bubble", "showcase/ai#chat-bubble-scroller")]),
-      mkItem("ai-branch-prompt", "Branch, Prompt, Suggestions & Attachments", "Message branching switcher, suggestion chips, and multi-file attachment composer.", "src/showcase/ai/ai-conversation.tsx", [mkDemo("ai-branch-prompt", "showcase/ai#branch-prompt-attachments")]),
-      mkItem("ai-citations-sources", "Inline Citations, Sources & Open In Chat", "Interactive superscript citation popovers, collapsible sources list, and external chat launchers.", "src/showcase/ai/ai-conversation.tsx", [mkDemo("ai-citations", "showcase/ai#citations-sources")]),
-    ],
-  },
-  {
-    id: "ai-agents",
-    title: "Agents & Reasoning",
-    items: [
-      mkItem("ai-agent-persona-context", "Agent, Subagent, Persona & Context", "Agent persona switcher, live subagent status list, context window meter, and checkpoint marker.", "src/showcase/ai/ai-agents-reasoning.tsx", [mkDemo("ai-agent-persona", "showcase/ai#agent-persona-context")]),
-      mkItem("ai-reasoning-plan-queue", "Chain of Thought, Reasoning, Plan & Queue", "Collapsible reasoning trace paired with interactive task checklist and follow-up queue.", "src/showcase/ai/ai-agents-reasoning.tsx", [mkDemo("ai-reasoning-plan", "showcase/ai#reasoning-plan-queue")]),
-      mkItem("ai-tool-trace-confirmation", "Tool, Trace & Approval Confirmation", "Tool execution span waterfall trace and human-in-the-loop approval confirmation gate.", "src/showcase/ai/ai-agents-reasoning.tsx", [mkDemo("ai-tool-trace", "showcase/ai#tool-trace-confirmation")]),
-    ],
-  },
-  {
-    id: "ai-developer",
-    title: "Developer & Sandbox",
-    items: [
-      mkItem("ai-artifact-sandbox", "Artifact, Code Block, Sandbox & Web Preview", "Live artifact switcher with preview/code tabs, sandbox execution counter, and copy.", "src/showcase/ai/ai-developer-sandbox.tsx", [mkDemo("ai-artifact-sandbox", "showcase/ai#artifact-sandbox")]),
-      mkItem("ai-dev-metadata", "Commit, Env Vars, Package Info & Schema", "Diff summary card, masked environment variables, package metadata, file tree, and schema contract.", "src/showcase/ai/ai-developer-sandbox.tsx", [mkDemo("ai-dev-metadata", "showcase/ai#dev-metadata")]),
-      mkItem("ai-diagnostics-tests", "Stack Trace, Terminal & Test Results", "Formatted terminal output, clickable stack trace, and pass/fail test suite results.", "src/showcase/ai/ai-developer-sandbox.tsx", [mkDemo("ai-diagnostics-tests", "showcase/ai#diagnostics-tests")]),
-    ],
-  },
-  {
-    id: "ai-voice-media",
-    title: "Voice & Media",
-    items: [
-      mkItem("ai-voice-selectors", "Model, Voice, Mic Selectors & Speech Input", "Zero-chevron AI model/voice/mic selectors with animated speech capture and live transcription.", "src/showcase/ai/ai-voice-media.tsx", [mkDemo("ai-voice-selectors", "showcase/ai#voice-selectors")]),
-      mkItem("ai-audio-image", "Audio Player & Generated Image", "Interactive audio briefing player and seed-regenerating AI image preview.", "src/showcase/ai/ai-voice-media.tsx", [mkDemo("ai-audio-image", "showcase/ai#audio-generated-image")]),
-    ],
-  },
-]
+function buildAiGroup(aiUpstreamItems: CatalogItem[]): StudioGroup {
+  const aiSubgroups: CatalogSubgroup[] = [
+    {
+      id: "ai-primitives",
+      title: "Workspaces & Primitives",
+      items: [
+        mkItem("ai-chat-workspace", "AI Chat Workspace", "Multi-thread AI chat workspace with collapsible reasoning steps, artifact cards, and prompt composer.", "src/showcase/blocks/ai-chat-workspace.tsx", [mkDemo("block-ai-chat-workspace", "showcase/blocks#ai-chat-workspace")]),
+        mkItem("ai-chat-primitives", "AI Chat Primitives", "Composable conversation stream, collapsible reasoning trace, artifact preview, and prompt composer.", "src/primitives/ai/ai-chat-primitives.tsx", [mkDemo("primitive-ai-chat", "primitives/ai-chat#demo")]),
+        ...aiUpstreamItems,
+      ],
+    },
+    {
+      id: "ai-conversation",
+      title: "Conversation & Messaging",
+      items: [
+        mkItem("ai-chat-bubble-scroller", "Chat Bubbles & Scroller", "Interactive message bubbles with automatic scroll tracking and jump-to-latest indicator.", "src/showcase/ai/ai-conversation.tsx", [mkDemo("ai-chat-bubble", "showcase/ai#chat-bubble-scroller")]),
+        mkItem("ai-branch-prompt", "Branches & Prompt Composer", "Conversation branch switcher, prompt suggestion chips, and multi-file attachment composer.", "src/showcase/ai/ai-conversation.tsx", [mkDemo("ai-branch-prompt", "showcase/ai#branch-prompt-attachments")]),
+        mkItem("ai-citations-sources", "Inline Citations & Sources", "Interactive superscript citation popovers, expandable reference lists, and external chat handoffs.", "src/showcase/ai/ai-conversation.tsx", [mkDemo("ai-citations", "showcase/ai#citations-sources")]),
+      ],
+    },
+    {
+      id: "ai-agents",
+      title: "Agents & Reasoning",
+      items: [
+        mkItem("ai-agent-persona-context", "Agent Persona & Context", "Agent persona selector, active subagent roster, context window meter, and checkpoint marker.", "src/showcase/ai/ai-agents-reasoning.tsx", [mkDemo("ai-agent-persona", "showcase/ai#agent-persona-context")]),
+        mkItem("ai-reasoning-plan-queue", "Reasoning, Plan & Queue", "Collapsible chain-of-thought trace paired with a live task plan and follow-up queue.", "src/showcase/ai/ai-agents-reasoning.tsx", [mkDemo("ai-reasoning-plan", "showcase/ai#reasoning-plan-queue")]),
+        mkItem("ai-tool-trace-confirmation", "Tool Trace & Approval", "Tool execution span waterfall trace and human-in-the-loop approval confirmation prompt.", "src/showcase/ai/ai-agents-reasoning.tsx", [mkDemo("ai-tool-trace", "showcase/ai#tool-trace-confirmation")]),
+      ],
+    },
+    {
+      id: "ai-developer",
+      title: "Developer & Sandbox",
+      items: [
+        mkItem("ai-artifact-sandbox", "Artifact & Code Sandbox", "Live artifact switcher with preview and source tabs, sandbox execution controls, and one-click copy.", "src/showcase/ai/ai-developer-sandbox.tsx", [mkDemo("ai-artifact-sandbox", "showcase/ai#artifact-sandbox")]),
+        mkItem("ai-dev-metadata", "Repository & Schema Metadata", "Commit diff card, masked environment variables, package summary, file tree, and schema contract.", "src/showcase/ai/ai-developer-sandbox.tsx", [mkDemo("ai-dev-metadata", "showcase/ai#dev-metadata")]),
+        mkItem("ai-diagnostics-tests", "Diagnostics & Test Runner", "Formatted command output, interactive stack trace frames, and pass-fail test suite report.", "src/showcase/ai/ai-developer-sandbox.tsx", [mkDemo("ai-diagnostics-tests", "showcase/ai#diagnostics-tests")]),
+      ],
+    },
+    {
+      id: "ai-voice-media",
+      title: "Voice & Media",
+      items: [
+        mkItem("ai-voice-selectors", "Voice & Model Selectors", "Clean model, voice, and microphone selectors paired with animated speech capture and transcription.", "src/showcase/ai/ai-voice-media.tsx", [mkDemo("ai-voice-selectors", "showcase/ai#voice-selectors")]),
+        mkItem("ai-audio-image", "Audio & Generated Media", "Interactive audio briefing player and seed-regenerating AI image preview canvas.", "src/showcase/ai/ai-voice-media.tsx", [mkDemo("ai-audio-image", "showcase/ai#audio-generated-image")]),
+      ],
+    },
+  ]
 
-const aiGroup: StudioGroup = {
-  id: "ai",
-  title: "AI",
-  description: "Dedicated AI UI suite organizing all 45+ conversation, agent, reasoning, sandbox, and voice components.",
-  subgroups: aiSubgroups,
-  items: collectItems(aiSubgroups),
+  return {
+    id: "ai",
+    title: "AI",
+    description: "Dedicated AI interface suite uniting chat primitives, agent reasoning traces, code sandboxes, and voice controls.",
+    subgroups: aiSubgroups,
+    items: collectItems(aiSubgroups),
+  }
 }
 
 // ---------------------------------------------------------------------------
-// Motion Primitives Group (jamesnavinhill/motion-primitives)
+// Motion & Effects Group
 // ---------------------------------------------------------------------------
 
 const motionSubgroups: CatalogSubgroup[] = [
@@ -782,16 +905,28 @@ const motionSubgroups: CatalogSubgroup[] = [
     id: "motion-text",
     title: "Text & Numbers",
     items: [
-      mkItem("motion-text-effects", "Text Effect, Loop, Scramble & Morph", "Per-word blur reveal, vertical text loop, cipher scramble, and shimmer morph.", "src/showcase/motion/motion-primitives.tsx", [mkDemo("mp-text-effects", "showcase/motion#text-effects")]),
-      mkItem("motion-numbers-spinning", "Sliding Number & Spinning Text", "Spring digit ticker and orbital circular typography stamp.", "src/showcase/motion/motion-primitives.tsx", [mkDemo("mp-numbers-spinning", "showcase/motion#numbers-spinning")]),
+      mkItem("motion-text-effects", "Text Reveal, Loop & Scramble", "Per-word blur reveal, vertical text loop, cipher scramble, and shimmer morph typography.", "src/showcase/motion/motion-primitives.tsx", [mkDemo("mp-text-effects", "showcase/motion#text-effects")]),
+      mkItem("motion-numbers-spinning", "Sliding Numbers & Orbital Text", "Spring-animated numeric ticker and rotating circular typography stamp.", "src/showcase/motion/motion-primitives.tsx", [mkDemo("mp-numbers-spinning", "showcase/motion#numbers-spinning")]),
     ],
   },
   {
     id: "motion-surfaces",
-    title: "Interactive & Surfaces",
+    title: "Interactive Surfaces",
     items: [
-      mkItem("motion-interactive-surfaces", "Animated Background, Spotlight, Tilt, Magnetic & Dock", "Shared-layout tabs, pointer spotlight, 3D tilt, magnetic button, and magnifying Dock.", "src/showcase/motion/motion-primitives.tsx", [mkDemo("mp-interactive-surfaces", "showcase/motion#interactive-surfaces")]),
-      mkItem("motion-layout-primitives", "Transition Panel, Dynamic Toolbar, Compare & Morph Dialog", "Directional transition panels, spring search toolbar, split image comparison, and morphing dialog.", "src/showcase/motion/motion-primitives.tsx", [mkDemo("mp-layout-primitives", "showcase/motion#layout-primitives")]),
+      mkItem("motion-interactive-surfaces", "Spotlight, Tilt & Magnetic Dock", "Shared-layout tabs, pointer spotlight card, 3D tilt, magnetic button, and magnifying dock.", "src/showcase/motion/motion-primitives.tsx", [mkDemo("mp-interactive-surfaces", "showcase/motion#interactive-surfaces")]),
+      mkItem("motion-layout-primitives", "Transitions, Toolbar & Morph Dialog", "Directional transition panels, expandable search toolbar, split image comparison, and morphing dialog.", "src/showcase/motion/motion-primitives.tsx", [mkDemo("mp-layout-primitives", "showcase/motion#layout-primitives")]),
+    ],
+  },
+  {
+    id: "motion-effects",
+    title: "3D & Visual Effects",
+    items: [
+      mkItem("card-3d", "3D Perspective Card", "Pointer-reactive 3D card with elevated depth layers and specular highlights.", "src/showcase/examples/ui-effects.tsx", [mkDemo("fx-card-3d", "showcase/effects#card-3d")]),
+      mkItem("marquee-3d", "3D Marquee Wall", "Angled multi-column scrolling showcase marquee with smooth continuous motion.", "src/showcase/examples/ui-effects.tsx", [mkDemo("fx-marquee-3d", "showcase/effects#marquee-3d")]),
+      mkItem("pin-3d", "3D Hover Pin", "Perspective-tilting pin card with glowing beacon stem on pointer focus.", "src/showcase/examples/ui-effects.tsx", [mkDemo("fx-pin-3d", "showcase/effects#pin-3d")]),
+      mkItem("animated-beam", "Animated Beam", "Glowing SVG signal beams connecting source, hub, and destination nodes.", "src/showcase/examples/ui-effects.tsx", [mkDemo("fx-animated-beam", "showcase/effects#animated-beam")]),
+      mkItem("animated-testimonials", "Animated Testimonials", "Stacked card-deck testimonials with directional spring transitions.", "src/showcase/examples/ui-effects.tsx", [mkDemo("fx-animated-testimonials", "showcase/effects#animated-testimonials")]),
+      mkItem("animated-cursor-tooltip-hello", "Cursor & Micro Interactions", "Custom interactive cursor, spring avatar tooltip, stroke calligraphy reveal, and motion highlight.", "src/showcase/examples/ui-effects.tsx", [mkDemo("fx-micro-effects", "showcase/effects#micro-effects")]),
     ],
   },
 ]
@@ -799,32 +934,53 @@ const motionSubgroups: CatalogSubgroup[] = [
 const motionGroup: StudioGroup = {
   id: "motion",
   title: "Motion",
-  description: "Robust, simple-defaults motion primitives built on Framer Motion and ThemeParams.",
+  description: "Physics-based motion primitives, typography animations, interactive surfaces, and 3D visual effects.",
   subgroups: motionSubgroups,
   items: collectItems(motionSubgroups),
 }
 
 // ---------------------------------------------------------------------------
-// Backgrounds Group (all 11 shadcn.io animated/procedural backgrounds)
+// Backgrounds Group
 // ---------------------------------------------------------------------------
+
+const backgroundsSubgroups: CatalogSubgroup[] = [
+  {
+    id: "bg-gradients",
+    title: "Gradients & Atmosphere",
+    items: [
+      mkItem("background-canvas", "Background Canvas", "Composable layered background surface switcher reactive to active theme tokens.", "src/showcase/backgrounds/backgrounds-suite.tsx", [mkDemo("bg-canvas", "showcase/backgrounds#background-canvas")]),
+      mkItem("aurora", "Aurora", "Flowing northern-lights ribbon gradients derived from accent and chart hues.", "src/showcase/backgrounds/backgrounds-suite.tsx", [mkDemo("bg-aurora", "showcase/backgrounds#aurora")]),
+      mkItem("fog", "Ambient Fog", "Soft drifting atmospheric mist layers for subtle surface depth.", "src/showcase/backgrounds/backgrounds-suite.tsx", [mkDemo("bg-fog", "showcase/backgrounds#fog")]),
+      mkItem("gradient", "Conic Gradient", "Smooth rotating fluid conic gradient synchronized to theme colors.", "src/showcase/backgrounds/backgrounds-suite.tsx", [mkDemo("bg-gradient", "showcase/backgrounds#gradient")]),
+      mkItem("mesh-gradient", "Mesh Gradient", "Organic multi-orb blending mesh gradient reacting to light and dark modes.", "src/showcase/backgrounds/backgrounds-suite.tsx", [mkDemo("bg-mesh-gradient", "showcase/backgrounds#mesh-gradient")]),
+    ],
+  },
+  {
+    id: "bg-patterns",
+    title: "Geometric Patterns",
+    items: [
+      mkItem("dot-pattern", "Dot Pattern", "Radial-masked architectural dot grid ideal for hero backdrops and canvases.", "src/showcase/backgrounds/backgrounds-suite.tsx", [mkDemo("bg-dot-pattern", "showcase/backgrounds#dot-pattern")]),
+      mkItem("grid-pattern", "Grid Pattern", "Interactive cell-highlighting architectural grid surface.", "src/showcase/backgrounds/backgrounds-suite.tsx", [mkDemo("bg-grid-pattern", "showcase/backgrounds#grid-pattern")]),
+    ],
+  },
+  {
+    id: "bg-procedural",
+    title: "Procedural & Canvas",
+    items: [
+      mkItem("beams", "Light Beams", "Volumetric diagonal sweeping light beams for high-contrast sections.", "src/showcase/backgrounds/backgrounds-suite.tsx", [mkDemo("bg-beams", "showcase/backgrounds#beams")]),
+      mkItem("matrix", "Digital Matrix", "Live HTML5 Canvas cascading glyph rain tinted to active theme accents.", "src/showcase/backgrounds/backgrounds-suite.tsx", [mkDemo("bg-matrix", "showcase/backgrounds#matrix")]),
+      mkItem("particles", "Particle Network", "Interactive constellation particle network with dynamic proximity links.", "src/showcase/backgrounds/backgrounds-suite.tsx", [mkDemo("bg-particles", "showcase/backgrounds#particles")]),
+      mkItem("starfield", "Warp Starfield", "Depth-projected 3D starfield canvas with adjustable cruise and warp speeds.", "src/showcase/backgrounds/backgrounds-suite.tsx", [mkDemo("bg-starfield", "showcase/backgrounds#starfield")]),
+    ],
+  },
+]
 
 const backgroundsGroup: StudioGroup = {
   id: "backgrounds",
   title: "Backgrounds",
-  description: "11 token-reactive animated and procedural backgrounds (Canvas, Aurora, Beams, Patterns, Matrix, Particles, Starfield).",
-  items: [
-    mkItem("background-canvas", "Background Canvas", "Composable layered background surface switcher.", "src/showcase/backgrounds/backgrounds-suite.tsx", [mkDemo("bg-canvas", "showcase/backgrounds#background-canvas")]),
-    mkItem("aurora", "Aurora", "Animated northern lights gradient ribbons.", "src/showcase/backgrounds/backgrounds-suite.tsx", [mkDemo("bg-aurora", "showcase/backgrounds#aurora")]),
-    mkItem("beams", "Beams", "Volumetric diagonal sweeping light beams.", "src/showcase/backgrounds/backgrounds-suite.tsx", [mkDemo("bg-beams", "showcase/backgrounds#beams")]),
-    mkItem("dot-pattern", "Dot Pattern", "Radial-masked architectural dot grid.", "src/showcase/backgrounds/backgrounds-suite.tsx", [mkDemo("bg-dot-pattern", "showcase/backgrounds#dot-pattern")]),
-    mkItem("fog", "Fog", "Drifting ambient mist layers.", "src/showcase/backgrounds/backgrounds-suite.tsx", [mkDemo("bg-fog", "showcase/backgrounds#fog")]),
-    mkItem("gradient", "Gradient", "Rotating fluid conic token gradient.", "src/showcase/backgrounds/backgrounds-suite.tsx", [mkDemo("bg-gradient", "showcase/backgrounds#gradient")]),
-    mkItem("grid-pattern", "Grid Pattern", "Interactive cell-highlighting grid surface.", "src/showcase/backgrounds/backgrounds-suite.tsx", [mkDemo("bg-grid-pattern", "showcase/backgrounds#grid-pattern")]),
-    mkItem("matrix", "Matrix", "Live HTML5 Canvas digital glyph rain.", "src/showcase/backgrounds/backgrounds-suite.tsx", [mkDemo("bg-matrix", "showcase/backgrounds#matrix")]),
-    mkItem("mesh-gradient", "Mesh Gradient", "Organic multi-orb flowing mesh gradient.", "src/showcase/backgrounds/backgrounds-suite.tsx", [mkDemo("bg-mesh-gradient", "showcase/backgrounds#mesh-gradient")]),
-    mkItem("particles", "Particles", "Canvas constellation network with dynamic connections.", "src/showcase/backgrounds/backgrounds-suite.tsx", [mkDemo("bg-particles", "showcase/backgrounds#particles")]),
-    mkItem("starfield", "Starfield", "3D depth-projected warp starfield with speed controls.", "src/showcase/backgrounds/backgrounds-suite.tsx", [mkDemo("bg-starfield", "showcase/backgrounds#starfield")]),
-  ],
+  description: "Token-reactive animated gradients, geometric patterns, and procedural canvas backgrounds.",
+  subgroups: backgroundsSubgroups,
+  items: collectItems(backgroundsSubgroups),
 }
 
 // ---------------------------------------------------------------------------
@@ -896,12 +1052,9 @@ const upstreamCharts = rawUpstream.find((g) => g.id === "charts")!
 const rawCurated = (curated as unknown as { groups: StudioGroup[] }).groups
 const curatedById = new Map(rawCurated.map((g) => [g.id, g]))
 
-const componentsGroup: StudioGroup = {
-  ...upstreamComponents,
-  items: [...upstreamComponents.items, ...extraPrimitiveItems].sort((a, b) => a.title.localeCompare(b.title)),
-}
-
+const { componentsGroup, aiUpstreamItems } = buildComponentsGroup(upstreamComponents)
 const chartsGroup = buildChartsGroup(upstreamCharts)
+const aiGroup = buildAiGroup(aiUpstreamItems)
 
 const baseForms = curatedById.get("forms")!
 const formsSubgroups: CatalogSubgroup[] = [
@@ -910,52 +1063,174 @@ const formsSubgroups: CatalogSubgroup[] = [
     title: "Forms",
     items: [
       ...baseForms.items.filter((i) => i.name !== "form-hooks"),
-      mkItem("form-with-checkbox", "Form with Checkbox", "Multi-select module checklist form with live submission summary.", "src/showcase/examples/forms-tabs-accordions.tsx", [mkDemo("ex-form-checkbox", "showcase/examples#form-with-checkbox")]),
-      mkItem("form-with-mixed-controls", "Form with Mixed Controls", "Combined input, select, switch, and checkbox workspace form.", "src/showcase/examples/forms-tabs-accordions.tsx", [mkDemo("ex-form-mixed", "showcase/examples#form-with-mixed-controls")]),
-      mkItem("form-with-radio-buttons", "Form with Radio Buttons", "Radio button notification cadence selector.", "src/showcase/examples/forms-tabs-accordions.tsx", [mkDemo("ex-form-radio", "showcase/examples#form-with-radio-buttons")]),
-      mkItem("form-with-switch", "Form with Switch", "Toggle switches panel for studio preferences.", "src/showcase/examples/forms-tabs-accordions.tsx", [mkDemo("ex-form-switch", "showcase/examples#form-with-switch")]),
+      mkItem("form-with-checkbox", "Checkbox Form", "Multi-select checklist form with Zod validation and live submission summary.", "src/showcase/examples/forms-tabs-accordions.tsx", [mkDemo("ex-form-checkbox", "showcase/examples#form-with-checkbox")]),
+      mkItem("form-with-mixed-controls", "Mixed Controls Form", "Combined text input, select menu, toggle switch, and checkbox workspace form.", "src/showcase/examples/forms-tabs-accordions.tsx", [mkDemo("ex-form-mixed", "showcase/examples#form-with-mixed-controls")]),
+      mkItem("form-with-radio-buttons", "Radio Selection Form", "Radio group notification cadence selector with structured validation.", "src/showcase/examples/forms-tabs-accordions.tsx", [mkDemo("ex-form-radio", "showcase/examples#form-with-radio-buttons")]),
+      mkItem("form-with-switch", "Switch Settings Form", "Toggle switches panel for managing workspace preferences.", "src/showcase/examples/forms-tabs-accordions.tsx", [mkDemo("ex-form-switch", "showcase/examples#form-with-switch")]),
     ],
   },
   {
     id: "hooks-library",
-    title: "Hooks (All 35 Free)",
+    title: "Hooks",
     items: [
       ...baseForms.items.filter((i) => i.name === "form-hooks"),
-      mkItem("hooks-state-storage", "State & Storage Hooks", "useBoolean, useToggle, useCounter, useStep, useMap, useLocalStorage, useReadLocalStorage, useSessionStorage.", "src/showcase/hooks/shadcn-hooks.ts", [mkDemo("hooks-state-storage", "showcase/hooks#state-storage")]),
-      mkItem("hooks-timing-debounce", "Timing & Debounce Hooks", "useCountdown, useInterval, useTimeout, useDebounceValue, useDebounceCallback.", "src/showcase/hooks/shadcn-hooks.ts", [mkDemo("hooks-timing-debounce", "showcase/hooks#timing-debounce")]),
-      mkItem("hooks-dom-viewport", "DOM & Viewport Hooks", "useHover, useMousePosition, useClickAnywhere, useOnClickOutside, useEventListener, useResizeObserver, useIntersectionObserver, useWindowSize, useScreen, useMediaQuery, useIsMobile.", "src/showcase/hooks/shadcn-hooks.ts", [mkDemo("hooks-dom-viewport", "showcase/hooks#dom-viewport")]),
-      mkItem("hooks-browser-lifecycle", "Browser & Lifecycle Hooks", "useCopyToClipboard, useDocumentTitle, useDarkMode, useTernaryDarkMode, useIsClient, useIsMounted, useIsomorphicLayoutEffect, useEventCallback, useScrollLock, useScript, useUnmount.", "src/showcase/hooks/shadcn-hooks.ts", [mkDemo("hooks-browser-lifecycle", "showcase/hooks#browser-lifecycle")]),
+      mkItem("hooks-state-storage", "State & Storage Hooks", "Reactive boolean, toggle, counter, step, map, localStorage, and sessionStorage hooks.", "src/showcase/hooks/shadcn-hooks.ts", [mkDemo("hooks-state-storage", "showcase/hooks#state-storage")]),
+      mkItem("hooks-timing-debounce", "Timing & Debounce Hooks", "Countdown, interval, timeout, debounced value, and debounced callback utilities.", "src/showcase/hooks/shadcn-hooks.ts", [mkDemo("hooks-timing-debounce", "showcase/hooks#timing-debounce")]),
+      mkItem("hooks-dom-viewport", "DOM & Viewport Hooks", "Hover, pointer tracking, outside click, resize observer, intersection observer, and media query hooks.", "src/showcase/hooks/shadcn-hooks.ts", [mkDemo("hooks-dom-viewport", "showcase/hooks#dom-viewport")]),
+      mkItem("hooks-browser-lifecycle", "Browser & Lifecycle Hooks", "Clipboard copy, document title, dark mode, scroll lock, script loader, and lifecycle utilities.", "src/showcase/hooks/shadcn-hooks.ts", [mkDemo("hooks-browser-lifecycle", "showcase/hooks#browser-lifecycle")]),
     ],
   },
 ]
 
 const formsGroup: StudioGroup = {
   ...baseForms,
+  description: "Production React Hook Form and Zod form patterns alongside reusable React state, DOM, and lifecycle hooks.",
   subgroups: formsSubgroups,
   items: collectItems(formsSubgroups),
 }
 
 const baseBlocks = curatedById.get("blocks")!
+const blockByName = new Map(baseBlocks.items.map((i) => [i.name, i]))
+const pickBlock = (...names: string[]) => names.map((n) => blockByName.get(n)).filter((i): i is CatalogItem => Boolean(i))
+
 const galleryItems: CatalogItem[] = [
-  mkItem("gallery-carousel-3d", "Gallery Carousel 3D", "3D perspective prism carousel gallery.", "src/showcase/blocks/gallery-blocks.tsx", [mkDemo("block-gallery-3d", "showcase/blocks#gallery-carousel-3d")]),
-  mkItem("gallery-carousel-vertical", "Gallery Carousel Vertical", "Vertical thumbnail rail and stage carousel.", "src/showcase/blocks/gallery-blocks.tsx", [mkDemo("block-gallery-vertical", "showcase/blocks#gallery-carousel-vertical")]),
-  mkItem("gallery-app-screens", "Gallery App Screens", "Device-framed interactive app screens showcase.", "src/showcase/blocks/gallery-blocks.tsx", [mkDemo("block-gallery-apps", "showcase/blocks#gallery-app-screens")]),
-  mkItem("gallery-carousel", "Gallery Carousel", "Horizontal slide gallery with autoplay and pagination indicators.", "src/showcase/blocks/gallery-blocks.tsx", [mkDemo("block-gallery-carousel", "showcase/blocks#gallery-carousel")]),
-  mkItem("gallery-coverflow", "Gallery Coverflow", "Classic 3D perspective Coverflow gallery.", "src/showcase/blocks/gallery-blocks.tsx", [mkDemo("block-gallery-coverflow", "showcase/blocks#gallery-coverflow")]),
+  mkItem("gallery-carousel-3d", "3D Carousel Gallery", "Perspective 3D prism carousel gallery with smooth directional cycling.", "src/showcase/blocks/gallery-blocks.tsx", [mkDemo("block-gallery-3d", "showcase/blocks#gallery-carousel-3d")]),
+  mkItem("gallery-carousel-vertical", "Vertical Carousel Gallery", "Vertical thumbnail rail paired with a focused preview stage.", "src/showcase/blocks/gallery-blocks.tsx", [mkDemo("block-gallery-vertical", "showcase/blocks#gallery-carousel-vertical")]),
+  mkItem("gallery-app-screens", "App Screens Showcase", "Device-framed interactive application screen gallery.", "src/showcase/blocks/gallery-blocks.tsx", [mkDemo("block-gallery-apps", "showcase/blocks#gallery-app-screens")]),
+  mkItem("gallery-carousel", "Slide Carousel Gallery", "Horizontal slide gallery with autoplay controls and pagination indicators.", "src/showcase/blocks/gallery-blocks.tsx", [mkDemo("block-gallery-carousel", "showcase/blocks#gallery-carousel")]),
+  mkItem("gallery-coverflow", "Coverflow Gallery", "Perspective Coverflow media browser with centered active card emphasis.", "src/showcase/blocks/gallery-blocks.tsx", [mkDemo("block-gallery-coverflow", "showcase/blocks#gallery-coverflow")]),
+]
+
+const blocksSubgroups: CatalogSubgroup[] = [
+  {
+    id: "blocks-marketing",
+    title: "Marketing & Editorial",
+    items: pickBlock("marketing-sections", "changelog"),
+  },
+  {
+    id: "blocks-auth",
+    title: "Authentication",
+    items: pickBlock("auth-screens"),
+  },
+  {
+    id: "blocks-galleries",
+    title: "Galleries & Media",
+    items: [...pickBlock("media-gallery"), ...galleryItems],
+  },
+  {
+    id: "blocks-productivity",
+    title: "Productivity & Canvas",
+    items: pickBlock("kanban-board", "node-workflow", "network-graph"),
+  },
 ]
 
 const blocksGroup: StudioGroup = {
   ...baseBlocks,
-  items: [
-    ...baseBlocks.items.filter((i) => i.name !== "ai-chat-workspace" && i.name !== "pro-data-table-crud"),
-    ...galleryItems,
-  ],
+  description: "Composed product, authentication, media gallery, marketing, and canvas blocks built on design system primitives.",
+  subgroups: blocksSubgroups,
+  items: collectItems(blocksSubgroups),
+}
+
+const baseApps = curatedById.get("apps")!
+const SAAS_APP_NAMES = new Set([
+  "mail-app",
+  "messages-app",
+  "ide-workbench-app",
+  "kanban-tasks-app",
+  "invoice-builder-app",
+  "analytics-crm-app",
+  "finance-ops-app",
+  "workflow-graph-studio-app",
+])
+const appsSubgroups: CatalogSubgroup[] = [
+  {
+    id: "apps-saas",
+    title: "SaaS & Productivity",
+    items: baseApps.items.filter((i) => SAAS_APP_NAMES.has(i.name)),
+  },
+  {
+    id: "apps-events",
+    title: "Event & Celebration",
+    items: baseApps.items.filter((i) => !SAAS_APP_NAMES.has(i.name)),
+  },
+]
+const appsGroup: StudioGroup = {
+  ...baseApps,
+  subgroups: appsSubgroups,
+  items: collectItems(appsSubgroups),
 }
 
 const buildersGroup = curatedById.get("builders")!
 const shellsGroup = curatedById.get("shells")!
-const appsGroup = curatedById.get("apps")!
-const iconsGroup = curatedById.get("icons")!
+
+// Icons Group — Organized into Industry-Standard Sets (Full Open-Source Iconify Libraries + All-Icon Search)
+const iconsSubgroups: CatalogSubgroup[] = [
+  {
+    id: "icons-ui",
+    title: "Interface & Product",
+    items: [
+      mkItem("lucide", "Lucide", "Crisp, consistent stroke icons crafted for modern product interfaces and shadcn primitives.", "src/showcase/icons/IconPage.tsx", [mkDemo("icons-lucide", "showcase/icons#lucide")]),
+      mkItem("phosphor", "Phosphor", "Flexible interface family spanning six distinct weights from thin to duotone and filled.", "src/showcase/icons/IconPage.tsx", [mkDemo("icons-phosphor", "showcase/icons#phosphor")]),
+      mkItem("tabler", "Tabler", "Comprehensive open-source UI icon suite covering dashboards, commerce, hospitality, and tools.", "src/showcase/icons/IconPage.tsx", [mkDemo("icons-tabler", "showcase/icons#tabler")]),
+      mkItem("iconoir", "Iconoir", "Clean minimalist icons designed on a uniform 24-pixel grid for web and mobile products.", "src/showcase/icons/IconPage.tsx", [mkDemo("icons-iconoir", "showcase/icons#iconoir")]),
+    ],
+  },
+  {
+    id: "icons-industries",
+    title: "Industry & Domain",
+    items: [
+      mkItem("healthicons", "Health & Medical", "Clinical, hospital, pharmacy, diagnostic, anatomy, and public health icons built for healthcare software.", "src/showcase/icons/IconPage.tsx", [mkDemo("icons-healthicons", "showcase/icons#healthicons")]),
+      mkItem("temaki", "Retail, Dining & Venues", "Rich point-of-interest icons spanning retail storefronts, restaurants, beverages, hospitality, and civic services.", "src/showcase/icons/IconPage.tsx", [mkDemo("icons-temaki", "showcase/icons#temaki")]),
+      mkItem("maki", "Hospitality & Wayfinding", "Clean cartographic symbols for food and drink, lodging, transit, parks, retail, and navigation.", "src/showcase/icons/IconPage.tsx", [mkDemo("icons-maki", "showcase/icons#maki")]),
+      mkItem("meteocons", "Weather & Climate", "Detailed atmospheric, forecast, temperature, and meteorological icons in outline and filled styles.", "src/showcase/icons/IconPage.tsx", [mkDemo("icons-meteocons", "showcase/icons#meteocons")]),
+    ],
+  },
+  {
+    id: "icons-color-emoji",
+    title: "Color & Emoji",
+    items: [
+      mkItem("fluent-color", "Fluent Color", "Full-color product and business icons suited for dashboards, onboarding, and retail workflows.", "src/showcase/icons/IconPage.tsx", [mkDemo("icons-fluent-color", "showcase/icons#fluent-color")]),
+      mkItem("fluent-emoji-flat", "Fluent Emoji", "Complete flat multicolor emoji library covering food, beverages, retail, travel, objects, and expressions.", "src/showcase/icons/IconPage.tsx", [mkDemo("icons-fluent-emoji-flat", "showcase/icons#fluent-emoji-flat")]),
+    ],
+  },
+  {
+    id: "icons-brands-dev",
+    title: "Brands, Code & Flags",
+    items: [
+      mkItem("simple-icons", "Brand Marks", "Monochrome vector marks for thousands of technology, payment, commerce, and social brands.", "src/showcase/icons/IconPage.tsx", [mkDemo("icons-simple-icons", "showcase/icons#simple-icons")]),
+      mkItem("devicon", "Developer & Tech", "Programming languages, frameworks, databases, and cloud infrastructure icons.", "src/showcase/icons/IconPage.tsx", [mkDemo("icons-devicon", "showcase/icons#devicon")]),
+      mkItem("circle-flags", "Country Flags", "Circular country, regional, and language flags for global checkout and localization.", "src/showcase/icons/IconPage.tsx", [mkDemo("icons-circle-flags", "showcase/icons#circle-flags")]),
+    ],
+  },
+]
+
+const iconsGroup: StudioGroup = {
+  id: "icons",
+  kind: "icons",
+  title: "Icons",
+  description: "Full open-source icon libraries covering product UI, healthcare, retail, dining, weather, emoji, brands, developer tools, and flags.",
+  subgroups: iconsSubgroups,
+  items: [
+    mkItem("all-icons", "Search All Icons", "Search across every open-source icon library by keyword or industry category with instant copy.", "src/showcase/icons/IconPage.tsx", [mkDemo("icons-all-icons", "showcase/icons#all-icons")]),
+    ...collectItems(iconsSubgroups),
+  ],
+}
+
+/**
+ * Helper to look up the breadcrumb subgroup path for any catalog item.
+ */
+export function findSubgroupPath(group: StudioGroup, itemName: string): string[] {
+  const walk = (subs: CatalogSubgroup[] | undefined, trail: string[]): string[] | null => {
+    if (!subs) return null
+    for (const s of subs) {
+      if (s.items?.some((it) => it.name === itemName)) return [...trail, s.title]
+      const nested = walk(s.subgroups, [...trail, s.title])
+      if (nested) return nested
+    }
+    return null
+  }
+  return walk(group.subgroups, []) ?? []
+}
 
 /**
  * Logical progression & priority ordering — Builders FIRST above all other catalog groups.

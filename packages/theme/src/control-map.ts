@@ -30,6 +30,8 @@ export const CONTROL_RANGES = {
   shell: {
     sidebarWidth: range(160, 420, 4, "px", 0),
     utilityWidth: range(280, 560, 4, "px", 0),
+    builderElementsWidth: range(200, 440, 4, "px", 0),
+    builderInspectorWidth: range(200, 440, 4, "px", 0),
     toolbarHeight: range(40, 96, 2, "px", 0),
     contentWidth: range(640, 1600, 20, "px", 0),
     surfaceOpacity: range(0.4, 1.4, 0.05, "%", 0),

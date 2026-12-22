@@ -212,7 +212,7 @@ export function NumberInputWithControlsDemo() {
   const max = 48
   return (
     <div className="flex w-full max-w-xs flex-col gap-2 rounded-[var(--ui-radius-panel)] border border-border bg-card p-5">
-      <Label htmlFor="studio-number-input" className="text-xs font-medium">Grid Columns (1–48)</Label>
+      <Label htmlFor="studio-number-input" className="text-xs font-medium">Grid Columns</Label>
       <div className="flex items-center">
         <Button
           type="button"

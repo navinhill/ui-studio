@@ -146,19 +146,56 @@ if (fs.existsSync(evilRoot)) {
   }
 }
 
-// 4. TanStack Charts themed recipes.
-const tanstackRel = "apps/studio/src/showcase/charts/tanstack-charts.tsx"
-if (fs.existsSync(path.join(repo, tanstackRel))) {
-  const content = readText(tanstackRel)
+// 4. TanStack Charts, EvilCharts Variants & shadcn Advanced Charts.
+const extraChartSuites = [
+  { name: "charts-tanstack", rel: "apps/studio/src/showcase/charts/tanstack-charts.tsx", target: "components/charts/tanstack-charts.tsx", title: "TanStack Charts Suite", description: "Complete 25-chart TanStack Charts suite wired to semantic theme tokens.", runtime: "tanstack-charts" },
+  { name: "charts-evil-variants", rel: "apps/studio/src/showcase/charts/evilcharts-variants.tsx", target: "components/charts/evilcharts-variants.tsx", title: "EvilCharts Variants Suite", description: "Hatched, glowing, animated dashed, rounded donut, semi-gauge, and gradient Sankey charts across Recharts and ECharts.", runtime: "recharts-echarts" },
+  { name: "charts-shadcn-advanced", rel: "apps/studio/src/showcase/charts/shadcn-advanced-charts.tsx", target: "components/charts/shadcn-advanced-charts.tsx", title: "Advanced & Geo Charts Suite", description: "20 advanced charts including Streamgraph, Marimekko, Waffle, Funnel, Gantt, Candlestick, Choropleth, Globe, Route Map, and Bubble Map.", runtime: "d3-svg" },
+]
+for (const suite of extraChartSuites) {
+  if (!fs.existsSync(path.join(repo, suite.rel))) continue
+  const content = readText(suite.rel)
   registerItem({
-    name: "charts-tanstack",
+    name: suite.name,
     type: "registry:block",
-    title: "TanStack Charts Suite",
-    description: "Themed @tanstack/charts + @tanstack/react-charts examples (area, multi-series, grouped bar, horizontal bar, histogram).",
+    title: suite.title,
+    description: suite.description,
     dependencies: extractNpmDeps(content),
     registryDependencies: [],
-    uiStudio: { framework: "react", runtime: "tanstack-charts", category: "charts", license: "MIT" },
-    files: [{ path: tanstackRel, target: "components/charts/tanstack-charts.tsx", type: "registry:block", content }],
+    uiStudio: { framework: "react", runtime: suite.runtime, category: "charts", license: "MIT" },
+    files: [{ path: suite.rel, target: suite.target, type: "registry:block", content }],
+  })
+}
+
+// 4b. Data Tables, AI Suite, Motion, Backgrounds, Hooks & UI Examples
+const extendedSuites = [
+  { name: "table-faceted-data-table", rel: "apps/studio/src/showcase/tables/tablecn-data-table.tsx", target: "components/tables/faceted-data-table.tsx", title: "Faceted Data Table", description: "Faceted filters, slider ranges, date filtering, multi-sort, bulk actions, and CSV export.", category: "tables", runtime: "tanstack-table-v9" },
+  { name: "table-spreadsheet-grid", rel: "apps/studio/src/showcase/tables/tablecn-data-grid.tsx", target: "components/tables/spreadsheet-data-grid.tsx", title: "Spreadsheet Data Grid", description: "Keyboard-navigable spreadsheet grid with inline editing, density controls, and TSV clipboard copy.", category: "tables", runtime: "tanstack-table-v9" },
+  { name: "ai-conversation-suite", rel: "apps/studio/src/showcase/ai/ai-conversation.tsx", target: "components/ai/ai-conversation.tsx", title: "AI Conversation Suite", description: "Message bubbles, auto-scroller, conversation branches, prompt attachments, and inline citations.", category: "ai", runtime: "base-ui" },
+  { name: "ai-agents-reasoning", rel: "apps/studio/src/showcase/ai/ai-agents-reasoning.tsx", target: "components/ai/ai-agents-reasoning.tsx", title: "AI Agents & Reasoning Suite", description: "Agent persona switcher, subagent status, context meter, reasoning traces, plans, and tool approval.", category: "ai", runtime: "base-ui" },
+  { name: "ai-developer-sandbox", rel: "apps/studio/src/showcase/ai/ai-developer-sandbox.tsx", target: "components/ai/ai-developer-sandbox.tsx", title: "AI Developer & Sandbox Suite", description: "Artifact switcher, sandbox execution controls, repository metadata, stack traces, and test reports.", category: "ai", runtime: "base-ui" },
+  { name: "ai-voice-media", rel: "apps/studio/src/showcase/ai/ai-voice-media.tsx", target: "components/ai/ai-voice-media.tsx", title: "AI Voice & Media Suite", description: "Model, voice, and microphone selectors, speech capture, audio briefing player, and generated media.", category: "ai", runtime: "base-ui" },
+  { name: "motion-primitives", rel: "apps/studio/src/showcase/motion/motion-primitives.tsx", target: "components/motion/motion-primitives.tsx", title: "Motion Primitives Suite", description: "Text reveals, sliding numbers, orbital text, pointer spotlights, tilt cards, magnetic buttons, and morph dialogs.", category: "motion", runtime: "motion" },
+  { name: "motion-ui-effects", rel: "apps/studio/src/showcase/examples/ui-effects.tsx", target: "components/motion/ui-effects.tsx", title: "3D & Visual Effects Suite", description: "3D perspective card, 3D marquee, hover pin, animated beams, stacked testimonials, and micro interactions.", category: "motion", runtime: "motion" },
+  { name: "backgrounds-suite", rel: "apps/studio/src/showcase/backgrounds/backgrounds-suite.tsx", target: "components/backgrounds/backgrounds-suite.tsx", title: "Procedural Backgrounds Suite", description: "Aurora, beams, fog, conic and mesh gradients, dot and grid patterns, matrix rain, particles, and warp starfield.", category: "backgrounds", runtime: "canvas-css" },
+  { name: "hooks-utility-library", rel: "apps/studio/src/showcase/hooks/shadcn-hooks.ts", target: "hooks/use-studio-utilities.ts", title: "React Utility Hooks Library", description: "35 reusable React hooks covering state, storage, timing, debounce, DOM observation, viewport, and lifecycle.", category: "hooks", runtime: "react" },
+  { name: "block-gallery-suite", rel: "apps/studio/src/showcase/blocks/gallery-blocks.tsx", target: "components/blocks/gallery-blocks.tsx", title: "Gallery & Carousel Blocks", description: "3D carousel, vertical carousel, app screens showcase, slide carousel, and coverflow galleries.", category: "blocks", runtime: "base-ui" },
+  { name: "ui-input-dropdown-patterns", rel: "apps/studio/src/showcase/examples/inputs-dropdowns.tsx", target: "components/patterns/inputs-dropdowns.tsx", title: "Input & Dropdown Patterns", description: "Account dropdown, block-type selector, date input, password toggle, numeric stepper, and phone input.", category: "patterns", runtime: "base-ui" },
+  { name: "ui-alert-patterns", rel: "apps/studio/src/showcase/examples/alerts-suite.tsx", target: "components/patterns/alerts-suite.tsx", title: "Alert Patterns Suite", description: "Complete library of standard, info, success, warning, and error alert banners.", category: "patterns", runtime: "base-ui" },
+  { name: "ui-tabs-accordion-patterns", rel: "apps/studio/src/showcase/examples/forms-tabs-accordions.tsx", target: "components/patterns/forms-tabs-accordions.tsx", title: "Tabs, Accordion & Dialog Patterns", description: "Controlled and nested tabs, plus/minus accordions, centered confirmation dialogs, and form control patterns.", category: "patterns", runtime: "base-ui" },
+]
+for (const entry of extendedSuites) {
+  if (!fs.existsSync(path.join(repo, entry.rel))) continue
+  const content = readText(entry.rel)
+  registerItem({
+    name: entry.name,
+    type: entry.category === "hooks" ? "registry:hook" : "registry:block",
+    title: entry.title,
+    description: entry.description,
+    dependencies: extractNpmDeps(content),
+    registryDependencies: [],
+    uiStudio: { framework: "react", runtime: entry.runtime, category: entry.category, license: "MIT" },
+    files: [{ path: entry.rel, target: entry.target, type: entry.category === "hooks" ? "registry:hook" : "registry:block", content }],
   })
 }
 

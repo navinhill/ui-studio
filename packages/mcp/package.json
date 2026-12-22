@@ -1,0 +1,29 @@
+{
+  "name": "@navin_hill/ui-studio-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "MCP server enabling AI agents to compose ui-studio App & Bento builds, search 34k+ icons, apply OKLCH themes, export code, and publish live previews directly into the Studio Builders.",
+  "bin": {
+    "ui-studio-mcp": "./src/cli.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "start": "node src/cli.ts",
+    "test": "node --test src/mcp.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "@navin_hill/ui-studio-builder": "workspace:*",
+    "@navin_hill/ui-studio-theme": "workspace:*",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "26.2.0",
+    "typescript": "^7.0.2"
+  }
+}

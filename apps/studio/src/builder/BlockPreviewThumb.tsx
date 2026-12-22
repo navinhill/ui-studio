@@ -55,11 +55,14 @@ interface StageSpec {
 }
 
 function getStageSpec(entry: PaletteEntry): StageSpec {
-  if (entry.sectionId === "apps" || entry.sectionId === "shells" || entry.sectionId === "blocks") {
+  if (entry.sectionId === "apps" || entry.sectionId === "shells" || entry.sectionId === "blocks" || entry.sectionId === "tables") {
     return { width: 880, height: 480, centered: false }
   }
-  if (entry.sectionId === "charts") {
-    return { width: 500, height: 280, centered: false }
+  if (entry.sectionId === "ai") {
+    return { width: 640, height: 360, centered: false }
+  }
+  if (entry.sectionId === "charts" || entry.sectionId === "backgrounds" || entry.sectionId === "motion") {
+    return { width: 520, height: 290, centered: false }
   }
   if (entry.sectionId === "forms") {
     return { width: 520, height: 320, centered: false }

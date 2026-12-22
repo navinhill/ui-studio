@@ -23,7 +23,7 @@ import { Textarea } from "@/registry/bases/base/ui/textarea"
 
 import { CopyIconButton } from "../components/CopyIconButton"
 
-type ExportTab = "tsx" | "html" | "cli" | "manifest" | "json"
+type ExportTab = "tsx" | "html" | "cli" | "manifest" | "json" | "mcp"
 
 const TABS: Array<{ id: ExportTab; label: string; ext: string; mime: string }> = [
   { id: "tsx", label: "React TSX", ext: "tsx", mime: "text/plain" },
@@ -31,7 +31,21 @@ const TABS: Array<{ id: ExportTab; label: string; ext: string; mime: string }> =
   { id: "cli", label: "CLI / Registry", ext: "sh", mime: "text/plain" },
   { id: "manifest", label: "AppManifest", ext: "ts", mime: "text/plain" },
   { id: "json", label: "Project JSON", ext: "ui-studio.json", mime: "application/json" },
+  { id: "mcp", label: "Agent MCP", ext: "mcp.json", mime: "application/json" },
 ]
+
+const MCP_CONFIG_SNIPPET = JSON.stringify(
+  {
+    mcpServers: {
+      "ui-studio": {
+        command: "node",
+        args: ["packages/mcp/src/cli.ts"],
+      },
+    },
+  },
+  null,
+  2,
+)
 
 function downloadText(filename: string, content: string, mime: string) {
   const blob = new Blob([content], { type: mime })
@@ -77,6 +91,8 @@ export function ExportDialog({
         return exportAppManifest(doc)
       case "json":
         return exportDocumentJson(doc)
+      case "mcp":
+        return MCP_CONFIG_SNIPPET
     }
   }, [open, tab, doc, screenId, htmlDark])
 
@@ -102,7 +118,7 @@ export function ExportDialog({
         <DialogHeader>
           <DialogTitle>Export {doc.name}</DialogTitle>
           <DialogDescription>
-            Zero builder runtime lock-in. Copy or download clean React TSX, zero-JS static HTML+CSS, open-code registry CLI commands, or an AppManifest for studio-admin.
+            Copy or download clean React TSX, standalone HTML and CSS, registry install commands, or project JSON.
           </DialogDescription>
         </DialogHeader>
 

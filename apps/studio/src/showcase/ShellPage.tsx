@@ -53,8 +53,8 @@ function Dial<T extends string>({ label, value, options, onChange }: {
   )
 }
 
-/** Renders one curated shell example with its live configuration dials. */
-export function ShellPage({ item }: { item: CatalogItem }) {
+/** Renders one curated app template with its live configuration controls. */
+export function ShellPage({ item, breadcrumb }: { item: CatalogItem; breadcrumb?: string[] }) {
   const Shell = getShell(item.name)
   const demo = item.demos[0]
   const definition = SHELL_DEFINITIONS[item.name]
@@ -79,9 +79,15 @@ export function ShellPage({ item }: { item: CatalogItem }) {
     : undefined
 
   return (
-    <article className="studio-content mx-auto flex flex-col gap-6 px-8 py-10">
+    <article className="studio-content mx-auto flex flex-col gap-8 px-8 py-10">
       <header className="flex flex-col gap-2">
+        {breadcrumb?.length ? (
+          <p className="workbench-label text-muted-foreground">{breadcrumb.join(" · ")}</p>
+        ) : null}
         <h1 className="studio-page-title font-heading font-semibold">{item.title}</h1>
+        {item.description ? (
+          <p className="text-muted-foreground max-w-2xl text-sm leading-relaxed">{item.description}</p>
+        ) : null}
       </header>
       {Shell && demo ? (
         <>

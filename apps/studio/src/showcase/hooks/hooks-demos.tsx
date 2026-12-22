@@ -182,7 +182,7 @@ export function HooksDomViewportDemo() {
             (hovered ? "border-primary bg-[var(--ui-control-active-bg)] text-primary" : "border-border bg-background")
           }
         >
-          {hovered ? "Hovered! Pointer is inside target." : "Hover this box (useHover)"}
+          {hovered ? "Hovered! Pointer is inside target." : "Hover this area"}
         </div>
         <div ref={outsideRef} className="rounded-[var(--ui-radius-control)] border border-dashed border-border p-2.5 text-xs text-muted-foreground">
           Pointer: <span className="font-mono text-foreground">{mouse.x}, {mouse.y}</span> · Total clicks: <span className="font-mono text-foreground">{clicks}</span> · Outside: <span className="font-mono text-foreground">{outsideHits}</span>

@@ -1,15 +1,15 @@
 import { useState } from "react"
-import { Check, ImagePlus, TriangleAlert, X } from "lucide-react"
+import { ImagePlus, X } from "lucide-react"
 
 import {
-  auditMode, auditSummary, autoInkColor, BACKGROUND_VARIANTS, CONTROL_RANGES, cssColor, deriveControls, deriveGraphs, DITHER_TYPES, fixContrast, IMAGE_COLOR_MODES,
+  BACKGROUND_VARIANTS, CONTROL_RANGES, cssColor, deriveControls, deriveGraphs, DITHER_TYPES, IMAGE_COLOR_MODES,
   SHADER_BACKGROUND_VARIANTS, SHADER_SHAPES,
   type BackgroundLayer, type BackgroundVariant, type Controls, type DitherType, type ImageColorMode, type Layer, type Mode,
   type ModeColors, type ShaderBackgroundVariant, type ShaderShape, type SurfaceScale, type ThemeParams, type Tone,
 } from "@navin_hill/ui-studio-theme"
 
 import { ColorPicker } from "./ColorPicker"
-import { MappedRangeField, primaryButtonClass, Section, SelectField, SwitchField, WorkbenchButton } from "./controls"
+import { MappedRangeField, primaryButtonClass, Section, SelectField, WorkbenchButton } from "./controls"
 
 export type UpdateTheme = (updater: (theme: ThemeParams) => ThemeParams) => void
 interface ThemeTabProps {
@@ -30,7 +30,7 @@ const shaderShapeLabels: Record<ShaderShape, string> = {
   sphere: "Sphere", dots: "Dots", wave: "Wave", ripple: "Ripple", swirl: "Swirl", warp: "Warp", simplex: "Simplex",
 }
 const ditherTypeLabels: Record<DitherType, string> = { "4x4": "4×4 Bayer", "8x8": "8×8 Bayer", "2x2": "2×2 Bayer", random: "Random" }
-const imageModeLabels: Record<ImageColorMode, string> = { duotone: "Duotone (Theme Colors)", original: "Original Colors" }
+const imageModeLabels: Record<ImageColorMode, string> = { duotone: "Duotone Theme", original: "Original Colors" }
 const isShaderBackground = (variant: BackgroundVariant): variant is ShaderBackgroundVariant =>
   (SHADER_BACKGROUND_VARIANTS as readonly string[]).includes(variant)
 const MAX_IMAGE_EDGE = 1400
@@ -91,8 +91,6 @@ export function ThemeTab({ theme, savedTheme, mode, syncModes, updateTheme, open
   const [statusKey, setStatusKey] = useState<StatusKey>("info")
   const [imageError, setImageError] = useState("")
   const colors = theme.colors[mode]
-  const accessibility = auditMode(theme, mode)
-  const accessibilitySummary = auditSummary(accessibility)
   const shaderVariant = isShaderBackground(colors.background.variant) ? colors.background.variant : null
   const selectedGraph = colors.graphs[Math.min(activeGraphIndex, colors.graphs.length - 1)]!
   const selectedSurface = colors.surfaces[surfaceKey]
@@ -308,92 +306,6 @@ export function ThemeTab({ theme, savedTheme, mode, syncModes, updateTheme, open
         <MappedRangeField label="Muted Fill" value={colors.fills.muted} spec={CONTROL_RANGES.fills.muted} onChange={(value) => updateColors((current) => ({ ...current, fills: { ...current.fills, muted: value } }))} />
         <MappedRangeField label="Hover Fill" value={colors.fills.hover} spec={CONTROL_RANGES.fills.hover} onChange={(value) => updateColors((current) => ({ ...current, fills: { ...current.fills, hover: value } }))} />
         <MappedRangeField label="Muted Text Strength" value={colors.inkMuted} spec={CONTROL_RANGES.fills.inkMuted} onChange={(value) => updateColors((current) => ({ ...current, inkMuted: value }))} />
-      </Section>
-
-      <Section title="Accessibility" open={openSections.includes("accessibility")} onToggle={() => toggleSection("accessibility")}>
-        <SwitchField
-          label="Automatic font color"
-          checked={theme.accessibility.autoInk !== false}
-          onChange={(autoInk) => updateTheme((current) => {
-            const next = { ...current, accessibility: { ...current.accessibility, autoInk } }
-            if (!autoInk) return next
-            // Turning automatic font color on immediately settles ink against the current backdrop layers.
-            const backdrop = (colors: ModeColors) => [colors.background, colors.surfaces.panel, colors.surfaces.rail, colors.surfaces.surface]
-            return {
-              ...next,
-              colors: {
-                light: { ...next.colors.light, ink: autoInkColor(next.colors.light, backdrop(next.colors.light)) },
-                dark: { ...next.colors.dark, ink: autoInkColor(next.colors.dark, backdrop(next.colors.dark)) },
-              },
-            }
-          })}
-        />
-
-        <div className="flex items-center justify-between gap-3" data-a11y-summary="" data-state={accessibilitySummary.failing.length ? "fail" : "pass"}>
-          <div className="flex min-w-0 items-center gap-2.5">
-            <span
-              aria-hidden="true"
-              className={
-                "inline-flex size-7 shrink-0 items-center justify-center rounded-[var(--ui-radius-pill)] " +
-                (accessibilitySummary.failing.length ? "bg-chart-1/15 text-chart-1" : "bg-chart-2/15 text-chart-2")
-              }
-            >
-              {accessibilitySummary.failing.length ? <TriangleAlert className="size-3.5" /> : <Check className="size-3.5" />}
-            </span>
-            <span className="min-w-0">
-              <span className="block truncate text-xs font-semibold" aria-live="polite">
-                {accessibilitySummary.failing.length
-                  ? `${accessibilitySummary.failing.length} need attention`
-                  : `${accessibilitySummary.passed} / ${accessibilitySummary.total} pass`}
-              </span>
-              <span className="block text-[10px] leading-4 text-foreground/60">WCAG AA · {mode} mode</span>
-            </span>
-          </div>
-          <button
-            type="button"
-            disabled={accessibilitySummary.failing.length === 0}
-            onClick={() => updateTheme((current) => {
-              if (!syncModes) return fixContrast(current, mode)
-              const lightFixed = fixContrast(current, "light")
-              // Keep the light fixes while repairing dark, then combine both modes.
-              const both = fixContrast({ ...lightFixed, colors: { ...lightFixed.colors, dark: current.colors.dark } }, "dark")
-              return { ...both, colors: { light: lightFixed.colors.light, dark: both.colors.dark } }
-            })}
-            className={
-              "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--ui-radius-control)] border px-2.5 text-[11px] font-medium outline-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] disabled:pointer-events-none " +
-              (accessibilitySummary.failing.length
-                ? "border-transparent bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)] hover:bg-[var(--ui-button-hover-bg)] active:bg-[var(--ui-button-active-bg)]"
-                : "border-border bg-[var(--ui-control-bg)] text-foreground/55 opacity-70")
-            }
-          >
-            Fix Contrast
-          </button>
-        </div>
-
-        <div className="grid gap-0.5 border-t border-border pt-2.5">
-          {accessibility.map((item) => (
-            <div key={item.id} className="flex min-h-7 items-center justify-between gap-2 text-xs" data-check={item.id} data-pass={item.passes}>
-              <span className="flex min-w-0 items-center gap-2">
-                <span
-                  aria-hidden="true"
-                  className={"size-1.5 shrink-0 rounded-[var(--ui-radius-pill)] " + (item.passes ? "bg-chart-2" : "bg-chart-1")}
-                />
-                <span className="truncate">{item.label}</span>
-              </span>
-              <span className="flex shrink-0 items-center gap-2">
-                <span className="font-mono text-[11px] tabular-nums text-foreground/60">{item.ratio.toFixed(2)}</span>
-                <span
-                  className={
-                    "min-w-8 rounded-[var(--ui-radius-pill)] px-1.5 py-0.5 text-center text-[10px] font-medium " +
-                    (!item.passes ? "bg-chart-1/15 text-chart-1" : item.grade === "AAA" ? "bg-chart-2/15 text-chart-2" : "bg-primary/12 text-primary")
-                  }
-                >
-                  {item.passes ? item.grade : "Fail"}
-                </span>
-              </span>
-            </div>
-          ))}
-        </div>
       </Section>
     </>
   )

@@ -45,17 +45,17 @@ const FEATURED_PRESET_IDS = [
 
 const GROUP_META: Record<string, { icon: typeof LayoutGrid; badge: string }> = {
   builders: { icon: LayoutGrid, badge: "Visual" },
-  components: { icon: ComponentIcon, badge: "Layer 1" },
-  tables: { icon: Table2, badge: "tablecn" },
+  components: { icon: ComponentIcon, badge: "Primitives" },
+  tables: { icon: Table2, badge: "Data Grids" },
   charts: { icon: ChartColumn, badge: "3 Engines" },
-  ai: { icon: Bot, badge: "AI SDK" },
+  ai: { icon: Bot, badge: "AI Suite" },
   motion: { icon: Sparkles, badge: "Motion" },
   backgrounds: { icon: Wand2, badge: "Shaders" },
-  forms: { icon: ClipboardList, badge: "Zod + Hooks" },
-  blocks: { icon: Boxes, badge: "Layer 2" },
-  shells: { icon: PanelTop, badge: "Layer 3" },
-  apps: { icon: LayoutTemplate, badge: "Layer 4" },
-  icons: { icon: Shapes, badge: "MIT Kits" },
+  forms: { icon: ClipboardList, badge: "Forms & Hooks" },
+  blocks: { icon: Boxes, badge: "Composed" },
+  shells: { icon: PanelTop, badge: "Layouts" },
+  apps: { icon: LayoutTemplate, badge: "Templates" },
+  icons: { icon: Shapes, badge: "Open Source" },
 }
 
 export function LandingPage({
@@ -67,14 +67,13 @@ export function LandingPage({
   onToggleDark,
 }: LandingPageProps) {
   const stats = useMemo(() => {
-    const totalItems = groups.reduce((acc, g) => acc + g.items.length, 0)
-    const totalDemos = groups.reduce(
-      (acc, g) => acc + g.items.reduce((s, i) => s + i.demos.filter((d) => d.mountable && !d.rtl).length, 0),
-      0,
-    )
-    const chartsCount = groups.find((g) => g.id === "charts")?.items.length ?? 0
-    const aiCount = groups.find((g) => g.id === "ai")?.items.length ?? 0
-    return { totalItems, totalDemos, chartsCount, aiCount }
+    const countItems = (g: StudioGroup) =>
+      g.id === "charts" ? g.items.filter((i) => i.name !== "all").length
+        : g.id === "icons" ? g.items.filter((i) => i.name !== "all-icons").length
+          : g.items.length
+    const totalItems = groups.reduce((acc, g) => acc + countItems(g), 0)
+    const chartsCount = countItems(groups.find((g) => g.id === "charts")!)
+    return { totalItems, chartsCount }
   }, [groups])
 
   const featuredPresets = useMemo(() => {
@@ -112,19 +111,19 @@ export function LandingPage({
               Compose, theme, and ship interfaces from one parametric system.
             </h1>
             <p className="text-muted-foreground max-w-2xl text-base leading-relaxed md:text-lg">
-              Base UI primitives, visual App &amp; Bento builders, multi-engine charts (shadcn, EvilCharts, TanStack),
-              tablecn data grids, AI interfaces, motion primitives, and procedural backgrounds — all driven live by a
-              single OKLCH <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">ThemeParams</code> model.
+              Base UI primitives, visual App &amp; Bento builders, multi-engine charts across shadcn, EvilCharts, and
+              TanStack, interactive data grids, AI interfaces, motion primitives, and procedural backgrounds — all driven
+              live by a single parametric OKLCH theme engine.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
-            <Button render={<a href="#/builders/app-builder" />} className="gap-2">
+            <Button nativeButton={false} render={<a href="#/builders/app-builder" />} className="gap-2">
               <LayoutGrid className="size-4" />
               Open App Builder
               <ArrowRight className="size-3.5" />
             </Button>
-            <Button variant="outline" render={<a href="#/builders/bento-builder" />} className="gap-2">
+            <Button nativeButton={false} variant="outline" render={<a href="#/builders/bento-builder" />} className="gap-2">
               <Layers className="size-4" />
               Bento Builder
             </Button>
@@ -142,11 +141,11 @@ export function LandingPage({
           <div className="mt-4 grid grid-cols-2 gap-3 border-t border-border/70 pt-6 sm:grid-cols-4">
             <div className="rounded-[var(--ui-radius-panel)] border border-border/60 bg-background/60 p-3.5">
               <div className="font-heading text-2xl font-semibold tabular-nums">{stats.totalItems}</div>
-              <div className="text-muted-foreground text-xs">Catalog Pages</div>
+              <div className="text-muted-foreground text-xs">Catalog Items</div>
             </div>
             <div className="rounded-[var(--ui-radius-panel)] border border-border/60 bg-background/60 p-3.5">
-              <div className="font-heading text-2xl font-semibold tabular-nums">{stats.totalDemos}</div>
-              <div className="text-muted-foreground text-xs">Live Mounted Demos</div>
+              <div className="font-heading text-2xl font-semibold tabular-nums">{stats.chartsCount}</div>
+              <div className="text-muted-foreground text-xs">Interactive Charts</div>
             </div>
             <div className="rounded-[var(--ui-radius-panel)] border border-border/60 bg-background/60 p-3.5">
               <div className="font-heading text-2xl font-semibold tabular-nums">{THEME_PRESETS.length}</div>
@@ -185,9 +184,8 @@ export function LandingPage({
               </div>
               <h3 className="font-heading text-lg font-semibold group-hover:text-primary">App Builder</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
-                Assemble multi-screen applications with live Shell switching (Sidebar, Inset, Dual-Rail, Top Nav,
-                Hybrid, Workstation), inspector controls, undo/redo history, and clean React TSX, HTML+CSS, Registry, or
-                AppManifest export.
+                Assemble multi-screen applications with live shell switching across Sidebar, Inset, Dual-Rail, Top Nav,
+                Hybrid, and Workstation layouts, inspector controls, undo history, and clean code export.
               </p>
             </div>
             <span className="text-primary inline-flex items-center gap-1.5 text-xs font-medium">
@@ -283,6 +281,10 @@ export function LandingPage({
             const Icon = meta.icon
             const firstItem = g.items[0]
             const href = firstItem ? `#/${g.id}/${firstItem.name}` : "#/"
+            const displayCount =
+              g.id === "charts" ? g.items.filter((i) => i.name !== "all").length
+                : g.id === "icons" ? g.items.filter((i) => i.name !== "all-icons").length
+                  : g.items.length
             return (
               <a
                 key={g.id}
@@ -295,7 +297,7 @@ export function LandingPage({
                       <Icon className="size-4" />
                     </span>
                     <Badge variant="outline" className="text-[10px]">
-                      {meta.badge} · {g.items.length}
+                      {meta.badge} · {displayCount}
                     </Badge>
                   </div>
                   <h3 className="font-heading text-base font-semibold group-hover:text-primary">{g.title}</h3>

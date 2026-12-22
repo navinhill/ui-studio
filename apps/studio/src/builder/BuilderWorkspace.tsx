@@ -82,7 +82,7 @@ import {
   type StudioDocument,
   type WidgetNode,
 } from "@navin_hill/ui-studio-builder"
-import type { ThemeParams } from "@navin_hill/ui-studio-theme"
+import { CONTROL_RANGES, type ShellSettings, type ThemeParams } from "@navin_hill/ui-studio-theme"
 import { Badge } from "@/registry/bases/base/ui/badge"
 import { Button } from "@/registry/bases/base/ui/button"
 import { Input } from "@/registry/bases/base/ui/input"
@@ -90,7 +90,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Separator } from "@/registry/bases/base/ui/separator"
 import { Switch } from "@/registry/bases/base/ui/switch"
 
+import { EdgeResize } from "../components/EdgeResize"
 import { NavinHillLogo } from "../components/NavinHillLogo"
+import { fetchAgentBuilds, readBuildQueryParam, subscribeAgentBuilds, type AgentBuildRecord } from "./agent-bridge"
 import { LiveElementPreview } from "./BlockPreviewThumb"
 import { BlockRenderer } from "./BlockRenderer"
 import { PALETTE_ENTRY_MAP, PALETTE_SECTIONS, type PaletteEntry, type PaletteSectionId } from "./catalog-parts"
@@ -233,11 +235,16 @@ function DraggablePaletteCard({
     data: { source: "palette", entry },
   })
   return (
-    <button
+    <div
       ref={setNodeRef}
-      type="button"
       data-builder-block={entry.id}
       onClick={onClick}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault()
+          onClick()
+        }
+      }}
       onMouseEnter={() => onHover(entry.id)}
       onMouseLeave={() => onHover(null)}
       onFocus={() => onHover(entry.id)}
@@ -259,7 +266,7 @@ function DraggablePaletteCard({
           <Plus className="text-muted-foreground group-hover/item:text-primary size-3.5 transition-colors" />
         </span>
       </div>
-    </button>
+    </div>
   )
 }
 
@@ -655,6 +662,8 @@ function getBlankBlueprintSlots(cols: number): Array<{ colSpan: number; rowSpan:
 export function BuilderWorkspace({
   mode,
   activeTheme,
+  onUpdateShell,
+  onApplyTheme,
   dark,
   onToggleDark,
   workbenchOpen,
@@ -665,6 +674,8 @@ export function BuilderWorkspace({
 }: {
   mode: "bento" | "app"
   activeTheme: ThemeParams
+  onUpdateShell?: (patch: Partial<ShellSettings>) => void
+  onApplyTheme?: (theme: ThemeParams) => void
   dark: boolean
   onToggleDark: () => void
   workbenchOpen: boolean
@@ -688,6 +699,9 @@ export function BuilderWorkspace({
   const [hoveredEntryId, setHoveredEntryId] = useState<string | null>(null)
   const [activeDragEntry, setActiveDragEntry] = useState<PaletteEntry | null>(null)
   const [blockQuery, setBlockQuery] = useState("")
+  const [agentBuilds, setAgentBuilds] = useState<AgentBuildRecord[]>([])
+  const [activeAgentBuildId, setActiveAgentBuildId] = useState<string | null>(() => readBuildQueryParam())
+  const lastSyncedBuildStamp = useRef<string>("")
   const [openSections, setOpenSections] = useState<Set<PaletteSectionId>>(
     () => new Set(mode === "bento" ? ["core", "charts"] : ["core", "components", "charts"]),
   )
@@ -710,6 +724,50 @@ export function BuilderWorkspace({
   useEffect(() => {
     saveBuilderDocument(slotKey, doc)
   }, [slotKey, doc])
+
+  // Live Agent MCP Preview bridge: loads published agent builds and live-syncs updates via SSE
+  useEffect(() => {
+    let alive = true
+    const syncBuilds = async () => {
+      const list = await fetchAgentBuilds()
+      if (!alive) return
+      const matching = list.filter((b) => b.mode === mode)
+      setAgentBuilds(matching)
+
+      const requestedId = readBuildQueryParam()
+      const targetId = requestedId ?? activeAgentBuildId
+      if (!targetId) return
+      const match = matching.find((b) => b.id === targetId)
+      if (!match) return
+      const stamp = `${match.id}:${match.updatedAt}`
+      if (stamp === lastSyncedBuildStamp.current) return
+      lastSyncedBuildStamp.current = stamp
+      setActiveAgentBuildId(match.id)
+      setHistory(createHistory(match.doc))
+      setActiveScreenId(match.doc.screens[0]?.id ?? "screen-1")
+      setSelectedId(null)
+      if (match.doc.theme && onApplyTheme) onApplyTheme(match.doc.theme)
+    }
+
+    void syncBuilds()
+    const unsubscribe = subscribeAgentBuilds(() => {
+      void syncBuilds()
+    })
+    const onHash = () => {
+      const nextId = readBuildQueryParam()
+      if (nextId) {
+        setActiveAgentBuildId(nextId)
+        lastSyncedBuildStamp.current = ""
+        void syncBuilds()
+      }
+    }
+    window.addEventListener("hashchange", onHash)
+    return () => {
+      alive = false
+      unsubscribe()
+      window.removeEventListener("hashchange", onHash)
+    }
+  }, [mode, activeAgentBuildId, onApplyTheme])
 
   // Keep activeScreenId valid after undo/preset switches
   const activeScreen = useMemo(
@@ -932,6 +990,20 @@ export function BuilderWorkspace({
   }
 
   const handlePresetChange = (presetId: string) => {
+    if (presetId.startsWith("agent:")) {
+      const id = presetId.slice(6)
+      const match = agentBuilds.find((b) => b.id === id)
+      if (!match) return
+      setActiveAgentBuildId(match.id)
+      lastSyncedBuildStamp.current = `${match.id}:${match.updatedAt}`
+      setHistory((h) => commitHistory(h, match.doc))
+      setActiveScreenId(match.doc.screens[0]!.id)
+      setSelectedId(null)
+      if (match.doc.theme && onApplyTheme) onApplyTheme(match.doc.theme)
+      return
+    }
+    setActiveAgentBuildId(null)
+    lastSyncedBuildStamp.current = ""
     const next = createPresetDocument(presetId, activeTheme)
     setHistory((h) => commitHistory(h, next))
     setActiveScreenId(next.screens[0]!.id)
@@ -1188,13 +1260,23 @@ export function BuilderWorkspace({
             <PanelLeft className="size-4" />
           </button>
 
-          <Select value={doc.id} onValueChange={(v) => v && handlePresetChange(String(v))}>
+          <Select
+            value={activeAgentBuildId ? `agent:${activeAgentBuildId}` : doc.id}
+            onValueChange={(v) => v && handlePresetChange(String(v))}
+          >
             <SelectTrigger className="h-8 w-44 text-xs xl:w-52" aria-label="Starter preset">
               <SelectValue>
-                {presetOptions.find((p) => p.id === doc.id)?.title ?? doc.name}
+                {activeAgentBuildId
+                  ? (agentBuilds.find((b) => b.id === activeAgentBuildId)?.title ?? doc.name)
+                  : (presetOptions.find((p) => p.id === doc.id)?.title ?? doc.name)}
               </SelectValue>
             </SelectTrigger>
             <SelectContent>
+              {agentBuilds.map((b) => (
+                <SelectItem key={`agent:${b.id}`} value={`agent:${b.id}`}>
+                  {b.title}
+                </SelectItem>
+              ))}
               {presetOptions.map((p) => (
                 <SelectItem key={p.id} value={p.id}>
                   {p.title}
@@ -1401,7 +1483,11 @@ export function BuilderWorkspace({
       <div className="flex min-h-0 flex-1 overflow-hidden">
         {/* Left Elements / Screens Panel */}
         {leftOpen ? (
-          <aside className="studio-builder-panel studio-builder-panel--left w-[268px] shrink-0" aria-label="Elements panel">
+          <aside
+            className="studio-builder-panel studio-builder-panel--left shrink-0"
+            style={{ width: "var(--ui-shell-builder-elements-width, 268px)" }}
+            aria-label="Elements panel"
+          >
             <div className="studio-builder-panel-header">
               {mode === "app" ? (
                 <div className="flex items-center gap-1" role="tablist" aria-label="Left panel views">
@@ -1601,6 +1687,17 @@ export function BuilderWorkspace({
                 </div>
               )}
             </div>
+            {activeTheme.shell.resizing.panel && onUpdateShell ? (
+              <EdgeResize
+                axis="vertical"
+                edge="right"
+                label="Resize builder elements panel"
+                value={activeTheme.shell.builderElementsWidth}
+                min={CONTROL_RANGES.shell.builderElementsWidth.min}
+                max={CONTROL_RANGES.shell.builderElementsWidth.max}
+                onChange={(builderElementsWidth) => onUpdateShell({ builderElementsWidth })}
+              />
+            ) : null}
           </aside>
         ) : null}
 
@@ -1796,8 +1893,8 @@ export function BuilderWorkspace({
 
               {isWorkstation ? (
                 <footer className="border-[var(--ui-divider)] bg-[var(--ui-panel,var(--card))] text-muted-foreground flex h-6 shrink-0 items-center justify-between border-t px-3 font-mono text-[10px]">
-                  <span>Workstation Chrome · {activeScreen.title}</span>
-                  <span>Ready</span>
+                  <span>{doc.chrome.brandTitle || doc.name} · {activeScreen.title}</span>
+                  <span>{doc.app.baseRoute}{activeScreen.route === "/" ? "" : activeScreen.route}</span>
                 </footer>
               ) : null}
             </div>
@@ -1807,7 +1904,22 @@ export function BuilderWorkspace({
 
         {/* Right Contextual Inspector Panel */}
         {inspectorOpen ? (
-          <aside className="studio-builder-panel studio-builder-panel--right w-[280px] shrink-0" aria-label="Inspector panel">
+          <aside
+            className="studio-builder-panel studio-builder-panel--right shrink-0"
+            style={{ width: "var(--ui-shell-builder-inspector-width, 280px)" }}
+            aria-label="Inspector panel"
+          >
+            {activeTheme.shell.resizing.panel && onUpdateShell ? (
+              <EdgeResize
+                axis="vertical"
+                edge="left"
+                label="Resize builder inspector panel"
+                value={activeTheme.shell.builderInspectorWidth}
+                min={CONTROL_RANGES.shell.builderInspectorWidth.min}
+                max={CONTROL_RANGES.shell.builderInspectorWidth.max}
+                onChange={(builderInspectorWidth) => onUpdateShell({ builderInspectorWidth })}
+              />
+            ) : null}
             <div className="studio-builder-panel-header">
               <span className="workbench-label text-muted-foreground">Inspector</span>
               <button
@@ -1873,37 +1985,7 @@ export function BuilderWorkspace({
               <GripVertical className="text-primary size-3.5 shrink-0" />
               <span className="truncate text-xs font-medium">{activeDragEntry.title}</span>
             </div>
-            {mode === "app" ? (
-            <Select
-              value={doc.chrome.shellVariant ?? "sidebar"}
-              onValueChange={(val) => {
-                if (!val) return
-                const next = val as ShellVariant
-                commit((c) =>
-                  updateChrome(c, {
-                    shellVariant: next,
-                    showNav: next !== "minimal" && next !== "top-nav",
-                    showHeader: next !== "minimal",
-                  }),
-                )
-              }}
-            >
-              <SelectTrigger className="hidden h-8 w-36 text-xs xl:inline-flex" aria-label="App shell layout">
-                <SelectValue>
-                  {SHELL_VARIANT_OPTIONS.find((o) => o.value === (doc.chrome.shellVariant ?? "sidebar"))?.label ?? "Sidebar Shell"}
-                </SelectValue>
-              </SelectTrigger>
-              <SelectContent>
-                {SHELL_VARIANT_OPTIONS.map((opt) => (
-                  <SelectItem key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          ) : null}
-
-          {primaryBentoGrid ? (
+            {primaryBentoGrid ? (
               <span className="bg-primary/15 text-primary shrink-0 rounded px-1.5 py-0.5 font-mono text-[10px] font-medium">
                 {Math.min(primaryBentoGrid.cols[breakpoint], activeDragEntry.defaultSpan[breakpoint].colSpan)}×
                 {activeDragEntry.defaultSpan[breakpoint].rowSpan}

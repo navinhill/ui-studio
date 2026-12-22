@@ -11,7 +11,7 @@ import type { UpdateTheme } from "./ThemeTab"
 
 const layoutOptionLabels: Record<string, string> = {
   side: "Side Rail", top: "Top Rail", icons: "Icons", hidden: "Hidden",
-  sheet: "Sheet", dialogue: "Dialogue", overlay: "Float Over", push: "Shift Content",
+  sheet: "Sheet", dialogue: "Dialogue", overlay: "Slide Over", push: "Shift Content",
   seamed: "Seamed", floating: "Floating",
 }
 const toOptions = (values: readonly string[]) => values.map((value) => ({ value, label: layoutOptionLabels[value] ?? value }))
@@ -35,8 +35,12 @@ interface ShellTabProps {
 }
 
 const geometryFields = [
-  ["sidebarWidth", "Sidebar Width"], ["utilityWidth", "Utility Dock Width"],
-  ["toolbarHeight", "Toolbar Height"], ["contentWidth", "Content Measure"],
+  ["sidebarWidth", "Sidebar Width"],
+  ["utilityWidth", "Utility Dock Width"],
+  ["builderElementsWidth", "Builder Elements Width"],
+  ["builderInspectorWidth", "Builder Inspector Width"],
+  ["toolbarHeight", "Toolbar Height"],
+  ["contentWidth", "Content Measure"],
 ] as const satisfies readonly (readonly [keyof ShellSettings, string])[]
 const shadowFields = [
   ["opacity", "Shadow Opacity"], ["blur", "Shadow Blur"], ["spread", "Shadow Spread"],
@@ -135,8 +139,12 @@ export function ShellTab({ theme, savedTheme, mode, syncModes, updateTheme, open
         ...current,
         shell: {
           ...current.shell,
-          sidebarWidth: savedTheme.shell.sidebarWidth, utilityWidth: savedTheme.shell.utilityWidth,
-          toolbarHeight: savedTheme.shell.toolbarHeight, contentWidth: savedTheme.shell.contentWidth,
+          sidebarWidth: savedTheme.shell.sidebarWidth,
+          utilityWidth: savedTheme.shell.utilityWidth,
+          builderElementsWidth: savedTheme.shell.builderElementsWidth,
+          builderInspectorWidth: savedTheme.shell.builderInspectorWidth,
+          toolbarHeight: savedTheme.shell.toolbarHeight,
+          contentWidth: savedTheme.shell.contentWidth,
         },
       }))}>
         {geometryFields.map(([field, label]) => (

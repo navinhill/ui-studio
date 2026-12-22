@@ -82,8 +82,8 @@ export function AiDevMetadataDemo() {
   ]
   const schemaFields = [
     { name: "theme.colors.light.accent", type: "Tone { hue, lightness, chroma }", required: true },
-    { name: "theme.shell.selectChevrons", type: "boolean (default: false)", required: false },
-    { name: "theme.radius.pill", type: "number (999)", required: true },
+    { name: "theme.shell.selectChevrons", type: "boolean · default false", required: false },
+    { name: "theme.radius.pill", type: "number · 999", required: true },
   ]
 
   return (
@@ -154,7 +154,7 @@ export function AiDevMetadataDemo() {
 // 3. Stack Trace, Terminal Output & Test Results
 export function AiDiagnosticsTestsDemo() {
   const tests = [
-    { name: "theme presets validate ranges (100/100)", pass: true, ms: 14 },
+    { name: "theme presets validate ranges · 100 of 100", pass: true, ms: 14 },
     { name: "selector chevrons hidden by default", pass: true, ms: 9 },
     { name: "navinhill R2 SVG loads with CORS", pass: true, ms: 38 },
     { name: "legacy unmigrated draft pill fallback", pass: false, ms: 21 },

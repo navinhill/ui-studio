@@ -8,3 +8,4 @@ dist/
 *.local
 artifacts/
 apps/studio/public/r/
+apps/studio/.studio-builds/

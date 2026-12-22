@@ -253,7 +253,7 @@ export function PlusMinusAccordionsDemo() {
     <div className="grid gap-6 md:grid-cols-2">
       {/* Accordion Form with +/- */}
       <div className="rounded-[var(--ui-radius-panel)] border border-border bg-card p-5">
-        <Badge variant="outline" className="mb-3">Accordion Form (+/- Toggle)</Badge>
+        <Badge variant="outline" className="mb-3">Accordion Form</Badge>
         <div className="divide-y divide-border rounded-[var(--ui-radius-control)] border border-border">
           {[
             { id: "profile", title: "1. Account Details", fields: ["Full Name", "Work Email"] },
@@ -288,7 +288,7 @@ export function PlusMinusAccordionsDemo() {
 
       {/* Accordion with Icons + +/- */}
       <div className="rounded-[var(--ui-radius-panel)] border border-border bg-card p-5">
-        <Badge variant="outline" className="mb-3">Accordion with Icons (+/- Toggle)</Badge>
+        <Badge variant="outline" className="mb-3">Accordion with Icons</Badge>
         <div className="divide-y divide-border rounded-[var(--ui-radius-control)] border border-border">
           {iconSections.map((sec) => {
             const open = openIcon === sec.id
@@ -322,7 +322,7 @@ export function AlertDialogCenteredIconDemo() {
   return (
     <div className="flex flex-wrap items-center justify-between gap-4 rounded-[var(--ui-radius-panel)] border border-border bg-card p-5">
       <div className="space-y-1">
-        <div className="text-sm font-semibold">Confirmation Alert Dialog (Centered Icon)</div>
+        <div className="text-sm font-semibold">Confirmation Alert Dialog</div>
         <div className="text-muted-foreground text-xs">Status: <span className="font-mono text-foreground">{status}</span></div>
       </div>
       <AlertDialog>

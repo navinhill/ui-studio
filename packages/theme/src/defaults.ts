@@ -133,8 +133,9 @@ export function createDefaultTheme(): ThemeParams {
     radius: { shell: 16, panel: 8, control: 8, pill: 999 },
     typography: createDefaultTypography(),
     shell: {
-      sidebarWidth: 224, utilityWidth: 360, toolbarHeight: 64, contentWidth: 1160, density: 1, surfaceOpacity: 1,
-      navPlacement: "side", siderailCollapse: "icons", overlayMode: "sheet", sheetLayout: "overlay",
+      sidebarWidth: 224, utilityWidth: 360, builderElementsWidth: 268, builderInspectorWidth: 280,
+      toolbarHeight: 64, contentWidth: 1160, density: 1, surfaceOpacity: 1,
+      navPlacement: "side", siderailCollapse: "icons", overlayMode: "sheet", sheetLayout: "push",
       surfaces: { nav: "seamed", utility: "seamed", content: "seamed" },
       resizing: { sidebar: true, footer: true, panel: true },
       scrollbar: { visible: false, size: 10 },

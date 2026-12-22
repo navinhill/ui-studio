@@ -195,19 +195,15 @@
               "id": "aspect-ratio-demo",
               "file": "examples/base/aspect-ratio-demo.tsx",
               "rtl": false,
-              "mountable": false,
-              "blockedBy": [
-                "next/image"
-              ]
+              "mountable": true,
+              "blockedBy": []
             },
             {
               "id": "aspect-ratio-portrait",
               "file": "examples/base/aspect-ratio-portrait.tsx",
               "rtl": false,
-              "mountable": false,
-              "blockedBy": [
-                "next/image"
-              ]
+              "mountable": true,
+              "blockedBy": []
             },
             {
               "id": "aspect-ratio-rtl",
@@ -215,18 +211,15 @@
               "rtl": true,
               "mountable": false,
               "blockedBy": [
-                "@/components/language-selector (in examples\\base\\aspect-ratio-rtl.tsx)",
-                "next/image"
+                "@/components/language-selector (in examples\\base\\aspect-ratio-rtl.tsx)"
               ]
             },
             {
               "id": "aspect-ratio-square",
               "file": "examples/base/aspect-ratio-square.tsx",
               "rtl": false,
-              "mountable": false,
-              "blockedBy": [
-                "next/image"
-              ]
+              "mountable": true,
+              "blockedBy": []
             }
           ]
         },
@@ -440,37 +433,29 @@
               "id": "breadcrumb-demo",
               "file": "examples/base/breadcrumb-demo.tsx",
               "rtl": false,
-              "mountable": false,
-              "blockedBy": [
-                "next/link"
-              ]
+              "mountable": true,
+              "blockedBy": []
             },
             {
               "id": "breadcrumb-dropdown",
               "file": "examples/base/breadcrumb-dropdown.tsx",
               "rtl": false,
-              "mountable": false,
-              "blockedBy": [
-                "next/link"
-              ]
+              "mountable": true,
+              "blockedBy": []
             },
             {
               "id": "breadcrumb-ellipsis",
               "file": "examples/base/breadcrumb-ellipsis.tsx",
               "rtl": false,
-              "mountable": false,
-              "blockedBy": [
-                "next/link"
-              ]
+              "mountable": true,
+              "blockedBy": []
             },
             {
               "id": "breadcrumb-link",
               "file": "examples/base/breadcrumb-link.tsx",
               "rtl": false,
-              "mountable": false,
-              "blockedBy": [
-                "next/link"
-              ]
+              "mountable": true,
+              "blockedBy": []
             },
             {
               "id": "breadcrumb-rtl",
@@ -478,18 +463,15 @@
               "rtl": true,
               "mountable": false,
               "blockedBy": [
-                "@/components/language-selector (in examples\\base\\breadcrumb-rtl.tsx)",
-                "next/link"
+                "@/components/language-selector (in examples\\base\\breadcrumb-rtl.tsx)"
               ]
             },
             {
               "id": "breadcrumb-separator",
               "file": "examples/base/breadcrumb-separator.tsx",
               "rtl": false,
-              "mountable": false,
-              "blockedBy": [
-                "next/link"
-              ]
+              "mountable": true,
+              "blockedBy": []
             }
           ]
         },
@@ -1774,28 +1756,22 @@
               "id": "drawer-demo",
               "file": "examples/base/drawer-demo.tsx",
               "rtl": false,
-              "mountable": false,
-              "blockedBy": [
-                "@/hooks/use-mobile (in examples\\base\\drawer-demo.tsx)"
-              ]
+              "mountable": true,
+              "blockedBy": []
             },
             {
               "id": "drawer-dialog",
               "file": "examples/base/drawer-dialog.tsx",
               "rtl": false,
-              "mountable": false,
-              "blockedBy": [
-                "@/hooks/use-media-query (in examples\\base\\drawer-dialog.tsx)"
-              ]
+              "mountable": true,
+              "blockedBy": []
             },
             {
               "id": "drawer-nested",
               "file": "examples/base/drawer-nested.tsx",
               "rtl": false,
-              "mountable": false,
-              "blockedBy": [
-                "@/hooks/use-mobile (in examples\\base\\drawer-nested.tsx)"
-              ]
+              "mountable": true,
+              "blockedBy": []
             },
             {
               "id": "drawer-non-modal",
@@ -1810,7 +1786,6 @@
               "rtl": true,
               "mountable": false,
               "blockedBy": [
-                "@/hooks/use-mobile (in examples\\base\\drawer-rtl.tsx)",
                 "@/components/language-selector (in examples\\base\\drawer-rtl.tsx)"
               ]
             },
@@ -2557,10 +2532,8 @@
               "id": "item-header",
               "file": "examples/base/item-header.tsx",
               "rtl": false,
-              "mountable": false,
-              "blockedBy": [
-                "next/image"
-              ]
+              "mountable": true,
+              "blockedBy": []
             },
             {
               "id": "item-icon",
@@ -2573,10 +2546,8 @@
               "id": "item-image",
               "file": "examples/base/item-image.tsx",
               "rtl": false,
-              "mountable": false,
-              "blockedBy": [
-                "next/image"
-              ]
+              "mountable": true,
+              "blockedBy": []
             },
             {
               "id": "item-link",
@@ -3048,10 +3019,8 @@
               "id": "navigation-menu-demo",
               "file": "examples/base/navigation-menu-demo.tsx",
               "rtl": false,
-              "mountable": false,
-              "blockedBy": [
-                "next/link"
-              ]
+              "mountable": true,
+              "blockedBy": []
             },
             {
               "id": "navigation-menu-rtl",
@@ -3059,8 +3028,7 @@
               "rtl": true,
               "mountable": false,
               "blockedBy": [
-                "@/components/language-selector (in examples\\base\\navigation-menu-rtl.tsx)",
-                "next/link"
+                "@/components/language-selector (in examples\\base\\navigation-menu-rtl.tsx)"
               ]
             }
           ]
@@ -3413,10 +3381,8 @@
               "id": "scroll-area-horizontal-demo",
               "file": "examples/base/scroll-area-horizontal-demo.tsx",
               "rtl": false,
-              "mountable": false,
-              "blockedBy": [
-                "next/image"
-              ]
+              "mountable": true,
+              "blockedBy": []
             },
             {
               "id": "scroll-area-rtl",
@@ -3806,7 +3772,7 @@
         {
           "name": "sonner",
           "title": "Sonner",
-          "description": "",
+          "description": "Opinionated toast notification system supporting status variants, actions, descriptions, and promise states.",
           "source": "registry/bases/base/ui/sonner.tsx",
           "docs": false,
           "demos": []
@@ -5031,8 +4997,8 @@
         },
         {
           "name": "chart-area-axes",
-          "title": "Chart Area Axes",
-          "description": "",
+          "title": "Area Chart · with Axes",
+          "description": "with Axes variation of the area chart. Continuous filled area visualization bound to theme chart tokens.",
           "source": "registry/new-york-v4/charts/chart-area-axes.tsx",
           "docs": false,
           "demos": [
@@ -5047,8 +5013,8 @@
         },
         {
           "name": "chart-area-default",
-          "title": "Chart Area Default",
-          "description": "",
+          "title": "Area Chart",
+          "description": "Continuous filled area visualization bound to theme chart tokens.",
           "source": "registry/new-york-v4/charts/chart-area-default.tsx",
           "docs": false,
           "demos": [
@@ -5063,8 +5029,8 @@
         },
         {
           "name": "chart-area-gradient",
-          "title": "Chart Area Gradient",
-          "description": "",
+          "title": "Area Chart · Gradient",
+          "description": "Gradient variation of the area chart. Continuous filled area visualization bound to theme chart tokens.",
           "source": "registry/new-york-v4/charts/chart-area-gradient.tsx",
           "docs": false,
           "demos": [
@@ -5079,8 +5045,8 @@
         },
         {
           "name": "chart-area-icons",
-          "title": "Chart Area Icons",
-          "description": "",
+          "title": "Area Chart · with Icons",
+          "description": "with Icons variation of the area chart. Continuous filled area visualization bound to theme chart tokens.",
           "source": "registry/new-york-v4/charts/chart-area-icons.tsx",
           "docs": false,
           "demos": [
@@ -5095,8 +5061,8 @@
         },
         {
           "name": "chart-area-interactive",
-          "title": "Chart Area Interactive",
-          "description": "",
+          "title": "Area Chart · Interactive",
+          "description": "Interactive variation of the area chart. Continuous filled area visualization bound to theme chart tokens.",
           "source": "registry/new-york-v4/charts/chart-area-interactive.tsx",
           "docs": false,
           "demos": [
@@ -5111,8 +5077,8 @@
         },
         {
           "name": "chart-area-legend",
-          "title": "Chart Area Legend",
-          "description": "",
+          "title": "Area Chart · with Legend",
+          "description": "with Legend variation of the area chart. Continuous filled area visualization bound to theme chart tokens.",
           "source": "registry/new-york-v4/charts/chart-area-legend.tsx",
           "docs": false,
           "demos": [
@@ -5127,8 +5093,8 @@
         },
         {
           "name": "chart-area-linear",
-          "title": "Chart Area Linear",
-          "description": "",
+          "title": "Area Chart · Linear",
+          "description": "Linear variation of the area chart. Continuous filled area visualization bound to theme chart tokens.",
           "source": "registry/new-york-v4/charts/chart-area-linear.tsx",
           "docs": false,
           "demos": [
@@ -5143,8 +5109,8 @@
         },
         {
           "name": "chart-area-stacked",
-          "title": "Chart Area Stacked",
-          "description": "",
+          "title": "Area Chart · Stacked",
+          "description": "Stacked variation of the area chart. Continuous filled area visualization bound to theme chart tokens.",
           "source": "registry/new-york-v4/charts/chart-area-stacked.tsx",
           "docs": false,
           "demos": [
@@ -5159,8 +5125,8 @@
         },
         {
           "name": "chart-area-stacked-expand",
-          "title": "Chart Area Stacked Expand",
-          "description": "",
+          "title": "Area Chart · Expanded Stacked",
+          "description": "Expanded Stacked variation of the area chart. Continuous filled area visualization bound to theme chart tokens.",
           "source": "registry/new-york-v4/charts/chart-area-stacked-expand.tsx",
           "docs": false,
           "demos": [
@@ -5175,8 +5141,8 @@
         },
         {
           "name": "chart-area-step",
-          "title": "Chart Area Step",
-          "description": "",
+          "title": "Area Chart · Step",
+          "description": "Step variation of the area chart. Continuous filled area visualization bound to theme chart tokens.",
           "source": "registry/new-york-v4/charts/chart-area-step.tsx",
           "docs": false,
           "demos": [
@@ -5191,8 +5157,8 @@
         },
         {
           "name": "chart-bar-active",
-          "title": "Chart Bar Active",
-          "description": "",
+          "title": "Bar Chart · Active Highlight",
+          "description": "Active Highlight variation of the bar chart. Categorical bar comparison wired to semantic surface and chart tokens.",
           "source": "registry/new-york-v4/charts/chart-bar-active.tsx",
           "docs": false,
           "demos": [
@@ -5207,8 +5173,8 @@
         },
         {
           "name": "chart-bar-default",
-          "title": "Chart Bar Default",
-          "description": "",
+          "title": "Bar Chart",
+          "description": "Categorical bar comparison wired to semantic surface and chart tokens.",
           "source": "registry/new-york-v4/charts/chart-bar-default.tsx",
           "docs": false,
           "demos": [
@@ -5223,8 +5189,8 @@
         },
         {
           "name": "chart-bar-horizontal",
-          "title": "Chart Bar Horizontal",
-          "description": "",
+          "title": "Bar Chart · Horizontal",
+          "description": "Horizontal variation of the bar chart. Categorical bar comparison wired to semantic surface and chart tokens.",
           "source": "registry/new-york-v4/charts/chart-bar-horizontal.tsx",
           "docs": false,
           "demos": [
@@ -5239,8 +5205,8 @@
         },
         {
           "name": "chart-bar-interactive",
-          "title": "Chart Bar Interactive",
-          "description": "",
+          "title": "Bar Chart · Interactive",
+          "description": "Interactive variation of the bar chart. Categorical bar comparison wired to semantic surface and chart tokens.",
           "source": "registry/new-york-v4/charts/chart-bar-interactive.tsx",
           "docs": false,
           "demos": [
@@ -5255,8 +5221,8 @@
         },
         {
           "name": "chart-bar-label",
-          "title": "Chart Bar Label",
-          "description": "",
+          "title": "Bar Chart · with Labels",
+          "description": "with Labels variation of the bar chart. Categorical bar comparison wired to semantic surface and chart tokens.",
           "source": "registry/new-york-v4/charts/chart-bar-label.tsx",
           "docs": false,
           "demos": [
@@ -5271,8 +5237,8 @@
         },
         {
           "name": "chart-bar-label-custom",
-          "title": "Chart Bar Label Custom",
-          "description": "",
+          "title": "Bar Chart · Custom Labels",
+          "description": "Custom Labels variation of the bar chart. Categorical bar comparison wired to semantic surface and chart tokens.",
           "source": "registry/new-york-v4/charts/chart-bar-label-custom.tsx",
           "docs": false,
           "demos": [
@@ -5287,8 +5253,8 @@
         },
         {
           "name": "chart-bar-mixed",
-          "title": "Chart Bar Mixed",
-          "description": "",
+          "title": "Bar Chart · Mixed Series",
+          "description": "Mixed Series variation of the bar chart. Categorical bar comparison wired to semantic surface and chart tokens.",
           "source": "registry/new-york-v4/charts/chart-bar-mixed.tsx",
           "docs": false,
           "demos": [
@@ -5303,8 +5269,8 @@
         },
         {
           "name": "chart-bar-multiple",
-          "title": "Chart Bar Multiple",
-          "description": "",
+          "title": "Bar Chart · Multiple Series",
+          "description": "Multiple Series variation of the bar chart. Categorical bar comparison wired to semantic surface and chart tokens.",
           "source": "registry/new-york-v4/charts/chart-bar-multiple.tsx",
           "docs": false,
           "demos": [
@@ -5319,8 +5285,8 @@
         },
         {
           "name": "chart-bar-negative",
-          "title": "Chart Bar Negative",
-          "description": "",
+          "title": "Bar Chart · Negative Values",
+          "description": "Negative Values variation of the bar chart. Categorical bar comparison wired to semantic surface and chart tokens.",
           "source": "registry/new-york-v4/charts/chart-bar-negative.tsx",
           "docs": false,
           "demos": [
@@ -5335,8 +5301,8 @@
         },
         {
           "name": "chart-bar-stacked",
-          "title": "Chart Bar Stacked",
-          "description": "",
+          "title": "Bar Chart · Stacked",
+          "description": "Stacked variation of the bar chart. Categorical bar comparison wired to semantic surface and chart tokens.",
           "source": "registry/new-york-v4/charts/chart-bar-stacked.tsx",
           "docs": false,
           "demos": [
@@ -5351,8 +5317,8 @@
         },
         {
           "name": "chart-line-default",
-          "title": "Chart Line Default",
-          "description": "",
+          "title": "Line Chart",
+          "description": "Trend line series with smooth curves, hover readouts, and theme tokens.",
           "source": "registry/new-york-v4/charts/chart-line-default.tsx",
           "docs": false,
           "demos": [
@@ -5367,8 +5333,8 @@
         },
         {
           "name": "chart-line-dots",
-          "title": "Chart Line Dots",
-          "description": "",
+          "title": "Line Chart · with Dots",
+          "description": "with Dots variation of the line chart. Trend line series with smooth curves, hover readouts, and theme tokens.",
           "source": "registry/new-york-v4/charts/chart-line-dots.tsx",
           "docs": false,
           "demos": [
@@ -5383,8 +5349,8 @@
         },
         {
           "name": "chart-line-dots-colors",
-          "title": "Chart Line Dots Colors",
-          "description": "",
+          "title": "Line Chart · Colored Dots",
+          "description": "Colored Dots variation of the line chart. Trend line series with smooth curves, hover readouts, and theme tokens.",
           "source": "registry/new-york-v4/charts/chart-line-dots-colors.tsx",
           "docs": false,
           "demos": [
@@ -5399,8 +5365,8 @@
         },
         {
           "name": "chart-line-dots-custom",
-          "title": "Chart Line Dots Custom",
-          "description": "",
+          "title": "Line Chart · Custom Dots",
+          "description": "Custom Dots variation of the line chart. Trend line series with smooth curves, hover readouts, and theme tokens.",
           "source": "registry/new-york-v4/charts/chart-line-dots-custom.tsx",
           "docs": false,
           "demos": [
@@ -5415,8 +5381,8 @@
         },
         {
           "name": "chart-line-interactive",
-          "title": "Chart Line Interactive",
-          "description": "",
+          "title": "Line Chart · Interactive",
+          "description": "Interactive variation of the line chart. Trend line series with smooth curves, hover readouts, and theme tokens.",
           "source": "registry/new-york-v4/charts/chart-line-interactive.tsx",
           "docs": false,
           "demos": [
@@ -5431,8 +5397,8 @@
         },
         {
           "name": "chart-line-label",
-          "title": "Chart Line Label",
-          "description": "",
+          "title": "Line Chart · with Labels",
+          "description": "with Labels variation of the line chart. Trend line series with smooth curves, hover readouts, and theme tokens.",
           "source": "registry/new-york-v4/charts/chart-line-label.tsx",
           "docs": false,
           "demos": [
@@ -5447,8 +5413,8 @@
         },
         {
           "name": "chart-line-label-custom",
-          "title": "Chart Line Label Custom",
-          "description": "",
+          "title": "Line Chart · Custom Labels",
+          "description": "Custom Labels variation of the line chart. Trend line series with smooth curves, hover readouts, and theme tokens.",
           "source": "registry/new-york-v4/charts/chart-line-label-custom.tsx",
           "docs": false,
           "demos": [
@@ -5463,8 +5429,8 @@
         },
         {
           "name": "chart-line-linear",
-          "title": "Chart Line Linear",
-          "description": "",
+          "title": "Line Chart · Linear",
+          "description": "Linear variation of the line chart. Trend line series with smooth curves, hover readouts, and theme tokens.",
           "source": "registry/new-york-v4/charts/chart-line-linear.tsx",
           "docs": false,
           "demos": [
@@ -5479,8 +5445,8 @@
         },
         {
           "name": "chart-line-multiple",
-          "title": "Chart Line Multiple",
-          "description": "",
+          "title": "Line Chart · Multiple Series",
+          "description": "Multiple Series variation of the line chart. Trend line series with smooth curves, hover readouts, and theme tokens.",
           "source": "registry/new-york-v4/charts/chart-line-multiple.tsx",
           "docs": false,
           "demos": [
@@ -5495,8 +5461,8 @@
         },
         {
           "name": "chart-line-step",
-          "title": "Chart Line Step",
-          "description": "",
+          "title": "Line Chart · Step",
+          "description": "Step variation of the line chart. Trend line series with smooth curves, hover readouts, and theme tokens.",
           "source": "registry/new-york-v4/charts/chart-line-step.tsx",
           "docs": false,
           "demos": [
@@ -5511,8 +5477,8 @@
         },
         {
           "name": "chart-pie-donut",
-          "title": "Chart Pie Donut",
-          "description": "",
+          "title": "Pie Chart · Donut",
+          "description": "Donut variation of the pie chart. Proportional circular breakdown styled with theme chart palette.",
           "source": "registry/new-york-v4/charts/chart-pie-donut.tsx",
           "docs": false,
           "demos": [
@@ -5527,8 +5493,8 @@
         },
         {
           "name": "chart-pie-donut-active",
-          "title": "Chart Pie Donut Active",
-          "description": "",
+          "title": "Pie Chart · Active Donut",
+          "description": "Active Donut variation of the pie chart. Proportional circular breakdown styled with theme chart palette.",
           "source": "registry/new-york-v4/charts/chart-pie-donut-active.tsx",
           "docs": false,
           "demos": [
@@ -5543,8 +5509,8 @@
         },
         {
           "name": "chart-pie-donut-text",
-          "title": "Chart Pie Donut Text",
-          "description": "",
+          "title": "Pie Chart · Donut with Metric",
+          "description": "Donut with Metric variation of the pie chart. Proportional circular breakdown styled with theme chart palette.",
           "source": "registry/new-york-v4/charts/chart-pie-donut-text.tsx",
           "docs": false,
           "demos": [
@@ -5559,8 +5525,8 @@
         },
         {
           "name": "chart-pie-interactive",
-          "title": "Chart Pie Interactive",
-          "description": "",
+          "title": "Pie Chart · Interactive",
+          "description": "Interactive variation of the pie chart. Proportional circular breakdown styled with theme chart palette.",
           "source": "registry/new-york-v4/charts/chart-pie-interactive.tsx",
           "docs": false,
           "demos": [
@@ -5575,8 +5541,8 @@
         },
         {
           "name": "chart-pie-label",
-          "title": "Chart Pie Label",
-          "description": "",
+          "title": "Pie Chart · with Labels",
+          "description": "with Labels variation of the pie chart. Proportional circular breakdown styled with theme chart palette.",
           "source": "registry/new-york-v4/charts/chart-pie-label.tsx",
           "docs": false,
           "demos": [
@@ -5591,8 +5557,8 @@
         },
         {
           "name": "chart-pie-label-custom",
-          "title": "Chart Pie Label Custom",
-          "description": "",
+          "title": "Pie Chart · Custom Labels",
+          "description": "Custom Labels variation of the pie chart. Proportional circular breakdown styled with theme chart palette.",
           "source": "registry/new-york-v4/charts/chart-pie-label-custom.tsx",
           "docs": false,
           "demos": [
@@ -5607,8 +5573,8 @@
         },
         {
           "name": "chart-pie-label-list",
-          "title": "Chart Pie Label List",
-          "description": "",
+          "title": "Pie Chart · with Label List",
+          "description": "with Label List variation of the pie chart. Proportional circular breakdown styled with theme chart palette.",
           "source": "registry/new-york-v4/charts/chart-pie-label-list.tsx",
           "docs": false,
           "demos": [
@@ -5623,8 +5589,8 @@
         },
         {
           "name": "chart-pie-legend",
-          "title": "Chart Pie Legend",
-          "description": "",
+          "title": "Pie Chart · with Legend",
+          "description": "with Legend variation of the pie chart. Proportional circular breakdown styled with theme chart palette.",
           "source": "registry/new-york-v4/charts/chart-pie-legend.tsx",
           "docs": false,
           "demos": [
@@ -5639,8 +5605,8 @@
         },
         {
           "name": "chart-pie-separator-none",
-          "title": "Chart Pie Separator None",
-          "description": "",
+          "title": "Pie Chart · Separator None",
+          "description": "Separator None variation of the pie chart. Proportional circular breakdown styled with theme chart palette.",
           "source": "registry/new-york-v4/charts/chart-pie-separator-none.tsx",
           "docs": false,
           "demos": [
@@ -5655,8 +5621,8 @@
         },
         {
           "name": "chart-pie-simple",
-          "title": "Chart Pie Simple",
-          "description": "",
+          "title": "Pie Chart · Simple",
+          "description": "Simple variation of the pie chart. Proportional circular breakdown styled with theme chart palette.",
           "source": "registry/new-york-v4/charts/chart-pie-simple.tsx",
           "docs": false,
           "demos": [
@@ -5671,8 +5637,8 @@
         },
         {
           "name": "chart-pie-stacked",
-          "title": "Chart Pie Stacked",
-          "description": "",
+          "title": "Pie Chart · Stacked",
+          "description": "Stacked variation of the pie chart. Proportional circular breakdown styled with theme chart palette.",
           "source": "registry/new-york-v4/charts/chart-pie-stacked.tsx",
           "docs": false,
           "demos": [
@@ -5687,8 +5653,8 @@
         },
         {
           "name": "chart-radar-default",
-          "title": "Chart Radar Default",
-          "description": "",
+          "title": "Radar Chart",
+          "description": "Multi-axis polar comparison chart synchronized with theme colors.",
           "source": "registry/new-york-v4/charts/chart-radar-default.tsx",
           "docs": false,
           "demos": [
@@ -5703,8 +5669,8 @@
         },
         {
           "name": "chart-radar-dots",
-          "title": "Chart Radar Dots",
-          "description": "",
+          "title": "Radar Chart · with Dots",
+          "description": "with Dots variation of the radar chart. Multi-axis polar comparison chart synchronized with theme colors.",
           "source": "registry/new-york-v4/charts/chart-radar-dots.tsx",
           "docs": false,
           "demos": [
@@ -5719,8 +5685,8 @@
         },
         {
           "name": "chart-radar-grid-circle",
-          "title": "Chart Radar Grid Circle",
-          "description": "",
+          "title": "Radar Chart · Circular Grid",
+          "description": "Circular Grid variation of the radar chart. Multi-axis polar comparison chart synchronized with theme colors.",
           "source": "registry/new-york-v4/charts/chart-radar-grid-circle.tsx",
           "docs": false,
           "demos": [
@@ -5735,8 +5701,8 @@
         },
         {
           "name": "chart-radar-grid-circle-fill",
-          "title": "Chart Radar Grid Circle Fill",
-          "description": "",
+          "title": "Radar Chart · Filled Circular Grid",
+          "description": "Filled Circular Grid variation of the radar chart. Multi-axis polar comparison chart synchronized with theme colors.",
           "source": "registry/new-york-v4/charts/chart-radar-grid-circle-fill.tsx",
           "docs": false,
           "demos": [
@@ -5751,8 +5717,8 @@
         },
         {
           "name": "chart-radar-grid-circle-no-lines",
-          "title": "Chart Radar Grid Circle No Lines",
-          "description": "",
+          "title": "Radar Chart · Clean Circular Grid",
+          "description": "Clean Circular Grid variation of the radar chart. Multi-axis polar comparison chart synchronized with theme colors.",
           "source": "registry/new-york-v4/charts/chart-radar-grid-circle-no-lines.tsx",
           "docs": false,
           "demos": [
@@ -5767,8 +5733,8 @@
         },
         {
           "name": "chart-radar-grid-custom",
-          "title": "Chart Radar Grid Custom",
-          "description": "",
+          "title": "Radar Chart · Custom Grid",
+          "description": "Custom Grid variation of the radar chart. Multi-axis polar comparison chart synchronized with theme colors.",
           "source": "registry/new-york-v4/charts/chart-radar-grid-custom.tsx",
           "docs": false,
           "demos": [
@@ -5783,8 +5749,8 @@
         },
         {
           "name": "chart-radar-grid-fill",
-          "title": "Chart Radar Grid Fill",
-          "description": "",
+          "title": "Radar Chart · Filled Grid",
+          "description": "Filled Grid variation of the radar chart. Multi-axis polar comparison chart synchronized with theme colors.",
           "source": "registry/new-york-v4/charts/chart-radar-grid-fill.tsx",
           "docs": false,
           "demos": [
@@ -5799,8 +5765,8 @@
         },
         {
           "name": "chart-radar-grid-none",
-          "title": "Chart Radar Grid None",
-          "description": "",
+          "title": "Radar Chart · Borderless Grid",
+          "description": "Borderless Grid variation of the radar chart. Multi-axis polar comparison chart synchronized with theme colors.",
           "source": "registry/new-york-v4/charts/chart-radar-grid-none.tsx",
           "docs": false,
           "demos": [
@@ -5815,8 +5781,8 @@
         },
         {
           "name": "chart-radar-icons",
-          "title": "Chart Radar Icons",
-          "description": "",
+          "title": "Radar Chart · with Icons",
+          "description": "with Icons variation of the radar chart. Multi-axis polar comparison chart synchronized with theme colors.",
           "source": "registry/new-york-v4/charts/chart-radar-icons.tsx",
           "docs": false,
           "demos": [
@@ -5831,8 +5797,8 @@
         },
         {
           "name": "chart-radar-label-custom",
-          "title": "Chart Radar Label Custom",
-          "description": "",
+          "title": "Radar Chart · Custom Labels",
+          "description": "Custom Labels variation of the radar chart. Multi-axis polar comparison chart synchronized with theme colors.",
           "source": "registry/new-york-v4/charts/chart-radar-label-custom.tsx",
           "docs": false,
           "demos": [
@@ -5847,8 +5813,8 @@
         },
         {
           "name": "chart-radar-legend",
-          "title": "Chart Radar Legend",
-          "description": "",
+          "title": "Radar Chart · with Legend",
+          "description": "with Legend variation of the radar chart. Multi-axis polar comparison chart synchronized with theme colors.",
           "source": "registry/new-york-v4/charts/chart-radar-legend.tsx",
           "docs": false,
           "demos": [
@@ -5863,8 +5829,8 @@
         },
         {
           "name": "chart-radar-lines-only",
-          "title": "Chart Radar Lines Only",
-          "description": "",
+          "title": "Radar Chart · Lines Only",
+          "description": "Lines Only variation of the radar chart. Multi-axis polar comparison chart synchronized with theme colors.",
           "source": "registry/new-york-v4/charts/chart-radar-lines-only.tsx",
           "docs": false,
           "demos": [
@@ -5879,8 +5845,8 @@
         },
         {
           "name": "chart-radar-multiple",
-          "title": "Chart Radar Multiple",
-          "description": "",
+          "title": "Radar Chart · Multiple Series",
+          "description": "Multiple Series variation of the radar chart. Multi-axis polar comparison chart synchronized with theme colors.",
           "source": "registry/new-york-v4/charts/chart-radar-multiple.tsx",
           "docs": false,
           "demos": [
@@ -5895,8 +5861,8 @@
         },
         {
           "name": "chart-radar-radius",
-          "title": "Chart Radar Radius",
-          "description": "",
+          "title": "Radar Chart · Radial Axis",
+          "description": "Radial Axis variation of the radar chart. Multi-axis polar comparison chart synchronized with theme colors.",
           "source": "registry/new-york-v4/charts/chart-radar-radius.tsx",
           "docs": false,
           "demos": [
@@ -5911,8 +5877,8 @@
         },
         {
           "name": "chart-radial-grid",
-          "title": "Chart Radial Grid",
-          "description": "",
+          "title": "Radial Chart · with Grid",
+          "description": "with Grid variation of the radial chart. Concentric radial gauge and progress rings bound to theme tokens.",
           "source": "registry/new-york-v4/charts/chart-radial-grid.tsx",
           "docs": false,
           "demos": [
@@ -5927,8 +5893,8 @@
         },
         {
           "name": "chart-radial-label",
-          "title": "Chart Radial Label",
-          "description": "",
+          "title": "Radial Chart · with Labels",
+          "description": "with Labels variation of the radial chart. Concentric radial gauge and progress rings bound to theme tokens.",
           "source": "registry/new-york-v4/charts/chart-radial-label.tsx",
           "docs": false,
           "demos": [
@@ -5943,8 +5909,8 @@
         },
         {
           "name": "chart-radial-shape",
-          "title": "Chart Radial Shape",
-          "description": "",
+          "title": "Radial Chart · Shaped Track",
+          "description": "Shaped Track variation of the radial chart. Concentric radial gauge and progress rings bound to theme tokens.",
           "source": "registry/new-york-v4/charts/chart-radial-shape.tsx",
           "docs": false,
           "demos": [
@@ -5959,8 +5925,8 @@
         },
         {
           "name": "chart-radial-simple",
-          "title": "Chart Radial Simple",
-          "description": "",
+          "title": "Radial Chart · Simple",
+          "description": "Simple variation of the radial chart. Concentric radial gauge and progress rings bound to theme tokens.",
           "source": "registry/new-york-v4/charts/chart-radial-simple.tsx",
           "docs": false,
           "demos": [
@@ -5975,8 +5941,8 @@
         },
         {
           "name": "chart-radial-stacked",
-          "title": "Chart Radial Stacked",
-          "description": "",
+          "title": "Radial Chart · Stacked",
+          "description": "Stacked variation of the radial chart. Concentric radial gauge and progress rings bound to theme tokens.",
           "source": "registry/new-york-v4/charts/chart-radial-stacked.tsx",
           "docs": false,
           "demos": [
@@ -5991,8 +5957,8 @@
         },
         {
           "name": "chart-radial-text",
-          "title": "Chart Radial Text",
-          "description": "",
+          "title": "Radial Chart · with Center Metric",
+          "description": "with Center Metric variation of the radial chart. Concentric radial gauge and progress rings bound to theme tokens.",
           "source": "registry/new-york-v4/charts/chart-radial-text.tsx",
           "docs": false,
           "demos": [
@@ -6007,8 +5973,8 @@
         },
         {
           "name": "chart-tooltip-advanced",
-          "title": "Chart Tooltip Advanced",
-          "description": "",
+          "title": "Tooltip Variant · Advanced Layout",
+          "description": "Advanced Layout variation of the tooltip variant. Interactive chart tooltip styling and custom readout formatting.",
           "source": "registry/new-york-v4/charts/chart-tooltip-advanced.tsx",
           "docs": false,
           "demos": [
@@ -6023,8 +5989,8 @@
         },
         {
           "name": "chart-tooltip-default",
-          "title": "Chart Tooltip Default",
-          "description": "",
+          "title": "Tooltip Variant",
+          "description": "Interactive chart tooltip styling and custom readout formatting.",
           "source": "registry/new-york-v4/charts/chart-tooltip-default.tsx",
           "docs": false,
           "demos": [
@@ -6039,8 +6005,8 @@
         },
         {
           "name": "chart-tooltip-formatter",
-          "title": "Chart Tooltip Formatter",
-          "description": "",
+          "title": "Tooltip Variant · Custom Formatter",
+          "description": "Custom Formatter variation of the tooltip variant. Interactive chart tooltip styling and custom readout formatting.",
           "source": "registry/new-york-v4/charts/chart-tooltip-formatter.tsx",
           "docs": false,
           "demos": [
@@ -6055,8 +6021,8 @@
         },
         {
           "name": "chart-tooltip-icons",
-          "title": "Chart Tooltip Icons",
-          "description": "",
+          "title": "Tooltip Variant · with Icons",
+          "description": "with Icons variation of the tooltip variant. Interactive chart tooltip styling and custom readout formatting.",
           "source": "registry/new-york-v4/charts/chart-tooltip-icons.tsx",
           "docs": false,
           "demos": [
@@ -6071,8 +6037,8 @@
         },
         {
           "name": "chart-tooltip-indicator-line",
-          "title": "Chart Tooltip Indicator Line",
-          "description": "",
+          "title": "Tooltip Variant · Line Indicator",
+          "description": "Line Indicator variation of the tooltip variant. Interactive chart tooltip styling and custom readout formatting.",
           "source": "registry/new-york-v4/charts/chart-tooltip-indicator-line.tsx",
           "docs": false,
           "demos": [
@@ -6087,8 +6053,8 @@
         },
         {
           "name": "chart-tooltip-indicator-none",
-          "title": "Chart Tooltip Indicator None",
-          "description": "",
+          "title": "Tooltip Variant · Minimal Indicator",
+          "description": "Minimal Indicator variation of the tooltip variant. Interactive chart tooltip styling and custom readout formatting.",
           "source": "registry/new-york-v4/charts/chart-tooltip-indicator-none.tsx",
           "docs": false,
           "demos": [
@@ -6103,8 +6069,8 @@
         },
         {
           "name": "chart-tooltip-label-custom",
-          "title": "Chart Tooltip Label Custom",
-          "description": "",
+          "title": "Tooltip Variant · Custom Labels",
+          "description": "Custom Labels variation of the tooltip variant. Interactive chart tooltip styling and custom readout formatting.",
           "source": "registry/new-york-v4/charts/chart-tooltip-label-custom.tsx",
           "docs": false,
           "demos": [
@@ -6119,8 +6085,8 @@
         },
         {
           "name": "chart-tooltip-label-formatter",
-          "title": "Chart Tooltip Label Formatter",
-          "description": "",
+          "title": "Tooltip Variant · Formatted Label",
+          "description": "Formatted Label variation of the tooltip variant. Interactive chart tooltip styling and custom readout formatting.",
           "source": "registry/new-york-v4/charts/chart-tooltip-label-formatter.tsx",
           "docs": false,
           "demos": [
@@ -6135,8 +6101,8 @@
         },
         {
           "name": "chart-tooltip-label-none",
-          "title": "Chart Tooltip Label None",
-          "description": "",
+          "title": "Tooltip Variant · No Header Label",
+          "description": "No Header Label variation of the tooltip variant. Interactive chart tooltip styling and custom readout formatting.",
           "source": "registry/new-york-v4/charts/chart-tooltip-label-none.tsx",
           "docs": false,
           "demos": [
@@ -6156,8 +6122,8 @@
     "components": 67,
     "charts": 70,
     "demos": 601,
-    "mountableDemos": 509,
-    "blockedDemos": 92,
+    "mountableDemos": 524,
+    "blockedDemos": 77,
     "blocked": [
       {
         "file": "examples/base/accordion-rtl.tsx",
@@ -6178,28 +6144,9 @@
         ]
       },
       {
-        "file": "examples/base/aspect-ratio-demo.tsx",
-        "by": [
-          "next/image"
-        ]
-      },
-      {
-        "file": "examples/base/aspect-ratio-portrait.tsx",
-        "by": [
-          "next/image"
-        ]
-      },
-      {
         "file": "examples/base/aspect-ratio-rtl.tsx",
         "by": [
-          "@/components/language-selector (in examples\\base\\aspect-ratio-rtl.tsx)",
-          "next/image"
-        ]
-      },
-      {
-        "file": "examples/base/aspect-ratio-square.tsx",
-        "by": [
-          "next/image"
+          "@/components/language-selector (in examples\\base\\aspect-ratio-rtl.tsx)"
         ]
       },
       {
@@ -6215,40 +6162,9 @@
         ]
       },
       {
-        "file": "examples/base/breadcrumb-demo.tsx",
-        "by": [
-          "next/link"
-        ]
-      },
-      {
-        "file": "examples/base/breadcrumb-dropdown.tsx",
-        "by": [
-          "next/link"
-        ]
-      },
-      {
-        "file": "examples/base/breadcrumb-ellipsis.tsx",
-        "by": [
-          "next/link"
-        ]
-      },
-      {
-        "file": "examples/base/breadcrumb-link.tsx",
-        "by": [
-          "next/link"
-        ]
-      },
-      {
         "file": "examples/base/breadcrumb-rtl.tsx",
         "by": [
-          "@/components/language-selector (in examples\\base\\breadcrumb-rtl.tsx)",
-          "next/link"
-        ]
-      },
-      {
-        "file": "examples/base/breadcrumb-separator.tsx",
-        "by": [
-          "next/link"
+          "@/components/language-selector (in examples\\base\\breadcrumb-rtl.tsx)"
         ]
       },
       {
@@ -6372,27 +6288,8 @@
         ]
       },
       {
-        "file": "examples/base/drawer-demo.tsx",
-        "by": [
-          "@/hooks/use-mobile (in examples\\base\\drawer-demo.tsx)"
-        ]
-      },
-      {
-        "file": "examples/base/drawer-dialog.tsx",
-        "by": [
-          "@/hooks/use-media-query (in examples\\base\\drawer-dialog.tsx)"
-        ]
-      },
-      {
-        "file": "examples/base/drawer-nested.tsx",
-        "by": [
-          "@/hooks/use-mobile (in examples\\base\\drawer-nested.tsx)"
-        ]
-      },
-      {
         "file": "examples/base/drawer-rtl.tsx",
         "by": [
-          "@/hooks/use-mobile (in examples\\base\\drawer-rtl.tsx)",
           "@/components/language-selector (in examples\\base\\drawer-rtl.tsx)"
         ]
       },
@@ -6442,18 +6339,6 @@
         "file": "examples/base/input-otp-rtl.tsx",
         "by": [
           "@/components/language-selector (in examples\\base\\input-otp-rtl.tsx)"
-        ]
-      },
-      {
-        "file": "examples/base/item-header.tsx",
-        "by": [
-          "next/image"
-        ]
-      },
-      {
-        "file": "examples/base/item-image.tsx",
-        "by": [
-          "next/image"
         ]
       },
       {
@@ -6558,16 +6443,9 @@
         ]
       },
       {
-        "file": "examples/base/navigation-menu-demo.tsx",
-        "by": [
-          "next/link"
-        ]
-      },
-      {
         "file": "examples/base/navigation-menu-rtl.tsx",
         "by": [
-          "@/components/language-selector (in examples\\base\\navigation-menu-rtl.tsx)",
-          "next/link"
+          "@/components/language-selector (in examples\\base\\navigation-menu-rtl.tsx)"
         ]
       },
       {
@@ -6598,12 +6476,6 @@
         "file": "examples/base/resizable-rtl.tsx",
         "by": [
           "@/components/language-selector (in examples\\base\\resizable-rtl.tsx)"
-        ]
-      },
-      {
-        "file": "examples/base/scroll-area-horizontal-demo.tsx",
-        "by": [
-          "next/image"
         ]
       },
       {

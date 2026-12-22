@@ -3,18 +3,24 @@ import tailwindcss from "@tailwindcss/vite"
 import react from "@vitejs/plugin-react"
 import { defineConfig } from "vite"
 
+import { studioBridgePlugin } from "./scripts/studio-bridge-plugin.mjs"
+
 const vendor = resolve(import.meta.dirname, "../../vendor/shadcn")
 const registry = resolve(vendor, "registry")
 const evilcharts = resolve(import.meta.dirname, "../../vendor/evilcharts")
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), studioBridgePlugin(import.meta.dirname)],
   server: { port: 4330, strictPort: true, host: "127.0.0.1" },
   resolve: {
     // One React for the app and the vendored library.
     dedupe: ["react", "react-dom"],
     alias: [
       // Studio-side client-safe replacements for vendored files the showcase mounts in the browser.
+      { find: /^next\/image$/, replacement: resolve(import.meta.dirname, "src/vendor/next-image.tsx") },
+      { find: /^next\/link$/, replacement: resolve(import.meta.dirname, "src/vendor/next-link.tsx") },
+      { find: /^@\/hooks\/use-media-query$/, replacement: resolve(import.meta.dirname, "src/vendor/use-media-query.ts") },
+      { find: /^@\/hooks\/use-mobile$/, replacement: resolve(import.meta.dirname, "src/vendor/use-mobile.ts") },
       { find: /^@\/(?:styles\/[^/]+\/ui|components\/ui|registry\/bases\/base\/ui)\/input-otp$/, replacement: resolve(import.meta.dirname, "src/vendor/input-otp.tsx") },
       { find: /^@\/(?:styles\/[^/]+\/ui|components\/ui|registry\/bases\/base\/ui)\/select$/, replacement: resolve(import.meta.dirname, "src/vendor/select.tsx") },
       { find: /^@vendor-shadcn\/examples\/base\/sidebar-rsc\.tsx/, replacement: resolve(import.meta.dirname, "src/vendor/sidebar-rsc.tsx") },

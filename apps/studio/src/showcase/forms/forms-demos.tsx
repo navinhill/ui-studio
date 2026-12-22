@@ -170,7 +170,7 @@ export function RegistrationFormDemo() {
                     </button>
                   </div>
                   <Progress value={strength} className="mt-1 h-1.5" />
-                  <FieldDescription>Never stored in draft persistence (`exclude: ["password"]`).</FieldDescription>
+                  <FieldDescription>Never stored in local draft persistence.</FieldDescription>
                   <FieldError errors={[fieldState.error]} />
                 </Field>
               )}
@@ -260,7 +260,7 @@ export function RegistrationFormDemo() {
                     {[
                       ["email", "Real-time email"],
                       ["digest", "Weekly digest"],
-                      ["none", "Product only (silent)"],
+                      ["none", "Product updates only"],
                     ].map(([val, label]) => (
                       <Field key={val} orientation="horizontal">
                         <RadioGroupItem value={val!} id={`pref-${val}`} />
@@ -419,7 +419,7 @@ export function ValidationModesDemo() {
 
 const wizardSchema = z.object({
   projectName: z.string().trim().min(2, "Enter a project name."),
-  packageScope: z.string().trim().regex(/^@[a-z0-9-_]+$/, "Start with @ (e.g. @navin_hill)."),
+  packageScope: z.string().trim().regex(/^@[a-z0-9-_]+$/, "Start with @, such as @navin_hill."),
   framework: z.string().min(1, "Pick a target."),
   includeCharts: z.boolean().default(true),
   includeForms: z.boolean().default(true),
@@ -507,7 +507,7 @@ export function MultiStepWizardDemo() {
                         <SelectValue placeholder="Choose target" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="agnostic">Framework-Agnostic (CSS + ESM)</SelectItem>
+                        <SelectItem value="agnostic">Framework-Agnostic</SelectItem>
                         <SelectItem value="react-vite">React + Vite</SelectItem>
                         <SelectItem value="nextjs">Next.js App Router</SelectItem>
                         <SelectItem value="astro">Astro / Multi-framework</SelectItem>
@@ -524,7 +524,7 @@ export function MultiStepWizardDemo() {
                   <Field orientation="horizontal">
                     <FieldContent>
                       <FieldTitle>Charts bundle</FieldTitle>
-                      <FieldDescription>Recharts, ECharts (EvilCharts), and TanStack Charts.</FieldDescription>
+                      <FieldDescription>Recharts, ECharts, and TanStack Charts.</FieldDescription>
                     </FieldContent>
                     <Switch checked={Boolean(field.value)} onCheckedChange={(v) => field.onChange(Boolean(v))} />
                   </Field>
@@ -623,7 +623,7 @@ export function DynamicFieldArrayDemo() {
     <Card className="w-full">
       <CardHeader className="flex flex-row items-center justify-between gap-4">
         <div>
-          <CardTitle>Team Invites (Field Array)</CardTitle>
+          <CardTitle>Team Invites</CardTitle>
           <CardDescription>Dynamic repeatable rows validated with `useFieldArray` + Zod arrays.</CardDescription>
         </div>
         <Button type="button" size="sm" variant="outline" onClick={() => append({ email: "", role: "editor" })}>
@@ -722,7 +722,7 @@ export function FormHooksSandboxDemo() {
   const submitState = useAsyncSubmit(async (values: z.output<typeof noteSchema>) => {
     await new Promise((resolve) => setTimeout(resolve, 400))
     if (values.title.toLowerCase().includes("fail")) {
-      throw new Error("Simulated server rejection (title contained 'fail').")
+      throw new Error("Simulated server rejection triggered by title.")
     }
     clearDraft()
     form.reset(values)
@@ -755,7 +755,7 @@ export function FormHooksSandboxDemo() {
             control={form.control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
-                <FieldLabel htmlFor="hook-title">Title (include "fail" to test error capture)</FieldLabel>
+                <FieldLabel htmlFor="hook-title">Title</FieldLabel>
                 <Input id="hook-title" placeholder="Release notes v1.0" aria-invalid={fieldState.invalid} {...field} />
                 <FieldError errors={[fieldState.error]} />
               </Field>
@@ -774,7 +774,7 @@ export function FormHooksSandboxDemo() {
           />
           <Field orientation="horizontal">
             <FieldContent>
-              <FieldTitle>Unload guard (`useUnsavedChanges`)</FieldTitle>
+              <FieldTitle>Unsaved changes guard</FieldTitle>
               <FieldDescription>Warns before closing the tab while dirty.</FieldDescription>
             </FieldContent>
             <Switch checked={guardEnabled} onCheckedChange={(v) => setGuardEnabled(Boolean(v))} />

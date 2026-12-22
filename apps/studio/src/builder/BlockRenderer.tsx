@@ -328,11 +328,11 @@ export function BlockRenderer({
         <Card className="flex h-full min-w-0 flex-col overflow-hidden">
           <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2 pb-2">
             <CardTitle className="text-sm font-medium">{str(props.title, "Studio Assistant")}</CardTitle>
-            <Badge variant="outline" className="shrink-0">{str(props.modelLabel, "ctx.chat")}</Badge>
+            <Badge variant="outline" className="shrink-0">{str(props.modelLabel, "Assistant")}</Badge>
           </CardHeader>
           <CardContent className="flex flex-1 flex-col gap-2 pt-0 text-xs">
             <div className="bg-muted text-muted-foreground rounded-md p-2.5">
-              Connected to host capability <code className="font-mono">ctx.chat</code>. Ask to summarize KPIs or draft a new screen.
+              Ask to summarize metrics, inspect records, or draft a new screen.
             </div>
             <div className="bg-primary/10 text-foreground self-end rounded-md p-2.5">
               Show Q4 ARR breakdown by tier

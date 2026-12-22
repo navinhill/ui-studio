@@ -95,6 +95,8 @@ export function hydrateTheme(value: DeepPartial<ThemeParams>, legacyWorkspace = 
     shell: {
       sidebarWidth: value.shell?.sidebarWidth ?? fallback.shell.sidebarWidth,
       utilityWidth: value.shell?.utilityWidth ?? fallback.shell.utilityWidth,
+      builderElementsWidth: value.shell?.builderElementsWidth ?? fallback.shell.builderElementsWidth,
+      builderInspectorWidth: value.shell?.builderInspectorWidth ?? fallback.shell.builderInspectorWidth,
       toolbarHeight: value.shell?.toolbarHeight ?? fallback.shell.toolbarHeight,
       contentWidth: value.shell?.contentWidth ?? fallback.shell.contentWidth,
       density: value.shell?.density ?? fallback.shell.density,

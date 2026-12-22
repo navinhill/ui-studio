@@ -77,7 +77,7 @@ function builtInSandboxCommand(cmd: string): string[] | "__clear__" {
     ]
   }
   if (trimmed === "whoami") {
-    return ["ui-studio@local (Base UI + ThemeParams + Open-Code Registry)"]
+    return ["ui-studio@local"]
   }
   return [`command not found: ${trimmed} (try "help")`]
 }

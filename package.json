@@ -10,6 +10,7 @@
   },
   "scripts": {
     "dev": "pnpm --filter @navin_hill/studio dev",
+    "mcp": "pnpm --filter @navin_hill/ui-studio-mcp start",
     "build:theme": "pnpm --filter @navin_hill/ui-studio-theme build",
     "build:registry": "pnpm --filter @navin_hill/ui-studio-theme build && node scripts/build-registry.mjs",
     "typecheck": "pnpm -r typecheck",

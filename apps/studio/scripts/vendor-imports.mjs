@@ -10,8 +10,9 @@ import path from "node:path"
 
 const EXTENSIONS = ["", ".ts", ".tsx", ".css", ".json", "/index.ts", "/index.tsx"]
 
-/** Imports that only run inside shadcn's docs site (Next.js and server code). */
+/** Imports that only run inside shadcn's docs site (Next.js font/server code). */
 export function isDocsOnly(specifier) {
+  if (specifier === "next/image" || specifier === "next/link") return false
   return specifier.startsWith("next/") || specifier === "nuqs/server" || specifier === "server-only"
 }
 
@@ -23,6 +24,10 @@ export function createVendorWalker({ vendor, app }) {
 
   function mapSpecifier(specifier, fromFile) {
     const rel = (p) => path.join(vendor, p)
+    if (specifier === "next/image") return path.join(app, "src/vendor/next-image.tsx")
+    if (specifier === "next/link") return path.join(app, "src/vendor/next-link.tsx")
+    if (specifier === "@/hooks/use-media-query") return path.join(app, "src/vendor/use-media-query.ts")
+    if (specifier === "@/hooks/use-mobile") return path.join(app, "src/vendor/use-mobile.ts")
     if (specifier.startsWith("@/styles/") && /\/ui(-rtl)?\//.test(specifier)) {
       return rel("registry/bases/base/ui" + specifier.replace(/^@\/styles\/[^/]+\/ui(-rtl)?/, ""))
     }
@@ -64,7 +69,7 @@ export function createVendorWalker({ vendor, app }) {
     const imports = []
     if (fs.existsSync(file)) {
       for (const specifier of importsOf(file)) {
-        if (specifier.startsWith(".") || specifier.startsWith("@/")) {
+        if (specifier === "next/image" || specifier === "next/link" || specifier.startsWith(".") || specifier.startsWith("@/")) {
           const target = resolveFile(specifier, file)
           imports.push(target ? { file: target } : { unresolved: specifier + " (in " + path.relative(vendor, file) + ")" })
         } else if (!/^react(-dom)?(\/|$)/.test(specifier)) {

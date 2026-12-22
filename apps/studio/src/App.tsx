@@ -44,7 +44,7 @@ import { NavinHillLogo } from "./components/NavinHillLogo"
 import { ComponentPage } from "./showcase/ComponentPage"
 import { IconPage } from "./showcase/icons/IconPage"
 import { LandingPage } from "./showcase/LandingPage"
-import { groups, preloadDemos } from "./showcase/modules"
+import { findSubgroupPath, groups, preloadDemos } from "./showcase/modules"
 import { ShellPage } from "./showcase/ShellPage"
 import { cloneTheme, loadModeSync, loadWorkspace, persistModeSync, persistWorkspace } from "./workbench/storage"
 import { Workbench } from "./workbench/Workbench"
@@ -72,7 +72,8 @@ const MODES = ["light", "dark"] as const
 function readHash() {
   const cleaned = window.location.hash.replace(/^#\/?/, "")
   if (!cleaned) return { group: "", name: "" }
-  const [group, name] = cleaned.split("/")
+  const [pathOnly] = cleaned.split("?")
+  const [group, name] = (pathOnly ?? "").split("/")
   return { group: group ?? "", name: name ?? "" }
 }
 
@@ -342,7 +343,8 @@ export default function App() {
     />
   ) : null
 
-  const workbenchPanel = workbench ? (
+  const workbenchOverlay = workbenchOpen && (shell.overlayMode === "dialogue" || shell.sheetLayout === "overlay")
+  const workbenchPanel = workbench && !workbenchOverlay ? (
     <ResizablePanel
       id="workbench"
       panelRef={workbenchPanelRef}
@@ -719,6 +721,8 @@ export default function App() {
                         key={item.name}
                         mode={item.name === "bento-builder" ? "bento" : "app"}
                         activeTheme={theme}
+                        onUpdateShell={(patch) => updateTheme((current) => ({ ...current, shell: { ...current.shell, ...patch } }))}
+                        onApplyTheme={(nextTheme) => setTheme(cloneTheme(nextTheme))}
                         dark={dark}
                         onToggleDark={() => setDark((value) => !value)}
                         workbenchOpen={workbenchOpen}
@@ -728,9 +732,9 @@ export default function App() {
                         onOpenSidebar={() => { setSidebarCollapsed(false); setFlyoutGroup(null) }}
                       />
                     )
-                      : group.kind === "shells" ? <ShellPage item={item} />
-                        : group.kind === "icons" ? <IconPage item={item} />
-                          : <ComponentPage item={item} />
+                      : group.kind === "shells" ? <ShellPage item={item} breadcrumb={[group.title, ...findSubgroupPath(group, item.name)]} />
+                        : group.kind === "icons" ? <IconPage item={item} breadcrumb={[group.title, ...findSubgroupPath(group, item.name)]} />
+                          : <ComponentPage item={item} breadcrumb={[group.title, ...findSubgroupPath(group, item.name)]} />
                   ) : null}
                 </div>
               </div>
@@ -744,6 +748,7 @@ export default function App() {
           ) : null}
         </ResizablePanelGroup>
       </div>
+      {workbenchOverlay ? workbench : null}
       {workbenchOpen ? <button type="button" className="studio-workbench-backdrop" aria-label="Close workbench overlay" onClick={() => setWorkbenchOpen(false)} /> : null}
     </div>
   )

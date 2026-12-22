@@ -47,9 +47,9 @@ export function AiVoiceSelectorsDemo() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="nova">Nova (Warm)</SelectItem>
-                  <SelectItem value="alloy">Alloy (Neutral)</SelectItem>
-                  <SelectItem value="echo">Echo (Crisp)</SelectItem>
+                  <SelectItem value="nova">Nova · Warm</SelectItem>
+                  <SelectItem value="alloy">Alloy · Neutral</SelectItem>
+                  <SelectItem value="echo">Echo · Crisp</SelectItem>
                 </SelectContent>
               </Select>
             </div>

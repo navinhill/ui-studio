@@ -399,7 +399,7 @@ const horizontalBarDefinition = defineChart(() => ({
     }),
   ],
   scales: {
-    x: { scale: scaleLinear, nice: 5, grid: true, axis: { label: "p95 latency (ms)" } },
+    x: { scale: scaleLinear, nice: 5, grid: true, axis: { label: "p95 Latency · ms" } },
     y: { scale: scaleBand().padding(0.28), axis: { label: "Region" } },
   },
   tooltip: {
@@ -598,7 +598,7 @@ const histogramDefinition = defineChart(() => ({
     }),
   ],
   scales: {
-    x: { scale: scaleLinear, nice: 6, axis: { label: "Response time (ms)" } },
+    x: { scale: scaleLinear, nice: 6, axis: { label: "Response Time · ms" } },
     y: { scale: scaleLinear, nice: 5, grid: true, axis: { label: "Requests" } },
   },
   tooltip: {
@@ -637,7 +637,7 @@ const boxPlotDefinition = defineChart(() => ({
   ],
   scales: {
     x: { scale: scaleBand().padding(0.35), axis: { label: "Service" } },
-    y: { scale: scaleLinear, nice: 5, grid: true, axis: { label: "Latency (ms)" } },
+    y: { scale: scaleLinear, nice: 5, grid: true, axis: { label: "Latency · ms" } },
   },
   tooltip,
 }))
@@ -724,7 +724,7 @@ const ridgelineDefinition = defineChart(() => ({
     }),
   ],
   scales: {
-    x: { scale: scaleLinear, nice: 5, axis: { label: "Duration (ms)" } },
+    x: { scale: scaleLinear, nice: 5, axis: { label: "Duration · ms" } },
     y: { scale: scaleBand().padding(0.15) },
   },
   color: {

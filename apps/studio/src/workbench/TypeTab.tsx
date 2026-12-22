@@ -1,8 +1,10 @@
 import { useState } from "react"
+import { Check, TriangleAlert } from "lucide-react"
 
 import {
-  CONTROL_RANGES, describeFontSize, describeFontWeight, FONT_ROLES, fontOptionsForRole,
-  resolveFontSizes, resolveFontWeights, type FontProfile, type FontRole, type ThemeParams,
+  auditMode, auditSummary, autoInkColor, CONTROL_RANGES, describeFontSize, describeFontWeight, fixContrast,
+  FONT_ROLES, fontOptionsForRole, resolveFontSizes, resolveFontWeights,
+  type FontProfile, type FontRole, type Mode, type ModeColors, type ThemeParams,
 } from "@navin_hill/ui-studio-theme"
 
 import { MappedRangeField, RangeField, Section, SelectField, SwitchField, WorkbenchButton } from "./controls"
@@ -12,16 +14,20 @@ const roleLabels: Record<FontRole, string> = { ui: "UI Text", display: "Display"
 interface TypeTabProps {
   theme: ThemeParams
   savedTheme: ThemeParams
+  mode: Mode
+  syncModes: boolean
   updateTheme: UpdateTheme
   openSections: string[]
   toggleSection: (id: string) => void
 }
 
-export function TypeTab({ theme, savedTheme, updateTheme, openSections, toggleSection }: TypeTabProps) {
+export function TypeTab({ theme, savedTheme, mode, syncModes, updateTheme, openSections, toggleSection }: TypeTabProps) {
   const [role, setRole] = useState<FontRole>("ui")
   const selectedProfile = theme.typography.profiles[role]
   const sizes = resolveFontSizes(theme.typography.size)
   const weights = resolveFontWeights(theme.typography.weight)
+  const accessibility = auditMode(theme, mode)
+  const accessibilitySummary = auditSummary(accessibility)
   const updateProfile = (field: keyof FontProfile, value: number) => updateTheme((current) => ({
     ...current,
     typography: {
@@ -83,6 +89,90 @@ export function TypeTab({ theme, savedTheme, updateTheme, openSections, toggleSe
           <code className="font-mono" style={{ fontSize: `calc(${sizes.sm} * var(--font-mono-scale))`, fontWeight: "var(--font-mono-weight)", letterSpacing: "var(--font-mono-tracking)", lineHeight: "var(--font-mono-leading)" }}>
             Data text · medium weight {weights.medium}
           </code>
+        </div>
+      </Section>
+
+      <Section title="Accessibility" open={openSections.includes("accessibility")} onToggle={() => toggleSection("accessibility")}>
+        <SwitchField
+          label="Automatic font color"
+          checked={theme.accessibility.autoInk !== false}
+          onChange={(autoInk) => updateTheme((current) => {
+            const next = { ...current, accessibility: { ...current.accessibility, autoInk } }
+            if (!autoInk) return next
+            const backdrop = (colors: ModeColors) => [colors.background, colors.surfaces.panel, colors.surfaces.rail, colors.surfaces.surface]
+            return {
+              ...next,
+              colors: {
+                light: { ...next.colors.light, ink: autoInkColor(next.colors.light, backdrop(next.colors.light)) },
+                dark: { ...next.colors.dark, ink: autoInkColor(next.colors.dark, backdrop(next.colors.dark)) },
+              },
+            }
+          })}
+        />
+
+        <div className="flex items-center justify-between gap-3" data-a11y-summary="" data-state={accessibilitySummary.failing.length ? "fail" : "pass"}>
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span
+              aria-hidden="true"
+              className={
+                "inline-flex size-7 shrink-0 items-center justify-center rounded-[var(--ui-radius-pill)] " +
+                (accessibilitySummary.failing.length ? "bg-chart-1/15 text-chart-1" : "bg-chart-2/15 text-chart-2")
+              }
+            >
+              {accessibilitySummary.failing.length ? <TriangleAlert className="size-3.5" /> : <Check className="size-3.5" />}
+            </span>
+            <span className="min-w-0">
+              <span className="block truncate text-xs font-semibold" aria-live="polite">
+                {accessibilitySummary.failing.length
+                  ? `${accessibilitySummary.failing.length} need attention`
+                  : `${accessibilitySummary.passed} / ${accessibilitySummary.total} pass`}
+              </span>
+              <span className="block text-[10px] leading-4 text-foreground/60">WCAG AA · {mode} mode</span>
+            </span>
+          </div>
+          <button
+            type="button"
+            disabled={accessibilitySummary.failing.length === 0}
+            onClick={() => updateTheme((current) => {
+              if (!syncModes) return fixContrast(current, mode)
+              const lightFixed = fixContrast(current, "light")
+              const both = fixContrast({ ...lightFixed, colors: { ...lightFixed.colors, dark: current.colors.dark } }, "dark")
+              return { ...both, colors: { light: lightFixed.colors.light, dark: both.colors.dark } }
+            })}
+            className={
+              "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--ui-radius-control)] border px-2.5 text-[11px] font-medium outline-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] disabled:pointer-events-none " +
+              (accessibilitySummary.failing.length
+                ? "border-transparent bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)] hover:bg-[var(--ui-button-hover-bg)] active:bg-[var(--ui-button-active-bg)]"
+                : "border-border bg-[var(--ui-control-bg)] text-foreground/55 opacity-70")
+            }
+          >
+            Fix Contrast
+          </button>
+        </div>
+
+        <div className="grid gap-0.5 border-t border-border pt-2.5">
+          {accessibility.map((item) => (
+            <div key={item.id} className="flex min-h-7 items-center justify-between gap-2 text-xs" data-check={item.id} data-pass={item.passes}>
+              <span className="flex min-w-0 items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className={"size-1.5 shrink-0 rounded-[var(--ui-radius-pill)] " + (item.passes ? "bg-chart-2" : "bg-chart-1")}
+                />
+                <span className="truncate">{item.label}</span>
+              </span>
+              <span className="flex shrink-0 items-center gap-2">
+                <span className="font-mono text-[11px] tabular-nums text-foreground/60">{item.ratio.toFixed(2)}</span>
+                <span
+                  className={
+                    "min-w-8 rounded-[var(--ui-radius-pill)] px-1.5 py-0.5 text-center text-[10px] font-medium " +
+                    (!item.passes ? "bg-chart-1/15 text-chart-1" : item.grade === "AAA" ? "bg-chart-2/15 text-chart-2" : "bg-primary/12 text-primary")
+                  }
+                >
+                  {item.passes ? item.grade : "Fail"}
+                </span>
+              </span>
+            </div>
+          ))}
         </div>
       </Section>
     </>

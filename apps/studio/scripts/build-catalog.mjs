@@ -41,6 +41,79 @@ const frontmatter = (file) => {
 
 const titleCase = (s) => s.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ")
 
+const COMPONENT_DESCRIPTIONS = {
+  sonner: "Opinionated toast notification system supporting status variants, actions, descriptions, and promise states.",
+  direction: "Context provider for switching left-to-right and right-to-left reading directions across Base UI primitives.",
+}
+
+const CHART_VARIANT_TITLES = {
+  axes: "with Axes",
+  default: "Default",
+  gradient: "Gradient",
+  icons: "with Icons",
+  interactive: "Interactive",
+  legend: "with Legend",
+  linear: "Linear",
+  stacked: "Stacked",
+  "stacked-expand": "Expanded Stacked",
+  step: "Step",
+  active: "Active Highlight",
+  horizontal: "Horizontal",
+  label: "with Labels",
+  "label-custom": "Custom Labels",
+  mixed: "Mixed Series",
+  multiple: "Multiple Series",
+  negative: "Negative Values",
+  "dots-colors": "Colored Dots",
+  "dots-custom": "Custom Dots",
+  dots: "with Dots",
+  donut: "Donut",
+  "donut-active": "Active Donut",
+  "donut-text": "Donut with Metric",
+  "label-list": "with Label List",
+  separator: "with Separator",
+  "grid-circle": "Circular Grid",
+  "grid-circle-fill": "Filled Circular Grid",
+  "grid-circle-no-lines": "Clean Circular Grid",
+  "grid-custom": "Custom Grid",
+  "grid-fill": "Filled Grid",
+  "grid-none": "Borderless Grid",
+  "lines-only": "Lines Only",
+  radius: "Radial Axis",
+  grid: "with Grid",
+  shape: "Shaped Track",
+  text: "with Center Metric",
+  advanced: "Advanced Layout",
+  formatter: "Custom Formatter",
+  "indicator-line": "Line Indicator",
+  "indicator-none": "Minimal Indicator",
+  "label-formatter": "Formatted Label",
+  "label-none": "No Header Label",
+}
+
+const CHART_FAMILY_LABELS = {
+  area: { name: "Area Chart", desc: "Continuous filled area visualization bound to theme chart tokens." },
+  bar: { name: "Bar Chart", desc: "Categorical bar comparison wired to semantic surface and chart tokens." },
+  line: { name: "Line Chart", desc: "Trend line series with smooth curves, hover readouts, and theme tokens." },
+  pie: { name: "Pie Chart", desc: "Proportional circular breakdown styled with theme chart palette." },
+  radar: { name: "Radar Chart", desc: "Multi-axis polar comparison chart synchronized with theme colors." },
+  radial: { name: "Radial Chart", desc: "Concentric radial gauge and progress rings bound to theme tokens." },
+  tooltip: { name: "Tooltip Variant", desc: "Interactive chart tooltip styling and custom readout formatting." },
+}
+
+function humanizeChart(slug) {
+  const parts = slug.replace(/^chart-/, "").split("-")
+  const family = parts[0]
+  const variantKey = parts.slice(1).join("-")
+  const familyInfo = CHART_FAMILY_LABELS[family] ?? { name: titleCase(family), desc: "Interactive chart visualization bound to theme tokens." }
+  const variantLabel = CHART_VARIANT_TITLES[variantKey] ?? titleCase(variantKey)
+  const title = variantKey === "default" ? `${familyInfo.name}` : `${familyInfo.name} · ${variantLabel}`
+  const variantDesc = variantKey === "default"
+    ? familyInfo.desc
+    : `${variantLabel} variation of the ${familyInfo.name.toLowerCase()}. ${familyInfo.desc}`
+  return { title, description: variantDesc }
+}
+
 /** Everything in the demo's import chain that the app cannot provide. */
 function blockers(file) {
   const chain = collect([file])
@@ -82,7 +155,7 @@ const primitiveItems = names.map((name) => {
   return {
     name,
     title: fm.title || titleCase(name),
-    description: fm.description || "",
+    description: fm.description || COMPONENT_DESCRIPTIONS[name] || `${fm.title || titleCase(name)} interface primitive built on Base UI and theme tokens.`,
     source: "registry/bases/base/ui/" + name + ".tsx",
     docs: fs.existsSync(doc),
     demos: demoFiles.filter((f) => ownerOf(path.basename(f, ".tsx"), names) === name).map(demoEntry),
@@ -117,10 +190,11 @@ const chartNames = list(chartDir, ".tsx")
 const chartItems = chartNames.map((name) => {
   const file = path.join(chartDir, name + ".tsx")
   const blockedBy = blockers(file)
+  const meta = humanizeChart(name)
   return {
     name,
-    title: titleCase(name),
-    description: "",
+    title: meta.title,
+    description: meta.description,
     source: rel(file),
     docs: false,
     demos: [{ id: name, file: rel(file), rtl: false, mountable: blockedBy.length === 0, blockedBy }],

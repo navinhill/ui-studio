@@ -5,10 +5,14 @@ import { groups } from "../showcase/modules"
 export type PaletteSectionId =
   | "core"
   | "components"
+  | "tables"
+  | "charts"
+  | "ai"
+  | "motion"
+  | "backgrounds"
+  | "forms"
   | "blocks"
   | "shells"
-  | "charts"
-  | "forms"
   | "apps"
   | "marketing"
 
@@ -50,69 +54,46 @@ function componentSpan(name: string): Record<Breakpoint, BentoTilePlacement> {
       "network-graph",
       "code-editor",
       "terminal-surface",
-      "ai-chat-primitives",
       "rich-text-editor",
     ].includes(name)
   ) {
     return span(12, 3, 6)
   }
-  if (["sidebar", "data-table", "calendar", "carousel", "resizable", "command", "questionnaire", "trace", "file-tree"].includes(name)) {
+  if (["sidebar", "data-table", "calendar", "carousel", "resizable", "command", "questionnaire", "file-tree"].includes(name)) {
     return span(6, 2, 6)
   }
-  if (["accordion", "card", "chart", "code-block", "date-picker", "dialog", "drawer", "empty", "field", "form", "item", "menubar", "message", "message-scroller", "scroll-area", "sheet", "table", "tabs", "typography"].includes(name)) {
+  if (["accordion", "card", "chart", "code-block", "date-picker", "dialog", "drawer", "empty", "field", "form", "item", "menubar", "scroll-area", "sheet", "table", "tabs", "typography"].includes(name)) {
     return span(6, 2, 6)
   }
   return span(4, 1, 3)
 }
 
 function componentPreviewKind(name: string): string {
-  if (["sidebar", "menubar", "breadcrumb", "pagination", "tabs", "file-tree"].includes(name)) return "nav"
+  if (["sidebar", "menubar", "breadcrumb", "pagination", "tabs", "tabs-patterns", "file-tree", "navigation-menu"].includes(name)) return "nav"
   if (["table", "data-table", "pro-data-table", "item"].includes(name)) return "data-table-card"
   if (["calendar", "date-picker"].includes(name)) return "calendar"
-  if (["code-block", "code-editor", "terminal-surface", "kbd", "trace"].includes(name)) return "code"
+  if (["code-block", "code-editor", "terminal-surface", "kbd"].includes(name)) return "code"
   if (["chart", "network-graph", "node-workflow-canvas"].includes(name)) return "chart-evil-area"
   if (["progress", "slider", "spinner", "skeleton"].includes(name)) return "stat-progress"
-  if (["input", "textarea", "rich-text-editor", "input-group", "input-otp", "field", "select", "native-select", "combobox", "checkbox", "radio-group", "switch", "label", "questionnaire"].includes(name)) return "form-card"
+  if (["input", "input-patterns", "textarea", "rich-text-editor", "input-group", "input-otp", "field", "select", "native-select", "combobox", "checkbox", "radio-group", "switch", "label", "questionnaire"].includes(name)) return "form-card"
   if (["button", "button-group", "toggle", "toggle-group", "badge", "avatar", "marker"].includes(name)) return "controls"
-  if (["dialog", "alert-dialog", "drawer", "sheet", "popover", "hover-card", "dropdown-menu", "context-menu", "command", "tooltip"].includes(name)) return "overlay"
-  if (["bubble", "message", "message-scroller", "attachment", "ai-chat-primitives"].includes(name)) return "ai-chat-card"
+  if (["dialog", "alert-dialog", "alert-dialog-confirmation", "drawer", "sheet", "popover", "hover-card", "dropdown-menu", "dropdown-menu-examples", "context-menu", "command", "tooltip"].includes(name)) return "overlay"
   return "bento-feature-card"
 }
 
 function chartPreviewKind(name: string): string {
   const lower = name.toLowerCase()
-  if (lower.includes("pie") || lower.includes("donut")) return "chart-pie"
+  if (lower.includes("pie") || lower.includes("donut") || lower.includes("sunburst")) return "chart-pie"
   if (lower.includes("radar")) return "chart-radar"
   if (lower.includes("radial")) return "chart-radial"
-  if (lower.includes("line") || lower.includes("multi-series")) return "chart-line"
-  if (lower.includes("bar") || lower.includes("histogram")) return "chart-tanstack-series"
-  if (lower.includes("heatmap")) return "chart-heatmap"
-  if (lower.includes("sankey")) return "chart-sankey"
+  if (lower.includes("line") || lower.includes("multi-series") || lower.includes("candlestick")) return "chart-line"
+  if (lower.includes("bar") || lower.includes("histogram") || lower.includes("waterfall") || lower.includes("gantt") || lower.includes("funnel")) return "chart-tanstack-series"
+  if (lower.includes("heatmap") || lower.includes("waffle") || lower.includes("hexbin") || lower.includes("treemap")) return "chart-heatmap"
+  if (lower.includes("sankey") || lower.includes("stream")) return "chart-sankey"
   return "chart-evil-area"
 }
 
-const EVIL_DEMO_LABELS: Record<string, string> = {
-  area: "Area",
-  bar: "Bar",
-  line: "Line",
-  composed: "Composed",
-  pie: "Pie",
-  radar: "Radar",
-  radial: "Radial",
-  heatmap: "Heatmap",
-  sankey: "Sankey",
-}
-
-const TANSTACK_DEMO_LABELS: Record<string, string> = {
-  area: "Area",
-  "multi-series": "Multi-Series",
-  "grouped-bar": "Grouped Bar",
-  "horizontal-bar": "Horizontal Bar",
-  histogram: "Histogram",
-}
-
 function buildPaletteSections(): PaletteSection[] {
-  // 1. Core editable app/bento blocks
   const coreDefs = BLOCK_DEFINITIONS.filter(
     (d) => d.type !== "catalog-part" && d.category !== "marketing" && d.category !== "charts",
   )
@@ -125,7 +106,6 @@ function buildPaletteSections(): PaletteSection[] {
     defaultSpan: def.defaultBentoSpan,
   }))
 
-  // 2. Marketing & Bento editorial blocks
   const marketingDefs = BLOCK_DEFINITIONS.filter((d) => d.category === "marketing")
   const marketingEntries: PaletteEntry[] = marketingDefs.map((def) => ({
     id: `marketing:${def.type}`,
@@ -136,7 +116,7 @@ function buildPaletteSections(): PaletteSection[] {
     defaultSpan: def.defaultBentoSpan,
   }))
 
-  // 3. All mountable Components (Base UI + Layer 1 Primitives)
+  // Components
   const compGroup = groups.find((g) => g.id === "components")
   const componentEntries: PaletteEntry[] = []
   for (const item of compGroup?.items ?? []) {
@@ -164,7 +144,179 @@ function buildPaletteSections(): PaletteSection[] {
     })
   }
 
-  // 4. All Layer 2 Composed Blocks
+  // Data Tables
+  const tablesGroup = groups.find((g) => g.id === "tables")
+  const tableEntries: PaletteEntry[] = []
+  for (const item of tablesGroup?.items ?? []) {
+    const demo = item.demos.find((d) => d.mountable && !d.rtl)
+    if (!demo) continue
+    const cleanTitle = stripParens(item.title)
+    tableEntries.push({
+      id: `table:${item.name}`,
+      sectionId: "tables",
+      title: cleanTitle,
+      subtitle: "Data Table",
+      previewKind: "data-table-card",
+      blockType: "catalog-part",
+      defaultProps: {
+        partId: `tables/${item.name}`,
+        demoFile: demo.file,
+        shellName: "",
+        title: cleanTitle,
+        subtitle: "",
+        group: "tables",
+        registryItem: `table-${item.name}`,
+        showFrame: false,
+      },
+      defaultSpan: span(12, 3, 6),
+    })
+  }
+
+  // Charts — every individual chart across shadcn, EvilCharts, and TanStack
+  const chartsGroup = groups.find((g) => g.id === "charts")
+  const chartEntries: PaletteEntry[] = []
+  for (const item of chartsGroup?.items ?? []) {
+    if (item.name === "all") continue
+    const demo = item.demos.find((d) => d.mountable && !d.rtl)
+    if (!demo) continue
+    const cleanTitle = stripParens(item.title)
+    const isEvil = item.name.startsWith("evil-")
+    const isTanStack = item.name.startsWith("tanstack-")
+    const subtitle = isEvil ? "EvilCharts" : isTanStack ? "TanStack Charts" : "shadcn Charts"
+    chartEntries.push({
+      id: `chart:${item.name}`,
+      sectionId: "charts",
+      title: cleanTitle,
+      subtitle,
+      previewKind: chartPreviewKind(item.name),
+      blockType: "catalog-part",
+      defaultProps: {
+        partId: `charts/${item.name}`,
+        demoFile: demo.file,
+        shellName: "",
+        title: cleanTitle,
+        subtitle: "",
+        group: "charts",
+        registryItem: isTanStack ? "charts-tanstack" : isEvil ? "evil-charts-suite" : item.name,
+        showFrame: false,
+      },
+      defaultSpan: span(6, 2, 6),
+    })
+  }
+
+  // AI Suite
+  const aiGroup = groups.find((g) => g.id === "ai")
+  const aiEntries: PaletteEntry[] = []
+  for (const item of aiGroup?.items ?? []) {
+    const demo = item.demos.find((d) => d.mountable && !d.rtl)
+    if (!demo) continue
+    const cleanTitle = stripParens(item.title)
+    aiEntries.push({
+      id: `ai:${item.name}`,
+      sectionId: "ai",
+      title: cleanTitle,
+      subtitle: "AI Interface",
+      previewKind: "ai-chat-card",
+      blockType: "catalog-part",
+      defaultProps: {
+        partId: `ai/${item.name}`,
+        demoFile: demo.file,
+        shellName: "",
+        title: cleanTitle,
+        subtitle: "",
+        group: "ai",
+        registryItem: `ai-${item.name}`,
+        showFrame: false,
+      },
+      defaultSpan: span(6, 2, 6),
+    })
+  }
+
+  // Motion & 3D Effects
+  const motionGroup = groups.find((g) => g.id === "motion")
+  const motionEntries: PaletteEntry[] = []
+  for (const item of motionGroup?.items ?? []) {
+    const demo = item.demos.find((d) => d.mountable && !d.rtl)
+    if (!demo) continue
+    const cleanTitle = stripParens(item.title)
+    motionEntries.push({
+      id: `motion:${item.name}`,
+      sectionId: "motion",
+      title: cleanTitle,
+      subtitle: "Motion",
+      previewKind: "bento-feature-card",
+      blockType: "catalog-part",
+      defaultProps: {
+        partId: `motion/${item.name}`,
+        demoFile: demo.file,
+        shellName: "",
+        title: cleanTitle,
+        subtitle: "",
+        group: "motion",
+        registryItem: "motion-primitives",
+        showFrame: true,
+      },
+      defaultSpan: span(6, 2, 6),
+    })
+  }
+
+  // Backgrounds
+  const bgGroup = groups.find((g) => g.id === "backgrounds")
+  const bgEntries: PaletteEntry[] = []
+  for (const item of bgGroup?.items ?? []) {
+    const demo = item.demos.find((d) => d.mountable && !d.rtl)
+    if (!demo) continue
+    const cleanTitle = stripParens(item.title)
+    bgEntries.push({
+      id: `background:${item.name}`,
+      sectionId: "backgrounds",
+      title: cleanTitle,
+      subtitle: "Background",
+      previewKind: "bento-feature-card",
+      blockType: "catalog-part",
+      defaultProps: {
+        partId: `backgrounds/${item.name}`,
+        demoFile: demo.file,
+        shellName: "",
+        title: cleanTitle,
+        subtitle: "",
+        group: "backgrounds",
+        registryItem: "backgrounds-suite",
+        showFrame: false,
+      },
+      defaultSpan: span(6, 2, 6),
+    })
+  }
+
+  // Forms & Hooks
+  const formsGroup = groups.find((g) => g.id === "forms")
+  const formEntries: PaletteEntry[] = []
+  for (const item of formsGroup?.items ?? []) {
+    const demo = item.demos.find((d) => d.mountable && !d.rtl)
+    if (!demo) continue
+    const cleanTitle = stripParens(item.title)
+    formEntries.push({
+      id: `form:${item.name}`,
+      sectionId: "forms",
+      title: cleanTitle,
+      subtitle: "Forms & Hooks",
+      previewKind: "form-card",
+      blockType: "catalog-part",
+      defaultProps: {
+        partId: `forms/${item.name}`,
+        demoFile: demo.file,
+        shellName: "",
+        title: cleanTitle,
+        subtitle: "",
+        group: "forms",
+        registryItem: item.name === "form-hooks" ? "form-hooks" : "forms-masterclass",
+        showFrame: true,
+      },
+      defaultSpan: span(6, 2, 6),
+    })
+  }
+
+  // Blocks
   const blocksGroup = groups.find((g) => g.id === "blocks")
   const blockEntries: PaletteEntry[] = []
   for (const item of blocksGroup?.items ?? []) {
@@ -192,7 +344,7 @@ function buildPaletteSections(): PaletteSection[] {
     })
   }
 
-  // 5. All Layer 3 Pure Structural Shells
+  // Shells
   const shellsGroup = groups.find((g) => g.id === "shells")
   const shellEntries: PaletteEntry[] = []
   for (const item of shellsGroup?.items ?? []) {
@@ -213,128 +365,14 @@ function buildPaletteSections(): PaletteSection[] {
         title: cleanTitle,
         subtitle: "",
         group: "shells",
-        registryItem: `shell-${item.name}`,
+        registryItem: "shells-structural-suite",
         showFrame: false,
       },
       defaultSpan: span(12, 3, 6),
     })
   }
 
-  // 6. All Charts
-  const chartsGroup = groups.find((g) => g.id === "charts")
-  const chartEntries: PaletteEntry[] = []
-  for (const item of chartsGroup?.items ?? []) {
-    if (item.name === "all") continue
-    if (item.name === "evilcharts-recharts" || item.name === "evilcharts-echarts") {
-      const engine = item.name === "evilcharts-echarts" ? "ECharts" : "Recharts"
-      for (const demo of item.demos) {
-        if (!demo.mountable) continue
-        const slug = demo.file.split("#")[1] ?? demo.id
-        const label = EVIL_DEMO_LABELS[slug] ?? slug
-        const title = `EvilCharts ${engine} · ${label}`
-        chartEntries.push({
-          id: `chart:${demo.id}`,
-          sectionId: "charts",
-          title,
-          subtitle: `EvilCharts ${engine}`,
-          previewKind: chartPreviewKind(slug),
-          blockType: "catalog-part",
-          defaultProps: {
-            partId: `charts/${demo.id}`,
-            demoFile: demo.file,
-            shellName: "",
-            title,
-            subtitle: `EvilCharts ${engine}`,
-            group: "charts",
-            registryItem: `${demo.id}-chart`,
-            showFrame: true,
-          },
-          defaultSpan: span(6, 2, 6),
-        })
-      }
-      continue
-    }
-    if (item.name === "tanstack-charts") {
-      for (const demo of item.demos) {
-        if (!demo.mountable) continue
-        const slug = demo.file.split("#")[1] ?? demo.id
-        const label = TANSTACK_DEMO_LABELS[slug] ?? slug
-        const title = `TanStack · ${label}`
-        chartEntries.push({
-          id: `chart:${demo.id}`,
-          sectionId: "charts",
-          title,
-          subtitle: "TanStack Charts",
-          previewKind: chartPreviewKind(slug),
-          blockType: "catalog-part",
-          defaultProps: {
-            partId: `charts/${demo.id}`,
-            demoFile: demo.file,
-            shellName: "",
-            title,
-            subtitle: "TanStack Charts",
-            group: "charts",
-            registryItem: "charts-tanstack",
-            showFrame: true,
-          },
-          defaultSpan: span(6, 2, 6),
-        })
-      }
-      continue
-    }
-    const demo = item.demos.find((d) => d.mountable && !d.rtl)
-    if (!demo) continue
-    const cleanTitle = stripParens(item.title)
-    chartEntries.push({
-      id: `chart:${item.name}`,
-      sectionId: "charts",
-      title: cleanTitle,
-      subtitle: "Recharts",
-      previewKind: chartPreviewKind(item.name),
-      blockType: "catalog-part",
-      defaultProps: {
-        partId: `charts/${item.name}`,
-        demoFile: demo.file,
-        shellName: "",
-        title: cleanTitle,
-        subtitle: "",
-        group: "charts",
-        registryItem: item.name,
-        showFrame: false,
-      },
-      defaultSpan: span(6, 2, 6),
-    })
-  }
-
-  // 7. All Forms & Hooks
-  const formsGroup = groups.find((g) => g.id === "forms")
-  const formEntries: PaletteEntry[] = []
-  for (const item of formsGroup?.items ?? []) {
-    const demo = item.demos.find((d) => d.mountable && !d.rtl)
-    if (!demo) continue
-    const cleanTitle = stripParens(item.title)
-    formEntries.push({
-      id: `form:${item.name}`,
-      sectionId: "forms",
-      title: cleanTitle,
-      subtitle: "Forms & Hooks",
-      previewKind: "form-card",
-      blockType: "catalog-part",
-      defaultProps: {
-        partId: `forms/${item.name}`,
-        demoFile: demo.file,
-        shellName: "",
-        title: cleanTitle,
-        subtitle: "",
-        group: "forms",
-        registryItem: item.name === "form-hooks" ? "form-hooks" : "form-demos",
-        showFrame: true,
-      },
-      defaultSpan: span(6, 2, 6),
-    })
-  }
-
-  // 8. All Curated Apps
+  // Curated Apps
   const appsGroup = groups.find((g) => g.id === "apps")
   const appEntries: PaletteEntry[] = []
   for (const item of appsGroup?.items ?? []) {
@@ -363,10 +401,14 @@ function buildPaletteSections(): PaletteSection[] {
   return [
     { id: "core", title: "Core Blocks", entries: coreEntries },
     { id: "components", title: "Components", entries: componentEntries },
+    { id: "tables", title: "Data Tables", entries: tableEntries },
+    { id: "charts", title: "Charts", entries: chartEntries },
+    { id: "ai", title: "AI", entries: aiEntries },
+    { id: "motion", title: "Motion", entries: motionEntries },
+    { id: "backgrounds", title: "Backgrounds", entries: bgEntries },
+    { id: "forms", title: "Forms & Hooks", entries: formEntries },
     { id: "blocks", title: "Blocks", entries: blockEntries },
     { id: "shells", title: "Shells", entries: shellEntries },
-    { id: "charts", title: "Charts", entries: chartEntries },
-    { id: "forms", title: "Forms & Hooks", entries: formEntries },
     { id: "apps", title: "Apps", entries: appEntries },
     { id: "marketing", title: "Marketing & Bento", entries: marketingEntries },
   ]

@@ -61,7 +61,7 @@
       "id": "blocks",
       "kind": "blocks",
       "title": "Blocks",
-      "description": "Layer 2 composed product, data, AI, canvas, auth, and marketing blocks built on ui-studio primitives.",
+      "description": "Composed product, data, AI, canvas, authentication, and marketing blocks built on design system primitives.",
       "items": [
         {
           "name": "pro-data-table-crud",
@@ -106,7 +106,7 @@
         {
           "name": "node-workflow",
           "title": "Node Workflow Canvas",
-          "description": "MIT @xyflow/react automation workflow canvas with custom token-styled nodes, live simulation, and inspector.",
+          "description": "Interactive automation workflow canvas with custom theme-styled nodes, live simulation, and inspector.",
           "source": "src/showcase/blocks/canvas-blocks.tsx",
           "docs": false,
           "demos": [
@@ -116,7 +116,7 @@
         {
           "name": "network-graph",
           "title": "Network Graph Explorer",
-          "description": "MIT D3 v7 relationship graph combining Sherlock's deterministic hub/tier layout with live force physics.",
+          "description": "Interactive relationship graph combining structured hub-and-tier layout with live force physics.",
           "source": "src/showcase/blocks/canvas-blocks.tsx",
           "docs": false,
           "demos": [
@@ -126,7 +126,7 @@
         {
           "name": "kanban-board",
           "title": "Kanban Board",
-          "description": "Drag-and-drop Kanban board standardized on @dnd-kit/core with priority filters and inline task creation.",
+          "description": "Drag-and-drop Kanban board with priority filters, column counts, and inline task creation.",
           "source": "src/showcase/blocks/kanban-board-block.tsx",
           "docs": false,
           "demos": [
@@ -146,7 +146,7 @@
         {
           "name": "marketing-sections",
           "title": "Marketing Sections",
-          "description": "Hero, feature grid, pricing tiers, newsletter CTA, and footer cleaned up from studio-admin.",
+          "description": "Hero banner, feature grid, pricing tiers, newsletter callout, and footer sections.",
           "source": "src/showcase/blocks/marketing-blocks.tsx",
           "docs": false,
           "demos": [
@@ -159,7 +159,7 @@
       "id": "shells",
       "kind": "app-shells",
       "title": "Shells",
-      "description": "Layer 3 pure content-agnostic structural application shells ready for App Builder and standalone projects.",
+      "description": "Content-agnostic structural application shells ready for App Builder and standalone products.",
       "items": [
         {
           "name": "sidebar-shell",
@@ -298,7 +298,7 @@
         {
           "name": "workflow-graph-studio-app",
           "title": "Workflow & Graph Studio",
-          "description": "Tabbed studio uniting @xyflow/react automation workflows with the Sherlock-ported D3 NetworkGraph.",
+          "description": "Tabbed studio uniting automation workflows with interactive force-directed network graphs.",
           "source": "src/showcase/apps/workflow-graph-studio-app.tsx",
           "docs": false,
           "demos": [{ "id": "shell-workflow-graph-studio-app", "file": "showcase/shells#workflow-graph-studio-app", "rtl": false, "mountable": true, "blockedBy": [] }]
@@ -434,7 +434,7 @@
         {
           "name": "app-builder",
           "title": "App Builder",
-          "description": "Compose multi-screen apps, shells, dashboards, charts, tables, forms, and marketing pages visually with live ThemeParams and 5 export targets.",
+          "description": "Compose multi-screen apps, shells, dashboards, charts, tables, forms, and marketing pages visually with live theming and five export targets.",
           "source": "src/builder/BuilderWorkspace.tsx",
           "docs": false,
           "demos": [
@@ -444,7 +444,7 @@
         {
           "name": "bento-builder",
           "title": "Bento Builder",
-          "description": "Industry-standard 12-column responsive Bento Grid builder with drag-to-reorder, corner-drag span resizing, column presets, shuffle, and clean TSX / static HTML+CSS export.",
+          "description": "Responsive 12-column Bento grid builder with drag-to-reorder tiles, corner-drag resizing, column presets, layout shuffle, and clean code export.",
           "source": "src/builder/BuilderWorkspace.tsx",
           "docs": false,
           "demos": [
