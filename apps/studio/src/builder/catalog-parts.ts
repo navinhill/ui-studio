@@ -55,14 +55,17 @@ function componentSpan(name: string): Record<Breakpoint, BentoTilePlacement> {
       "code-editor",
       "terminal-surface",
       "rich-text-editor",
+      "stat-cards",
+      "settings-modal",
+      "sidebar",
     ].includes(name)
   ) {
     return span(12, 3, 6)
   }
-  if (["sidebar", "data-table", "calendar", "carousel", "resizable", "command", "questionnaire", "file-tree"].includes(name)) {
+  if (["data-table", "calendar", "carousel", "resizable", "command", "questionnaire", "file-tree", "notification-center", "toast"].includes(name)) {
     return span(6, 2, 6)
   }
-  if (["accordion", "card", "chart", "code-block", "date-picker", "dialog", "drawer", "empty", "field", "form", "item", "menubar", "scroll-area", "sheet", "table", "tabs", "typography"].includes(name)) {
+  if (["accordion", "card", "chart", "code-block", "color-picker", "date-picker", "dialog", "drawer", "empty", "field", "form", "item", "menubar", "scroll-area", "sheet", "social-buttons", "table", "tabs", "token-input", "typography"].includes(name)) {
     return span(6, 2, 6)
   }
   return span(4, 1, 3)
@@ -71,13 +74,13 @@ function componentSpan(name: string): Record<Breakpoint, BentoTilePlacement> {
 function componentPreviewKind(name: string): string {
   if (["sidebar", "menubar", "breadcrumb", "pagination", "tabs", "tabs-patterns", "file-tree", "navigation-menu"].includes(name)) return "nav"
   if (["table", "data-table", "pro-data-table", "item"].includes(name)) return "data-table-card"
-  if (["calendar", "date-picker"].includes(name)) return "calendar"
+  if (["calendar", "date-picker", "time-field"].includes(name)) return "calendar"
   if (["code-block", "code-editor", "terminal-surface", "kbd"].includes(name)) return "code"
   if (["chart", "network-graph", "node-workflow-canvas"].includes(name)) return "chart-evil-area"
-  if (["progress", "slider", "spinner", "skeleton"].includes(name)) return "stat-progress"
-  if (["input", "input-patterns", "textarea", "rich-text-editor", "input-group", "input-otp", "field", "select", "native-select", "combobox", "checkbox", "radio-group", "switch", "label", "questionnaire"].includes(name)) return "form-card"
-  if (["button", "button-group", "toggle", "toggle-group", "badge", "avatar", "marker"].includes(name)) return "controls"
-  if (["dialog", "alert-dialog", "alert-dialog-confirmation", "drawer", "sheet", "popover", "hover-card", "dropdown-menu", "dropdown-menu-examples", "context-menu", "command", "tooltip"].includes(name)) return "overlay"
+  if (["progress", "meter", "slider", "spinner", "skeleton", "stat-cards"].includes(name)) return "stat-progress"
+  if (["input", "input-patterns", "textarea", "rich-text-editor", "input-group", "input-otp", "field", "select", "native-select", "combobox", "checkbox", "radio-group", "switch", "label", "questionnaire", "color-picker", "number-field", "search-field", "tag-group", "token-input"].includes(name)) return "form-card"
+  if (["button", "button-group", "social-buttons", "toggle", "toggle-group", "badge", "avatar", "marker"].includes(name)) return "controls"
+  if (["dialog", "alert-dialog", "alert-dialog-confirmation", "drawer", "sheet", "popover", "hover-card", "dropdown-menu", "dropdown-menu-examples", "context-menu", "command", "tooltip", "settings-modal", "notification-center", "toast", "announcement"].includes(name)) return "overlay"
   return "bento-feature-card"
 }
 

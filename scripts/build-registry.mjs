@@ -271,7 +271,10 @@ const layer2Blocks = [
   { name: "block-ai-chat-workspace", rel: "apps/studio/src/showcase/blocks/ai-chat-workspace.tsx", title: "AI Chat Workspace Block", deps: ["ui-ai-chat-primitives"] },
   { name: "block-canvas-suite", rel: "apps/studio/src/showcase/blocks/canvas-blocks.tsx", title: "Workflow & Graph Blocks", deps: ["ui-node-workflow-canvas", "ui-network-graph"] },
   { name: "block-kanban-board", rel: "apps/studio/src/showcase/blocks/kanban-board-block.tsx", title: "Kanban Board Block", deps: [] },
-  { name: "block-auth-screens", rel: "apps/studio/src/showcase/blocks/auth-blocks.tsx", title: "Auth Screens Suite", deps: ["ui-media-primitives"] },
+  { name: "block-auth-card", rel: "apps/studio/src/showcase/boardui/application-suite.tsx", title: "Auth Card, Stat Cards, Sidebar & Settings Suite", deps: [] },
+  { name: "block-boardui-inputs", rel: "apps/studio/src/showcase/boardui/core-inputs.tsx", title: "Color Picker, Tag Group, Time, Token, Number & Search Fields", deps: [] },
+  { name: "block-boardui-feedback", rel: "apps/studio/src/showcase/boardui/core-feedback-actions.tsx", title: "Toast, Announcement, Meter, Social Buttons & Notification Center", deps: [] },
+  { name: "block-boardui-ai", rel: "apps/studio/src/showcase/boardui/ai-suite.tsx", title: "Agent Thinking, Composer Loader, Composer Attachments & Web Search", deps: [] },
   { name: "block-marketing-sections", rel: "apps/studio/src/showcase/blocks/marketing-blocks.tsx", title: "Marketing Sections Suite", deps: ["ui-media-primitives"] },
 ]
 

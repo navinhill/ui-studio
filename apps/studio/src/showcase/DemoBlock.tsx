@@ -1,15 +1,19 @@
 import { Component, useEffect, useRef, useState, type ReactNode } from "react"
+import { Popover } from "@base-ui/react/popover"
+import { Check, Code2, Copy, Eye, FileText, Layers, LayoutGrid, MoreHorizontal, RotateCcw, Rows3 } from "lucide-react"
 
-import { CopyIconButton } from "../components/CopyIconButton"
 import type { Demo } from "../catalog/types"
 import { loadDemoComponent, loadSource } from "./modules"
 
-const ACRONYMS = new Set(["ai", "api", "arr", "cli", "crud", "css", "csv", "dom", "esm", "html", "ide", "json", "kpi", "mrr", "ohlc", "otp", "rtl", "sla", "sql", "svg", "tsx", "ui", "url", "ux", "zod"])
+const ACRONYMS = new Set([
+  "ai", "api", "arr", "cli", "crud", "css", "csv", "dom", "esm", "html", "ide",
+  "json", "kpi", "mrr", "ohlc", "otp", "rtl", "sla", "sql", "svg", "tsx", "ui", "url", "ux", "zod",
+])
 
 /** Converts a technical demo slug into a natural, human-readable heading. */
 export function formatDemoLabel(demoId: string, itemTitle?: string): string {
   const cleaned = demoId
-    .replace(/^(?:ex|fx|mp|bg|block|primitive|form|app-shell|shell|chart|evil|tanstack|shadcn)-/, "")
+    .replace(/^(?:ex|fx|mp|bg|block|primitive|form|app-shell|shell|chart|evil|tanstack|shadcn|bui)-/, "")
     .replace(/^(?:recharts|echarts)-/, "")
   if (!cleaned || cleaned === "demo") return itemTitle ? `${itemTitle} Overview` : "Overview"
 
@@ -34,6 +38,25 @@ export function formatDemoLabel(demoId: string, itemTitle?: string): string {
   return formatted
 }
 
+/** Strips redundant item title prefixes for concise variation switcher labels. */
+export function formatVariantLabel(demoId: string, itemTitle?: string): string {
+  const full = formatDemoLabel(demoId, itemTitle)
+  if (!itemTitle) return full
+  const titleNorm = itemTitle.trim().toLowerCase()
+  const fullNorm = full.toLowerCase()
+  if (fullNorm === titleNorm || fullNorm === `${titleNorm} overview`) return "Default"
+  if (fullNorm.startsWith(`${titleNorm} `)) {
+    const rest = full.slice(itemTitle.length).trim()
+    return rest || "Default"
+  }
+  const firstWord = titleNorm.split(/\s+/)[0]
+  if (firstWord && firstWord.length > 2 && fullNorm.startsWith(`${firstWord} `)) {
+    const rest = full.slice(firstWord.length).trim()
+    return rest || "Default"
+  }
+  return full
+}
+
 class DemoBoundary extends Component<{ children: ReactNode; onError: (error: Error) => void }, { error: Error | null }> {
   state = { error: null as Error | null }
 
@@ -51,21 +74,59 @@ class DemoBoundary extends Component<{ children: ReactNode; onError: (error: Err
   }
 }
 
+export interface DemoBlockProps {
+  demo: Demo
+  inColumns?: boolean
+  itemTitle?: string
+  itemDescription?: string
+  /** Hide the heading above the toolbar when rendered as the page's sole hero stage. */
+  hideTitle?: boolean
+  /** Optional variation switcher controls rendered cleanly inside the stage. */
+  variationBar?: ReactNode
+  /** Optional toggle between single-stage and show-all mode in the More options menu. */
+  allVariationsOpen?: boolean
+  onToggleAllVariations?: () => void
+}
+
 /**
- * One demo: Preview / Code toggle, lazily mounted near the viewport, and cached
- * module + source loads so revisits are instant. In column grids the block keeps
- * its preview height when Code opens and the code scrolls inside the block.
+ * Unified demo showcase block modeled after BoardUI's clean page flow:
+ * - Left toolbar: fused Preview | Code button group
+ * - Right toolbar: fused Copy | More options button group
+ * - Zero floating copy icons cluttering the preview or code stages below
  */
-export function DemoBlock({ demo, inColumns = false, itemTitle }: { demo: Demo; inColumns?: boolean; itemTitle?: string }) {
+export function DemoBlock({
+  demo,
+  inColumns = false,
+  itemTitle,
+  itemDescription,
+  hideTitle = false,
+  variationBar,
+  allVariationsOpen,
+  onToggleAllVariations,
+}: DemoBlockProps) {
   const [view, setView] = useState<"preview" | "code">("preview")
   const [Demo, setDemo] = useState<React.ComponentType | null>(null)
   const [code, setCode] = useState("")
   const [error, setError] = useState<string | null>(null)
   const [lockedHeight, setLockedHeight] = useState<number | null>(null)
   const [visible, setVisible] = useState(false)
+  const [copiedMode, setCopiedMode] = useState<"code" | "markdown" | null>(null)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [resetTick, setResetTick] = useState(0)
   const sectionRef = useRef<HTMLElement | null>(null)
+  const copyTimer = useRef<number | null>(null)
 
-  // Full-width containers for charts, tables, forms, AI workspaces, motion, backgrounds, blocks, shells, and developer surfaces.
+  useEffect(() => () => {
+    if (copyTimer.current) window.clearTimeout(copyTimer.current)
+  }, [])
+
+  // Reset cached code when active demo changes inside a unified stage.
+  useEffect(() => {
+    setCode("")
+    setError(null)
+    setDemo(null)
+  }, [demo.file])
+
   const wide =
     demo.file.includes("/charts/") ||
     demo.file.startsWith("showcase/forms#") ||
@@ -77,6 +138,7 @@ export function DemoBlock({ demo, inColumns = false, itemTitle }: { demo: Demo; 
     demo.file.startsWith("showcase/app-shells#") ||
     demo.file.startsWith("showcase/hooks#") ||
     demo.file.startsWith("showcase/effects#") ||
+    demo.file.startsWith("showcase/boardui#") ||
     demo.file.startsWith("primitives/") ||
     demo.id.startsWith("chart") ||
     demo.id.startsWith("evil-") ||
@@ -89,8 +151,8 @@ export function DemoBlock({ demo, inColumns = false, itemTitle }: { demo: Demo; 
     demo.id.startsWith("ex-tabs") ||
     demo.id.startsWith("ex-plus-minus")
 
-  // Viewport-framed demos (Sidebar) use fixed positioning + full-viewport heights; trap them in a bounded preview frame.
-  const viewportFrame = demo.id.startsWith("sidebar")
+  // Viewport-framed demos (legacy upstream sidebar) use fixed positioning + full-viewport heights.
+  const viewportFrame = demo.id.startsWith("sidebar") && !demo.file.startsWith("showcase/boardui#")
 
   useEffect(() => {
     const node = sectionRef.current
@@ -134,22 +196,26 @@ export function DemoBlock({ demo, inColumns = false, itemTitle }: { demo: Demo; 
     setView(next)
   }
 
-  const tab = (id: "preview" | "code", label: string) => (
-    <button
-      type="button"
-      aria-pressed={view === id}
-      onClick={() => changeView(id)}
-      className={"rounded-[var(--ui-radius-control)] px-2.5 py-1 text-xs font-medium transition-colors " + (view === id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted")}
-    >
-      {label}
-    </button>
-  )
-  const copySource = () => code
-    ? Promise.resolve(code)
-    : loadSource(demo.file).then((text) => { setCode(text); return text })
-  const copyButton = (
-    <CopyIconButton label="Copy code" resolveValue={copySource} className="absolute top-2 right-2 z-20" />
-  )
+  const resolveSource = () =>
+    code ? Promise.resolve(code) : loadSource(demo.file).then((text) => { setCode(text); return text })
+
+  const triggerCopy = (mode: "code" | "markdown") => {
+    void resolveSource()
+      .then((src) => {
+        const payload =
+          mode === "markdown"
+            ? `# ${itemTitle ?? formatDemoLabel(demo.id, itemTitle)}\n\n${itemDescription ? `${itemDescription}\n\n` : ""}\`\`\`tsx\n${src}\n\`\`\`\n`
+            : src
+        return navigator.clipboard?.writeText(payload)
+      })
+      .then(() => {
+        setCopiedMode(mode)
+        if (copyTimer.current) window.clearTimeout(copyTimer.current)
+        copyTimer.current = window.setTimeout(() => setCopiedMode(null), 1500)
+      })
+      .catch(() => undefined)
+  }
+
   const pendingCode = view === "code" && !code && !error
   const state = pendingCode ? "code" : error ? "error" : view === "code" ? "code" : Demo ? "ready" : "loading"
   const locked = inColumns && view === "code" && lockedHeight != null
@@ -164,25 +230,150 @@ export function DemoBlock({ demo, inColumns = false, itemTitle }: { demo: Demo; 
       data-state={visible ? state : "loading"}
       aria-busy={!visible || state === "loading"}
     >
-      <div className="flex shrink-0 items-center justify-between gap-3">
-        <h3 className="text-muted-foreground truncate text-sm font-medium">{label}</h3>
-        <div className="flex shrink-0 gap-1">{tab("preview", "Preview")}{tab("code", "Code")}</div>
+      {!hideTitle ? (
+        <h3 className="text-foreground truncate text-sm font-medium">{label}</h3>
+      ) : null}
+
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <div
+            role="group"
+            aria-label="View mode"
+            className="border-border bg-background inline-flex shrink-0 items-center divide-x divide-border overflow-hidden rounded-[var(--ui-radius-control)] border shadow-[var(--shadow-xs)]"
+          >
+            <button
+              type="button"
+              aria-pressed={view === "preview"}
+              onClick={() => changeView("preview")}
+              className={
+                "inline-flex h-8 cursor-pointer items-center gap-1.5 px-3 text-xs font-medium transition-colors " +
+                (view === "preview"
+                  ? "bg-[var(--ui-control-active-bg)] text-foreground"
+                  : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
+              }
+            >
+              <Eye className="size-3.5" aria-hidden="true" />
+              Preview
+            </button>
+            <button
+              type="button"
+              aria-pressed={view === "code"}
+              onClick={() => changeView("code")}
+              className={
+                "inline-flex h-8 cursor-pointer items-center gap-1.5 px-3 text-xs font-medium transition-colors " +
+                (view === "code"
+                  ? "bg-[var(--ui-control-active-bg)] text-foreground"
+                  : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
+              }
+            >
+              <Code2 className="size-3.5" aria-hidden="true" />
+              Code
+            </button>
+          </div>
+        </div>
+
+        <div
+          role="group"
+          aria-label="Demo actions"
+          className="border-border bg-background inline-flex shrink-0 items-center divide-x divide-border overflow-hidden rounded-[var(--ui-radius-control)] border shadow-[var(--shadow-xs)]"
+        >
+          <button
+            type="button"
+            onClick={() => triggerCopy("code")}
+            className="text-foreground hover:bg-[var(--ui-control-hover-bg)] inline-flex h-8 cursor-pointer items-center gap-1.5 px-3 text-xs font-medium transition-colors"
+          >
+            {copiedMode ? <Check className="size-3.5 text-primary" aria-hidden="true" /> : <Copy className="size-3.5 text-muted-foreground" aria-hidden="true" />}
+            <span>{copiedMode === "markdown" ? "Copied Markdown" : copiedMode === "code" ? "Copied" : "Copy"}</span>
+          </button>
+
+          <Popover.Root open={menuOpen} onOpenChange={setMenuOpen}>
+            <Popover.Trigger
+              type="button"
+              aria-label="More options"
+              className="text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground inline-flex size-8 cursor-pointer items-center justify-center transition-colors"
+            >
+              <MoreHorizontal className="size-3.5" aria-hidden="true" />
+            </Popover.Trigger>
+            <Popover.Portal>
+              <Popover.Positioner side="bottom" align="end" sideOffset={6} className="isolate z-[80]">
+                <Popover.Popup
+                  aria-label="More options"
+                  className="border-border bg-[var(--popover)] text-popover-foreground w-52 rounded-[var(--ui-radius-panel)] border p-1 shadow-[var(--shadow-md)] outline-none"
+                >
+                  <button
+                    type="button"
+                    onClick={() => { triggerCopy("code"); setMenuOpen(false) }}
+                    className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium transition-colors"
+                  >
+                    <Copy className="text-muted-foreground size-3.5" />
+                    Copy code
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { triggerCopy("markdown"); setMenuOpen(false) }}
+                    className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium transition-colors"
+                  >
+                    <FileText className="text-muted-foreground size-3.5" />
+                    Copy page Markdown
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { setResetTick((t) => t + 1); setMenuOpen(false) }}
+                    className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium transition-colors"
+                  >
+                    <RotateCcw className="text-muted-foreground size-3.5" />
+                    Reset preview
+                  </button>
+                  {onToggleAllVariations ? (
+                    <button
+                      type="button"
+                      onClick={() => { onToggleAllVariations(); setMenuOpen(false) }}
+                      className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium transition-colors"
+                    >
+                      <Rows3 className="text-muted-foreground size-3.5" />
+                      {allVariationsOpen ? "Focused stage view" : "Show all variations"}
+                    </button>
+                  ) : null}
+                  <div className="bg-border my-1 h-px" />
+                  <a
+                    href="#/builders/app-builder"
+                    onClick={() => setMenuOpen(false)}
+                    className="hover:bg-[var(--ui-control-hover-bg)] flex w-full items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium transition-colors"
+                  >
+                    <Layers className="text-muted-foreground size-3.5" />
+                    Open in App Builder
+                  </a>
+                  <a
+                    href="#/builders/bento-builder"
+                    onClick={() => setMenuOpen(false)}
+                    className="hover:bg-[var(--ui-control-hover-bg)] flex w-full items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium transition-colors"
+                  >
+                    <LayoutGrid className="text-muted-foreground size-3.5" />
+                    Open in Bento Builder
+                  </a>
+                </Popover.Popup>
+              </Popover.Positioner>
+            </Popover.Portal>
+          </Popover.Root>
+        </div>
       </div>
+
+      {variationBar}
+
       {view === "preview" ? (
         visible ? (
           <div
             className={
               "border-border bg-background relative rounded-[var(--ui-radius-panel)] border " +
-              (viewportFrame ? "" : wide ? "p-6" : "flex min-h-48 flex-wrap items-center justify-center gap-4 p-6")
+              (viewportFrame ? "" : wide ? "p-6 sm:p-8" : "flex min-h-60 flex-wrap items-center justify-center gap-4 p-8 sm:p-10")
             }
             data-preview=""
             data-preview-frame={viewportFrame ? "viewport" : undefined}
           >
-            {copyButton}
             {error ? (
               <pre className="text-destructive text-xs whitespace-pre-wrap">{error}</pre>
             ) : Demo ? (
-              <DemoBoundary key={demo.file} onError={(reason) => setError(reason.message)}>
+              <DemoBoundary key={`${demo.file}:${resetTick}`} onError={(reason) => setError(reason.message)}>
                 {viewportFrame ? <Demo /> : wide ? <div className="mx-auto w-full"><Demo /></div> : <Demo />}
               </DemoBoundary>
             ) : null}
@@ -191,20 +382,19 @@ export function DemoBlock({ demo, inColumns = false, itemTitle }: { demo: Demo; 
           <div
             className={
               "border-border bg-muted/30 rounded-[var(--ui-radius-panel)] border " +
-              (viewportFrame ? "h-[520px]" : wide ? "h-[420px]" : "min-h-48")
+              (viewportFrame ? "h-[520px]" : wide ? "h-[420px]" : "min-h-60")
             }
             aria-hidden="true"
           />
         )
       ) : pendingCode ? (
-        <div className={"bg-muted rounded-[var(--ui-radius-panel)] " + (locked ? "min-h-0 flex-1" : "min-h-48")} aria-hidden="true" />
+        <div className={"bg-muted rounded-[var(--ui-radius-panel)] " + (locked ? "min-h-0 flex-1" : "min-h-60")} aria-hidden="true" />
       ) : (
         <div className={"relative min-h-0 " + (locked ? "flex-1 overflow-hidden" : "")}>
-          {copyButton}
           {error ? (
-            <pre className="bg-muted text-destructive overflow-auto rounded-[var(--ui-radius-panel)] p-4 pr-12 text-xs leading-relaxed whitespace-pre-wrap"><code>{error}</code></pre>
+            <pre className="border-border bg-muted text-destructive overflow-auto rounded-[var(--ui-radius-panel)] border p-5 text-xs leading-relaxed whitespace-pre-wrap"><code>{error}</code></pre>
           ) : (
-            <pre className={"bg-muted text-muted-foreground overflow-auto rounded-[var(--ui-radius-panel)] p-4 pr-12 text-xs leading-relaxed " + (locked ? "h-full" : "")}><code>{code}</code></pre>
+            <pre className={"border-border bg-muted/60 text-foreground/85 overflow-auto rounded-[var(--ui-radius-panel)] border p-5 text-xs leading-relaxed " + (locked ? "h-full" : "max-h-[540px]")}><code>{code}</code></pre>
           )}
         </div>
       )}

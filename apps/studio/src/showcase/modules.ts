@@ -64,6 +64,12 @@ const loadMarketingBlocks = () => import("./blocks/marketing-blocks")
 // Layer 3 Structural Shells
 const loadStructuralShells = () => import("./app-shells/structural-shells")
 
+// BoardUI-inspired Suites
+const loadBoardInputs = () => import("./boardui/core-inputs")
+const loadBoardFeedbackActions = () => import("./boardui/core-feedback-actions")
+const loadBoardAi = () => import("./boardui/ai-suite")
+const loadBoardApplication = () => import("./boardui/application-suite")
+
 const curatedComponents: Record<string, Loader> = {
   // Missing upstream demos (Direction + Sonner)
   "showcase/examples#direction": pickExport(loadMissingDemos, "DirectionDemo"),
@@ -261,6 +267,27 @@ const curatedComponents: Record<string, Loader> = {
   "showcase/app-shells#hybrid": pickExport(loadStructuralShells, "HybridNavShell"),
   "showcase/app-shells#workstation": pickExport(loadStructuralShells, "WorkstationSplitShell"),
   "showcase/app-shells#minimal": pickExport(loadStructuralShells, "MinimalFocusShell"),
+
+  // BoardUI-inspired Suites
+  "showcase/boardui#color-picker": pickExport(loadBoardInputs, "BoardColorPickerDemo"),
+  "showcase/boardui#tag-group": pickExport(loadBoardInputs, "BoardTagGroupDemo"),
+  "showcase/boardui#time-field": pickExport(loadBoardInputs, "BoardTimeFieldDemo"),
+  "showcase/boardui#token-input": pickExport(loadBoardInputs, "BoardTokenInputDemo"),
+  "showcase/boardui#number-field": pickExport(loadBoardInputs, "BoardNumberFieldDemo"),
+  "showcase/boardui#search-field": pickExport(loadBoardInputs, "BoardSearchFieldDemo"),
+  "showcase/boardui#toast": pickExport(loadBoardFeedbackActions, "BoardToastDemo"),
+  "showcase/boardui#announcement": pickExport(loadBoardFeedbackActions, "BoardAnnouncementDemo"),
+  "showcase/boardui#meter": pickExport(loadBoardFeedbackActions, "BoardMeterDemo"),
+  "showcase/boardui#social-buttons": pickExport(loadBoardFeedbackActions, "BoardSocialButtonsDemo"),
+  "showcase/boardui#notification-center": pickExport(loadBoardFeedbackActions, "BoardNotificationCenterDemo"),
+  "showcase/boardui#agent-thinking": pickExport(loadBoardAi, "BoardAgentThinkingDemo"),
+  "showcase/boardui#composer-loader": pickExport(loadBoardAi, "BoardComposerLoaderDemo"),
+  "showcase/boardui#composer-attachments": pickExport(loadBoardAi, "BoardComposerAttachmentsDemo"),
+  "showcase/boardui#web-search": pickExport(loadBoardAi, "BoardWebSearchDemo"),
+  "showcase/boardui#stat-cards": pickExport(loadBoardApplication, "BoardStatCardsDemo"),
+  "showcase/boardui#auth-card": pickExport(loadBoardApplication, "BoardAuthCardDemo"),
+  "showcase/boardui#sidebar": pickExport(loadBoardApplication, "BoardSidebarDemo"),
+  "showcase/boardui#settings-modal": pickExport(loadBoardApplication, "BoardSettingsModalDemo"),
 }
 
 const raw = (loader: () => Promise<{ default: string }>): Loader => () => loader().then((m) => m.default)
@@ -281,6 +308,10 @@ const rawMotion = raw(() => import("./motion/motion-primitives.tsx?raw"))
 const rawBackgrounds = raw(() => import("./backgrounds/backgrounds-suite.tsx?raw"))
 const rawGallery = raw(() => import("./blocks/gallery-blocks.tsx?raw"))
 const rawStructuralShells = raw(() => import("./app-shells/structural-shells.tsx?raw"))
+const rawBoardInputs = raw(() => import("./boardui/core-inputs.tsx?raw"))
+const rawBoardFeedbackActions = raw(() => import("./boardui/core-feedback-actions.tsx?raw"))
+const rawBoardAi = raw(() => import("./boardui/ai-suite.tsx?raw"))
+const rawBoardApplication = raw(() => import("./boardui/application-suite.tsx?raw"))
 
 const mapPrefix = (prefix: string, loader: Loader) =>
   Object.fromEntries(Object.keys(curatedComponents).filter((k) => k.startsWith(prefix)).map((k) => [k, loader]))
@@ -354,6 +385,25 @@ const curatedSources: Record<string, Loader> = {
   "showcase/blocks#gallery-carousel": rawGallery,
   "showcase/blocks#gallery-coverflow": rawGallery,
   ...mapPrefix("showcase/app-shells#", rawStructuralShells),
+  "showcase/boardui#color-picker": rawBoardInputs,
+  "showcase/boardui#tag-group": rawBoardInputs,
+  "showcase/boardui#time-field": rawBoardInputs,
+  "showcase/boardui#token-input": rawBoardInputs,
+  "showcase/boardui#number-field": rawBoardInputs,
+  "showcase/boardui#search-field": rawBoardInputs,
+  "showcase/boardui#toast": rawBoardFeedbackActions,
+  "showcase/boardui#announcement": rawBoardFeedbackActions,
+  "showcase/boardui#meter": rawBoardFeedbackActions,
+  "showcase/boardui#social-buttons": rawBoardFeedbackActions,
+  "showcase/boardui#notification-center": rawBoardFeedbackActions,
+  "showcase/boardui#agent-thinking": rawBoardAi,
+  "showcase/boardui#composer-loader": rawBoardAi,
+  "showcase/boardui#composer-attachments": rawBoardAi,
+  "showcase/boardui#web-search": rawBoardAi,
+  "showcase/boardui#stat-cards": rawBoardApplication,
+  "showcase/boardui#auth-card": rawBoardApplication,
+  "showcase/boardui#sidebar": rawBoardApplication,
+  "showcase/boardui#settings-modal": rawBoardApplication,
 }
 
 const components: Record<string, Loader> = { ...(demoModules as Record<string, Loader>), ...curatedComponents }
@@ -420,8 +470,23 @@ function buildComponentsGroup(upstream: CatalogGroup): { componentsGroup: Studio
     if (item.name === "direction") {
       return { ...item, title, demos: [...item.demos, mkDemo("direction-demo", "showcase/examples#direction")] }
     }
-    if (item.name === "sonner") {
-      return { ...item, title, demos: [...item.demos, mkDemo("sonner-demo", "showcase/examples#sonner")] }
+    if (item.name === "sidebar") {
+      return {
+        ...item,
+        title: "Sidebar",
+        description: "Floating navigation sidebar with smooth sliding top tabs, workspace selector, inline quick search, nested folders, and collapsible icon rail.",
+        source: "src/showcase/boardui/application-suite.tsx",
+        demos: [mkDemo("bui-sidebar", "showcase/boardui#sidebar")],
+      }
+    }
+    if (item.name === "toast") {
+      return {
+        ...item,
+        title: "Toast",
+        description: "Confirm actions from anywhere in the app with stacked notifications, status icons, live countdown bars, update-in-place lifecycles, and flexible positioning.",
+        source: "src/showcase/boardui/core-feedback-actions.tsx",
+        demos: [mkDemo("bui-toast", "showcase/boardui#toast")],
+      }
     }
     return { ...item, title }
   })
@@ -432,7 +497,30 @@ function buildComponentsGroup(upstream: CatalogGroup): { componentsGroup: Studio
   const aiUpstreamItems = pick("attachment", "bubble", "message", "message-scroller", "trace")
 
   const extraByCategory = {
+    actions: [
+      mkItem("social-buttons", "Social Buttons", "Third-party authentication buttons across 24 brand marks in white, colorful, and monochrome appearances.", "src/showcase/boardui/core-feedback-actions.tsx", [
+        mkDemo("bui-social-buttons", "showcase/boardui#social-buttons"),
+      ]),
+    ],
     inputs: [
+      mkItem("color-picker", "Color Picker", "Choose a brand, label, or chart color visually with a saturation-brightness field, hue and opacity rails, hex input, presets, and popover color well.", "src/showcase/boardui/core-inputs.tsx", [
+        mkDemo("bui-color-picker", "showcase/boardui#color-picker"),
+      ]),
+      mkItem("number-field", "Number Field", "Locale-formatted numeric input with increment and decrement steppers, keyboard arrows, and currency or percentage formatting.", "src/showcase/boardui/core-inputs.tsx", [
+        mkDemo("bui-number-field", "showcase/boardui#number-field"),
+      ]),
+      mkItem("search-field", "Search Field", "Pill and rounded query input with animated clear control, loading spinner state, Escape dismissal, and live list filtering.", "src/showcase/boardui/core-inputs.tsx", [
+        mkDemo("bui-search-field", "showcase/boardui#search-field"),
+      ]),
+      mkItem("tag-group", "Tag Group", "Interactive tag collection supporting single selection, multi-selection, keyboard pruning, semantic color tones, and compact sizes.", "src/showcase/boardui/core-inputs.tsx", [
+        mkDemo("bui-tag-group", "showcase/boardui#tag-group"),
+      ]),
+      mkItem("time-field", "Time Field", "Segment-by-segment time editor with arrow-key stepping, 12-hour and 24-hour clock cycles, and optional seconds precision.", "src/showcase/boardui/core-inputs.tsx", [
+        mkDemo("bui-time-field", "showcase/boardui#time-field"),
+      ]),
+      mkItem("token-input", "Token Input", "Rich prompt input with atomic file, person, and command tokens triggered live by @ and / suggestion popovers.", "src/showcase/boardui/core-inputs.tsx", [
+        mkDemo("bui-token-input", "showcase/boardui#token-input"),
+      ]),
       mkItem("input-patterns", "Input Patterns", "Date picker input, password visibility toggle, numeric stepper controls, and formatted international phone input.", "src/showcase/examples/inputs-dropdowns.tsx", [
         mkDemo("ex-date-input", "showcase/examples#date-input"),
         mkDemo("ex-password-toggle", "showcase/examples#password-input-toggle"),
@@ -446,6 +534,9 @@ function buildComponentsGroup(upstream: CatalogGroup): { componentsGroup: Studio
       ]),
     ],
     overlays: [
+      mkItem("settings-modal", "Settings Modal", "Multi-section workspace settings dialog with left navigation rail, live preference switches, billing view, and floating save confirmation.", "src/showcase/boardui/application-suite.tsx", [
+        mkDemo("bui-settings-modal", "showcase/boardui#settings-modal"),
+      ]),
       mkItem("dropdown-menu-examples", "Dropdown Menu Patterns", "Account settings menu and rich block-type selector dropdowns wired to theme surface tokens.", "src/showcase/examples/inputs-dropdowns.tsx", [
         mkDemo("ex-account-dropdown", "showcase/examples#account-settings-dropdown"),
         mkDemo("ex-block-type-selector", "showcase/examples#block-type-selector"),
@@ -459,7 +550,21 @@ function buildComponentsGroup(upstream: CatalogGroup): { componentsGroup: Studio
         mkDemo("ex-plus-minus-accordions", "showcase/examples#plus-minus-accordions"),
       ]),
     ],
+    display: [
+      mkItem("stat-cards", "Stat Cards", "KPI metric cards in plain, footer-band, and pointer-scrubbing line or bar sparkline variations.", "src/showcase/boardui/application-suite.tsx", [
+        mkDemo("bui-stat-cards", "showcase/boardui#stat-cards"),
+      ]),
+    ],
     feedback: [
+      mkItem("announcement", "Announcement", "Compact onboarding and release banner card with leading icon, optional call to action, and smooth blur-scale dismissal.", "src/showcase/boardui/core-feedback-actions.tsx", [
+        mkDemo("bui-announcement", "showcase/boardui#announcement"),
+      ]),
+      mkItem("meter", "Meter", "Quantity and capacity indicator rendered as a continuous bar or interactive wave of upright dashes with semantic tones.", "src/showcase/boardui/core-feedback-actions.tsx", [
+        mkDemo("bui-meter", "showcase/boardui#meter"),
+      ]),
+      mkItem("notification-center", "Notification Center", "Activity inbox with filter tabs, unread counters, avatar and status visuals, inline actions, and mark-all-read behavior.", "src/showcase/boardui/core-feedback-actions.tsx", [
+        mkDemo("bui-notification-center", "showcase/boardui#notification-center"),
+      ]),
       mkItem("alert-examples", "Alert Patterns", "Complete collection of standard, informational, success, warning, and error alert banners.", "src/showcase/examples/alerts-suite.tsx", [
         mkDemo("ex-alerts-featured", "showcase/examples#alerts-featured"),
         mkDemo("ex-alerts-all", "showcase/examples#alerts-all"),
@@ -480,7 +585,10 @@ function buildComponentsGroup(upstream: CatalogGroup): { componentsGroup: Studio
     {
       id: "comp-actions",
       title: "Actions & Triggers",
-      items: pick("button", "button-group", "toggle", "toggle-group"),
+      items: [
+        ...pick("button", "button-group", "toggle", "toggle-group"),
+        ...extraByCategory.actions,
+      ].sort((a, b) => a.title.localeCompare(b.title)),
     },
     {
       id: "comp-inputs",
@@ -522,14 +630,16 @@ function buildComponentsGroup(upstream: CatalogGroup): { componentsGroup: Studio
     {
       id: "comp-display",
       title: "Data Display",
-      items: pick("avatar", "badge", "calendar", "carousel", "chart", "data-table", "empty", "item", "kbd", "marker", "table", "typography")
-        .sort((a, b) => a.title.localeCompare(b.title)),
+      items: [
+        ...pick("avatar", "badge", "calendar", "carousel", "chart", "data-table", "empty", "item", "kbd", "marker", "table", "typography"),
+        ...extraByCategory.display,
+      ].sort((a, b) => a.title.localeCompare(b.title)),
     },
     {
       id: "comp-feedback",
       title: "Feedback & Status",
       items: [
-        ...pick("alert", "progress", "skeleton", "sonner", "spinner"),
+        ...pick("alert", "progress", "skeleton", "spinner", "toast"),
         ...extraByCategory.feedback,
       ].sort((a, b) => a.title.localeCompare(b.title)),
     },
@@ -543,8 +653,8 @@ function buildComponentsGroup(upstream: CatalogGroup): { componentsGroup: Studio
     },
   ]
 
-  // Catch any newly added upstream component so nothing is ever silently dropped
-  const placed = new Set([...collectItems(subgroups).map((i) => i.name), ...AI_UPSTREAM_NAMES])
+  // Catch any newly added upstream component while excluding consolidated duplicates (sonner -> toast)
+  const placed = new Set([...collectItems(subgroups).map((i) => i.name), ...AI_UPSTREAM_NAMES, "sonner"])
   const unplaced = enrichedUpstream.filter((i) => !placed.has(i.name))
   if (unplaced.length) {
     subgroups.push({ id: "comp-additional", title: "Additional", items: unplaced })
@@ -846,6 +956,7 @@ function buildAiGroup(aiUpstreamItems: CatalogItem[]): StudioGroup {
       title: "Workspaces & Primitives",
       items: [
         mkItem("ai-chat-workspace", "AI Chat Workspace", "Multi-thread AI chat workspace with collapsible reasoning steps, artifact cards, and prompt composer.", "src/showcase/blocks/ai-chat-workspace.tsx", [mkDemo("block-ai-chat-workspace", "showcase/blocks#ai-chat-workspace")]),
+        mkItem("composer-loader", "Composer Loader", "Iridescent orbiting rim light and inward bloom wrapping an active chat composer while an agent responds.", "src/showcase/boardui/ai-suite.tsx", [mkDemo("bui-composer-loader", "showcase/boardui#composer-loader")]),
         mkItem("ai-chat-primitives", "AI Chat Primitives", "Composable conversation stream, collapsible reasoning trace, artifact preview, and prompt composer.", "src/primitives/ai/ai-chat-primitives.tsx", [mkDemo("primitive-ai-chat", "primitives/ai-chat#demo")]),
         ...aiUpstreamItems,
       ],
@@ -854,6 +965,7 @@ function buildAiGroup(aiUpstreamItems: CatalogItem[]): StudioGroup {
       id: "ai-conversation",
       title: "Conversation & Messaging",
       items: [
+        mkItem("composer-attachments", "Composer Attachments", "Prompt composer carrying 56px image and document tiles with sequential clockwise upload progress rings.", "src/showcase/boardui/ai-suite.tsx", [mkDemo("bui-composer-attachments", "showcase/boardui#composer-attachments")]),
         mkItem("ai-chat-bubble-scroller", "Chat Bubbles & Scroller", "Interactive message bubbles with automatic scroll tracking and jump-to-latest indicator.", "src/showcase/ai/ai-conversation.tsx", [mkDemo("ai-chat-bubble", "showcase/ai#chat-bubble-scroller")]),
         mkItem("ai-branch-prompt", "Branches & Prompt Composer", "Conversation branch switcher, prompt suggestion chips, and multi-file attachment composer.", "src/showcase/ai/ai-conversation.tsx", [mkDemo("ai-branch-prompt", "showcase/ai#branch-prompt-attachments")]),
         mkItem("ai-citations-sources", "Inline Citations & Sources", "Interactive superscript citation popovers, expandable reference lists, and external chat handoffs.", "src/showcase/ai/ai-conversation.tsx", [mkDemo("ai-citations", "showcase/ai#citations-sources")]),
@@ -863,6 +975,8 @@ function buildAiGroup(aiUpstreamItems: CatalogItem[]): StudioGroup {
       id: "ai-agents",
       title: "Agents & Reasoning",
       items: [
+        mkItem("agent-thinking", "Agent Thinking", "Animated agent thinking states featuring wave, spin, twinkling stars, and infinity comet indicators with shimmering labels and elapsed timers.", "src/showcase/boardui/ai-suite.tsx", [mkDemo("bui-agent-thinking", "showcase/boardui#agent-thinking")]),
+        mkItem("web-search", "Web Search", "Streaming research trail logging agent search queries and branching into overlapping site source stacks.", "src/showcase/boardui/ai-suite.tsx", [mkDemo("bui-web-search", "showcase/boardui#web-search")]),
         mkItem("ai-agent-persona-context", "Agent Persona & Context", "Agent persona selector, active subagent roster, context window meter, and checkpoint marker.", "src/showcase/ai/ai-agents-reasoning.tsx", [mkDemo("ai-agent-persona", "showcase/ai#agent-persona-context")]),
         mkItem("ai-reasoning-plan-queue", "Reasoning, Plan & Queue", "Collapsible chain-of-thought trace paired with a live task plan and follow-up queue.", "src/showcase/ai/ai-agents-reasoning.tsx", [mkDemo("ai-reasoning-plan", "showcase/ai#reasoning-plan-queue")]),
         mkItem("ai-tool-trace-confirmation", "Tool Trace & Approval", "Tool execution span waterfall trace and human-in-the-loop approval confirmation prompt.", "src/showcase/ai/ai-agents-reasoning.tsx", [mkDemo("ai-tool-trace", "showcase/ai#tool-trace-confirmation")]),
@@ -1110,7 +1224,11 @@ const blocksSubgroups: CatalogSubgroup[] = [
   {
     id: "blocks-auth",
     title: "Authentication",
-    items: pickBlock("auth-screens"),
+    items: [
+      mkItem("auth-card", "Auth Card", "Sign-in, sign-up, and verification code authentication card with stacked, inline, and grid provider buttons plus split media layout.", "src/showcase/boardui/application-suite.tsx", [
+        mkDemo("bui-auth-card", "showcase/boardui#auth-card"),
+      ]),
+    ],
   },
   {
     id: "blocks-galleries",
