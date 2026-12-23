@@ -1,6 +1,6 @@
-import { lazy, Suspense, useCallback, useMemo, useRef, useState } from "react"
+import { Suspense, useCallback, useMemo, useRef, useState } from "react"
 import { Popover } from "@base-ui/react/popover"
-import { Dithering, GrainGradient, ImageDithering, MeshGradient } from "@paper-design/shaders-react"
+import { Dithering, GodRays, GrainGradient, ImageDithering, MeshGradient, Warp } from "@paper-design/shaders-react"
 import {
   Check,
   Code2,
@@ -33,14 +33,13 @@ import {
 } from "lucide-react"
 
 import {
-  BACKGROUND_ADJACENT_SOURCES,
   CONTROL_RANGES,
+  cssColor,
   DITHER_TYPES,
-  formatTone,
   IMAGE_COLOR_MODES,
   SHADER_SHAPES,
-  wrapHue,
   type BackgroundAdjacentSource,
+  type BackgroundColorMixCount,
   type BackgroundVariant,
   type DitherType,
   type ImageColorMode,
@@ -56,8 +55,14 @@ import { Button } from "@/registry/bases/base/ui/button"
 import { EdgeResize } from "../components/EdgeResize"
 import { NavinHillLogo } from "../components/NavinHillLogo"
 import { StudioSmoothTabs } from "../components/StudioSidebar"
+import {
+  BackgroundColorMixControls,
+  blendTone,
+  opaqueHex,
+  resolveMixTones,
+} from "../workbench/BackgroundColorMix"
 import { ColorPicker } from "../workbench/ColorPicker"
-import { MappedRangeField, primaryButtonClass, RangeField, SegmentedField, SelectField, SwitchField } from "../workbench/controls"
+import { MappedRangeField, primaryButtonClass, RangeField, SelectField, SwitchField } from "../workbench/controls"
 
 type BaseEngine =
   | "plain"
@@ -68,11 +73,14 @@ type BaseEngine =
   | "image-dithering"
   | "mesh-gradient"
   | "grain-gradient"
+  | "warp"
+  | "god-rays"
 
 type PatternOverlay =
   | "none"
   | "dot-grid"
   | "cross-grid"
+  | "plus-grid"
   | "diagonal-hatch"
   | "scanlines"
   | "concentric-rings"
@@ -85,13 +93,22 @@ export interface BackgroundComposition {
   name: string
   category: string
   engine: BaseEngine
+  /** When false, base surface tracks the active theme's background color automatically. */
+  baseColorCustom: boolean
   baseColor: Tone
+  /** Number of mix colors (1, 2, or 3) blended onto the base surface. */
+  colorMixCount: BackgroundColorMixCount
   adjacentSource: BackgroundAdjacentSource
   adjacentColor: Tone
   tertiarySource: BackgroundAdjacentSource
   tertiaryColor: Tone
-  // Gradient controls
-  gradientAngle: number
+  color3Source: BackgroundAdjacentSource
+  color3Color: Tone
+  // Placement & orientation (shared across shaders, CSS gradients, and focal effects)
+  angle: number
+  offsetX: number
+  offsetY: number
+  shaderScale: number
   // Shader controls
   shaderShape: ShaderShape
   shaderType: DitherType
@@ -108,8 +125,9 @@ export interface BackgroundComposition {
   pattern: PatternOverlay
   patternOpacity: number
   patternSize: number
+  patternAngle: number
   patternRadialMask: boolean
-  // Atmospheric effects & additional elements
+  // Atmospheric effects
   glowOpacity: number
   auroraEnabled: boolean
   auroraOpacity: number
@@ -117,7 +135,6 @@ export interface BackgroundComposition {
   beamsOpacity: number
   vignetteStrength: number
   filmGrain: number
-  floatingGeometry: boolean
   interactiveSpotlight: boolean
 }
 
@@ -128,31 +145,46 @@ const SIDEBAR_TABS = [
 
 const ENGINE_OPTIONS: Array<{ value: BaseEngine; label: string }> = [
   { value: "mesh-gradient", label: "Mesh Gradient" },
+  { value: "warp", label: "Silk Warp" },
   { value: "grain-gradient", label: "Grain Gradient" },
+  { value: "god-rays", label: "Soft Rays" },
   { value: "dithering", label: "Dither Shader" },
   { value: "image-dithering", label: "Image Dither" },
   { value: "linear-gradient", label: "Linear Gradient" },
-  { value: "radial-gradient", label: "Radial Gradient" },
-  { value: "conic-gradient", label: "Conic Prism" },
+  { value: "radial-gradient", label: "Radial Glow" },
+  { value: "conic-gradient", label: "Diffused Prism" },
   { value: "plain", label: "Solid Surface" },
 ]
 
 const PATTERN_OPTIONS: Array<{ value: PatternOverlay; label: string }> = [
   { value: "none", label: "None" },
-  { value: "dot-grid", label: "Dot Grid" },
-  { value: "cross-grid", label: "Cross Grid" },
-  { value: "diagonal-hatch", label: "Diagonal Hatch" },
-  { value: "scanlines", label: "Scanlines" },
-  { value: "concentric-rings", label: "Concentric Rings" },
-  { value: "perspective-grid", label: "Perspective Grid" },
+  { value: "dot-grid", label: "Dot Matrix" },
+  { value: "cross-grid", label: "Architectural Grid" },
+  { value: "plus-grid", label: "Plus Marks" },
+  { value: "diagonal-hatch", label: "Hairline Hatch" },
+  { value: "concentric-rings", label: "Orbital Rings" },
+  { value: "scanlines", label: "Fine Scanlines" },
+  { value: "perspective-grid", label: "Horizon Grid" },
 ]
 
-const ADJACENT_OPTIONS: Array<{ value: BackgroundAdjacentSource; label: string }> = [
-  { value: "accent", label: "Accent" },
-  { value: "secondary", label: "Secondary" },
-  { value: "tertiary", label: "Tertiary" },
-  { value: "custom", label: "Custom" },
+const GRAIN_SHAPE_OPTIONS: Array<{ value: ShaderShape; label: string }> = [
+  { value: "wave", label: "Wave" },
+  { value: "simplex", label: "Corners" },
+  { value: "ripple", label: "Ripple" },
+  { value: "sphere", label: "Sphere" },
+  { value: "warp", label: "Ribbon" },
 ]
+
+const WARP_SHAPE_OPTIONS: Array<{ value: ShaderShape; label: string }> = [
+  { value: "simplex", label: "Silk Fold" },
+  { value: "wave", label: "Stripes" },
+  { value: "dots", label: "Woven" },
+]
+
+const DITHER_SHAPE_OPTIONS: Array<{ value: ShaderShape; label: string }> = SHADER_SHAPES.map((s) => ({
+  value: s,
+  label: s.charAt(0).toUpperCase() + s.slice(1),
+}))
 
 const PREVIEW_OVERLAY_OPTIONS: Array<{ value: PreviewOverlayMode; label: string }> = [
   { value: "clean", label: "Clean" },
@@ -161,58 +193,71 @@ const PREVIEW_OVERLAY_OPTIONS: Array<{ value: PreviewOverlayMode; label: string 
   { value: "shell", label: "Shell" },
 ]
 
-const opaqueHex = (color: Tone) => formatTone({ ...color, opacity: 1 }, "hex").slice(0, 7)
-
-function resolveColorSource(
-  source: BackgroundAdjacentSource,
-  customTone: Tone,
-  colors: ModeColors,
-  fallback: Tone,
-): Tone {
-  if (source === "accent") return colors.accent
-  if (source === "secondary") return colors.secondary
-  if (source === "tertiary") {
-    return colors.graphs[2] ?? { ...colors.accent, hue: wrapHue(colors.accent.hue + 48), lightness: Math.min(0.88, colors.accent.lightness + 0.08) }
+function resolveBaseTone(comp: BackgroundComposition, colors: ModeColors): Tone {
+  if (comp.baseColorCustom) return comp.baseColor
+  return {
+    hue: colors.background.hue,
+    lightness: colors.background.lightness,
+    chroma: colors.background.chroma,
   }
-  if (source === "custom") return customTone
-  return fallback
+}
+
+function resolveCompMixTones(comp: BackgroundComposition, colors: ModeColors): Tone[] {
+  const maxColors = comp.engine === "dithering" ? 1 : comp.engine === "image-dithering" ? 2 : 3
+  const count = Math.min(maxColors, comp.colorMixCount) as BackgroundColorMixCount
+  return resolveMixTones(colors, {
+    colorMixCount: count,
+    color1Source: comp.adjacentSource,
+    color1Custom: comp.adjacentColor,
+    color2Source: comp.tertiarySource,
+    color2Custom: comp.tertiaryColor,
+    color3Source: comp.color3Source,
+    color3Custom: comp.color3Color,
+  })
 }
 
 function createBaseComposition(colors: ModeColors): BackgroundComposition {
   return {
     id: "ivory-silk-mesh",
     name: "Ivory Silk Mesh",
-    category: "Shader",
+    category: "Atmospheric",
     engine: "mesh-gradient",
+    baseColorCustom: false,
     baseColor: { hue: colors.background.hue, lightness: colors.background.lightness, chroma: colors.background.chroma },
+    colorMixCount: colors.background.colorMixCount ?? 2,
     adjacentSource: colors.background.adjacentSource ?? "accent",
-    adjacentColor: colors.background.adjacentColor ?? { ...colors.secondary },
+    adjacentColor: colors.background.adjacentColor ?? { ...colors.accent },
     tertiarySource: colors.background.tertiarySource ?? "secondary",
-    tertiaryColor: colors.background.tertiaryColor ?? { ...(colors.graphs[2] ?? colors.secondary) },
-    gradientAngle: 135,
-    shaderShape: colors.background.shaderShape ?? "sphere",
+    tertiaryColor: colors.background.tertiaryColor ?? { ...colors.secondary },
+    color3Source: colors.background.color3Source ?? "tertiary",
+    color3Color: colors.background.color3Color ?? { ...(colors.graphs[2] ?? colors.secondary) },
+    angle: colors.background.shaderAngle ?? 0,
+    offsetX: colors.background.shaderOffsetX ?? 0,
+    offsetY: colors.background.shaderOffsetY ?? 0,
+    shaderScale: colors.background.shaderScale ?? 1,
+    shaderShape: colors.background.shaderShape ?? "wave",
     shaderType: colors.background.shaderType ?? "4x4",
     shaderSize: colors.background.shaderSize ?? 2,
     shaderSpeed: 0.05,
-    shaderDistortion: 0.7,
-    shaderSwirl: 0.45,
-    shaderSoftness: 0.8,
-    shaderNoise: 0.25,
+    shaderDistortion: 0.65,
+    shaderSwirl: 0.4,
+    shaderSoftness: 0.82,
+    shaderNoise: 0.24,
     shaderOpacity: 0.82,
     image: colors.background.image ?? null,
     imageMode: colors.background.imageMode ?? "duotone",
     pattern: "none",
-    patternOpacity: 0.28,
+    patternOpacity: 0.24,
     patternSize: 24,
+    patternAngle: 0,
     patternRadialMask: true,
-    glowOpacity: 0.14,
+    glowOpacity: 0.12,
     auroraEnabled: false,
-    auroraOpacity: 0.32,
+    auroraOpacity: 0.3,
     beamsEnabled: false,
-    beamsOpacity: 0.35,
-    vignetteStrength: 0.16,
-    filmGrain: 0.08,
-    floatingGeometry: false,
+    beamsOpacity: 0.28,
+    vignetteStrength: 0.14,
+    filmGrain: 0.06,
     interactiveSpotlight: false,
   }
 }
@@ -226,29 +271,39 @@ function buildStudioTemplates(colors: ModeColors): BackgroundComposition[] {
       name: "Ivory Silk Mesh",
       category: "Atmospheric",
       engine: "mesh-gradient",
+      colorMixCount: 2,
       adjacentSource: "accent",
       tertiarySource: "secondary",
+      angle: 15,
       shaderSpeed: 0.05,
-      shaderDistortion: 0.65,
-      shaderSwirl: 0.4,
-      shaderOpacity: 0.76,
-      filmGrain: 0.08,
-      vignetteStrength: 0.14,
+      shaderDistortion: 0.62,
+      shaderSwirl: 0.38,
+      shaderOpacity: 0.78,
+      filmGrain: 0.07,
+      vignetteStrength: 0.12,
     },
     {
       ...base,
-      id: "sage-dither-sphere",
-      name: "Sage Dither Sphere",
+      id: "silk-ribbon-warp",
+      name: "Silk Ribbon Warp",
       category: "Shader",
-      engine: "dithering",
-      shaderShape: "sphere",
-      shaderType: "4x4",
-      shaderSize: 2.4,
-      shaderSpeed: 0.05,
-      shaderOpacity: 0.85,
+      engine: "warp",
+      shaderShape: "simplex",
+      colorMixCount: 3,
       adjacentSource: "accent",
-      vignetteStrength: 0.12,
-      filmGrain: 0,
+      tertiarySource: "secondary",
+      color3Source: "tertiary",
+      angle: 28,
+      offsetX: -0.06,
+      offsetY: 0.04,
+      shaderScale: 1.45,
+      shaderSpeed: 0.05,
+      shaderSoftness: 0.92,
+      shaderDistortion: 0.32,
+      shaderSwirl: 0.24,
+      shaderOpacity: 0.84,
+      filmGrain: 0.06,
+      vignetteStrength: 0.14,
     },
     {
       ...base,
@@ -257,124 +312,75 @@ function buildStudioTemplates(colors: ModeColors): BackgroundComposition[] {
       category: "Shader",
       engine: "grain-gradient",
       shaderShape: "wave",
-      shaderSpeed: 0.05,
-      shaderSoftness: 0.85,
-      shaderNoise: 0.32,
+      colorMixCount: 2,
       adjacentSource: "accent",
       tertiarySource: "secondary",
-      auroraEnabled: true,
-      auroraOpacity: 0.22,
-    },
-    {
-      ...base,
-      id: "architectural-blueprint",
-      name: "Architectural Blueprint",
-      category: "Structural",
-      engine: "plain",
-      pattern: "cross-grid",
-      patternOpacity: 0.34,
-      patternSize: 28,
-      patternRadialMask: false,
-      glowOpacity: 0.2,
-      floatingGeometry: true,
-      vignetteStrength: 0.18,
-    },
-    {
-      ...base,
-      id: "editorial-dot-matrix",
-      name: "Editorial Dot Matrix",
-      category: "Structural",
-      engine: "radial-gradient",
-      adjacentSource: "secondary",
-      pattern: "dot-grid",
-      patternOpacity: 0.42,
-      patternSize: 18,
-      patternRadialMask: true,
-      glowOpacity: 0.16,
-      filmGrain: 0.06,
-    },
-    {
-      ...base,
-      id: "solaris-swirl",
-      name: "Solaris Swirl",
-      category: "Shader",
-      engine: "dithering",
-      shaderShape: "swirl",
-      shaderType: "8x8",
-      shaderSize: 2.0,
+      angle: 12,
+      offsetY: 0.14,
+      shaderScale: 1.1,
       shaderSpeed: 0.05,
-      adjacentSource: "secondary",
-      beamsEnabled: true,
-      beamsOpacity: 0.32,
-    },
-    {
-      ...base,
-      id: "prism-spotlight",
-      name: "Prism Spotlight",
-      category: "Interactive",
-      engine: "mesh-gradient",
-      adjacentSource: "accent",
-      tertiarySource: "tertiary",
-      shaderSpeed: 0.04,
-      pattern: "concentric-rings",
-      patternOpacity: 0.26,
-      interactiveSpotlight: true,
-      vignetteStrength: 0.2,
-    },
-    {
-      ...base,
-      id: "horizon-perspective",
-      name: "Horizon Perspective",
-      category: "Structural",
-      engine: "linear-gradient",
-      gradientAngle: 180,
-      adjacentSource: "accent",
-      pattern: "perspective-grid",
-      patternOpacity: 0.36,
-      beamsEnabled: true,
-      beamsOpacity: 0.28,
-      glowOpacity: 0.28,
-    },
-    {
-      ...base,
-      id: "velvet-aurora",
-      name: "Velvet Aurora Veil",
-      category: "Atmospheric",
-      engine: "radial-gradient",
-      adjacentSource: "accent",
-      tertiarySource: "tertiary",
+      shaderSoftness: 0.88,
+      shaderNoise: 0.26,
       auroraEnabled: true,
-      auroraOpacity: 0.48,
-      vignetteStrength: 0.32,
-      filmGrain: 0.12,
-      floatingGeometry: true,
+      auroraOpacity: 0.18,
     },
     {
       ...base,
-      id: "cybernetic-scanlines",
-      name: "Precision Scanlines",
-      category: "Structural",
-      engine: "plain",
-      pattern: "scanlines",
-      patternOpacity: 0.3,
-      patternSize: 16,
-      patternRadialMask: false,
-      glowOpacity: 0.22,
-      vignetteStrength: 0.26,
+      id: "editorial-corner-wash",
+      name: "Editorial Corner Wash",
+      category: "Atmospheric",
+      engine: "grain-gradient",
+      shaderShape: "simplex",
+      colorMixCount: 3,
+      adjacentSource: "accent",
+      tertiarySource: "secondary",
+      color3Source: "tertiary",
+      angle: 20,
+      shaderScale: 1.15,
+      shaderSpeed: 0.04,
+      shaderSoftness: 0.9,
+      shaderNoise: 0.18,
+      shaderOpacity: 0.78,
+      vignetteStrength: 0.1,
     },
     {
       ...base,
-      id: "conic-atelier",
-      name: "Conic Atelier",
+      id: "diffused-prism",
+      name: "Diffused Prism",
       category: "Atmospheric",
       engine: "conic-gradient",
-      gradientAngle: 45,
-      adjacentSource: "secondary",
-      tertiarySource: "tertiary",
+      colorMixCount: 3,
+      adjacentSource: "accent",
+      tertiarySource: "secondary",
+      color3Source: "tertiary",
+      angle: 35,
+      offsetX: -0.26,
+      offsetY: -0.2,
+      shaderScale: 1.2,
+      shaderSoftness: 0.78,
       pattern: "diagonal-hatch",
-      patternOpacity: 0.16,
-      patternSize: 20,
-      filmGrain: 0.1,
+      patternOpacity: 0.14,
+      patternSize: 22,
+      patternAngle: 35,
+      filmGrain: 0.08,
+    },
+    {
+      ...base,
+      id: "cathedral-light-rays",
+      name: "Soft Light Rays",
+      category: "Shader",
+      engine: "god-rays",
+      colorMixCount: 2,
+      adjacentSource: "accent",
+      tertiarySource: "secondary",
+      angle: 340,
+      offsetX: 0.34,
+      offsetY: -0.44,
+      shaderScale: 1.25,
+      shaderSpeed: 0.05,
+      shaderSoftness: 0.72,
+      shaderOpacity: 0.82,
+      vignetteStrength: 0.18,
     },
     {
       ...base,
@@ -383,12 +389,110 @@ function buildStudioTemplates(colors: ModeColors): BackgroundComposition[] {
       category: "Shader",
       engine: "grain-gradient",
       shaderShape: "ripple",
-      shaderSpeed: 0.05,
+      colorMixCount: 2,
       adjacentSource: "secondary",
       tertiarySource: "accent",
+      offsetX: 0.18,
+      offsetY: -0.14,
+      shaderScale: 1.1,
+      shaderSpeed: 0.05,
+      shaderSoftness: 0.88,
+      shaderNoise: 0.22,
       pattern: "concentric-rings",
-      patternOpacity: 0.2,
-      vignetteStrength: 0.18,
+      patternOpacity: 0.18,
+      patternSize: 28,
+      vignetteStrength: 0.16,
+    },
+    {
+      ...base,
+      id: "sage-dither-sphere",
+      name: "Sage Dither Sphere",
+      category: "Shader",
+      engine: "dithering",
+      colorMixCount: 1,
+      shaderShape: "sphere",
+      shaderType: "4x4",
+      shaderSize: 2.2,
+      shaderSpeed: 0.05,
+      shaderOpacity: 0.82,
+      offsetX: 0.14,
+      adjacentSource: "accent",
+      vignetteStrength: 0.12,
+      filmGrain: 0,
+    },
+    {
+      ...base,
+      id: "precision-plus-matrix",
+      name: "Precision Plus Matrix",
+      category: "Structural",
+      engine: "radial-gradient",
+      colorMixCount: 2,
+      adjacentSource: "accent",
+      tertiarySource: "secondary",
+      angle: 130,
+      offsetX: -0.22,
+      offsetY: -0.24,
+      shaderScale: 1.15,
+      shaderSoftness: 0.76,
+      pattern: "plus-grid",
+      patternOpacity: 0.34,
+      patternSize: 28,
+      patternRadialMask: true,
+      glowOpacity: 0.14,
+      filmGrain: 0.05,
+    },
+    {
+      ...base,
+      id: "architectural-blueprint",
+      name: "Architectural Grid",
+      category: "Structural",
+      engine: "plain",
+      colorMixCount: 1,
+      adjacentSource: "accent",
+      pattern: "cross-grid",
+      patternOpacity: 0.28,
+      patternSize: 28,
+      patternRadialMask: true,
+      glowOpacity: 0.18,
+      vignetteStrength: 0.14,
+    },
+    {
+      ...base,
+      id: "velvet-aurora",
+      name: "Velvet Aurora Veil",
+      category: "Atmospheric",
+      engine: "radial-gradient",
+      colorMixCount: 3,
+      adjacentSource: "accent",
+      tertiarySource: "secondary",
+      color3Source: "tertiary",
+      angle: 120,
+      offsetX: 0.12,
+      offsetY: -0.1,
+      shaderScale: 1.25,
+      shaderSoftness: 0.85,
+      auroraEnabled: true,
+      auroraOpacity: 0.38,
+      vignetteStrength: 0.22,
+      filmGrain: 0.09,
+    },
+    {
+      ...base,
+      id: "horizon-perspective",
+      name: "Horizon Perspective",
+      category: "Structural",
+      engine: "linear-gradient",
+      colorMixCount: 2,
+      angle: 175,
+      offsetY: 0.06,
+      adjacentSource: "accent",
+      tertiarySource: "secondary",
+      pattern: "perspective-grid",
+      patternOpacity: 0.32,
+      patternSize: 26,
+      beamsEnabled: true,
+      beamsOpacity: 0.24,
+      glowOpacity: 0.22,
     },
   ]
 }
@@ -430,45 +534,149 @@ function readImageFile(file: File): Promise<string> {
   })
 }
 
+function buildRadialBackgroundCss(comp: BackgroundComposition, baseHex: string, mixHexes: string[]): string {
+  const cx = 50 + comp.offsetX * 42
+  const cy = 50 + comp.offsetY * 42
+  const rad = (comp.angle * Math.PI) / 180
+  const spread = 24 * comp.shaderScale
+  const rx = Math.round(62 * comp.shaderScale)
+  const ry = Math.round(54 * comp.shaderScale)
+  const stopFade = Math.round(60 + comp.shaderSoftness * 16)
+
+  if (mixHexes.length === 1) {
+    return `radial-gradient(ellipse ${rx + 18}% ${ry + 16}% at ${cx.toFixed(1)}% ${cy.toFixed(1)}%, color-mix(in oklab, ${mixHexes[0]} 44%, transparent), transparent ${stopFade}%)`
+  }
+  const p1x = cx - Math.cos(rad) * spread
+  const p1y = cy - Math.sin(rad) * spread
+  const p2x = cx + Math.cos(rad) * spread
+  const p2y = cy + Math.sin(rad) * spread
+  const layers = [
+    `radial-gradient(ellipse ${rx}% ${ry}% at ${p1x.toFixed(1)}% ${p1y.toFixed(1)}%, color-mix(in oklab, ${mixHexes[0]} 46%, transparent), transparent ${stopFade}%)`,
+    `radial-gradient(ellipse ${Math.round(rx * 0.92)}% ${Math.round(ry * 0.92)}% at ${p2x.toFixed(1)}% ${p2y.toFixed(1)}%, color-mix(in oklab, ${mixHexes[1]} 40%, transparent), transparent ${stopFade}%)`,
+  ]
+  if (mixHexes.length >= 3) {
+    const p3x = cx + Math.cos(rad + Math.PI / 2) * (spread * 0.85)
+    const p3y = cy + Math.sin(rad + Math.PI / 2) * (spread * 0.85)
+    layers.push(
+      `radial-gradient(ellipse ${Math.round(rx * 0.85)}% ${Math.round(ry * 0.85)}% at ${p3x.toFixed(1)}% ${p3y.toFixed(1)}%, color-mix(in oklab, ${mixHexes[2]} 36%, transparent), transparent ${stopFade}%)`,
+    )
+  }
+  void baseHex
+  return layers.join(", ")
+}
+
+function buildLinearBackgroundCss(comp: BackgroundComposition, baseHex: string, mixHexes: string[]): string {
+  const shift = Math.round(comp.offsetX * 18 + comp.offsetY * 18)
+  const mid = Math.max(15, Math.min(85, 50 + shift))
+  if (mixHexes.length === 1) {
+    return `linear-gradient(${comp.angle}deg, ${baseHex} ${Math.max(0, mid - 38)}%, color-mix(in oklab, ${mixHexes[0]} 44%, ${baseHex}) ${Math.min(100, mid + 42)}%)`
+  }
+  if (mixHexes.length === 2) {
+    return `linear-gradient(${comp.angle}deg, ${baseHex} 0%, color-mix(in oklab, ${mixHexes[0]} 42%, ${baseHex}) ${mid}%, color-mix(in oklab, ${mixHexes[1]} 38%, ${baseHex}) 100%)`
+  }
+  return `linear-gradient(${comp.angle}deg, color-mix(in oklab, ${mixHexes[0]} 36%, ${baseHex}) 0%, color-mix(in oklab, ${mixHexes[1]} 40%, ${baseHex}) ${mid}%, color-mix(in oklab, ${mixHexes[2]} 38%, ${baseHex}) 100%)`
+}
+
+function buildDiffusedConicCss(comp: BackgroundComposition, baseHex: string, mixHexes: string[]): string {
+  const cx = 50 + comp.offsetX * 36
+  const cy = 50 + comp.offsetY * 36
+  const c1 = `color-mix(in oklab, ${mixHexes[0]} 42%, ${baseHex})`
+  if (mixHexes.length === 1) {
+    return `conic-gradient(from ${comp.angle}deg at ${cx.toFixed(1)}% ${cy.toFixed(1)}%, ${baseHex} 0deg, ${c1} 170deg, ${baseHex} 360deg)`
+  }
+  const c2 = `color-mix(in oklab, ${mixHexes[1]} 38%, ${baseHex})`
+  if (mixHexes.length === 2) {
+    return `conic-gradient(from ${comp.angle}deg at ${cx.toFixed(1)}% ${cy.toFixed(1)}%, ${baseHex} 0deg, ${c1} 120deg, ${c2} 245deg, ${baseHex} 360deg)`
+  }
+  const c3 = `color-mix(in oklab, ${mixHexes[2]} 36%, ${baseHex})`
+  return `conic-gradient(from ${comp.angle}deg at ${cx.toFixed(1)}% ${cy.toFixed(1)}%, ${c1} 0deg, ${c2} 120deg, ${c3} 240deg, ${c1} 360deg)`
+}
+
 function generateBackgroundCss(comp: BackgroundComposition, colors: ModeColors): string {
-  const baseHex = opaqueHex(comp.baseColor)
-  const adjHex = opaqueHex(resolveColorSource(comp.adjacentSource, comp.adjacentColor, colors, colors.accent))
-  const tertHex = opaqueHex(resolveColorSource(comp.tertiarySource, comp.tertiaryColor, colors, colors.secondary))
+  const baseHex = opaqueHex(resolveBaseTone(comp, colors))
+  const mixHexes = resolveCompMixTones(comp, colors).map(opaqueHex)
   const lines = [
     `/* ${comp.name} — Generated by n_h Studio Backgrounds Builder */`,
     `.studio-custom-background {`,
     `  position: relative;`,
+    `  overflow: hidden;`,
     `  background-color: ${baseHex};`,
   ]
   if (comp.engine === "linear-gradient") {
-    lines.push(`  background-image: linear-gradient(${comp.gradientAngle}deg, ${baseHex}, color-mix(in oklab, ${adjHex} 45%, ${baseHex}), color-mix(in oklab, ${tertHex} 32%, ${baseHex}));`)
+    lines.push(`  background-image: ${buildLinearBackgroundCss(comp, baseHex, mixHexes)};`)
   } else if (comp.engine === "radial-gradient") {
-    lines.push(`  background-image: radial-gradient(ellipse 80% 70% at 30% 25%, color-mix(in oklab, ${adjHex} 42%, transparent), transparent 68%), radial-gradient(ellipse 70% 60% at 80% 75%, color-mix(in oklab, ${tertHex} 36%, transparent), transparent 65%);`)
+    lines.push(`  background-image: ${buildRadialBackgroundCss(comp, baseHex, mixHexes)};`)
   } else if (comp.engine === "conic-gradient") {
-    lines.push(`  background-image: conic-gradient(from ${comp.gradientAngle}deg at 50% 50%, ${baseHex}, color-mix(in oklab, ${adjHex} 38%, ${baseHex}), color-mix(in oklab, ${tertHex} 34%, ${baseHex}), ${baseHex});`)
+    const blurPx = Math.round(28 + comp.shaderSoftness * 56)
+    lines.push(`  /* Softly diffused conic wash — eliminates center pinch singularity */`)
+    lines.push(`}`)
+    lines.push(`.studio-custom-background::before {`)
+    lines.push(`  content: "";`)
+    lines.push(`  position: absolute;`)
+    lines.push(`  inset: -24%;`)
+    lines.push(`  background-image: ${buildDiffusedConicCss(comp, baseHex, mixHexes)};`)
+    lines.push(`  filter: blur(${blurPx}px);`)
+    lines.push(`  transform: scale(${comp.shaderScale.toFixed(2)});`)
   }
   lines.push(`}`)
   if (comp.pattern !== "none") {
     lines.push(``)
-    lines.push(`/* Pattern layer: ${comp.pattern} (${Math.round(comp.patternOpacity * 100)}%, ${comp.patternSize}px) */`)
+    lines.push(
+      `/* Pattern layer: ${comp.pattern} (${Math.round(comp.patternOpacity * 100)}%, ${comp.patternSize}px, ${comp.patternAngle}deg) */`,
+    )
   }
   return lines.join("\n")
 }
 
 function generateBackgroundTsx(comp: BackgroundComposition, colors: ModeColors): string {
-  const baseHex = opaqueHex(comp.baseColor)
-  const adjHex = opaqueHex(resolveColorSource(comp.adjacentSource, comp.adjacentColor, colors, colors.accent))
-  const tertHex = opaqueHex(resolveColorSource(comp.tertiarySource, comp.tertiaryColor, colors, colors.secondary))
+  const baseTone = resolveBaseTone(comp, colors)
+  const baseHex = opaqueHex(baseTone)
+  const mixTones = resolveCompMixTones(comp, colors)
+  const mixHexes = mixTones.map(opaqueHex)
+  const softMid = opaqueHex(blendTone(baseTone, mixTones[0]!, 0.45))
+  const sizingProps = [
+    `        rotation={${comp.angle}}`,
+    `        offsetX={${comp.offsetX.toFixed(2)}}`,
+    `        offsetY={${comp.offsetY.toFixed(2)}}`,
+    `        scale={${comp.shaderScale.toFixed(2)}}`,
+  ].join("\n")
+
   if (comp.engine === "mesh-gradient") {
-    return `import { MeshGradient } from "@paper-design/shaders-react"\n\nexport function StudioBackground() {\n  return (\n    <div className="relative h-full w-full overflow-hidden" style={{ backgroundColor: "${baseHex}" }}>\n      <MeshGradient\n        style={{ width: "100%", height: "100%", opacity: ${comp.shaderOpacity.toFixed(2)} }}\n        colors={["${baseHex}", "${adjHex}", "${tertHex}", "${baseHex}"]}\n        speed={${comp.shaderSpeed.toFixed(2)}}\n        distortion={${comp.shaderDistortion.toFixed(2)}}\n        swirl={${comp.shaderSwirl.toFixed(2)}}\n        scale={1}\n      />\n    </div>\n  )\n}\n`
+    const meshColors =
+      mixHexes.length === 1
+        ? [baseHex, mixHexes[0]!, softMid, baseHex]
+        : [baseHex, ...mixHexes, baseHex]
+    return `import { MeshGradient } from "@paper-design/shaders-react"\n\nexport function StudioBackground() {\n  return (\n    <div className="relative h-full w-full overflow-hidden" style={{ backgroundColor: "${baseHex}" }}>\n      <MeshGradient\n        style={{ width: "100%", height: "100%", opacity: ${comp.shaderOpacity.toFixed(2)} }}\n        colors={${JSON.stringify(meshColors)}}\n        speed={${comp.shaderSpeed.toFixed(2)}}\n        distortion={${comp.shaderDistortion.toFixed(2)}}\n        swirl={${comp.shaderSwirl.toFixed(2)}}\n${sizingProps}\n      />\n    </div>\n  )\n}\n`
+  }
+  if (comp.engine === "warp") {
+    const warpColors = mixHexes.length === 1 ? [baseHex, mixHexes[0]!, softMid] : [baseHex, ...mixHexes]
+    const warpShape = comp.shaderShape === "wave" ? "stripes" : comp.shaderShape === "dots" ? "checks" : "edge"
+    return `import { Warp } from "@paper-design/shaders-react"\n\nexport function StudioBackground() {\n  return (\n    <div className="relative h-full w-full overflow-hidden" style={{ backgroundColor: "${baseHex}" }}>\n      <Warp\n        style={{ width: "100%", height: "100%", opacity: ${comp.shaderOpacity.toFixed(2)} }}\n        colors={${JSON.stringify(warpColors)}}\n        shape="${warpShape}"\n        softness={${comp.shaderSoftness.toFixed(2)}}\n        distortion={${comp.shaderDistortion.toFixed(2)}}\n        swirl={${comp.shaderSwirl.toFixed(2)}}\n        speed={${comp.shaderSpeed.toFixed(2)}}\n${sizingProps}\n      />\n    </div>\n  )\n}\n`
+  }
+  if (comp.engine === "god-rays") {
+    return `import { GodRays } from "@paper-design/shaders-react"\n\nexport function StudioBackground() {\n  return (\n    <div className="relative h-full w-full overflow-hidden" style={{ backgroundColor: "${baseHex}" }}>\n      <GodRays\n        style={{ width: "100%", height: "100%", opacity: ${comp.shaderOpacity.toFixed(2)} }}\n        colorBack="${baseHex}"\n        colorBloom="${mixHexes[0]}"\n        colors={${JSON.stringify(mixHexes)}}\n        speed={${comp.shaderSpeed.toFixed(2)}}\n${sizingProps}\n      />\n    </div>\n  )\n}\n`
   }
   if (comp.engine === "dithering") {
-    return `import { Dithering } from "@paper-design/shaders-react"\n\nexport function StudioBackground() {\n  return (\n    <div className="relative h-full w-full overflow-hidden" style={{ backgroundColor: "${baseHex}" }}>\n      <Dithering\n        style={{ width: "100%", height: "100%", opacity: ${comp.shaderOpacity.toFixed(2)} }}\n        colorBack="${baseHex}"\n        colorFront="${adjHex}"\n        shape="${comp.shaderShape}"\n        type="${comp.shaderType}"\n        size={${comp.shaderSize}}\n        speed={${comp.shaderSpeed.toFixed(2)}}\n      />\n    </div>\n  )\n}\n`
+    return `import { Dithering } from "@paper-design/shaders-react"\n\nexport function StudioBackground() {\n  return (\n    <div className="relative h-full w-full overflow-hidden" style={{ backgroundColor: "${baseHex}" }}>\n      <Dithering\n        style={{ width: "100%", height: "100%", opacity: ${comp.shaderOpacity.toFixed(2)} }}\n        colorBack="${baseHex}"\n        colorFront="${mixHexes[0]}"\n        shape="${comp.shaderShape}"\n        type="${comp.shaderType}"\n        size={${comp.shaderSize}}\n        speed={${comp.shaderSpeed.toFixed(2)}}\n${sizingProps}\n      />\n    </div>\n  )\n}\n`
   }
   if (comp.engine === "grain-gradient") {
-    return `import { GrainGradient } from "@paper-design/shaders-react"\n\nexport function StudioBackground() {\n  return (\n    <div className="relative h-full w-full overflow-hidden" style={{ backgroundColor: "${baseHex}" }}>\n      <GrainGradient\n        style={{ width: "100%", height: "100%", opacity: ${comp.shaderOpacity.toFixed(2)} }}\n        colorBack="${baseHex}"\n        colors={["${adjHex}", "${tertHex}", "${adjHex}"]}\n        speed={${comp.shaderSpeed.toFixed(2)}}\n        softness={${comp.shaderSoftness.toFixed(2)}}\n        noise={${comp.shaderNoise.toFixed(2)}}\n      />\n    </div>\n  )\n}\n`
+    const grainShape =
+      comp.shaderShape === "wave"
+        ? "wave"
+        : comp.shaderShape === "ripple"
+          ? "ripple"
+          : comp.shaderShape === "sphere"
+            ? "sphere"
+            : comp.shaderShape === "warp"
+              ? "truchet"
+              : "corners"
+    return `import { GrainGradient } from "@paper-design/shaders-react"\n\nexport function StudioBackground() {\n  return (\n    <div className="relative h-full w-full overflow-hidden" style={{ backgroundColor: "${baseHex}" }}>\n      <GrainGradient\n        style={{ width: "100%", height: "100%", opacity: ${comp.shaderOpacity.toFixed(2)} }}\n        colorBack="${baseHex}"\n        colors={${JSON.stringify(mixHexes)}}\n        shape="${grainShape}"\n        speed={${comp.shaderSpeed.toFixed(2)}}\n        softness={${comp.shaderSoftness.toFixed(2)}}\n        noise={${comp.shaderNoise.toFixed(2)}}\n${sizingProps}\n      />\n    </div>\n  )\n}\n`
   }
-  return `export function StudioBackground() {\n  return (\n    <div\n      className="relative h-full w-full overflow-hidden"\n      style={{\n        backgroundColor: "${baseHex}",\n        backgroundImage: "radial-gradient(ellipse 80% 70% at 30% 25%, ${adjHex}55, transparent 68%), radial-gradient(ellipse 70% 60% at 80% 75%, ${tertHex}44, transparent 65%)",\n      }}\n    />\n  )\n}\n`
+  const bgImage =
+    comp.engine === "linear-gradient"
+      ? buildLinearBackgroundCss(comp, baseHex, mixHexes)
+      : buildRadialBackgroundCss(comp, baseHex, mixHexes)
+  return `export function StudioBackground() {\n  return (\n    <div\n      className="relative h-full w-full overflow-hidden"\n      style={{\n        backgroundColor: "${baseHex}",\n        backgroundImage: "${bgImage}",\n      }}\n    />\n  )\n}\n`
 }
 
 function BackgroundStageRenderer({
@@ -484,37 +692,52 @@ function BackgroundStageRenderer({
   mini?: boolean
   pointerPos?: { x: number; y: number }
 }) {
-  const baseHex = opaqueHex(comp.baseColor)
-  const frontTone = resolveColorSource(comp.adjacentSource, comp.adjacentColor, colors, colors.accent)
-  const tertTone = resolveColorSource(comp.tertiarySource, comp.tertiaryColor, colors, colors.secondary)
-  const frontHex = opaqueHex(frontTone)
-  const tertHex = opaqueHex(tertTone)
-  const tiltedHex = opaqueHex({ ...frontTone, hue: wrapHue(frontTone.hue + 48), lightness: Math.min(0.88, frontTone.lightness + 0.08) })
+  const baseTone = resolveBaseTone(comp, colors)
+  const baseHex = opaqueHex(baseTone)
+  const mixTones = resolveCompMixTones(comp, colors)
+  const mixHexes = mixTones.map(opaqueHex)
+  const c1 = mixHexes[0]!
+  const c2 = mixHexes[1] ?? c1
+  const softMid = opaqueHex(blendTone(baseTone, mixTones[0]!, 0.45))
   const speed = paused ? 0 : comp.shaderSpeed
+  const focalX = 50 + comp.offsetX * 40
+  const focalY = 50 + comp.offsetY * 40
 
   const renderBase = () => {
     if (mini) {
-      // Lightweight high-fidelity CSS approximation for sidebar template cards so 12 cards never spawn 12 WebGL contexts!
+      // Lightweight CSS approximations for template cards so 12 cards never spawn 12 WebGL contexts.
       if (comp.engine === "dithering") {
         return (
           <div
             className="absolute inset-0"
             style={{
               backgroundColor: baseHex,
-              backgroundImage: `radial-gradient(circle at 50% 50%, ${frontHex} 1.5px, transparent 1.5px), radial-gradient(circle at 50% 50%, color-mix(in oklab, ${frontHex} 45%, transparent), transparent 62%)`,
+              backgroundImage: `radial-gradient(circle at ${focalX}% ${focalY}%, ${c1} 1.4px, transparent 1.4px), radial-gradient(circle at ${focalX}% ${focalY}%, color-mix(in oklab, ${c1} 42%, transparent), transparent 62%)`,
               backgroundSize: "7px 7px, 100% 100%",
               opacity: comp.shaderOpacity,
             }}
           />
         )
       }
-      if (comp.engine === "mesh-gradient" || comp.engine === "grain-gradient") {
+      if (comp.engine === "god-rays") {
         return (
           <div
             className="absolute inset-0"
             style={{
               backgroundColor: baseHex,
-              backgroundImage: `radial-gradient(circle at 22% 28%, ${frontHex}, transparent 58%), radial-gradient(circle at 78% 72%, ${tertHex}, transparent 58%), radial-gradient(circle at 65% 22%, ${tiltedHex}, transparent 52%)`,
+              backgroundImage: `radial-gradient(ellipse 85% 75% at ${focalX}% ${focalY}%, color-mix(in oklab, ${c1} 58%, transparent), color-mix(in oklab, ${c2} 24%, transparent) 46%, transparent 78%)`,
+              opacity: comp.shaderOpacity,
+            }}
+          />
+        )
+      }
+      if (comp.engine === "mesh-gradient" || comp.engine === "grain-gradient" || comp.engine === "warp") {
+        return (
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundColor: baseHex,
+              backgroundImage: buildRadialBackgroundCss(comp, baseHex, mixHexes),
               opacity: comp.shaderOpacity,
             }}
           />
@@ -522,19 +745,26 @@ function BackgroundStageRenderer({
       }
     }
 
-    const common = { minPixelRatio: 0.5, maxPixelCount: 1_800_000, style: { width: "100%", height: "100%" } }
+    const common = {
+      minPixelRatio: 0.5,
+      maxPixelCount: 1_800_000,
+      style: { width: "100%", height: "100%" },
+      rotation: comp.angle,
+      offsetX: comp.offsetX,
+      offsetY: comp.offsetY,
+      scale: comp.shaderScale,
+    }
     if (comp.engine === "dithering") {
       return (
         <div className="absolute inset-0" style={{ opacity: comp.shaderOpacity }}>
           <Dithering
             {...common}
             colorBack={baseHex}
-            colorFront={frontHex}
+            colorFront={c1}
             shape={comp.shaderShape}
             type={comp.shaderType}
             size={comp.shaderSize}
             speed={speed}
-            scale={1}
           />
         </div>
       )
@@ -548,21 +778,21 @@ function BackgroundStageRenderer({
               key={comp.imageMode}
               image={comp.image}
               colorBack={baseHex}
-              colorFront={frontHex}
-              colorHighlight={tertHex}
+              colorFront={c1}
+              colorHighlight={c2}
               type={comp.shaderType}
               size={Math.max(1, comp.shaderSize)}
-              colorSteps={comp.imageMode === "original" ? 4 : 2}
+              colorSteps={comp.imageMode === "original" ? 4 : mixHexes.length >= 2 ? 3 : 2}
               originalColors={comp.imageMode === "original"}
               speed={speed}
               fit="cover"
-              scale={1}
             />
           ) : (
             <div
               className="h-full w-full"
               style={{
-                background: `radial-gradient(circle at 30% 30%, ${frontHex}, transparent 55%), radial-gradient(circle at 75% 65%, ${tertHex}, transparent 55%), ${baseHex}`,
+                backgroundColor: baseHex,
+                backgroundImage: buildRadialBackgroundCss(comp, baseHex, mixHexes),
               }}
             />
           )}
@@ -570,42 +800,85 @@ function BackgroundStageRenderer({
       )
     }
     if (comp.engine === "mesh-gradient") {
+      const meshColors =
+        mixHexes.length === 1
+          ? [baseHex, c1, softMid, baseHex]
+          : [baseHex, ...mixHexes, baseHex]
       return (
         <div className="absolute inset-0" style={{ opacity: comp.shaderOpacity }}>
           <MeshGradient
             {...common}
-            colors={[baseHex, frontHex, tertHex, tiltedHex, baseHex]}
+            colors={meshColors}
             speed={speed}
             distortion={comp.shaderDistortion}
             swirl={comp.shaderSwirl}
             grainMixer={comp.filmGrain}
-            grainOverlay={comp.filmGrain * 1.2}
-            scale={1}
+            grainOverlay={comp.filmGrain * 1.1}
+          />
+        </div>
+      )
+    }
+    if (comp.engine === "warp") {
+      const warpColors = mixHexes.length === 1 ? [baseHex, c1, softMid] : [baseHex, ...mixHexes]
+      const warpShape = comp.shaderShape === "wave" ? "stripes" : comp.shaderShape === "dots" ? "checks" : "edge"
+      return (
+        <div className="absolute inset-0" style={{ opacity: comp.shaderOpacity }}>
+          <Warp
+            {...common}
+            colors={warpColors}
+            shape={warpShape}
+            proportion={0.5}
+            softness={comp.shaderSoftness}
+            distortion={comp.shaderDistortion}
+            swirl={comp.shaderSwirl}
+            swirlIterations={6}
+            speed={speed}
+          />
+        </div>
+      )
+    }
+    if (comp.engine === "god-rays") {
+      return (
+        <div className="absolute inset-0" style={{ opacity: comp.shaderOpacity }}>
+          <GodRays
+            {...common}
+            colorBack={baseHex}
+            colorBloom={c1}
+            colors={mixHexes}
+            bloom={0.25 + comp.shaderSoftness * 0.25}
+            intensity={0.55}
+            density={0.34}
+            spotty={0.42}
+            midSize={0.25}
+            midIntensity={0.4}
+            speed={speed}
           />
         </div>
       )
     }
     if (comp.engine === "grain-gradient") {
+      // Curated editorial shapes only (no organic "blob" bacteria or polka "dots").
       const grainShape =
-        comp.shaderShape === "dots" ? "dots"
-          : comp.shaderShape === "wave" ? "wave"
-            : comp.shaderShape === "ripple" ? "ripple"
-              : comp.shaderShape === "sphere" ? "sphere"
-                : comp.shaderShape === "swirl" ? "blob"
-                  : comp.shaderShape === "warp" ? "truchet"
-                    : "corners"
+        comp.shaderShape === "wave"
+          ? "wave"
+          : comp.shaderShape === "ripple"
+            ? "ripple"
+            : comp.shaderShape === "sphere"
+              ? "sphere"
+              : comp.shaderShape === "warp"
+                ? "truchet"
+                : "corners"
       return (
         <div className="absolute inset-0" style={{ opacity: comp.shaderOpacity }}>
           <GrainGradient
             {...common}
             colorBack={baseHex}
-            colors={[frontHex, tertHex, tiltedHex, frontHex]}
+            colors={mixHexes}
             speed={speed}
             shape={grainShape}
             softness={comp.shaderSoftness}
-            intensity={0.38}
+            intensity={0.35}
             noise={comp.shaderNoise}
-            scale={1}
           />
         </div>
       )
@@ -615,7 +888,7 @@ function BackgroundStageRenderer({
         <div
           className="absolute inset-0"
           style={{
-            backgroundImage: `linear-gradient(${comp.gradientAngle}deg, ${baseHex}, color-mix(in oklab, ${frontHex} 42%, ${baseHex}), color-mix(in oklab, ${tertHex} 34%, ${baseHex}))`,
+            backgroundImage: buildLinearBackgroundCss(comp, baseHex, mixHexes),
           }}
         />
       )
@@ -625,19 +898,33 @@ function BackgroundStageRenderer({
         <div
           className="absolute inset-0"
           style={{
-            backgroundImage: `radial-gradient(ellipse 80% 70% at 28% 24%, color-mix(in oklab, ${frontHex} 45%, transparent), transparent 68%), radial-gradient(ellipse 70% 60% at 78% 76%, color-mix(in oklab, ${tertHex} 38%, transparent), transparent 65%)`,
+            backgroundImage: buildRadialBackgroundCss(comp, baseHex, mixHexes),
           }}
         />
       )
     }
     if (comp.engine === "conic-gradient") {
+      // Softly diffused oversized conic wash + feathered center veil completely eliminates
+      // the harsh single-pixel pinch singularity of raw CSS conic-gradient.
+      const blurPx = mini ? 14 : Math.round(28 + comp.shaderSoftness * 64)
       return (
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `conic-gradient(from ${comp.gradientAngle}deg at 50% 50%, ${baseHex}, color-mix(in oklab, ${frontHex} 38%, ${baseHex}), color-mix(in oklab, ${tertHex} 34%, ${baseHex}), ${baseHex})`,
-          }}
-        />
+        <>
+          <div
+            className="absolute -inset-[26%]"
+            style={{
+              backgroundImage: buildDiffusedConicCss(comp, baseHex, mixHexes),
+              filter: `blur(${blurPx}px)`,
+              transform: `scale(${Math.max(1, comp.shaderScale)})`,
+              opacity: comp.shaderOpacity,
+            }}
+          />
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background: `radial-gradient(circle at ${focalX}% ${focalY}%, color-mix(in oklab, ${baseHex} ${Math.round(32 + comp.shaderSoftness * 28)}%, transparent) 0%, transparent 44%)`,
+            }}
+          />
+        </>
       )
     }
     return null
@@ -645,63 +932,96 @@ function BackgroundStageRenderer({
 
   const renderPattern = () => {
     if (comp.pattern === "none") return null
-    const sz = Math.max(6, comp.patternSize)
+    const sz = Math.max(8, comp.patternSize)
     const ink = "var(--ui-ink)"
     const maskStyle = comp.patternRadialMask
       ? {
-          maskImage: "radial-gradient(ellipse 72% 72% at 50% 50%, black 40%, transparent 94%)",
-          WebkitMaskImage: "radial-gradient(ellipse 72% 72% at 50% 50%, black 40%, transparent 94%)",
+          maskImage: `radial-gradient(ellipse 74% 74% at ${focalX}% ${focalY}%, black 34%, transparent 94%)`,
+          WebkitMaskImage: `radial-gradient(ellipse 74% 74% at ${focalX}% ${focalY}%, black 34%, transparent 94%)`,
         }
       : {}
 
-    if (comp.pattern === "dot-grid") {
-      return (
+    const wrapRotatable = (inner: React.ReactNode, opacity: number) => (
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" style={{ opacity, ...maskStyle }}>
         <div
-          className="pointer-events-none absolute inset-0"
+          className="absolute -inset-[45%]"
           style={{
-            backgroundImage: `radial-gradient(${ink} 1.25px, transparent 1.25px)`,
-            backgroundSize: `${sz}px ${sz}px`,
-            opacity: comp.patternOpacity,
-            ...maskStyle,
+            transform: `rotate(${comp.patternAngle}deg)`,
           }}
-        />
+        >
+          {inner}
+        </div>
+      </div>
+    )
+
+    if (comp.pattern === "dot-grid") {
+      return wrapRotatable(
+        <div
+          className="h-full w-full"
+          style={{
+            backgroundImage: `radial-gradient(${ink} 1.15px, transparent 1.15px)`,
+            backgroundSize: `${sz}px ${sz}px`,
+          }}
+        />,
+        comp.patternOpacity,
       )
     }
     if (comp.pattern === "cross-grid") {
-      return (
+      return wrapRotatable(
         <div
-          className="pointer-events-none absolute inset-0"
+          className="h-full w-full"
           style={{
             backgroundImage: `linear-gradient(to right, ${ink} 1px, transparent 1px), linear-gradient(to bottom, ${ink} 1px, transparent 1px)`,
             backgroundSize: `${sz}px ${sz}px`,
-            opacity: comp.patternOpacity * 0.65,
-            ...maskStyle,
           }}
-        />
+        />,
+        comp.patternOpacity * 0.55,
+      )
+    }
+    if (comp.pattern === "plus-grid") {
+      const arm = Math.max(3, Math.round(sz * 0.16))
+      const half = sz / 2
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${sz}' height='${sz}' viewBox='0 0 ${sz} ${sz}'><path d='M${half - arm} ${half}H${half + arm}M${half} ${half - arm}V${half + arm}' stroke='currentColor' stroke-width='1' stroke-linecap='round'/></svg>`
+      // Use CSS mask so the plus marks inherit exact --ui-ink across light & dark modes.
+      const encoded = `url("data:image/svg+xml,${encodeURIComponent(svg.replace("currentColor", "black"))}")`
+      return wrapRotatable(
+        <div
+          className="h-full w-full"
+          style={{
+            backgroundColor: ink,
+            maskImage: encoded,
+            WebkitMaskImage: encoded,
+            maskSize: `${sz}px ${sz}px`,
+            WebkitMaskSize: `${sz}px ${sz}px`,
+            maskRepeat: "repeat",
+            WebkitMaskRepeat: "repeat",
+          }}
+        />,
+        comp.patternOpacity * 0.72,
       )
     }
     if (comp.pattern === "diagonal-hatch") {
+      const hatchAngle = comp.patternAngle === 0 ? 45 : comp.patternAngle
       return (
         <div
           className="pointer-events-none absolute inset-0"
           style={{
-            backgroundImage: `repeating-linear-gradient(45deg, ${ink} 0 1px, transparent 1px ${sz}px)`,
-            opacity: comp.patternOpacity * 0.55,
+            backgroundImage: `repeating-linear-gradient(${hatchAngle}deg, ${ink} 0 1px, transparent 1px ${sz}px)`,
+            opacity: comp.patternOpacity * 0.48,
             ...maskStyle,
           }}
         />
       )
     }
     if (comp.pattern === "scanlines") {
-      return (
+      return wrapRotatable(
         <div
-          className="pointer-events-none absolute inset-0"
+          className="h-full w-full"
           style={{
             backgroundImage: `repeating-linear-gradient(to bottom, ${ink} 0 1px, transparent 1px ${Math.max(4, Math.round(sz * 0.35))}px)`,
-            opacity: comp.patternOpacity * 0.5,
-            ...maskStyle,
           }}
-        />
+        />,
+        comp.patternOpacity * 0.45,
       )
     }
     if (comp.pattern === "concentric-rings") {
@@ -709,27 +1029,33 @@ function BackgroundStageRenderer({
         <div
           className="pointer-events-none absolute inset-0"
           style={{
-            backgroundImage: `repeating-radial-gradient(circle at 50% 50%, transparent 0 ${sz * 1.4}px, ${ink} ${sz * 1.4}px ${sz * 1.4 + 1}px)`,
-            opacity: comp.patternOpacity * 0.55,
+            backgroundImage: `repeating-radial-gradient(circle at ${focalX}% ${focalY}%, transparent 0 ${sz * 1.45}px, ${ink} ${sz * 1.45}px ${sz * 1.45 + 1}px)`,
+            opacity: comp.patternOpacity * 0.48,
             ...maskStyle,
           }}
         />
       )
     }
-    // perspective-grid
+    // perspective-grid — vanishing point tracks Position X & Y
+    const horizonHeight = Math.max(36, Math.min(78, 56 - comp.offsetY * 22))
     return (
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] overflow-hidden"
-        style={{ perspective: "360px", opacity: comp.patternOpacity }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden"
+        style={{
+          height: `${horizonHeight}%`,
+          perspective: "360px",
+          perspectiveOrigin: `${focalX}% 0%`,
+          opacity: comp.patternOpacity,
+        }}
       >
         <div
-          className="h-[180%] w-full origin-top"
+          className="h-[185%] w-full origin-top"
           style={{
             transform: "rotateX(62deg)",
             backgroundImage: `linear-gradient(to right, ${ink} 1px, transparent 1px), linear-gradient(to bottom, ${ink} 1px, transparent 1px)`,
             backgroundSize: `${sz * 1.4}px ${sz * 1.4}px`,
-            maskImage: "linear-gradient(to bottom, transparent 0%, black 35%, black 100%)",
-            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 35%, black 100%)",
+            maskImage: "linear-gradient(to bottom, transparent 0%, black 36%, black 100%)",
+            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 36%, black 100%)",
           }}
         />
       </div>
@@ -740,12 +1066,12 @@ function BackgroundStageRenderer({
     <div className="relative h-full w-full overflow-hidden" style={{ backgroundColor: baseHex }}>
       {renderBase()}
 
-      {/* Ambient Top Glow */}
+      {/* Ambient Directional Glow */}
       {comp.glowOpacity > 0 ? (
         <div
           className="pointer-events-none absolute inset-0"
           style={{
-            background: `radial-gradient(ellipse 75% 50% at 50% 0%, color-mix(in oklab, ${frontHex} 42%, transparent), transparent 72%)`,
+            background: `radial-gradient(ellipse 75% 52% at ${focalX}% ${Math.max(0, focalY - 38)}%, color-mix(in oklab, ${c1} 42%, transparent), transparent 72%)`,
             opacity: comp.glowOpacity,
           }}
         />
@@ -754,54 +1080,45 @@ function BackgroundStageRenderer({
       {/* Aurora Veil */}
       {comp.auroraEnabled ? (
         <div
-          className="pointer-events-none absolute -inset-12 blur-3xl"
+          className="pointer-events-none absolute -inset-16 blur-3xl"
           style={{
-            background: `linear-gradient(115deg, color-mix(in oklab, ${frontHex} 45%, transparent) 12%, color-mix(in oklab, ${tertHex} 42%, transparent) 48%, color-mix(in oklab, ${tiltedHex} 38%, transparent) 84%)`,
+            background:
+              mixHexes.length === 1
+                ? `linear-gradient(${115 + comp.angle}deg, transparent 14%, color-mix(in oklab, ${c1} 42%, transparent) 50%, transparent 86%)`
+                : mixHexes.length === 2
+                  ? `linear-gradient(${115 + comp.angle}deg, color-mix(in oklab, ${c1} 44%, transparent) 16%, color-mix(in oklab, ${c2} 40%, transparent) 78%)`
+                  : `linear-gradient(${115 + comp.angle}deg, color-mix(in oklab, ${mixHexes[0]} 44%, transparent) 12%, color-mix(in oklab, ${mixHexes[1]} 40%, transparent) 50%, color-mix(in oklab, ${mixHexes[2]} 38%, transparent) 86%)`,
             opacity: comp.auroraOpacity,
           }}
         />
       ) : null}
 
-      {/* Volumetric Beams */}
+      {/* Soft Volumetric Light Shafts */}
       {comp.beamsEnabled ? (
-        <svg viewBox="0 0 800 480" className="pointer-events-none absolute inset-0 h-full w-full" preserveAspectRatio="none" style={{ opacity: comp.beamsOpacity }}>
-          <defs>
-            <linearGradient id="bg-builder-beam" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor={frontHex} stopOpacity="0" />
-              <stop offset="50%" stopColor={frontHex} stopOpacity="0.6" />
-              <stop offset="100%" stopColor={tertHex} stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          {[0, 1, 2, 3, 4].map((i) => (
-            <path
-              key={i}
-              d={`M ${-60 + i * 165},-20 Q ${160 + i * 110},220 ${280 + i * 145},500`}
-              fill="none"
-              stroke="url(#bg-builder-beam)"
-              strokeWidth={mini ? 3 : 2 + (i % 3)}
-            />
-          ))}
-        </svg>
+        <div
+          className="pointer-events-none absolute -inset-[30%] blur-2xl"
+          style={{
+            opacity: comp.beamsOpacity,
+            transform: `translate(${comp.offsetX * 14}%, ${comp.offsetY * 14}%) rotate(${comp.angle - 24}deg)`,
+            backgroundImage: [
+              `linear-gradient(90deg, transparent 12%, color-mix(in oklab, ${c1} 34%, transparent) 24%, transparent 36%)`,
+              `linear-gradient(90deg, transparent 44%, color-mix(in oklab, ${c2} 28%, transparent) 54%, transparent 66%)`,
+              `linear-gradient(90deg, transparent 70%, color-mix(in oklab, ${c1} 24%, transparent) 78%, transparent 88%)`,
+            ].join(", "),
+            maskImage: "linear-gradient(to bottom, black 10%, transparent 92%)",
+            WebkitMaskImage: "linear-gradient(to bottom, black 10%, transparent 92%)",
+          }}
+        />
       ) : null}
 
       {renderPattern()}
-
-      {/* Floating Geometric Elements */}
-      {comp.floatingGeometry ? (
-        <svg viewBox="0 0 800 500" className="pointer-events-none absolute inset-0 h-full w-full opacity-25" preserveAspectRatio="xMidYMid slice">
-          <circle cx="150" cy="120" r="78" fill="none" stroke={frontHex} strokeWidth="1.2" />
-          <circle cx="670" cy="370" r="110" fill="none" stroke={tertHex} strokeWidth="1.2" strokeDasharray="4 6" />
-          <rect x="570" y="75" width="96" height="96" rx="16" fill="none" stroke={frontHex} strokeWidth="1" transform="rotate(14 618 123)" />
-          <line x1="90" y1="390" x2="260" y2="390" stroke={frontHex} strokeWidth="1" />
-        </svg>
-      ) : null}
 
       {/* Interactive Cursor Spotlight */}
       {comp.interactiveSpotlight && pointerPos && !mini ? (
         <div
           className="pointer-events-none absolute inset-0 transition-opacity duration-300"
           style={{
-            background: `radial-gradient(360px circle at ${pointerPos.x}% ${pointerPos.y}%, color-mix(in oklab, ${frontHex} 26%, transparent), transparent 70%)`,
+            background: `radial-gradient(360px circle at ${pointerPos.x}% ${pointerPos.y}%, color-mix(in oklab, ${c1} 26%, transparent), transparent 70%)`,
           }}
         />
       ) : null}
@@ -852,14 +1169,21 @@ export function BackgroundsBuilder({
   onApplyToTheme: (patch: {
     baseColor: Tone
     variant: BackgroundVariant
+    colorMixCount: BackgroundColorMixCount
     adjacentSource: BackgroundAdjacentSource
     adjacentColor: Tone
     tertiarySource: BackgroundAdjacentSource
     tertiaryColor: Tone
+    color3Source: BackgroundAdjacentSource
+    color3Color: Tone
     shaderShape: ShaderShape
     shaderType: DitherType
     shaderSize: number
     shaderSpeed: number
+    shaderAngle: number
+    shaderOffsetX: number
+    shaderOffsetY: number
+    shaderScale: number
     patternOpacity: number
     gridSize: number
     glowOpacity: number
@@ -882,8 +1206,10 @@ export function BackgroundsBuilder({
   const [inspectorOpen, setInspectorOpen] = useState(true)
   const [templateQuery, setTemplateQuery] = useState("")
   const [breakpoint, setBreakpoint] = useState<"lg" | "md" | "sm">("lg")
-  const [overlayMode, setOverlayMode] = useState<PreviewOverlayMode>("hero")
+  // Default to the clean unadulterated canvas preview; Hero/Card/Shell remain 1-click toggles.
+  const [overlayMode, setOverlayMode] = useState<PreviewOverlayMode>("clean")
   const [paused, setPaused] = useState(false)
+  const [basePickerOpen, setBasePickerOpen] = useState(false)
   const [pointerPos, setPointerPos] = useState<{ x: number; y: number }>({ x: 50, y: 45 })
   const [templateMenuOpen, setTemplateMenuOpen] = useState(false)
   const [undoMenuOpen, setUndoMenuOpen] = useState(false)
@@ -923,7 +1249,12 @@ export function BackgroundsBuilder({
 
   const handleApplyToStudioTheme = () => {
     const mappedVariant: BackgroundVariant =
-      comp.engine === "dithering" || comp.engine === "image-dithering" || comp.engine === "mesh-gradient" || comp.engine === "grain-gradient"
+      comp.engine === "dithering" ||
+      comp.engine === "image-dithering" ||
+      comp.engine === "mesh-gradient" ||
+      comp.engine === "grain-gradient" ||
+      comp.engine === "warp" ||
+      comp.engine === "god-rays"
         ? comp.engine
         : comp.pattern === "dot-grid"
           ? "dot-grid"
@@ -934,16 +1265,23 @@ export function BackgroundsBuilder({
               : "plain"
 
     onApplyToTheme({
-      baseColor: comp.baseColor,
+      baseColor: resolveBaseTone(comp, colors),
       variant: mappedVariant,
+      colorMixCount: comp.colorMixCount,
       adjacentSource: comp.adjacentSource,
       adjacentColor: comp.adjacentColor,
       tertiarySource: comp.tertiarySource,
       tertiaryColor: comp.tertiaryColor,
+      color3Source: comp.color3Source,
+      color3Color: comp.color3Color,
       shaderShape: comp.shaderShape,
       shaderType: comp.shaderType,
       shaderSize: comp.shaderSize,
       shaderSpeed: comp.shaderSpeed,
+      shaderAngle: comp.angle,
+      shaderOffsetX: comp.offsetX,
+      shaderOffsetY: comp.offsetY,
+      shaderScale: comp.shaderScale,
       patternOpacity: comp.engine === "plain" ? comp.patternOpacity : comp.shaderOpacity,
       gridSize: comp.patternSize,
       glowOpacity: comp.glowOpacity,
@@ -975,11 +1313,23 @@ export function BackgroundsBuilder({
     comp.engine === "dithering" ||
     comp.engine === "image-dithering" ||
     comp.engine === "mesh-gradient" ||
-    comp.engine === "grain-gradient"
+    comp.engine === "grain-gradient" ||
+    comp.engine === "warp" ||
+    comp.engine === "god-rays"
 
+  const isGradientEngine =
+    comp.engine === "linear-gradient" ||
+    comp.engine === "radial-gradient" ||
+    comp.engine === "conic-gradient"
+
+  const maxMixColors: 1 | 2 | 3 =
+    comp.engine === "dithering" ? 1 : comp.engine === "image-dithering" ? 2 : 3
+
+  const activeBaseTone = resolveBaseTone(comp, colors)
   const canUndoBg = historyIdx > 0
   const canRedoBg = historyIdx < history.length - 1
   const stageWidth = breakpoint === "lg" ? "100%" : breakpoint === "md" ? "768px" : "410px"
+  const hasTransformChanges = comp.angle !== 0 || comp.offsetX !== 0 || comp.offsetY !== 0 || comp.shaderScale !== 1
 
   return (
     <div className="studio-builder-root" data-builder-mode="backgrounds">
@@ -1035,7 +1385,7 @@ export function BackgroundsBuilder({
                       <div className="text-muted-foreground px-2.5 py-1 text-[10px] font-medium tracking-wider uppercase">
                         Studio Templates
                       </div>
-                      <div className="flex max-h-56 flex-col gap-0.5 overflow-y-auto">
+                      <div className="studio-scroll-fade flex max-h-56 flex-col gap-0.5 overflow-y-auto pb-2">
                         {templates.map((tpl) => {
                           const active = tpl.id === comp.id
                           return (
@@ -1107,7 +1457,7 @@ export function BackgroundsBuilder({
             ) : null}
           </div>
 
-          <div className="studio-builder-panel-body px-2.5 pt-1 pb-3">
+          <div className="studio-builder-panel-body px-2.5 pt-1.5 pb-8">
             {leftTab === "templates" ? (
               <div className="flex flex-col gap-2">
                 {filteredTemplates.map((tpl) => {
@@ -1145,6 +1495,12 @@ export function BackgroundsBuilder({
                     <Badge variant="outline" className="font-mono text-[10px]">{comp.engine}</Badge>
                   </div>
                   <div className="flex items-center justify-between py-0.5">
+                    <span>Color Mix</span>
+                    <Badge variant="outline" className="font-mono text-[10px]">
+                      {Math.min(maxMixColors, comp.colorMixCount)} {Math.min(maxMixColors, comp.colorMixCount) === 1 ? "color" : "colors"}
+                    </Badge>
+                  </div>
+                  <div className="flex items-center justify-between py-0.5">
                     <span>Pattern Overlay</span>
                     <Badge variant="outline" className="font-mono text-[10px]">{comp.pattern}</Badge>
                   </div>
@@ -1153,8 +1509,7 @@ export function BackgroundsBuilder({
                 <div className="border-[var(--ui-divider)] bg-[var(--ui-card-section-bg)] flex flex-col gap-2 rounded-[var(--ui-radius-panel)] border p-3">
                   <span className="workbench-label text-muted-foreground">Atmospheric Effects</span>
                   <SwitchField label="Aurora veil" checked={comp.auroraEnabled} onChange={(auroraEnabled) => updateComp({ auroraEnabled })} />
-                  <SwitchField label="Volumetric beams" checked={comp.beamsEnabled} onChange={(beamsEnabled) => updateComp({ beamsEnabled })} />
-                  <SwitchField label="Floating geometry" checked={comp.floatingGeometry} onChange={(floatingGeometry) => updateComp({ floatingGeometry })} />
+                  <SwitchField label="Volumetric shafts" checked={comp.beamsEnabled} onChange={(beamsEnabled) => updateComp({ beamsEnabled })} />
                   <SwitchField label="Cursor spotlight" checked={comp.interactiveSpotlight} onChange={(interactiveSpotlight) => updateComp({ interactiveSpotlight })} />
                 </div>
               </div>
@@ -1237,9 +1592,9 @@ export function BackgroundsBuilder({
           </div>
 
           {/* Center Controls: Viewport + Preview Overlay Mode */}
-          <div className="flex items-center justify-self-center gap-1.5">
+          <div className="flex min-w-0 items-center justify-self-center gap-1.5">
             <div
-              className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex h-8 shrink-0 items-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5"
+              className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] hidden h-8 shrink-0 items-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5 @[700px]:inline-flex"
               role="group"
               aria-label="Viewport size"
             >
@@ -1281,7 +1636,7 @@ export function BackgroundsBuilder({
                   aria-pressed={overlayMode === opt.value}
                   onClick={() => setOverlayMode(opt.value)}
                   className={
-                    "inline-flex h-7 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] px-2.5 text-xs font-medium transition-colors " +
+                    "inline-flex h-7 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] px-2 text-[11px] font-medium transition-colors @[780px]:px-2.5 @[780px]:text-xs " +
                     (overlayMode === opt.value
                       ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
                       : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
@@ -1499,7 +1854,7 @@ export function BackgroundsBuilder({
               <BackgroundStageRenderer comp={comp} colors={colors} paused={paused} pointerPos={pointerPos} />
             </Suspense>
 
-            {/* Sample UI Overlays to verify legibility & surface contrast */}
+            {/* Optional UI Overlays to test legibility & surface contrast */}
             {overlayMode === "hero" ? (
               <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 p-8 text-center">
                 <Badge variant="outline" className="bg-[var(--ui-panel)]/85 backdrop-blur-md">
@@ -1591,58 +1946,170 @@ export function BackgroundsBuilder({
               <PanelRightClose className="size-3.5" />
             </button>
           </div>
-          <div className="studio-builder-panel-body flex flex-col gap-4 p-3.5 text-xs">
+          <div className="studio-builder-panel-body flex flex-col gap-4 p-3.5 pb-10 text-xs">
             <SelectField
               label="Base Engine"
               value={comp.engine}
               options={ENGINE_OPTIONS}
-              onValueChange={(v) => updateComp({ engine: v as BaseEngine })}
+              onValueChange={(v) => {
+                const engine = v as BaseEngine
+                const nextPatch: Partial<BackgroundComposition> = { engine }
+                if (engine === "grain-gradient" && !GRAIN_SHAPE_OPTIONS.some((o) => o.value === comp.shaderShape)) {
+                  nextPatch.shaderShape = "wave"
+                } else if (engine === "warp" && !WARP_SHAPE_OPTIONS.some((o) => o.value === comp.shaderShape)) {
+                  nextPatch.shaderShape = "simplex"
+                }
+                updateComp(nextPatch)
+              }}
             />
 
-            <ColorPicker
-              label="Base Color"
-              value={comp.baseColor}
-              onChange={(baseColor) => updateComp({ baseColor })}
-            />
+            {/* Base Surface (tracks active theme unless customized) */}
+            <div className="grid gap-2 rounded-[var(--ui-radius-panel)] border border-border bg-[var(--ui-card-section-bg)] p-2">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  aria-label="Edit base surface color"
+                  aria-expanded={basePickerOpen}
+                  onClick={() => setBasePickerOpen((v) => !v)}
+                  className="size-7 shrink-0 cursor-pointer rounded-[var(--ui-radius-control)] border border-border shadow-xs transition-transform hover:scale-105"
+                  style={{ backgroundColor: cssColor(activeBaseTone) }}
+                />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-1.5">
+                    <span className="text-foreground text-xs font-medium">Base Surface</span>
+                    <span className="text-muted-foreground font-mono text-[10px] uppercase">{opaqueHex(activeBaseTone)}</span>
+                  </div>
+                </div>
+                {comp.baseColorCustom ? (
+                  <button
+                    type="button"
+                    onClick={() => updateComp({ baseColorCustom: false })}
+                    className="text-muted-foreground hover:text-foreground cursor-pointer rounded-[var(--ui-radius-control)] px-1.5 py-0.5 text-[10px] font-medium hover:bg-[var(--ui-control-hover-bg)]"
+                    title="Follow active theme background"
+                  >
+                    Theme
+                  </button>
+                ) : (
+                  <span className="text-muted-foreground px-1.5 text-[10px]">Theme</span>
+                )}
+              </div>
+              {basePickerOpen ? (
+                <div className="border-t border-border/70 pt-2">
+                  <ColorPicker
+                    label="Base Surface"
+                    value={activeBaseTone}
+                    onChange={(baseColor) => updateComp({ baseColor, baseColorCustom: true })}
+                  />
+                </div>
+              ) : null}
+            </div>
 
-            <SelectField
-              label="Adjacent Color"
-              value={comp.adjacentSource}
-              options={ADJACENT_OPTIONS}
-              onValueChange={(v) => updateComp({ adjacentSource: v as BackgroundAdjacentSource })}
-            />
-            {comp.adjacentSource === "custom" ? (
-              <ColorPicker
-                label="Custom Adjacent"
-                value={comp.adjacentColor}
-                onChange={(adjacentColor) => updateComp({ adjacentColor })}
+            {/* 1, 2, or 3 Color Mix */}
+            {comp.engine !== "plain" ? (
+              <BackgroundColorMixControls
+                colors={colors}
+                maxColors={maxMixColors}
+                value={{
+                  colorMixCount: comp.colorMixCount,
+                  color1Source: comp.adjacentSource,
+                  color1Custom: comp.adjacentColor,
+                  color2Source: comp.tertiarySource,
+                  color2Custom: comp.tertiaryColor,
+                  color3Source: comp.color3Source,
+                  color3Custom: comp.color3Color,
+                }}
+                onChange={(patch) =>
+                  updateComp({
+                    ...(patch.colorMixCount !== undefined ? { colorMixCount: patch.colorMixCount } : {}),
+                    ...(patch.color1Source !== undefined ? { adjacentSource: patch.color1Source } : {}),
+                    ...(patch.color1Custom !== undefined ? { adjacentColor: patch.color1Custom } : {}),
+                    ...(patch.color2Source !== undefined ? { tertiarySource: patch.color2Source } : {}),
+                    ...(patch.color2Custom !== undefined ? { tertiaryColor: patch.color2Custom } : {}),
+                    ...(patch.color3Source !== undefined ? { color3Source: patch.color3Source } : {}),
+                    ...(patch.color3Custom !== undefined ? { color3Color: patch.color3Custom } : {}),
+                  })
+                }
               />
             ) : null}
 
-            <SelectField
-              label="Tertiary Color"
-              value={comp.tertiarySource}
-              options={ADJACENT_OPTIONS}
-              onValueChange={(v) => updateComp({ tertiarySource: v as BackgroundAdjacentSource })}
-            />
-            {comp.tertiarySource === "custom" ? (
-              <ColorPicker
-                label="Custom Tertiary"
-                value={comp.tertiaryColor}
-                onChange={(tertiaryColor) => updateComp({ tertiaryColor })}
-              />
-            ) : null}
-
-            {comp.engine === "linear-gradient" || comp.engine === "conic-gradient" ? (
+            {/* Placement, Angle & Scale */}
+            <div className="grid gap-3 border-t border-border pt-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="workbench-label">Placement & Angle</span>
+                {hasTransformChanges ? (
+                  <button
+                    type="button"
+                    onClick={() => updateComp({ angle: 0, offsetX: 0, offsetY: 0, shaderScale: 1 })}
+                    className="text-muted-foreground hover:text-foreground cursor-pointer rounded-[var(--ui-radius-control)] px-1.5 py-0.5 text-[10px] font-medium hover:bg-[var(--ui-control-hover-bg)]"
+                  >
+                    Reset
+                  </button>
+                ) : null}
+              </div>
               <RangeField
-                label="Gradient Angle"
-                value={comp.gradientAngle}
+                label="Angle"
+                value={comp.angle}
                 min={0}
                 max={360}
                 step={5}
-                onChange={(gradientAngle) => updateComp({ gradientAngle })}
+                onChange={(angle) => updateComp({ angle })}
                 formatValue={(v) => `${v}°`}
               />
+              <RangeField
+                label="Position X"
+                value={comp.offsetX}
+                min={-1}
+                max={1}
+                step={0.02}
+                onChange={(offsetX) => updateComp({ offsetX })}
+                formatValue={(v) => `${v > 0 ? "+" : ""}${Math.round(v * 100)}%`}
+              />
+              <RangeField
+                label="Position Y"
+                value={comp.offsetY}
+                min={-1}
+                max={1}
+                step={0.02}
+                onChange={(offsetY) => updateComp({ offsetY })}
+                formatValue={(v) => `${v > 0 ? "+" : ""}${Math.round(v * 100)}%`}
+              />
+              {comp.engine !== "plain" ? (
+                <RangeField
+                  label="Scale"
+                  value={comp.shaderScale}
+                  min={0.4}
+                  max={2.4}
+                  step={0.05}
+                  onChange={(shaderScale) => updateComp({ shaderScale })}
+                  formatValue={(v) => `${v.toFixed(2)}×`}
+                />
+              ) : null}
+            </div>
+
+            {isGradientEngine ? (
+              <div className="grid gap-3 border-t border-border pt-3">
+                <div className="workbench-label">Gradient Polish</div>
+                <RangeField
+                  label="Softness"
+                  value={comp.shaderSoftness}
+                  min={0}
+                  max={1}
+                  step={0.05}
+                  onChange={(shaderSoftness) => updateComp({ shaderSoftness })}
+                  formatValue={(v) => `${Math.round(v * 100)}%`}
+                />
+                {comp.engine === "conic-gradient" ? (
+                  <RangeField
+                    label="Layer Opacity"
+                    value={comp.shaderOpacity}
+                    min={0}
+                    max={1}
+                    step={0.01}
+                    onChange={(shaderOpacity) => updateComp({ shaderOpacity })}
+                    formatValue={(v) => `${Math.round(v * 100)}%`}
+                  />
+                ) : null}
+              </div>
             ) : null}
 
             {comp.engine === "image-dithering" ? (
@@ -1684,33 +2151,41 @@ export function BackgroundsBuilder({
             {isShaderEngine ? (
               <div className="grid gap-3 border-t border-border pt-3">
                 <div className="workbench-label">Shader Parameters</div>
-                {comp.engine === "dithering" || comp.engine === "grain-gradient" ? (
+                {comp.engine === "dithering" || comp.engine === "grain-gradient" || comp.engine === "warp" ? (
                   <SelectField
                     label="Shape"
                     value={comp.shaderShape}
-                    options={SHADER_SHAPES.map((s) => ({ value: s, label: s.charAt(0).toUpperCase() + s.slice(1) }))}
+                    options={
+                      comp.engine === "grain-gradient"
+                        ? GRAIN_SHAPE_OPTIONS
+                        : comp.engine === "warp"
+                          ? WARP_SHAPE_OPTIONS
+                          : DITHER_SHAPE_OPTIONS
+                    }
                     onValueChange={(v) => updateComp({ shaderShape: v as ShaderShape })}
                   />
                 ) : null}
                 {comp.engine === "dithering" || comp.engine === "image-dithering" ? (
-                  <SelectField
-                    label="Dither Matrix"
-                    value={comp.shaderType}
-                    options={DITHER_TYPES.map((t) => ({ value: t, label: t === "random" ? "Random" : `${t} Bayer` }))}
-                    onValueChange={(v) => updateComp({ shaderType: v as DitherType })}
-                  />
+                  <>
+                    <SelectField
+                      label="Dither Matrix"
+                      value={comp.shaderType}
+                      options={DITHER_TYPES.map((t) => ({ value: t, label: t === "random" ? "Random" : `${t} Bayer` }))}
+                      onValueChange={(v) => updateComp({ shaderType: v as DitherType })}
+                    />
+                    <MappedRangeField
+                      label="Pixel Size"
+                      value={comp.shaderSize}
+                      spec={CONTROL_RANGES.background.shaderSize}
+                      onChange={(shaderSize) => updateComp({ shaderSize })}
+                    />
+                  </>
                 ) : null}
                 <MappedRangeField
                   label="Motion Speed"
                   value={comp.shaderSpeed}
                   spec={CONTROL_RANGES.background.shaderSpeed}
                   onChange={(shaderSpeed) => updateComp({ shaderSpeed })}
-                />
-                <MappedRangeField
-                  label="Shader Size"
-                  value={comp.shaderSize}
-                  spec={CONTROL_RANGES.background.shaderSize}
-                  onChange={(shaderSize) => updateComp({ shaderSize })}
                 />
                 <RangeField
                   label="Shader Opacity"
@@ -1721,7 +2196,7 @@ export function BackgroundsBuilder({
                   onChange={(shaderOpacity) => updateComp({ shaderOpacity })}
                   formatValue={(v) => `${Math.round(v * 100)}%`}
                 />
-                {comp.engine === "mesh-gradient" ? (
+                {comp.engine === "mesh-gradient" || comp.engine === "warp" ? (
                   <>
                     <RangeField
                       label="Distortion"
@@ -1743,27 +2218,27 @@ export function BackgroundsBuilder({
                     />
                   </>
                 ) : null}
+                {comp.engine === "grain-gradient" || comp.engine === "warp" || comp.engine === "god-rays" ? (
+                  <RangeField
+                    label="Softness"
+                    value={comp.shaderSoftness}
+                    min={0}
+                    max={1}
+                    step={0.05}
+                    onChange={(shaderSoftness) => updateComp({ shaderSoftness })}
+                    formatValue={(v) => `${Math.round(v * 100)}%`}
+                  />
+                ) : null}
                 {comp.engine === "grain-gradient" ? (
-                  <>
-                    <RangeField
-                      label="Softness"
-                      value={comp.shaderSoftness}
-                      min={0}
-                      max={1}
-                      step={0.05}
-                      onChange={(shaderSoftness) => updateComp({ shaderSoftness })}
-                      formatValue={(v) => `${Math.round(v * 100)}%`}
-                    />
-                    <RangeField
-                      label="Grain Noise"
-                      value={comp.shaderNoise}
-                      min={0}
-                      max={1}
-                      step={0.05}
-                      onChange={(shaderNoise) => updateComp({ shaderNoise })}
-                      formatValue={(v) => `${Math.round(v * 100)}%`}
-                    />
-                  </>
+                  <RangeField
+                    label="Grain Noise"
+                    value={comp.shaderNoise}
+                    min={0}
+                    max={1}
+                    step={0.05}
+                    onChange={(shaderNoise) => updateComp({ shaderNoise })}
+                    formatValue={(v) => `${Math.round(v * 100)}%`}
+                  />
                 ) : null}
               </div>
             ) : null}
@@ -1796,11 +2271,24 @@ export function BackgroundsBuilder({
                     onChange={(patternSize) => updateComp({ patternSize })}
                     formatValue={(v) => `${v}px`}
                   />
-                  <SwitchField
-                    label="Radial edge fade"
-                    checked={comp.patternRadialMask}
-                    onChange={(patternRadialMask) => updateComp({ patternRadialMask })}
-                  />
+                  {comp.pattern !== "concentric-rings" && comp.pattern !== "perspective-grid" ? (
+                    <RangeField
+                      label="Pattern Angle"
+                      value={comp.patternAngle}
+                      min={0}
+                      max={180}
+                      step={5}
+                      onChange={(patternAngle) => updateComp({ patternAngle })}
+                      formatValue={(v) => `${v}°`}
+                    />
+                  ) : null}
+                  {comp.pattern !== "perspective-grid" ? (
+                    <SwitchField
+                      label="Radial edge fade"
+                      checked={comp.patternRadialMask}
+                      onChange={(patternRadialMask) => updateComp({ patternRadialMask })}
+                    />
+                  ) : null}
                 </>
               ) : null}
             </div>
@@ -1847,7 +2335,7 @@ export function BackgroundsBuilder({
               ) : null}
               {comp.beamsEnabled ? (
                 <RangeField
-                  label="Beams Intensity"
+                  label="Shafts Intensity"
                   value={comp.beamsOpacity}
                   min={0}
                   max={1}

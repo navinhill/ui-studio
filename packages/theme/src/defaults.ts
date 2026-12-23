@@ -92,7 +92,8 @@ export function createDefaultTheme(): ThemeParams {
       ...opaque(tone(85, 0.962, 0.02)), variant: "plain", patternInk: 0.9,
       patternOpacity: 0.38, gridSize: 24, glowOpacity: 0.08, scanlineOpacity: 0.08,
       shaderShape: "sphere", shaderType: "4x4", shaderSize: 2, shaderSpeed: 0.05,
-      adjacentSource: "accent", tertiarySource: "secondary",
+      colorMixCount: 2, adjacentSource: "accent", tertiarySource: "secondary", color3Source: "tertiary",
+      shaderAngle: 0, shaderOffsetX: 0, shaderOffsetY: 0, shaderScale: 1,
       image: null, imageMode: "duotone",
     },
     surfaces: {

@@ -1,47 +1,48 @@
 # ui-studio docs
 
-Documentation for the ui-studio reset: the parametric theme engine, the catalog,
-the workbench, and where the product is heading.
+Documentation for **ui-studio**: the OKLCH parametric theme engine, 4-layer UI catalog, Theme Workbench, Unified Visual & Backgrounds Builders, AI-native MCP server, Hue brand-extraction pipeline, publishing architecture, and observability.
 
 ## Read in this order
 
 | Doc | What it covers |
 | --- | --- |
-| [architecture.md](./architecture.md) | Layers, source-of-truth rules, vendor boundary, how the theme flows from `ThemeParams` to CSS, how to extend. |
-| [configuration.md](./configuration.md) | Every option exposed in the workbench (Theme / Type / Shell / Prefs), the color picker, the source field behind each option, and what it emits. |
-| [radius-system.md](./radius-system.md) | Confirmed radius mapping, industry-standard 999px pill, and the vendor bridge (token remap + semantic `[data-slot]` overrides). |
-| [catalog.md](./catalog.md) | What the showcase contains: components, charts (shadcn, EvilCharts, TanStack Charts), forms & hooks, tables, shells, icons, demos, what is mounted, what is listed as blocked. |
-| [publishing.md](./publishing.md) | Framework-agnostic publishing architecture: compiled theme package, standalone CSS, open-code registry (`/r/*.json`), and preserving `packages/ui` & `packages/shell` for `studio-admin`. |
-| [observability.md](./observability.md) | Sentry + PostHog instrumentation across Studio (`@sentry/react`, `posthog-js`, source maps, replay, tracing, logs, metrics) and MCP (`@sentry/node`, `posthog-node`), plus root `.env` config. |
-| [roadmap.md](./roadmap.md) | The next plan (visual app setup + publish flow) and the foundation rules that keep it adaptable. |
-| [../packages/theme/MAPPING.md](../packages/theme/MAPPING.md) | Exact source → output contract for the theme engine, preset and font adapters. |
-| [../apps/studio/README.md](../apps/studio/README.md) | How to run, verify and navigate the studio app. |
+| [architecture.md](./architecture.md) | Layers, single sources of truth, vendor boundary, theme/builder/MCP flow, and how to extend. |
+| [configuration.md](./configuration.md) | Every option exposed in the Theme Workbench (Theme / Type / Shell / Prefs), OKLCH color picker, 1/2/3-color shader mix, WCAG AA accessibility, auto font pairing, chrome settings, and per-app configurators. |
+| [radius-system.md](./radius-system.md) | Confirmed 4-tier semantic radius mapping (Shell / Panel / Control / 999px Pill) and the verbatim-vendor bridge. |
+| [catalog.md](./catalog.md) | Full 4-layer showcase coverage: components, Studio primitives, charts (shadcn, EvilCharts, TanStack Charts), forms & hooks, blocks, shells, apps, builders, icons (4 Studio galleries + 34,201 MCP icons), and pipeline integrity. |
+| [publishing.md](./publishing.md) | Framework-agnostic distribution: standalone CSS, compiled theme & builder packages, 144-item open-code registry (`/r/*.json`), MCP server, and preserving `packages/ui` & `packages/shell` for `studio-admin`. |
+| [observability.md](./observability.md) | Cross-linked Sentry + PostHog instrumentation across Studio (`@sentry/react`, `posthog-js`, source maps, replay, tracing, logs, metrics) and MCP (`@sentry/node`, `posthog-node`, `wrapMcpServerWithSentry`) from root `.env`. |
+| [roadmap.md](./roadmap.md) | Shipped platform milestones, architectural guardrails, and upcoming phases. |
+| [../packages/theme/MAPPING.md](../packages/theme/MAPPING.md) | Exact `ThemeParams` → CSS variable contract for the theme engine, preset, and font adapters. |
+| [../packages/builder/README.md](../packages/builder/README.md) | Pure-TS `StudioDocument` model, operations, history, presets, share links, and 5 exporters. |
+| [../packages/mcp/README.md](../packages/mcp/README.md) | Connecting AI coding agents to the 12-tool MCP server and 34,201-icon search. |
+| [../apps/studio/README.md](../apps/studio/README.md) | How to run, navigate, and verify the Studio app. |
 
-## Status (2026-12-22)
+## Status (2026-12-23)
 
-- `apps/studio`, `packages/theme` and `vendor/` are committed on `main` as private local workspace packages (not published to npm).
-- `packages/ui` and `packages/shell` are the previously published packages and are untouched by the reset.
-- The design defaults are **signature-first but still being dialed in**. The engine is designed so the default look can move without changing the model.
+- `apps/studio`, `packages/theme`, `packages/builder`, `packages/mcp`, and `vendor/` live on `main` as local workspace packages.
+- `packages/ui` (`@navin_hill/ui-studio@0.1.6`) and `packages/shell` (`@navin_hill/ui-studio-shell@0.1.6`) remain published and untouched for existing consumers (`studio-admin`).
+- Default theme uses the **Ivory & Sage** palette with floating regions, hidden scrollbars, and WCAG AA compliance across both light and dark modes.
 
 ## Checks at a glance
 
 Run from `ui-studio/`:
 
 ```sh
-pnpm --filter @navin_hill/ui-studio-theme test   # 23/23 unit tests
-pnpm --filter @navin_hill/studio test:library   # presets, styles, fonts, catalog integrity
-pnpm --filter @navin_hill/studio typecheck
+pnpm --filter @navin_hill/ui-studio-theme test    # 25/25 unit tests
+pnpm --filter @navin_hill/ui-studio-builder test  # 7/7 unit tests
+pnpm --filter @navin_hill/ui-studio-mcp test      # 3/3 unit tests
+pnpm --filter @navin_hill/studio test:library     # 108 presets, 8 styles, 261 fonts, catalog integrity
+pnpm typecheck
 pnpm --filter @navin_hill/studio build
 ```
 
-Browser checks (need the dev server on http://127.0.0.1:4330):
+Browser checks (need the dev server on `http://127.0.0.1:4330`):
 
 ```sh
-pnpm --filter @navin_hill/studio dev             # terminal 1
-pnpm --filter @navin_hill/studio test:e2e        # library + 15 workbench checks
-pnpm --filter @navin_hill/studio walk            # full showcase walk
+pnpm dev                                          # terminal 1
+pnpm --filter @navin_hill/studio test:e2e         # library + 15 workbench checks
+pnpm --filter @navin_hill/studio walk             # full showcase walk
 ```
 
-Expected state after the 2026-12-19 catalog completeness pass: 100 presets, 8 style
-profiles, 43 font families (47 verified assets), 67 components, 70 charts, 601 demos
-(509 mountable), 15 shells, 4 icon pages, 157 routes.
+Verified baseline: **108 presets** across 5 groups, **8 style profiles**, **261 font families** (47 bundled + 457 self-hosted assets), **10 background engines** (4 CSS + 6 WebGL shaders), **67 upstream components + 9 MIT Studio primitives**, **70 shadcn + 18 EvilCharts + 5 TanStack charts**, **5 forms & hooks pages**, **9 blocks**, **7 structural shells**, **23 apps**, **2 builders** (Visual Builder + Backgrounds Builder), **4 Studio icon galleries + 34,201 MCP icons across 13 libraries**, **144 open-code registry items**, and **601 upstream demos (524 mountable, 77 listed blockers; all 499 documented previews catalogued)**.

@@ -2,12 +2,13 @@ import { useState } from "react"
 import { ImagePlus, X } from "lucide-react"
 
 import {
-  BACKGROUND_ADJACENT_SOURCES, BACKGROUND_VARIANTS, CONTROL_RANGES, cssColor, deriveControls, deriveGraphs, DITHER_TYPES, IMAGE_COLOR_MODES,
+  BACKGROUND_VARIANTS, CONTROL_RANGES, cssColor, deriveControls, deriveGraphs, DITHER_TYPES, IMAGE_COLOR_MODES,
   SHADER_BACKGROUND_VARIANTS, SHADER_SHAPES,
-  type BackgroundAdjacentSource, type BackgroundLayer, type BackgroundVariant, type Controls, type DitherType, type ImageColorMode, type Layer, type Mode,
+  type BackgroundLayer, type BackgroundVariant, type Controls, type DitherType, type ImageColorMode, type Layer, type Mode,
   type ModeColors, type ShaderBackgroundVariant, type ShaderShape, type SurfaceScale, type ThemeParams, type Tone,
 } from "@navin_hill/ui-studio-theme"
 
+import { BackgroundColorMixControls } from "./BackgroundColorMix"
 import { ColorPicker } from "./ColorPicker"
 import { MappedRangeField, primaryButtonClass, Section, SelectField, WorkbenchButton } from "./controls"
 
@@ -24,13 +25,11 @@ interface ThemeTabProps {
 
 const backgroundLabels: Record<BackgroundVariant, string> = {
   plain: "Plain", "dot-grid": "Dot Grid", "cross-grid": "Cross Grid", scanlines: "Scanlines",
-  dithering: "Dither Shader", "image-dithering": "Image Dither", "mesh-gradient": "Mesh Gradient", "grain-gradient": "Grain Gradient",
-}
-const adjacentSourceLabels: Record<BackgroundAdjacentSource, string> = {
-  accent: "Accent", secondary: "Secondary", tertiary: "Tertiary", custom: "Custom",
+  dithering: "Dither Shader", "image-dithering": "Image Dither", "mesh-gradient": "Mesh Gradient",
+  "grain-gradient": "Grain Gradient", warp: "Silk Warp", "god-rays": "Soft Rays",
 }
 const shaderShapeLabels: Record<ShaderShape, string> = {
-  sphere: "Sphere", dots: "Dots", wave: "Wave", ripple: "Ripple", swirl: "Swirl", warp: "Warp", simplex: "Simplex",
+  sphere: "Sphere", dots: "Dots", wave: "Wave", ripple: "Ripple", swirl: "Swirl", warp: "Warp", simplex: "Corners",
 }
 const ditherTypeLabels: Record<DitherType, string> = { "4x4": "4×4 Bayer", "8x8": "8×8 Bayer", "2x2": "2×2 Bayer", random: "Random" }
 const imageModeLabels: Record<ImageColorMode, string> = { duotone: "Duotone Theme", original: "Original Colors" }
@@ -185,52 +184,42 @@ export function ThemeTab({ theme, savedTheme, mode, syncModes, updateTheme, open
           value={colors.background.variant}
           onValueChange={(next) => {
             const variant = next as BackgroundVariant
-            updateColors((current) => ({ ...current, background: { ...current.background, variant } }))
+            updateColors((current) => {
+              let shaderShape = current.background.shaderShape
+              if (variant === "grain-gradient" && !(["wave", "simplex", "ripple", "sphere", "warp"] as const).includes(shaderShape as "wave")) {
+                shaderShape = "wave"
+              } else if (variant === "warp" && !(["simplex", "wave", "dots"] as const).includes(shaderShape as "simplex")) {
+                shaderShape = "simplex"
+              }
+              return { ...current, background: { ...current.background, variant, shaderShape } }
+            })
           }}
           options={BACKGROUND_VARIANTS.map((variant) => ({ value: variant, label: backgroundLabels[variant] }))}
         />
-        <SelectField
-          label="Adjacent Color"
-          value={colors.background.adjacentSource ?? "accent"}
-          onValueChange={(next) => {
-            const adjacentSource = next as BackgroundAdjacentSource
-            updateBackgroundOptions({
-              adjacentSource,
-              ...(adjacentSource === "custom" && !colors.background.adjacentColor ? { adjacentColor: { ...colors.secondary } } : {}),
-            })
+        <BackgroundColorMixControls
+          colors={colors}
+          maxColors={shaderVariant === "dithering" ? 1 : shaderVariant === "image-dithering" ? 2 : 3}
+          value={{
+            colorMixCount: colors.background.colorMixCount ?? (shaderVariant === "dithering" ? 1 : 2),
+            color1Source: colors.background.adjacentSource ?? "accent",
+            color1Custom: colors.background.adjacentColor,
+            color2Source: colors.background.tertiarySource ?? "secondary",
+            color2Custom: colors.background.tertiaryColor,
+            color3Source: colors.background.color3Source ?? "tertiary",
+            color3Custom: colors.background.color3Color,
           }}
-          options={BACKGROUND_ADJACENT_SOURCES.map((source) => ({ value: source, label: adjacentSourceLabels[source] }))}
+          onChange={(patch) =>
+            updateBackgroundOptions({
+              ...(patch.colorMixCount !== undefined ? { colorMixCount: patch.colorMixCount } : {}),
+              ...(patch.color1Source !== undefined ? { adjacentSource: patch.color1Source } : {}),
+              ...(patch.color1Custom !== undefined ? { adjacentColor: patch.color1Custom } : {}),
+              ...(patch.color2Source !== undefined ? { tertiarySource: patch.color2Source } : {}),
+              ...(patch.color2Custom !== undefined ? { tertiaryColor: patch.color2Custom } : {}),
+              ...(patch.color3Source !== undefined ? { color3Source: patch.color3Source } : {}),
+              ...(patch.color3Custom !== undefined ? { color3Color: patch.color3Custom } : {}),
+            })
+          }
         />
-        {(colors.background.adjacentSource ?? "accent") === "custom" ? (
-          <ColorPicker
-            label="Custom Adjacent"
-            value={colors.background.adjacentColor ?? colors.secondary}
-            onChange={(tone) => updateBackgroundOptions({ adjacentColor: { ...tone } })}
-          />
-        ) : null}
-        {shaderVariant === "mesh-gradient" || shaderVariant === "grain-gradient" || shaderVariant === "image-dithering" ? (
-          <>
-            <SelectField
-              label="Tertiary Color"
-              value={colors.background.tertiarySource ?? "secondary"}
-              onValueChange={(next) => {
-                const tertiarySource = next as BackgroundAdjacentSource
-                updateBackgroundOptions({
-                  tertiarySource,
-                  ...(tertiarySource === "custom" && !colors.background.tertiaryColor ? { tertiaryColor: { ...(colors.graphs[2] ?? colors.secondary) } } : {}),
-                })
-              }}
-              options={BACKGROUND_ADJACENT_SOURCES.map((source) => ({ value: source, label: adjacentSourceLabels[source] }))}
-            />
-            {(colors.background.tertiarySource ?? "secondary") === "custom" ? (
-              <ColorPicker
-                label="Custom Tertiary"
-                value={colors.background.tertiaryColor ?? colors.graphs[2] ?? colors.secondary}
-                onChange={(tone) => updateBackgroundOptions({ tertiaryColor: { ...tone } })}
-              />
-            ) : null}
-          </>
-        ) : null}
         {shaderVariant === "image-dithering" ? (
           <div className="grid gap-3 rounded-[var(--ui-radius-panel)] border border-border p-3">
             <span className="workbench-label">Background Image</span>
@@ -264,12 +253,28 @@ export function ThemeTab({ theme, savedTheme, mode, syncModes, updateTheme, open
         ) : null}
         {shaderVariant ? (
           <>
-            {shaderVariant === "dithering" || shaderVariant === "grain-gradient" ? (
+            {shaderVariant === "dithering" || shaderVariant === "grain-gradient" || shaderVariant === "warp" ? (
               <SelectField
                 label="Shader Shape"
                 value={colors.background.shaderShape}
                 onValueChange={(next) => updateBackgroundOptions({ shaderShape: next as ShaderShape })}
-                options={SHADER_SHAPES.map((shape) => ({ value: shape, label: shaderShapeLabels[shape] }))}
+                options={
+                  shaderVariant === "grain-gradient"
+                    ? [
+                        { value: "wave", label: "Wave" },
+                        { value: "simplex", label: "Corners" },
+                        { value: "ripple", label: "Ripple" },
+                        { value: "sphere", label: "Sphere" },
+                        { value: "warp", label: "Ribbon" },
+                      ]
+                    : shaderVariant === "warp"
+                      ? [
+                          { value: "simplex", label: "Silk Fold" },
+                          { value: "wave", label: "Stripes" },
+                          { value: "dots", label: "Woven" },
+                        ]
+                      : SHADER_SHAPES.map((shape) => ({ value: shape, label: shaderShapeLabels[shape] }))
+                }
               />
             ) : null}
             {shaderVariant === "dithering" || shaderVariant === "image-dithering" ? (
@@ -291,6 +296,10 @@ export function ThemeTab({ theme, savedTheme, mode, syncModes, updateTheme, open
             <MappedRangeField label="Shader Size" value={colors.background.shaderSize} spec={CONTROL_RANGES.background.shaderSize} onChange={(value) => updateBackground("shaderSize", value)} />
             <MappedRangeField label="Shader Speed" value={colors.background.shaderSpeed} spec={CONTROL_RANGES.background.shaderSpeed} onChange={(value) => updateBackground("shaderSpeed", value)} />
             <MappedRangeField label="Shader Opacity" value={colors.background.patternOpacity} spec={CONTROL_RANGES.background.patternOpacity} onChange={(value) => updateBackgroundOptions({ patternOpacity: value })} />
+            <MappedRangeField label="Angle" value={colors.background.shaderAngle ?? 0} spec={CONTROL_RANGES.background.shaderAngle} onChange={(shaderAngle) => updateBackgroundOptions({ shaderAngle })} />
+            <MappedRangeField label="Position X" value={colors.background.shaderOffsetX ?? 0} spec={CONTROL_RANGES.background.shaderOffsetX} onChange={(shaderOffsetX) => updateBackgroundOptions({ shaderOffsetX })} />
+            <MappedRangeField label="Position Y" value={colors.background.shaderOffsetY ?? 0} spec={CONTROL_RANGES.background.shaderOffsetY} onChange={(shaderOffsetY) => updateBackgroundOptions({ shaderOffsetY })} />
+            <MappedRangeField label="Scale" value={colors.background.shaderScale ?? 1} spec={CONTROL_RANGES.background.shaderScale} onChange={(shaderScale) => updateBackgroundOptions({ shaderScale })} />
           </>
         ) : (
           backgroundControls.map(([field, label]) => (

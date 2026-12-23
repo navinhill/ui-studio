@@ -2,7 +2,7 @@
   "name": "@navin_hill/ui-studio-theme",
   "version": "0.1.0",
   "private": true,
-  "description": "Framework-agnostic parametric theme engine for ui-studio: one ThemeParams model resolves to CSS variables, 100 presets, 8 style profiles, 43 font families, WCAG AA contrast checks, and standalone CSS.",
+  "description": "Framework-agnostic parametric OKLCH theme engine for ui-studio: 108 presets, 8 style profiles, 261 fonts, 10 background engines, WCAG AA contrast audit & fixer, and standalone CSS.",
   "license": "MIT",
   "type": "module",
   "sideEffects": [

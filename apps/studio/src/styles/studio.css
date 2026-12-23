@@ -951,6 +951,76 @@ html[data-scrollbar="hidden"] ::-webkit-scrollbar { display: none !important; wi
   overscroll-behavior: contain;
 }
 
+/* Native scroll fades at the top and bottom of scrollable containers (stronger at the bottom).
+   Uses CSS scroll-driven timelines where supported so non-overflowing containers never clip
+   and edge fades smoothly clear when scrolled all the way to the top or bottom. */
+@property --studio-scroll-fade-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --studio-scroll-fade-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes studio-scroll-fade-y {
+  0% {
+    --studio-scroll-fade-top: 0px;
+    --studio-scroll-fade-bottom: 52px;
+  }
+  4% {
+    --studio-scroll-fade-top: 24px;
+    --studio-scroll-fade-bottom: 52px;
+  }
+  94% {
+    --studio-scroll-fade-top: 24px;
+    --studio-scroll-fade-bottom: 52px;
+  }
+  100% {
+    --studio-scroll-fade-top: 24px;
+    --studio-scroll-fade-bottom: 0px;
+  }
+}
+.studio-scroll-fade,
+.studio-builder-panel-body,
+.studio-workbench-body,
+.studio-catalog-nav,
+.studio-catalog-rail,
+.studio-catalog-flyout,
+.studio-shell:not([data-builder-page="true"]) .studio-workspace-main {
+  --studio-scroll-fade-top: 18px;
+  --studio-scroll-fade-bottom: 44px;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 var(--studio-scroll-fade-top),
+    #000 calc(100% - var(--studio-scroll-fade-bottom)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 var(--studio-scroll-fade-top),
+    #000 calc(100% - var(--studio-scroll-fade-bottom)),
+    transparent 100%
+  );
+}
+@supports (animation-timeline: scroll(self y)) {
+  .studio-scroll-fade,
+  .studio-builder-panel-body,
+  .studio-workbench-body,
+  .studio-catalog-nav,
+  .studio-catalog-rail,
+  .studio-catalog-flyout,
+  .studio-shell:not([data-builder-page="true"]) .studio-workspace-main {
+    --studio-scroll-fade-top: 0px;
+    --studio-scroll-fade-bottom: 0px;
+    animation: studio-scroll-fade-y linear both;
+    animation-timeline: scroll(self y);
+  }
+}
+
 /* Selectors default to no chevrons across the entire design system; enabled via Workbench -> Shell -> Rendering. */
 :root:not([data-select-chevrons="true"]) [data-select-chevron],
 :root:not([data-select-chevrons="true"]) .cn-select-trigger-icon,

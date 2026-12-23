@@ -392,3 +392,21 @@ test("pill radius accepts 999px and style validation still passes all presets", 
   theme.radius.pill = 1200
   assert.ok(validateThemeRanges(theme).length > 0)
 })
+
+test("background color mix count and shader placement/angle ranges validate cleanly", () => {
+  const theme = createDefaultTheme()
+  assert.equal(theme.colors.light.background.colorMixCount, 2)
+  assert.equal(theme.colors.light.background.shaderAngle, 0)
+  assert.equal(theme.colors.light.background.shaderOffsetX, 0)
+  assert.equal(theme.colors.light.background.shaderOffsetY, 0)
+  assert.equal(theme.colors.light.background.shaderScale, 1)
+  theme.colors.light.background.variant = "warp"
+  theme.colors.light.background.colorMixCount = 3
+  theme.colors.light.background.shaderAngle = 135
+  theme.colors.light.background.shaderOffsetX = -0.3
+  theme.colors.light.background.shaderOffsetY = 0.25
+  theme.colors.light.background.shaderScale = 1.4
+  assert.deepEqual(validateThemeRanges(theme), [])
+  theme.colors.light.background.shaderScale = 5
+  assert.ok(validateThemeRanges(theme).some((f) => f.includes("shaderScale")))
+})

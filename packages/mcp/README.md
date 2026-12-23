@@ -1,6 +1,6 @@
 # `@navin_hill/ui-studio-mcp`
 
-Model Context Protocol server enabling AI agents to inspect the ui-studio design system, search 34,000+ open-source icons, compose multi-screen App and Bento layouts, apply OKLCH themes, export production code, and publish live previews directly into the Studio Builders.
+Model Context Protocol server enabling AI agents to inspect the **ui-studio** design system, search **34,201 bundled open-source icons across 13 libraries**, compose multi-screen App and Bento layouts, apply OKLCH themes and shells, export production code, and publish live previews directly into the Studio Visual Builder.
 
 ## Connect an Agent Client
 
@@ -17,15 +17,19 @@ Add to your MCP client configuration (Claude Code, Cursor, Antigravity, Codex, W
 }
 ```
 
-Start the Studio dev server (`pnpm dev` -> `http://127.0.0.1:4330`). Any build created or updated by an agent via MCP appears immediately in the App Builder and Bento Builder for live preview, editing, theming, and export.
+Or run locally via `pnpm mcp`. Start the Studio dev server (`pnpm dev` → `http://127.0.0.1:4330`). Any build created or updated by an agent via MCP appears immediately in the Studio Visual Builder for live preview, interactive editing, theming, and export.
 
-## Available Tools
+## Available Tools (12)
 
-- `list_catalog` — browse builder blocks, starter presets, shell variants, and Open-Code Registry items
-- `list_themes` — browse 100 OKLCH presets, 8 style profiles, and 43 font families
-- `list_icon_libraries` / `search_icons` — browse and search 13 full open-source icon libraries with SVG output
+- `list_catalog` — browse 31 builder blocks, 8 starter presets, 7 shell variants, and 144 Open-Code Registry items
+- `list_themes` — browse 108 OKLCH presets, 8 style profiles, and 261 font families
+- `list_icon_libraries` / `search_icons` — browse and search 34,201 icons across 13 libraries (Lucide, Phosphor, Tabler, Iconoir, Healthicons, Temaki, Maki, Meteocons, Fluent Color, Fluent Emoji Flat, Simple Icons, Devicon, Circle Flags) with SVG markup
 - `list_builds` / `get_build` / `create_build` / `delete_build` — manage live Agent builds
 - `manage_screens` — add or remove screens in multi-screen applications
-- `compose_nodes` — add, edit props, resize Bento spans, reorder, duplicate, or remove nodes
-- `apply_build_theme` — switch presets, style profiles, and app shell layouts live
-- `export_build` — export clean React TSX, HTML+CSS, CLI install commands, AppManifest, or Project JSON
+- `compose_nodes` — add, edit props, resize Bento spans, reorder, duplicate, remove nodes, or set responsive grid columns
+- `apply_build_theme` — switch OKLCH presets, style profiles, and app shell layouts live
+- `export_build` — export clean React TSX, standalone HTML+CSS, CLI registry install commands, `AppManifest`, or Project JSON
+
+## Observability
+
+When root `.env` provides Sentry / PostHog keys, `packages/mcp/src/observability.ts` instruments MCP tool invocations via `Sentry.wrapMcpServerWithSentry(...)` and PostHog (`posthog-node`). Telemetry disables automatically under `node --test` or `UI_STUDIO_TELEMETRY=0` (see [docs/observability.md](../../docs/observability.md)).

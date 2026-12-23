@@ -6,7 +6,7 @@ and the emitted CSS. No editor writes semantic shadcn variables directly.
 
 - Numeric bounds, steps, units and display digits live once in
   `packages/theme/src/control-map.ts`. Sliders and `validateThemeRanges()` read the
-  same `CONTROL_RANGES`. Defaults, all 100 presets and all 8 style profiles validate
+  same `CONTROL_RANGES`. Defaults, all 108 presets and all 8 style profiles validate
   against them.
 - `resolveTheme()` returns `{ root, dark }`; `themeCss()` serializes them as
   `:root { … }` and `.dark { … }` and formats literal colors to OKLCH, HSL, RGB or HEX.
@@ -21,7 +21,7 @@ and the emitted CSS. No editor writes semantic shadcn variables directly.
 | `colors.*.secondary` | Theme → Secondary | `--secondary`, `--secondary-foreground` |
 | `colors.*.status.{info,success,warning,error}` | Theme → Status Colors | `--ui-info/success/warning/error`; error also feeds `--destructive` |
 | `colors.*.graphs[0..4]` | Theme → Graphs | `--chart-1..5`; `deriveGraphs()` keeps five values (accent, +45°, +160°, +210°, +280°) |
-| `colors.*.background` (tone + `opacity`, `variant`, `patternInk`, `patternOpacity`, `gridSize`, `glowOpacity`, `scanlineOpacity`, `shaderShape`, `shaderType`, `shaderSize`, `shaderSpeed`, `image`, `imageMode`) | Theme → Background | `--background`, `--ui-background`, `--ui-background-image/size/opacity/glow`, `--ui-background-ink`, `--ui-scanline-ink`; WebGL shaders (`apps/studio/src/styles/ShaderBackground.tsx`) read background/accent/secondary plus shader fields. `image` is a compressed JPEG data URL for image-dithering, `null` otherwise. |
+| `colors.*.background` (tone + `opacity`, `variant`, `patternInk`, `patternOpacity`, `gridSize`, `glowOpacity`, `scanlineOpacity`, `shaderShape`, `shaderType`, `shaderSize`, `shaderSpeed`, `colorMixCount`, `adjacentSource`/`adjacentColor`, `tertiarySource`/`tertiaryColor`, `color3Source`/`color3Color`, `shaderAngle`, `shaderOffsetX`, `shaderOffsetY`, `shaderScale`, `image`, `imageMode`) | Theme → Background | `--background`, `--ui-background`, `--ui-background-image/size/opacity/glow`, `--ui-background-ink`, `--ui-scanline-ink`; WebGL shaders (`apps/studio/src/styles/ShaderBackground.tsx`: `dithering`, `image-dithering`, `mesh-gradient`, `grain-gradient`, `warp`, `god-rays`) read the unified 1/2/3-color mix (`BackgroundColorMix.tsx`) plus angle, X/Y offset, and scale. `image` is a compressed JPEG data URL for image-dithering, `null` otherwise. |
 | `colors.*.surfaces.{shell,rail,panel,surface}` | Theme → Surfaces | `--ui-shell/rail/panel/surface`; `--card`, `--popover`, `--surface`, `--sidebar` aliases; scaled by `shell.surfaceOpacity` |
 | `colors.*.controls.{base,hover,active,button,buttonHover,buttonActive}` | Theme → Controls | `--ui-control-bg/hover/active`, `--ui-button-bg/hover/active/foreground`; independent from surfaces; `deriveControls()` defaults buttons to accent with shaded hover/pressed |
 | `colors.*.ink`, `shade`, `fills.{muted,hover}`, `inkMuted` | Theme → Text & Fills | `--foreground`, `--ui-ink`, `--ui-shade`, `--ui-fill-muted/hover`, `--ui-ink-muted`, `--muted-foreground`, `--selection` |
@@ -38,15 +38,16 @@ and the emitted CSS. No editor writes semantic shadcn variables directly.
 | `shell.density` (shared) | Shell → Rendering | `--ui-density`; `--spacing: calc(0.25rem * var(--ui-density))`; 100% = 0.25rem |
 | `shell.surfaceOpacity` (shared) | Shell → Rendering | `--ui-surface-opacity`; multiplies every surface layer's opacity |
 | `shell.scrollbar.{visible,size}` (shared) | Shell → Rendering | Hidden by default. `--ui-scrollbar-size` and `data-scrollbar="visible|hidden"` on `.studio-shell` and `<html>`. `studio.css` sizes scrollbars natively from the token, keeps `scrollbar-gutter: stable` on shell scroll regions at all times, and hidden paints the thumb transparent only (same box/gutter, scrolling still works) so content never shifts. The main column stretches across the reserved lane (header/scrollers pad by the lane; workbench/flyout/rail compensate) so dividers reach the edge, floating gutters stay even and icon-rail icons stay centered. No JS gutter nudge. |
-| `shell.navPlacement`, `shell.siderailCollapse`, `shell.overlayMode`, `shell.sheetLayout`, `shell.surfaces.{nav,utility,content}`, `shell.resizing.{sidebar,footer,panel}` (shared) | Shell → Layout | `data-nav-placement`, `data-siderail-collapse`, `data-overlay-mode`, `data-sheet-layout`, `data-workbench-open`, `data-surface-{nav,utility,content}`, `data-shell-floating`, `data-resize-{sidebar,footer,panel}` on `.studio-shell` and `<html>`; styled by `apps/studio/src/styles/studio.css`. No header region or sticky option: side navigation has no header row (content starts at y=0, actions float over the page); Top Rail is the header with group popover menus, actions, and no secondary bar. Resizing switches show/hide the sidebar/panel drag strips; a floating workbench insets the resize highlight to the card height. Included in JSON export; not emitted by `themeCss()` yet. |
+| `shell.navPlacement`, `shell.siderailCollapse`, `shell.overlayMode`, `shell.sheetLayout`, `shell.surfaces.{nav,utility,content}`, `shell.resizing.{sidebar,footer,panel}`, `shell.header.*`, `shell.footer.*`, `shell.builder.*`, `shell.selectChevrons`, `shell.sidebarTabs`, `shell.sidebarSearch` (shared) | Shell → Layout / Chrome / Builder | `data-nav-placement`, `data-siderail-collapse`, `data-overlay-mode`, `data-sheet-layout`, `data-workbench-open`, `data-surface-{nav,utility,content}`, `data-shell-floating`, `data-resize-{sidebar,footer,panel}` plus header/footer/builder tokens on `.studio-shell` and `<html>`; styled by `apps/studio/src/styles/studio.css`. Included in JSON export; emitted into standalone `shell.css` for framework-agnostic consumers. |
 | `accessibility.autoInk` (shared) | Theme → Accessibility (bottom section) | Not emitted as CSS. When on (default), edits to Background or any Surface recompute `colors.*.ink` dark/light to follow the edited layer (`autoInkColor`); toggling it on settles ink against the current backdrop layers. Off keeps manual ink edits. |
 | `typography.autoPairing` | Type → Role Profiles | Not emitted as CSS. When on, a colour edit that leaves typography untouched re-detects the four role fonts via `detectFontPairing(colors)` (accent hue/chroma → one of six curated pairings in `font-pairing.ts`). |
 | `library.{preset,style}` | Workbench top row → 70/30 Themes (grouped picker with live hover/wheel preview) / Styles selectors | Provenance only; never emitted as CSS. Cleared by `updateTheme` when a field is hand-edited. Saved Themes list was removed from Prefs; named saves still persist in the workspace. |
 
 An unused Sherlock-only `railWidth` was removed rather than exposed as a dead control.
-The legacy `chrome` family is not part of the reset model. Default theme colors equal
-Rosewood Manor's palette while the Rosewood Manor preset remains its own selection with
-its own fonts/radii. The confirmed radius mapping is implemented: Shell drives floating
+The legacy `chrome` family is not part of the reset model. Default theme uses the
+**Ivory & Sage** palette (light + dark) with calibrated typography (`vercetti` / `andada-ht` /
+`instrument-sans` / `necto-mono`), floating regions, and `radius: { shell: 14, panel: 8, control: 8, pill: 999 }`.
+The confirmed radius mapping is implemented: Shell drives floating
 app regions, preview frames and overlays; Panel drives sections/cards/popovers; Control
 drives interactive controls only; Pill is a 999px full-round sentinel.
 
@@ -60,7 +61,7 @@ Color readouts for the workbench `ColorPicker` come from `toneFormats()` in
   ratios, picks the higher-contrast ink for filled surfaces (`pickInk`, used by
   `inkOn` in the resolver), audits 11 emitted text/fill pairs per mode
   (`auditMode`), and repairs failing sources minimally (`fixContrast`).
-- Default themes (Rosewood Manor colors) pass all 11 checks in both modes
+- Default theme (**Ivory & Sage**) passes all 11 checks in both modes
   (`inkMuted` 0.62 light / 0.66 dark). The muted check composites ink at `inkMuted`
   opacity, matching the emitted `--muted-foreground` (`color-mix(ink inkMuted, transparent)`).
   `fixContrast()` walks each edited tone monotonically toward the lightness end that
@@ -72,7 +73,10 @@ Color readouts for the workbench `ColorPicker` come from `toneFormats()` in
 ## Shell layout defaults
 
 `navPlacement: "side"`, `siderailCollapse: "icons"`, `overlayMode: "sheet"`,
-`sheetLayout: "overlay"`, all four regions `"seamed"`, and `scrollbar: { visible: true, size: 10 }`.
+`sheetLayout: "push"`, all three shell regions (`nav`, `utility`, `content`) `"floating"`,
+`density: 0.9`, `surfaceOpacity: 0.9`, `scrollbar: { visible: false, size: 10 }`,
+`header: { sticky: true, floating: false, surface: "panel", tone: "surface", opacity: 1, blur: 12, border: "edge", shadow: "none", radius: "auto" }`,
+`footer: { visible: false, sticky: false, ... }`, and `builder: { elementsSurface: "floating", inspectorSurface: "floating", canvasSurface: "floating", shellVariant: "sidebar", showNav: true, showHeader: true, defaultView: "page" }`.
 Top Rail navigation disables the collapsed-rail choice. Overlay surface and sheet layout apply below 1100px;
 between 761–1100px a Sheet with Shift Content stays docked; at ≤760px the workbench is
 always an overlay.
@@ -80,8 +84,9 @@ always an overlay.
 ## Preset and style adapters
 
 `packages/theme/scripts/build-preset-data.mjs` converts the curated sources once into
-`src/preset-data.json` (100 presets):
+`src/preset-data.json` (**108 presets** across 5 groups):
 
+- **3 `navin_hill`** signatures + **5 `Brands`** presets — synced from `.agents/skills/hue/examples/*/design-model.yaml` via `hue-to-preset.mjs --sync` (`scripts/sources/hue-presets.json`).
 - **35 Atelier** signatures — written inline in the script for wedding and event planning (palette, fonts, radii, backgrounds).
 - **38 TweakCN** themes — from `scripts/sources/tweakcn-themes.json`.
 - **27 DaisyUI** themes — from `scripts/sources/daisyui-themes.json`.
@@ -112,9 +117,9 @@ label and data text without introducing a second styling engine.
 
 ## Fonts
 
-`packages/theme/src/typography.ts` is the only registry for all four roles: **43
-families** (16 sans, 17 serif, 5 mono, 5 script) with **47 locally bundled assets**,
-plus `system` / `system-mono`. `apps/studio/scripts/build-catalog.mjs` generates
+`packages/theme/src/typography.ts` + `self-hosted-fonts.json` is the single registry for all four roles: **261
+families** (**47 bundled Fontsource assets + 457 self-hosted assets**),
+plus `system` / `system-serif` / `system-mono`. `apps/studio/scripts/build-catalog.mjs` generates
 `apps/studio/src/styles/fonts.css` from the same registry, and `validate-library.mjs`
 verifies every asset and exactly one import per file. Categories are metadata, not
 divergent role allow-lists: every role gets the same verified choices.
@@ -127,16 +132,15 @@ Spacing maps to the single Density / Spacing control.
 
 ## Verification
 
-- `packages/theme/src/theme.test.ts` — 23 tests: resolved defaults (Rosewood palette,
-  hidden scrollbars, sticky/resizing/autoInk defaults), mode independence, preset/style
-  validation, graph derivation, font registry, shadow scale, color formats, export roots,
-  accessibility audit + Fix Contrast + automatic font color, palette font pairing and
-  the 999px pill scale.
-- `apps/studio/scripts/validate-library.mjs` — verifies saved-draft migration, all 43
-  font families / 47 assets / generated imports, all 100 presets × 8 styles against every
-  range, and catalog integrity (every documented upstream preview listed, summary counts
-  consistent, mounted demos generated).
-- `apps/studio/scripts/verify-workbench.mjs` — 15 browser checks covering Rosewood
+- `packages/theme/src/theme.test.ts` — 25 tests: resolved defaults (Ivory & Sage palette,
+  hidden scrollbars, floating regions, header/footer/builder defaults, autoInk), mode independence, preset/style
+  validation (including `navin_hill` and Hue-pulled `Brands` WCAG AA checks), graph derivation, font registry,
+  shadow scale, color formats, export roots, accessibility audit + Fix Contrast + automatic font color,
+  palette font pairing, 999px pill scale, and background 1/2/3-color mix + shader placement/angle ranges.
+- `apps/studio/scripts/validate-library.mjs` — verifies saved-draft migration, all 261
+  font families (47 bundled + 457 self-hosted assets), all 108 presets × 8 styles against every
+  range, and catalog integrity (67 components, 70 charts, 601 demos: 524 mountable, 77 listed blockers; all 499 documented previews catalogued).
+- `apps/studio/scripts/verify-workbench.mjs` — 15 browser checks covering Ivory & Sage
   default + ghost copy icons + collapsed sidebar groups, 70/30 grouped theme picker with
   live hover/wheel preview, color-picker chevron readout, controls/surfaces, shell
   geometry + edge resizes, hidden-by-default scrollbars with no shift/seam gap, radius

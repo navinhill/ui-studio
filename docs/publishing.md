@@ -11,8 +11,10 @@ the `@navin_hill/*` namespace.
 | --- | --- | --- | --- |
 | **1. Standalone CSS** | `@navin_hill/ui-studio-theme/{default,tokens,shell}.css` | Plain HTML, Astro, Vue, Svelte, Solid, React, Tailwind | None (pure CSS) |
 | **2. Theme Engine (npm)** | `@navin_hill/ui-studio-theme` (`dist/index.js` + `.d.ts`) | Any JS/TS runtime (browser or SSR) | None (only `culori`) |
-| **3. Open-Code Registry** | `pnpm build:registry` → `apps/studio/public/r/{index,<name>}.json` | `shadcn` CLI **or** plain HTTP/JSON fetch from any script/agent | Per-item metadata (`framework: "agnostic" \| "react"`) |
-| **4. Published React Packages** | `@navin_hill/ui-studio` and `@navin_hill/ui-studio-shell` | React apps (`studio-admin`, `eucordia`, future apps) | React peers (`next` optional) |
+| **3. Builder Engine (npm)** | `@navin_hill/ui-studio-builder` (`dist/index.js` + `.d.ts`) | Visual editors, generators, CLI/MCP pipelines | None (`@navin_hill/ui-studio-theme` + `zod`) |
+| **4. Open-Code Registry** | `pnpm build:registry` → **144** JSON payloads (`apps/studio/public/r/{index,<name>}.json`) across 14 categories | `shadcn` CLI **or** plain HTTP/JSON fetch from any script/agent | Per-item metadata (`framework: "agnostic" \| "react"`) |
+| **5. AI-Native MCP Server** | `@navin_hill/ui-studio-mcp` (12 tools + 34,201 icons across 13 libraries) | Claude Code, Cursor, Antigravity, Codex, Windsurf | None (Model Context Protocol over stdio) |
+| **6. Published React Packages** | `@navin_hill/ui-studio` and `@navin_hill/ui-studio-shell` | React apps (`studio-admin`, `eucordia`, future apps) | React peers (`next` optional) |
 
 ### Why this is more agnostic than standard shadcn distribution
 
@@ -56,6 +58,8 @@ pnpm build:registry
 
 # Verify everything before cutting a changeset
 pnpm --filter @navin_hill/ui-studio-theme test
+pnpm --filter @navin_hill/ui-studio-builder test
+pnpm --filter @navin_hill/ui-studio-mcp test
 pnpm --filter @navin_hill/studio test:library
 pnpm typecheck
 pnpm --filter @navin_hill/studio build

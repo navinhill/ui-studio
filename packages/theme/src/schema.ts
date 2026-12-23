@@ -15,7 +15,7 @@ export interface Layer extends Tone { opacity: number }
 /** CSS-only pattern variants. Kept alongside the WebGL shader variants below. */
 export const CSS_BACKGROUND_VARIANTS = ["plain", "dot-grid", "cross-grid", "scanlines"] as const
 /** WebGL variants powered by @paper-design/shaders-react. */
-export const SHADER_BACKGROUND_VARIANTS = ["dithering", "image-dithering", "mesh-gradient", "grain-gradient"] as const
+export const SHADER_BACKGROUND_VARIANTS = ["dithering", "image-dithering", "mesh-gradient", "grain-gradient", "warp", "god-rays"] as const
 export const BACKGROUND_VARIANTS = [...CSS_BACKGROUND_VARIANTS, ...SHADER_BACKGROUND_VARIANTS] as const
 export type BackgroundVariant = (typeof BACKGROUND_VARIANTS)[number]
 export type ShaderBackgroundVariant = (typeof SHADER_BACKGROUND_VARIANTS)[number]
@@ -27,6 +27,8 @@ export const IMAGE_COLOR_MODES = ["duotone", "original"] as const
 export type ImageColorMode = (typeof IMAGE_COLOR_MODES)[number]
 export const BACKGROUND_ADJACENT_SOURCES = ["accent", "secondary", "tertiary", "custom"] as const
 export type BackgroundAdjacentSource = (typeof BACKGROUND_ADJACENT_SOURCES)[number]
+export const BACKGROUND_COLOR_MIX_COUNTS = [1, 2, 3] as const
+export type BackgroundColorMixCount = (typeof BACKGROUND_COLOR_MIX_COUNTS)[number]
 export interface BackgroundLayer extends Layer {
   variant: BackgroundVariant
   patternInk: number
@@ -38,14 +40,28 @@ export interface BackgroundLayer extends Layer {
   shaderType: DitherType
   shaderSize: number
   shaderSpeed: number
-  /** Which color pairs adjacent to the base background color (default: accent). */
+  /** How many mix colors (1, 2, or 3) blend with the base surface in multi-color engines. */
+  colorMixCount?: BackgroundColorMixCount
+  /** Color 1 source (default: accent). */
   adjacentSource?: BackgroundAdjacentSource
-  /** Custom tone used when adjacentSource is "custom". */
+  /** Custom tone for Color 1 when adjacentSource is "custom". */
   adjacentColor?: Tone
-  /** Optional tertiary color override for multi-stop shaders (mesh/grain/image dither). */
+  /** Color 2 source for 2- and 3-color mixes (default: secondary). */
   tertiarySource?: BackgroundAdjacentSource
-  /** Custom tone used when tertiarySource is "custom". */
+  /** Custom tone for Color 2 when tertiarySource is "custom". */
   tertiaryColor?: Tone
+  /** Color 3 source for 3-color mixes (default: tertiary / chart 3). */
+  color3Source?: BackgroundAdjacentSource
+  /** Custom tone for Color 3 when color3Source is "custom". */
+  color3Color?: Tone
+  /** Rotation angle in degrees for shaders & directional backgrounds (0..360). */
+  shaderAngle?: number
+  /** Horizontal placement offset (-1..1). */
+  shaderOffsetX?: number
+  /** Vertical placement offset (-1..1). */
+  shaderOffsetY?: number
+  /** Overall shader zoom scale (0.4..2.4). */
+  shaderScale?: number
   /** Compressed data URL for the image-to-dither background flow; null when no image is loaded. */
   image: string | null
   imageMode: ImageColorMode

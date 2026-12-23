@@ -15,11 +15,12 @@ missing. Source of the upstream groups: `apps/studio/scripts/build-catalog.mjs`
 | Blocks (Layer 2) | 9 | Pro Data Table CRUD, Media Gallery & Assets, Changelog, AI Chat Workspace, Node Workflow Canvas, Network Graph Explorer, Kanban Board, Auth Screens, and Marketing Sections. |
 | Shells (Layer 3) | 7 | Pure content-agnostic structural shells (`Sidebar`, `Inset Floating`, `Dual-Rail`, `Top Navigation`, `Hybrid`, `Workstation Split`, `Minimal Focus`) also wired into App Builder's live Shell Switcher. |
 | Apps (Layer 4) | 23 | 8 curated generic apps (`Mail`, `Messages`, `IDE & AI Workbench`, `Kanban & Tasks`, `Invoice Builder`, `Analytics & CRM`, `Finance & Billing`, `Workflow & Graph Studio`) alongside the 15 wedding-planning app examples. |
-| Builders | 2 | Visual App Builder (multi-screen, live 7-shell switcher, drag-from-palette) and 12-column Bento Builder with 5 export targets. |
-| Icons (curated) | 4 | Phosphor, Tabler, Iconoir galleries + Planning Kit. |
+| Builder | 2 | **Visual Builder** (`#/builders/studio` — unified spatial canvas for multi-screen apps, 12-col Bento grids, docked chrome across 7 shells, bottom-up x/y layout, overlays, triggers, Bezier flows, live MCP previews, share links, and 5 export targets) and **Backgrounds** (`#/builders/backgrounds` — layered WebGL shader, gradient, pattern, aurora, volumetric beam, vignette, and atmospheric studio with one-click theme sync). |
+| Icons (curated + MCP) | 4 | Phosphor, Tabler, Iconoir galleries + Planning Kit in Studio; plus **34,201 bundled open-source icons across 13 libraries** searchable with SVG output via `@navin_hill/ui-studio-mcp`. |
 
 Catalog totals from `validate-library`: **67 components, 70 charts, 601 demos
-(509 mountable, 92 listed blockers); all 499 documented upstream previews catalogued.**
+(524 mountable, 77 listed blockers); all 499 documented upstream previews catalogued.**
+Open-Code Registry (`pnpm build:registry` → `apps/studio/public/r/`): **144 framework-agnostic JSON payloads** across 14 categories (`theme`, `ui`, `charts`, `tables`, `ai`, `motion`, `backgrounds`, `hooks`, `blocks`, `patterns`, `forms`, `primitives`, `shells`, `apps`).
 
 ## Components
 
@@ -54,8 +55,7 @@ Notable primitive pages for "setups and options":
 
 ### Blocked demos (catalogued, not surfaced in the UI)
 
-92 demo entries stay in the catalog with the exact blockers; 35 non-RTL entries are
-counted by the walker. They are not rendered as developer-facing copy on component
+77 demo entries stay in the catalog with the exact blockers. They are not rendered as developer-facing copy on component
 pages. They fall into three buckets:
 
 1. **RTL docs wrappers** — most `*-rtl` examples import `@/components/language-selector`,
@@ -181,10 +181,8 @@ stay small:
 | Iconoir | `iconoir-react/regular` | 48 icons | Color swatch, Size S/M/L, Stroke 1 / 1.5 / 2 |
 | Planning Kit | Mixed | 36 picked icons | Fixed mixed weights (Phosphor duotone, Tabler 1.5, Iconoir 1.5) |
 
-Limits worth knowing: the pages show the curated lists, not the full vendor sets
-(Tabler alone has 7,077 icons, Iconoir 1,673). There is no icon search or copy-name
-control yet; adding icons means adding a per-icon import to the lists in
-`src/showcase/icons/`. All glyphs paint with `currentColor`.
+Limits worth knowing: the Studio icon pages show the curated subsets for fast visual browsing,
+while **`@navin_hill/ui-studio-mcp`** indexes and searches all **34,201 bundled open-source icons across 13 full libraries** (`lucide`, `phosphor`, `tabler`, `iconoir`, `healthicons`, `temaki`, `maki`, `meteocons`, `fluent-color`, `fluent-emoji-flat`, `simple-icons`, `devicon`, `circle-flags`) with direct SVG output. All Studio glyphs paint with `currentColor`.
 
 ## Catalog pipeline
 

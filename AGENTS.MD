@@ -5,14 +5,23 @@
 - **Owner / Org:** `@navin_hill` · GitHub `navinhill/ui-studio` · npm scope `@navin_hill/*`
 - **Publishing:** Changesets + GitHub Actions OIDC trusted publishing (`release.yml`, environment `npm-publish`)
 - **Workspace:** pnpm monorepo (`apps/studio`, `packages/theme`, `packages/builder`, `packages/mcp`, `packages/ui`, `packages/shell`, `vendor/`)
-- **Runtime:** Vite, React, Base UI, Tailwind CSS v4, OKLCH parametric theme engine, MCP server
+- **Runtime:** Vite, React 19, Base UI, Tailwind CSS v4, OKLCH parametric theme engine, pure-TS Visual Builder, MCP server, Sentry + PostHog observability
 
 ## Operating Principles
 
 - **Upstream & Untard Always Apply:** Trace issues to their owning source and fix them there (`/upstream`). Put any net-negative constraint, shim, redundant gate, or ceremony on trial and delete it (`/untard`).
 - **End-State Product Quality:** Implement changes completely and end-to-end across code, tokens, exports, tests, and owning docs. Never ship partial shims, placeholder stubs, or narrow patches that leave loose ends.
 - **Native & Open Source First:** Solve problems with existing platform primitives, native CSS/DOM/package capabilities, or proven open-source libraries before hand-rolling custom abstractions.
-- **Single Source of Truth:** Edit each concern only at its owning source (`packages/theme/src/schema.ts` for the theme model, `packages/theme/scripts/build-preset-data.mjs` + `.agents/skills/hue/examples/` for presets, `vendor/` copies remain verbatim and are never hand-edited).
+- **Single Source of Truth:** Edit each concern only at its owning source:
+  - Theme model & bounds: `packages/theme/src/schema.ts`, `defaults.ts`, `control-map.ts`, `resolve.ts`
+  - Theme presets: `packages/theme/scripts/build-preset-data.mjs` + `.agents/skills/hue/examples/` (`hue-to-preset.mjs --sync`)
+  - Fonts: `packages/theme/src/typography.ts` + `packages/theme/src/self-hosted-fonts.json` (`build-catalog.mjs` generates `apps/studio/src/styles/fonts.css`)
+  - Builder model, blocks, presets & exporters: `packages/builder/src/`
+  - MCP tools & icon index: `packages/mcp/src/`
+  - Observability config: workspace-root `.env` (template: `.env.example`, docs: `docs/observability.md`) — never commit secrets
+  - Upstream copies: `vendor/` (`shadcn`, `evilcharts`, `base-ui`, reference `daisyui`) remain verbatim and are never hand-edited; adapt via Vite aliases or `apps/studio/src/vendor/`
+- **Framework-Agnostic Layering:** Keep `packages/theme` (`culori` only) and `packages/builder` (`@navin_hill/ui-studio-theme` + `zod` only) free of React, DOM, and Next.js dependencies. Never introduce `next/*` imports into clean-room packages or registry items.
+- **Preserve Published Legacy Packages:** Keep `packages/ui` and `packages/shell` (v0.1.6, consumed by `studio-admin`) unbroken until an intentional `v1.0.0` major consolidation.
 - **Personal Dev Velocity:** Keep hygiene strictly rent-paying (focused unit tests, library/catalog integrity checks, typecheck, production build, browser verification). Avoid security theater, synthetic gates, or tests that freeze transient counts or shapes.
 - **Progressive Disclosure:** Keep context lean. Load detailed docs (`docs/`) and skill instructions (`.agents/skills/*/SKILL.md`) only when the task enters that domain.
 
@@ -20,14 +29,14 @@
 
 | Path | Owns |
 | --- | --- |
-| `packages/theme` | `@navin_hill/ui-studio-theme`: parametric `ThemeParams`, OKLCH resolver, presets, styles, fonts, WCAG AA audit, standalone CSS |
-| `packages/builder` | `@navin_hill/ui-studio-builder`: normalized `StudioDocument`, ops, block registry, exporters |
-| `packages/mcp` | `@navin_hill/ui-studio-mcp`: MCP server exposing catalog, themes, icons, live builds, and exporters |
-| `packages/ui`, `packages/shell` | `@navin_hill/ui-studio` & `@navin_hill/ui-studio-shell`: published React primitives and shell packages |
-| `apps/studio` | Local showcase, theme workbench, visual builders, open-code registry (`public/r/`), Playwright verification |
-| `vendor/` | Verbatim MIT upstream copies (`shadcn`, `evilcharts`, `base-ui`). Never hand-edit; adapt via aliases or `apps/studio/src/vendor/` |
-| `docs/` | Durable architecture, configuration, radius, catalog, and publishing docs (start at `docs/README.md`) |
-| `.agents/skills/` | Project-scoped skills (both internal dev skills and flagship product skills such as `hue` intended for distribution with MCP workflows) |
+| `packages/theme` | `@navin_hill/ui-studio-theme`: parametric `ThemeParams`, OKLCH resolver, 108 presets, 8 style profiles, 261 fonts, 10 background engines (4 CSS + 6 WebGL shaders + 1/2/3-color mix), WCAG AA audit/fixer, standalone CSS |
+| `packages/builder` | `@navin_hill/ui-studio-builder`: normalized `StudioDocument` v1, Zod/graph validators, layout/Bento/flow/overlay/history ops, 31 blocks, 8 starter presets, share links, 5 exporters |
+| `packages/mcp` | `@navin_hill/ui-studio-mcp`: 12 MCP tools exposing catalog, themes, 34,201-icon search across 13 libraries, live Studio builds, and multi-target export |
+| `packages/ui`, `packages/shell` | `@navin_hill/ui-studio` & `@navin_hill/ui-studio-shell`: published React primitives and workstation shell (preserved for `studio-admin`) |
+| `apps/studio` | 4-layer showcase, live Theme Workbench, Unified Visual Builder, Backgrounds Builder, 144-item open-code registry (`public/r/`), Playwright verification |
+| `vendor/` | Verbatim MIT upstream copies (`shadcn`, `evilcharts`, `base-ui`, reference `daisyui`). Never hand-edit; adapt via aliases or `apps/studio/src/vendor/` |
+| `docs/` | Durable architecture, configuration, radius, catalog, publishing, observability, and roadmap docs (start at `docs/README.md`) |
+| `.agents/skills/` | Project-scoped skills (internal dev skills + flagship product skills like `hue` intended for distribution with MCP workflows) |
 
 ## Skill Map (Load On Demand)
 
@@ -54,4 +63,4 @@ Only read a skill's `SKILL.md` when your task matches its trigger.
    - Studio & catalog: `pnpm --filter @navin_hill/studio test:library` → `pnpm typecheck` → `pnpm --filter @navin_hill/studio build`
    - Browser verification (with `pnpm dev` on `:4330`): `pnpm --filter @navin_hill/studio test:e2e`
    - Registry (when registry sources change): `pnpm build:registry`
-4. Keep the repo clean (never commit build caches or transient files) and preserve unrelated workspace changes.
+4. Keep the repo clean (never commit build caches, `.env`, or transient files) and preserve unrelated workspace changes.

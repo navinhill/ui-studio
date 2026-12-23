@@ -7,9 +7,9 @@ is hidden or hand-edited in CSS.
 - Model: `packages/theme/src/schema.ts` (`ThemeParams`, version 1)
 - Ranges/steps/units: `packages/theme/src/control-map.ts`
 - Resolver: `packages/theme/src/resolve.ts`
-- Editors: `apps/studio/src/workbench/{Workbench,ThemeTab,TypeTab,ShellTab,PrefsTab,ExportTab,ThemePicker,ColorPicker}.tsx`, `controls.tsx`; edge resize strips live in `apps/studio/src/components/EdgeResize.tsx`
-- Default theme: **Default** carries Rosewood Manor's colors (light + dark); Rosewood Manor stays its own preset selection.
-- Catalog sidebar groups (Components, Charts, Blocks, Apps, Icons) start collapsed; Blocks is an empty section below Charts; Shells is renamed **Apps** (`#/apps/<name>`).
+- Editors: `apps/studio/src/workbench/{Workbench,ThemeTab,TypeTab,ShellTab,PrefsTab,ExportTab,ThemePicker,ColorPicker,BackgroundColorMix}.tsx`, `controls.tsx`; edge resize strips live in `apps/studio/src/components/EdgeResize.tsx`
+- Default theme: **Ivory & Sage** palette (light + dark) with calibrated typography (`vercetti` / `andada-ht` / `instrument-sans` / `necto-mono`), floating regions, hidden scrollbars, 90% density & surface solidity, and `radius: { shell: 14, panel: 8, control: 8, pill: 999 }`.
+- Catalog sidebar groups cover Components (76), Charts (74), Forms & Hooks (5), Blocks (9), Shells (7), Apps (23), Builder (Visual Builder + Backgrounds), and Icons (4).
 
 ## Workbench chrome
 
@@ -56,7 +56,7 @@ Every color option in the workbench (Accent, Secondary, Status, Graphs, Backgrou
 | Secondary | ColorPicker | `colors.*.secondary` | `--secondary`, `--secondary-foreground`. |
 | Status Colors | Info / Success / Warning / Error selector (with swatches) + ColorPicker | `colors.*.status.{info,success,warning,error}` | `--ui-info/success/warning/error`; error also feeds `--destructive`. |
 | Graphs | Graph 1–5 selector (with swatches), Derive From Accent + ColorPicker (with opacity) | `colors.*.graphs[0..4]` | `--chart-1..5`. Derivation keeps 5 colors (accent, +45°, +160°, +210°, +280°). |
-| Background | ColorPicker (with opacity); Background Pattern (8 variants); image upload / replace / remove (Image Dither); shader controls; CSS pattern sliders | `colors.*.background`: `hue/lightness/chroma/opacity`, `variant`, `image`, `imageMode`, `shaderShape`, `shaderType`, `shaderSize`, `shaderSpeed`, `patternInk`, `patternOpacity`, `gridSize`, `glowOpacity`, `scanlineOpacity` | `--background`, `--ui-background`, `--ui-background-image/size/opacity/glow`, pattern ink vars, and the WebGL shader layer. |
+| Background | ColorPicker (with opacity); Background Pattern (10 variants: 4 CSS + 6 WebGL shaders); unified 1/2/3-color mix (`BackgroundColorMixControls` binding Color 1–3 to Accent / Secondary / Chart 3 / Custom OKLCH); image upload / replace / remove (Image Dither); shader shape/type/size/speed/angle/offsetX/offsetY/scale; CSS pattern sliders | `colors.*.background`: `hue/lightness/chroma/opacity`, `variant`, `colorMixCount`, `adjacentSource`/`adjacentColor`, `tertiarySource`/`tertiaryColor`, `color3Source`/`color3Color`, `shaderShape`, `shaderType`, `shaderSize`, `shaderSpeed`, `shaderAngle`, `shaderOffsetX`, `shaderOffsetY`, `shaderScale`, `image`, `imageMode`, `patternInk`, `patternOpacity`, `gridSize`, `glowOpacity`, `scanlineOpacity` | `--background`, `--ui-background`, `--ui-background-image/size/opacity/glow`, pattern ink vars, and the WebGL shader layer (`ShaderBackground.tsx`). |
 | Surfaces | Shell / Rail / Panel / Surface selector (with swatches), Match Accent Hue, nested live stack preview + ColorPicker (with opacity) | `colors.*.surfaces.{shell,rail,panel,surface}` | `--ui-shell/rail/panel/surface`, `--card`, `--popover`, `--surface`, `--sidebar`; multiplied by `shell.surfaceOpacity`. |
 | Controls | Quiet/Hover/Active and Button/Hover/Pressed swatches; Base / Hover / Active / Button / Button Hover / Button Active selector + ColorPicker (with opacity); Derive From Accent | `colors.*.controls.{base,hover,active,button,buttonHover,buttonActive}` | `--ui-control-bg/hover/active`, `--ui-button-bg/hover/active/foreground`. Independent from surfaces. |
 | Text & Fills | ColorPicker for Ink and for Shade; Muted Fill, Hover Fill, Muted Text Strength | `colors.*.ink`, `colors.*.shade`, `colors.*.fills.{muted,hover}`, `colors.*.inkMuted` | `--foreground`, `--ui-ink`, `--ui-shade`, `--ui-fill-muted/hover`, `--ui-ink-muted`, `--muted-foreground`, selection. |
@@ -65,26 +65,26 @@ The old Themes section (Color Preset + Style + Saved Themes) is removed; presets
 styles live in the 70/30 top row, and the Saved Themes list was removed from Prefs
 (named saves still persist in the workspace).
 
-### Background variants
+### Background variants (10 engines)
 
 | Variant group | Options |
 | --- | --- |
-| CSS patterns | `plain`, `dot-grid`, `cross-grid`, `scanlines` — controlled by Grid Ink, Pattern Opacity, Grid Size, Background Glow, Scanline Strength, plus background tone. |
-| WebGL shaders (lazy, `@paper-design/shaders-react`) | `dithering` (7 shapes: sphere, dots, wave, ripple, swirl, warp, simplex; 4 dither types: 4×4, 8×8, 2×2, random), `image-dithering` (upload/replace/remove image, 4 dither types, Duotone (theme colors) or Original Colors), `mesh-gradient`, `grain-gradient` (same 7 shapes). All shaders take Shader Size, Shader Speed and Shader Opacity (`patternOpacity`). |
+| CSS patterns (4) | `plain`, `dot-grid`, `cross-grid`, `scanlines` — controlled by Grid Ink, Pattern Opacity, Grid Size, Background Glow, Scanline Strength, plus background tone. |
+| WebGL shaders (6, lazy via `@paper-design/shaders-react`) | `dithering` (Dither Shader — 7 shapes: sphere, dots, wave, ripple, swirl, warp, simplex; 4 dither types: 4×4, 8×8, 2×2, random), `image-dithering` (Image Dither — upload/replace/remove image, 4 dither types, Duotone Theme or Original Colors), `mesh-gradient` (Mesh Gradient), `grain-gradient` (Grain Gradient — 7 shapes), `warp` (Silk Warp), `god-rays` (Soft Rays). All shaders support **unified 1/2/3-color mix** (`BackgroundColorMixControls` choosing Accent / Secondary / Chart 3 / Custom OKLCH per slot), Shader Size, Shader Speed, Shader Opacity (`patternOpacity`), Rotation Angle (`0–360°`), X/Y Offset (`-1..1`), and Scale (`0.4..2.4`). |
 
 Shader layer opacity = `background.opacity × (0.45 + 0.45 × patternOpacity)`; original-color
-photos get a 50% active-mode background overlay so foreground text stays legible.
+photos get a 50% active-mode background overlay so foreground text stays legible. For multi-layer compositions (gradients, patterns, aurora, volumetric beams, vignettes, and Studio templates), use the dedicated **Backgrounds Builder** (`#/builders/backgrounds`) with one-click theme sync.
 
 ## Type tab
 
 | Section | Controls | Source field(s) | Drives |
 | --- | --- | --- | --- |
-| Role Profiles | UI Text / Display / Labels / Data Text selector; Family select (all 43 verified families available to every role); Size / Weight / Tracking / Leading Adjust; **Auto font pairing** switch | `typography.{ui,display,label,mono}`, `typography.profiles.<role>.{sizeAdjust,weightAdjust,trackingAdjust,leadingAdjust}`, `typography.autoPairing` | Font family variables (`--font-sans`, `--font-display`, `--font-heading`, `--font-serif`, label, mono) and per-role scale/weight/tracking/leading. With Auto font pairing on (default), any colour edit that leaves typography untouched calls `detectFontPairing(colors)` and switches the four role fonts to the curated pairing for the palette's accent hue/chroma. Presets and styles always bring their own curated fonts. |
+| Role Profiles | UI Text / Display / Labels / Data Text selector; Family select (all 261 verified families available to every role); Size / Weight / Tracking / Leading Adjust; **Auto font pairing** switch | `typography.{ui,display,label,mono}`, `typography.profiles.<role>.{sizeAdjust,weightAdjust,trackingAdjust,leadingAdjust}`, `typography.autoPairing` | Font family variables (`--font-sans`, `--font-display`, `--font-heading`, `--font-serif`, label, mono) and per-role scale/weight/tracking/leading. With Auto font pairing on (default), any colour edit that leaves typography untouched calls `detectFontPairing(colors)` and switches the four role fonts to the curated pairing for the palette's accent hue/chroma. Presets and styles always bring their own curated fonts. |
 | Global Scale | Global Size Scale, Global Weight Profile, Typography Preview | `typography.size`, `typography.weight` | `--text-*` scale and font-weight scale. |
 
-Fonts: 43 families from the single registry in `packages/theme/src/typography.ts`
-(16 sans, 17 serif, 5 mono, 5 script; 47 locally bundled assets). System fonts
-(`system`, `system-mono`) are always available.
+Fonts: **261 families** from the single registry in `packages/theme/src/typography.ts` +
+`packages/theme/src/self-hosted-fonts.json` (**47 locally bundled Fontsource assets +
+457 self-hosted assets**). System fonts (`system`, `system-serif`, `system-mono`) are always available.
 
 ## Shell tab
 
@@ -108,10 +108,9 @@ Fonts: 43 families from the single registry in `packages/theme/src/typography.ts
 | Surface Treatment per region | `seamed`, `floating` | Seamed regions share hairlines (default). Floating regions lift into cards with **outer gutters only** (border, **Shell radius**, shadow), so adjacent cards meet at shared seams with no tiny background strip: Sidebar takes top/left/bottom gutters and its right edge meets content; Workbench takes top/right/bottom gutters and its left border meets content; Content takes top/bottom gutters, left only when there is no sidebar beside it (top nav or hidden sidebar) and right only when no workbench is docked. Top rail (nav) floats with top/left/right gutters and joins the floating content/workbench directly beneath it (margin-top 0). Shared corners between adjacent floating containers are square while outer corners keep Shell radius, so there is no wedge/gap at a seam even with thick dividers. |
 | Resizing | Sidebar / Footer / Panels | Each switch controls whether that region's drag-resize strip is present; the Sidebar strip sits on its seam and updates `sidebarWidth` live; Panels toggles the workbench separator. No Header option/drag bar. |
 
-Layout defaults: side rail, icons collapse, sheet overlay, float-over, all three
-resizing switches on, Sidebar/Workbench/Content seamed, scrollbars hidden. Layout fields are
-saved with the theme and exported in JSON. They are not emitted by `themeCss()` yet
-(see [architecture.md](./architecture.md#shell-layout-runtime)).
+Layout defaults: side rail, icons collapse, sheet overlay, shift-content (`push`), all three
+resizing switches on, Sidebar/Workbench/Content **floating**, density `0.9`, surface solidity `0.9`,
+scrollbars hidden, sticky header chrome, hidden footer chrome, and floating Builder layout panes (`shell.header`, `shell.footer`, `shell.builder`, `selectChevrons`, `sidebarTabs`, `sidebarSearch`). Layout fields are saved with the theme, exported in JSON, and shipped in standalone `shell.css`.
 
 ## Export sections (in Prefs)
 
@@ -133,13 +132,13 @@ value with no chevron, and opens a centered listbox directly below the trigger. 
 ## Accessibility built in
 
 - **Contrast-aware ink**: `resolve.ts` picks the dark or light ink for filled surfaces by comparing WCAG contrast (`pickInk` in `packages/theme/src/accessibility.ts`) instead of a fixed lightness threshold, so accent, secondary, destructive and button labels always take the more legible ink.
-- **Default AA**: Default uses Rosewood Manor's colors and passes all 11 contrast checks in both modes; `inkMuted` is 0.62 (light) / 0.66 (dark), and the muted check composites ink at that opacity (matching `--muted-foreground`).
+- **Default AA**: Default uses the **Ivory & Sage** palette and passes all 11 contrast checks in both modes; `inkMuted` is 0.62 (light) / 0.66 (dark), and the muted check composites ink at that opacity (matching `--muted-foreground`).
 - **Live audit + Fix Contrast**: the Accessibility section in Theme (and the Prefs status line) recomputes on every edit. Presets that fail AA can be repaired with one click; the fixer walks only failing tones toward the light/dark end that satisfies the whole audit together and never touches passing pairs.
 - **Motion + focus**: focus-visible rings use `--ring` on interactive controls and studio CSS honours `prefers-reduced-motion` (animations/transitions collapse for users who ask for less motion).
 
 ## Auto font pairing
 
-`detectFontPairing(colors)` in `packages/theme/src/font-pairing.ts` maps the accent's hue family and chroma to one of six curated pairings from the 43-family registry:
+`detectFontPairing(colors)` in `packages/theme/src/font-pairing.ts` maps the accent's hue family and chroma to one of six curated pairings from the 261-family registry:
 
 | Accent hue (chroma ≥ 0.035) | Pairing | UI · Display · Label · Mono |
 | --- | --- | --- |

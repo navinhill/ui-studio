@@ -18,12 +18,12 @@ export {
   type FontCategory, type FontOption, type FontSource, type FontWeightScale, type SelfHostedFontFile, type SelfHostedFontSource,
 } from "./typography.ts"
 export {
-  BACKGROUND_ADJACENT_SOURCES, BACKGROUND_VARIANTS, BUILDER_SHELL_VARIANTS, CHROME_BORDERS, CHROME_RADII, CHROME_SHADOWS,
+  BACKGROUND_ADJACENT_SOURCES, BACKGROUND_COLOR_MIX_COUNTS, BACKGROUND_VARIANTS, BUILDER_SHELL_VARIANTS, CHROME_BORDERS, CHROME_RADII, CHROME_SHADOWS,
   CHROME_SURFACES, CHROME_TONES, CSS_BACKGROUND_VARIANTS, DITHER_TYPES, FONT_ROLES, GRAPH_HUE_OFFSETS,
   IMAGE_COLOR_MODES, NAV_PLACEMENTS, OVERLAY_MODES, SHADER_BACKGROUND_VARIANTS, SHADER_SHAPES, SHEET_LAYOUTS,
   SHELL_REGIONS, SHELL_REGION_LABELS, SHELL_SURFACES, SIDERAIL_COLLAPSE_MODES, THEME_PARAMS_VERSION,
-  type AccessibilitySettings, type BackgroundAdjacentSource, type BackgroundLayer, type BackgroundVariant,
-  type BuilderLayoutSettings, type BuilderShellVariant, type ChromeBorder, type ChromeRadius, type ChromeShadow,
+  type AccessibilitySettings, type BackgroundAdjacentSource, type BackgroundColorMixCount, type BackgroundLayer, type BackgroundVariant,
+  type BuilderLayoutSettings, type ChromeBorder, type ChromeRadius, type ChromeShadow, type BuilderShellVariant,
   type ChromeSurface, type ChromeTone, type Controls, type DeepPartial, type DitherType, type Dividers,
   type FontProfile, type FontRole, type FooterSettings, type HeaderSettings, type ImageColorMode, type Layer,
   type LibrarySelection, type Mode, type ModeColors, type NavPlacement, type OverlayMode, type PerMode, type RadiusScale,

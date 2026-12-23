@@ -2,7 +2,7 @@ export interface RangeSpec {
   min: number
   max: number
   step: number
-  unit?: "px" | "%" | "em" | "rem"
+  unit?: "px" | "%" | "em" | "rem" | "°" | "×"
   digits?: number
 }
 
@@ -26,6 +26,10 @@ export const CONTROL_RANGES = {
     scanlineOpacity: range(0, 1, 0.01, "%", 0),
     shaderSize: range(0.5, 16, 0.1, "px", 1),
     shaderSpeed: range(0, 1, 0.01, undefined, 2),
+    shaderAngle: range(0, 360, 5, "°", 0),
+    shaderOffsetX: range(-1, 1, 0.02, "%", 0),
+    shaderOffsetY: range(-1, 1, 0.02, "%", 0),
+    shaderScale: range(0.4, 2.4, 0.05, "×", 2),
   },
   header: {
     opacity: range(0, 1, 0.05, "%", 0),

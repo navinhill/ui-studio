@@ -32,6 +32,10 @@ export function validateThemeRanges(theme: ThemeParams): string[] {
     for (const key of ["patternInk", "patternOpacity", "gridSize", "glowOpacity", "scanlineOpacity", "shaderSize", "shaderSpeed"] as const) {
       check(path + ".background." + key, colors.background[key], CONTROL_RANGES.background[key])
     }
+    for (const key of ["shaderAngle", "shaderOffsetX", "shaderOffsetY", "shaderScale"] as const) {
+      const value = colors.background[key]
+      if (value != null) check(path + ".background." + key, value, CONTROL_RANGES.background[key])
+    }
     for (const key of ["width", "strength", "accentTint", "edgeGlow"] as const) {
       check(path + ".dividers." + key, colors.dividers[key], CONTROL_RANGES.divider[key])
     }
