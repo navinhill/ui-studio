@@ -196,9 +196,8 @@ function NavItemsEditor({
           </div>
         ))}
       </div>
-      <Button type="button" size="sm" variant="outline" className="h-8 gap-1.5 text-xs" onClick={addItem}>
+      <Button type="button" size="icon-sm" variant="outline" aria-label="Add item" title="Add item" onClick={addItem}>
         <Plus className="size-3.5" />
-        Add item
       </Button>
     </div>
   )

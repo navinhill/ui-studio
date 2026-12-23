@@ -93,8 +93,8 @@ export function AiAgentPersonaContextDemo() {
         <div className="flex flex-wrap items-center gap-2 rounded-[var(--ui-radius-control)] border border-dashed border-border bg-background px-3 py-2.5 text-xs">
           <Flag className="size-3.5 text-primary" />
           <span className="font-medium">Checkpoint #4 · Pre-Migration Snapshot</span>
-          <Button size="sm" variant="ghost" className="ml-auto h-6 px-2 text-[11px]">
-            <GitCommitHorizontal className="mr-1 size-3" /> Restore
+          <Button size="icon-xs" variant="ghost" aria-label="Restore checkpoint" title="Restore" className="ml-auto">
+            <GitCommitHorizontal className="size-3.5" />
           </Button>
         </div>
       </div>

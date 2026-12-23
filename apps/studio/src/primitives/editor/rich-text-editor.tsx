@@ -166,21 +166,25 @@ export function RichTextEditor({
         <div className="inline-flex items-center gap-0.5 rounded-[var(--ui-radius-control)] border border-border bg-background p-0.5">
           <Button
             type="button"
-            size="xs"
+            size="icon-xs"
             variant={mode === "write" ? "secondary" : "ghost"}
+            aria-label="Write"
+            title="Write"
+            aria-pressed={mode === "write"}
             onClick={() => setMode("write")}
-            className="h-6 gap-1 px-2 text-[11px]"
           >
-            <PenLine className="size-3" /> Write
+            <PenLine className="size-3.5" />
           </Button>
           <Button
             type="button"
-            size="xs"
+            size="icon-xs"
             variant={mode === "preview" ? "secondary" : "ghost"}
+            aria-label="Preview"
+            title="Preview"
+            aria-pressed={mode === "preview"}
             onClick={() => setMode("preview")}
-            className="h-6 gap-1 px-2 text-[11px]"
           >
-            <Eye className="size-3" /> Preview
+            <Eye className="size-3.5" />
           </Button>
         </div>
       </div>

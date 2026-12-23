@@ -157,8 +157,8 @@ export function AiAudioGeneratedImageDemo() {
       <div className="flex flex-col gap-3 rounded-[var(--ui-radius-panel)] border border-border bg-card p-5">
         <div className="flex items-center justify-between">
           <Badge variant="outline">GeneratedImage</Badge>
-          <Button size="sm" variant="outline" className="h-7 gap-1 text-xs" onClick={() => setSeed((s) => s + 1)}>
-            <Sparkles className="size-3" /> Regenerate
+          <Button size="icon-xs" variant="outline" aria-label="Regenerate" title="Regenerate" onClick={() => setSeed((s) => s + 1)}>
+            <Sparkles className="size-3.5" />
           </Button>
         </div>
         <div

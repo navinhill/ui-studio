@@ -59,8 +59,8 @@ export function PlanningDashboardShell() {
                 <p className="mt-1 text-xs text-muted-foreground">Saturday, 26 June 2027 · The Conservatory, Rosewood Manor · 142 guests</p>
               </div>
               <div className="flex items-center gap-2">
-                <Button variant="outline" size="sm"><Glyph name="ShareNetwork" className="size-3.5" /> Share plan</Button>
-                <Button size="sm"><Glyph name="CalendarHeart" className="size-3.5" /> Open calendar</Button>
+                <Button variant="outline" size="icon-sm" aria-label="Share plan" title="Share plan"><Glyph name="ShareNetwork" className="size-4" /></Button>
+                <Button size="icon-sm" aria-label="Open calendar" title="Open calendar"><Glyph name="CalendarHeart" className="size-4" /></Button>
               </div>
             </div>
           </ShellCard>

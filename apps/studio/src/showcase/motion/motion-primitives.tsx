@@ -179,8 +179,8 @@ export function MotionTextEffectsDemo() {
       <div className="flex flex-col justify-between gap-4 rounded-[var(--ui-radius-panel)] border border-border bg-card p-5">
         <div className="flex items-center justify-between">
           <Badge variant="outline">TextEffect</Badge>
-          <Button size="sm" variant="ghost" className="h-7 gap-1 text-xs" onClick={() => setReplay((k) => k + 1)}>
-            <RefreshCw className="size-3" /> Replay
+          <Button size="icon-xs" variant="ghost" aria-label="Replay" title="Replay" onClick={() => setReplay((k) => k + 1)}>
+            <RefreshCw className="size-3.5" />
           </Button>
         </div>
         <div key={replay} className="font-heading text-xl font-semibold">
@@ -412,12 +412,12 @@ export function MotionLayoutPrimitivesDemo() {
           </AnimatePresence>
         </div>
         <div className="flex items-center justify-between">
-          <Button size="sm" variant="outline" onClick={() => setStep((s) => (s + panels.length - 1) % panels.length)} className="h-7 gap-1 text-xs">
-            <ArrowLeft className="size-3" /> Prev
+          <Button size="icon-xs" variant="outline" aria-label="Previous" title="Previous" onClick={() => setStep((s) => (s + panels.length - 1) % panels.length)}>
+            <ArrowLeft className="size-3.5" />
           </Button>
           <span className="font-mono text-[11px] text-muted-foreground">{step + 1} / {panels.length}</span>
-          <Button size="sm" variant="outline" onClick={() => setStep((s) => (s + 1) % panels.length)} className="h-7 gap-1 text-xs">
-            Next <ArrowRight className="size-3" />
+          <Button size="icon-xs" variant="outline" aria-label="Next" title="Next" onClick={() => setStep((s) => (s + 1) % panels.length)}>
+            <ArrowRight className="size-3.5" />
           </Button>
         </div>
       </div>
@@ -439,11 +439,11 @@ export function MotionLayoutPrimitivesDemo() {
             </>
           ) : (
             <>
-              <Button size="sm" variant="ghost" className="h-7 gap-1.5 text-xs" onClick={() => setDisclosureOpen((v) => !v)}>
-                <User className="size-3.5" /> Profile
+              <Button size="icon-xs" variant="ghost" aria-label="Profile" title="Profile" onClick={() => setDisclosureOpen((v) => !v)}>
+                <User className="size-3.5" />
               </Button>
-              <Button size="sm" variant="ghost" className="h-7 gap-1.5 text-xs" onClick={() => setToolbarExpanded(true)}>
-                <Search className="size-3.5" /> Search
+              <Button size="icon-xs" variant="ghost" aria-label="Search" title="Search" onClick={() => setToolbarExpanded(true)}>
+                <Search className="size-3.5" />
               </Button>
             </>
           )}

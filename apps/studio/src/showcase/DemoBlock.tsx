@@ -245,31 +245,33 @@ export function DemoBlock({
           >
             <button
               type="button"
+              aria-label="Preview"
+              title="Preview"
               aria-pressed={view === "preview"}
               onClick={() => changeView("preview")}
               className={
-                "inline-flex h-8 cursor-pointer items-center gap-1.5 px-3 text-xs font-medium transition-colors " +
+                "inline-flex size-8 cursor-pointer items-center justify-center transition-colors " +
                 (view === "preview"
                   ? "bg-[var(--ui-control-active-bg)] text-foreground"
                   : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
               }
             >
               <Eye className="size-3.5" aria-hidden="true" />
-              Preview
             </button>
             <button
               type="button"
+              aria-label="Code"
+              title="Code"
               aria-pressed={view === "code"}
               onClick={() => changeView("code")}
               className={
-                "inline-flex h-8 cursor-pointer items-center gap-1.5 px-3 text-xs font-medium transition-colors " +
+                "inline-flex size-8 cursor-pointer items-center justify-center transition-colors " +
                 (view === "code"
                   ? "bg-[var(--ui-control-active-bg)] text-foreground"
                   : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
               }
             >
               <Code2 className="size-3.5" aria-hidden="true" />
-              Code
             </button>
           </div>
         </div>
@@ -281,11 +283,12 @@ export function DemoBlock({
         >
           <button
             type="button"
+            aria-label={copiedMode === "markdown" ? "Copied Markdown" : copiedMode === "code" ? "Copied" : "Copy code"}
+            title={copiedMode === "markdown" ? "Copied Markdown" : copiedMode === "code" ? "Copied" : "Copy code"}
             onClick={() => triggerCopy("code")}
-            className="text-foreground hover:bg-[var(--ui-control-hover-bg)] inline-flex h-8 cursor-pointer items-center gap-1.5 px-3 text-xs font-medium transition-colors"
+            className="text-foreground hover:bg-[var(--ui-control-hover-bg)] inline-flex size-8 cursor-pointer items-center justify-center transition-colors"
           >
             {copiedMode ? <Check className="size-3.5 text-primary" aria-hidden="true" /> : <Copy className="size-3.5 text-muted-foreground" aria-hidden="true" />}
-            <span>{copiedMode === "markdown" ? "Copied Markdown" : copiedMode === "code" ? "Copied" : "Copy"}</span>
           </button>
 
           <Popover.Root open={menuOpen} onOpenChange={setMenuOpen}>

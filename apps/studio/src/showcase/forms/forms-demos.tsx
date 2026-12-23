@@ -318,9 +318,8 @@ export function RegistrationFormDemo() {
           ) : null}
         </CardContent>
         <CardFooter className="flex flex-wrap items-center justify-between gap-3">
-          <Button type="button" variant="outline" onClick={onReset}>
-            <RotateCcw className="mr-1.5 size-3.5" />
-            Reset
+          <Button type="button" size="icon-sm" variant="outline" aria-label="Reset form" title="Reset" onClick={onReset}>
+            <RotateCcw className="size-3.5" />
           </Button>
           <Button type="submit" disabled={asyncSubmit.isSubmitting}>
             {asyncSubmit.isSubmitting ? "Creating account..." : "Create account"}
@@ -626,9 +625,8 @@ export function DynamicFieldArrayDemo() {
           <CardTitle>Team Invites</CardTitle>
           <CardDescription>Dynamic repeatable rows validated with `useFieldArray` + Zod arrays.</CardDescription>
         </div>
-        <Button type="button" size="sm" variant="outline" onClick={() => append({ email: "", role: "editor" })}>
-          <Plus className="mr-1.5 size-3.5" />
-          Add member
+        <Button type="button" size="icon-sm" variant="outline" aria-label="Add member" title="Add member" onClick={() => append({ email: "", role: "editor" })}>
+          <Plus className="size-3.5" />
         </Button>
       </CardHeader>
       <form onSubmit={form.handleSubmit((data) => setSaved(data))} noValidate>

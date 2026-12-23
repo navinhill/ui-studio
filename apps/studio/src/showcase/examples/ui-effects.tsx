@@ -317,8 +317,8 @@ export function AnimatedMicroEffectsDemo() {
       <div className="flex flex-col items-center justify-between gap-3 rounded-[var(--ui-radius-panel)] border border-border bg-card p-5">
         <div className="flex w-full items-center justify-between">
           <Badge variant="outline">HelloEffect</Badge>
-          <Button size="sm" variant="ghost" className="h-7 gap-1 text-xs" onClick={() => setHelloKey((k) => k + 1)}>
-            <RefreshCw className="size-3" /> Replay
+          <Button size="icon-xs" variant="ghost" aria-label="Replay" title="Replay" onClick={() => setHelloKey((k) => k + 1)}>
+            <RefreshCw className="size-3.5" />
           </Button>
         </div>
         <svg key={helloKey} viewBox="0 0 320 90" className="h-20 w-full max-w-[280px]">

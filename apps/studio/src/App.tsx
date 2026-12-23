@@ -79,6 +79,9 @@ export default function App() {
   const [workbenchOpen, setWorkbenchOpen] = useState(false)
   const [workbenchFocusTarget, setWorkbenchFocusTarget] = useState<WorkbenchFocusTarget | null>(null)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() => localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === "on")
+  const [railExpandVisible, setRailExpandVisible] = useState(false)
+  const railExpandTimer = useRef<number | null>(null)
+  const railButtonHovered = useRef(false)
   const [expandedGroups, setExpandedGroups] = useState<Set<string>>(() => new Set())
   const [flyoutGroup, setFlyoutGroup] = useState<string | null>(null)
   const [topMenuGroup, setTopMenuGroup] = useState<string | null>(null)
@@ -109,6 +112,35 @@ export default function App() {
     window.addEventListener("hashchange", onHashChange)
     return () => window.removeEventListener("hashchange", onHashChange)
   }, [])
+
+  useEffect(() => () => {
+    if (railExpandTimer.current) window.clearTimeout(railExpandTimer.current)
+  }, [])
+
+  const clearRailExpandTimer = () => {
+    if (railExpandTimer.current) {
+      window.clearTimeout(railExpandTimer.current)
+      railExpandTimer.current = null
+    }
+  }
+
+  const startRailExpandFade = () => {
+    clearRailExpandTimer()
+    railExpandTimer.current = window.setTimeout(() => {
+      if (!railButtonHovered.current) setRailExpandVisible(false)
+    }, 1600)
+  }
+
+  const handleRailMouseEnter = () => {
+    setRailExpandVisible(true)
+    startRailExpandFade()
+  }
+
+  const handleRailMouseLeave = () => {
+    railButtonHovered.current = false
+    clearRailExpandTimer()
+    setRailExpandVisible(false)
+  }
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark)
@@ -553,29 +585,60 @@ export default function App() {
       ) : null}
       <div className="studio-shell-body">
         {railCollapsed ? (
-          <aside className="studio-catalog" data-collapsed="true">
-            <div className="studio-catalog-toolbar studio-catalog-toolbar--rail">
-              <button
-                type="button"
-                onClick={() => { setSidebarCollapsed(false); setFlyoutGroup(null) }}
-                aria-label="Expand sidebar"
-                title="Expand sidebar"
-                className="studio-icon-button"
-              >
-                <PanelLeftOpen className="size-4" />
-              </button>
+          <aside
+            className="studio-catalog"
+            data-collapsed="true"
+            onMouseEnter={handleRailMouseEnter}
+            onMouseLeave={handleRailMouseLeave}
+          >
+            {/* Stationary n_h logo locked to exact expanded coordinates (left 16px, top 14px);
+                morphs to expand icon on sidebar hover and fades back to n_h after ~1.6s if unclicked. */}
+            <div className="flex flex-col px-2.5 pt-2.5 pb-1">
+              <div className="flex items-center px-0.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    clearRailExpandTimer()
+                    setRailExpandVisible(false)
+                    setSidebarCollapsed(false)
+                    setFlyoutGroup(null)
+                  }}
+                  onMouseEnter={() => {
+                    railButtonHovered.current = true
+                    clearRailExpandTimer()
+                    setRailExpandVisible(true)
+                  }}
+                  onMouseLeave={() => {
+                    railButtonHovered.current = false
+                    startRailExpandFade()
+                  }}
+                  onFocus={() => setRailExpandVisible(true)}
+                  onBlur={() => setRailExpandVisible(false)}
+                  aria-label="Expand sidebar"
+                  title="Expand sidebar"
+                  data-rail-expand-trigger=""
+                  data-expand-visible={railExpandVisible ? "true" : "false"}
+                  className="hover:bg-[var(--ui-control-hover-bg)] relative flex cursor-pointer items-center justify-center rounded-full p-1 transition-colors outline-none"
+                >
+                  <span className="bg-primary/12 text-primary relative flex size-6.5 shrink-0 items-center justify-center rounded-full">
+                    <NavinHillLogo
+                      variant="icon"
+                      className={
+                        "size-3.5 transition-all duration-300 ease-out " +
+                        (railExpandVisible ? "scale-90 opacity-0" : "scale-100 opacity-100")
+                      }
+                    />
+                    <PanelLeftOpen
+                      className={
+                        "absolute size-3.5 transition-all duration-300 ease-out " +
+                        (railExpandVisible ? "scale-100 opacity-100" : "scale-90 opacity-0")
+                      }
+                    />
+                  </span>
+                </button>
+              </div>
             </div>
             <nav className="studio-catalog-rail" aria-label="Component catalog">
-              <a
-                href="#/"
-                title="n_h"
-                aria-label="n_h home"
-                aria-current={isLandingPage ? "page" : undefined}
-                onClick={() => setFlyoutGroup(null)}
-                className="studio-rail-link mb-1"
-              >
-                <NavinHillLogo variant="icon" className="size-4" />
-              </a>
               {mergedGroups.visible.map((entry) => {
                 const g = entry.group
                 const Icon = entry.icon
@@ -663,11 +726,11 @@ export default function App() {
         <ResizablePanelGroup orientation="horizontal" className="studio-workspace">
           <ResizablePanel id="main" minSize={320} className="studio-workspace-panel studio-workspace-panel-main">
             <main className="studio-main">
-              {sideNav && !isBuilderPage && shell.header.sticky ? (
-                <header className="studio-main-header" data-studio-header="">
-                  <div className="flex min-w-0 items-center gap-2">
+              {sideNav && !isBuilderPage ? (
+                <div className="studio-main-overlay" data-studio-overlay="">
+                  <div className="flex items-center gap-1.5">
                     {sidebarHidden ? (
-                      <div className="studio-header-brand-rail" data-header-brand="">
+                      <>
                         {brandLink}
                         <button
                           type="button"
@@ -678,42 +741,13 @@ export default function App() {
                         >
                           <PanelLeftOpen className="size-4" />
                         </button>
-                      </div>
-                    ) : (
-                      <span className="workbench-label text-muted-foreground truncate">
-                        {isLandingPage ? "Overview" : `${group?.title ?? "Studio"}${item ? ` · ${item.title}` : ""}`}
-                      </span>
-                    )}
+                      </>
+                    ) : null}
                   </div>
                   {headerActions}
-                </header>
+                </div>
               ) : null}
               <div className="studio-workspace-main">
-                {sideNav && !isBuilderPage && !shell.header.sticky ? (
-                  <header className="studio-main-header" data-studio-header="">
-                    <div className="flex min-w-0 items-center gap-2">
-                      {sidebarHidden ? (
-                        <div className="studio-header-brand-rail" data-header-brand="">
-                          {brandLink}
-                          <button
-                            type="button"
-                            onClick={() => { setSidebarCollapsed(false); setFlyoutGroup(null) }}
-                            aria-label="Open sidebar"
-                            title="Open sidebar"
-                            className="studio-icon-button"
-                          >
-                            <PanelLeftOpen className="size-4" />
-                          </button>
-                        </div>
-                      ) : (
-                        <span className="workbench-label text-muted-foreground truncate">
-                          {isLandingPage ? "Overview" : `${group?.title ?? "Studio"}${item ? ` · ${item.title}` : ""}`}
-                        </span>
-                      )}
-                    </div>
-                    {headerActions}
-                  </header>
-                ) : null}
                 <div className="studio-content-surface">
                   {isLandingPage ? (
                     <LandingPage

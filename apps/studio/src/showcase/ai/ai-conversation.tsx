@@ -159,17 +159,18 @@ export function AiBranchPromptAttachmentsDemo() {
         />
         <div className="mt-2 flex items-center justify-between border-t border-border/60 pt-2">
           <Button
-            size="sm"
+            size="icon-xs"
             variant="ghost"
-            className="h-7 gap-1.5 text-xs"
+            aria-label="Attach file"
+            title="Attach file"
             onClick={() =>
               setAttachments((prev) => [...prev, { id: String(Date.now()), name: `spec-${prev.length + 1}.tsx`, size: "4.1 KB", kind: "code" }])
             }
           >
-            <Paperclip className="size-3.5" /> Attach File
+            <Paperclip className="size-3.5" />
           </Button>
-          <Button size="sm" className="h-7 gap-1 text-xs" onClick={() => setPrompt("")}>
-            <ArrowUp className="size-3.5" /> Submit
+          <Button size="icon-xs" aria-label="Send" title="Send" onClick={() => setPrompt("")}>
+            <ArrowUp className="size-3.5" />
           </Button>
         </div>
       </div>

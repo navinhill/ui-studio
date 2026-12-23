@@ -579,8 +579,8 @@ export function TablecnDataTableDemo() {
             Next
           </Button>
           {rows.length !== INITIAL_TASKS.length ? (
-            <Button size="sm" variant="ghost" className="h-7 gap-1 px-2 text-xs" onClick={() => setRows(INITIAL_TASKS)}>
-              <RotateCcw className="size-3" /> Restore
+            <Button size="icon-xs" variant="ghost" aria-label="Restore rows" title="Restore" onClick={() => setRows(INITIAL_TASKS)}>
+              <RotateCcw className="size-3.5" />
             </Button>
           ) : null}
         </div>

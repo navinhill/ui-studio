@@ -2318,19 +2318,21 @@ export function BuilderWorkspace({
                       <div className="flex items-center gap-1.5 p-0.5">
                         <button
                           type="button"
+                          aria-label="Import JSON"
+                          title="Import JSON"
                           onClick={() => projectFileRef.current?.click()}
-                          className="border-border bg-background hover:bg-[var(--ui-control-hover-bg)] flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[var(--ui-radius-control)] border px-2 py-1.5 text-xs font-medium transition-colors"
+                          className="border-border bg-background hover:bg-[var(--ui-control-hover-bg)] flex h-8 flex-1 cursor-pointer items-center justify-center rounded-[var(--ui-radius-control)] border transition-colors"
                         >
                           <Upload className="size-3.5 shrink-0" />
-                          Import
                         </button>
                         <button
                           type="button"
+                          aria-label="Export backup"
+                          title="Export backup"
                           onClick={() => void handleExportAllProjects()}
-                          className="border-border bg-background hover:bg-[var(--ui-control-hover-bg)] flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[var(--ui-radius-control)] border px-2 py-1.5 text-xs font-medium transition-colors"
+                          className="border-border bg-background hover:bg-[var(--ui-control-hover-bg)] flex h-8 flex-1 cursor-pointer items-center justify-center rounded-[var(--ui-radius-control)] border transition-colors"
                         >
                           <Download className="size-3.5 shrink-0" />
-                          Backup
                         </button>
                         <input
                           ref={projectFileRef}
@@ -3645,32 +3647,33 @@ export function BuilderWorkspace({
               <button
                 type="button"
                 onClick={handleAddScreen}
-                title="Add Screen"
-                className="border-[var(--ui-divider)] bg-[var(--ui-panel)] text-foreground hover:bg-[var(--ui-control-hover-bg)] flex h-8 items-center gap-1.5 rounded-[var(--ui-radius-control)] border px-2.5 text-xs font-medium shadow-[var(--shadow-md)]"
+                aria-label="Add page"
+                title="Add page"
+                className="border-[var(--ui-divider)] bg-[var(--ui-panel)] text-foreground hover:bg-[var(--ui-control-hover-bg)] flex size-8 items-center justify-center rounded-[var(--ui-radius-control)] border shadow-[var(--shadow-md)]"
               >
-                <Plus className="size-3.5" />
-                Screen
+                <File className="size-3.5" />
               </button>
               <button
                 type="button"
                 onClick={handleAddOverlay}
-                title="Add Overlay"
-                className="border-[var(--ui-divider)] bg-[var(--ui-panel)] text-foreground hover:bg-[var(--ui-control-hover-bg)] flex h-8 items-center gap-1.5 rounded-[var(--ui-radius-control)] border px-2.5 text-xs font-medium shadow-[var(--shadow-md)]"
+                aria-label="Add overlay"
+                title="Add overlay"
+                className="border-[var(--ui-divider)] bg-[var(--ui-panel)] text-foreground hover:bg-[var(--ui-control-hover-bg)] flex size-8 items-center justify-center rounded-[var(--ui-radius-control)] border shadow-[var(--shadow-md)]"
               >
-                <Sparkles className="size-3.5" />
-                Overlay
+                <Layers className="size-3.5" />
               </button>
               <button
                 type="button"
                 onClick={() => setShowFlows((v) => !v)}
+                aria-label="Toggle flow arrows"
+                title="Toggle flow arrows"
                 aria-pressed={showFlows}
                 className={
-                  "border-[var(--ui-divider)] bg-[var(--ui-panel)] flex h-8 items-center gap-1.5 rounded-[var(--ui-radius-control)] border px-2.5 text-xs font-medium shadow-[var(--shadow-md)] transition-colors " +
+                  "border-[var(--ui-divider)] bg-[var(--ui-panel)] flex size-8 items-center justify-center rounded-[var(--ui-radius-control)] border shadow-[var(--shadow-md)] transition-colors " +
                   (showFlows ? "text-primary border-primary/50" : "text-muted-foreground hover:text-foreground")
                 }
               >
                 <GitBranch className="size-3.5" />
-                Flows
               </button>
               <div className="border-[var(--ui-divider)] bg-[var(--ui-panel)] flex h-8 items-center gap-0.5 rounded-[var(--ui-radius-control)] border px-1 shadow-[var(--shadow-md)]">
                 <button

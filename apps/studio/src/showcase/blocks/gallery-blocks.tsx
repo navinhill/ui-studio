@@ -164,8 +164,15 @@ export function GalleryCarouselDemo() {
       <div className="flex items-center justify-between">
         <Badge variant="outline">Gallery Carousel</Badge>
         <div className="flex items-center gap-1.5">
-          <Button size="sm" variant="outline" className="h-7 gap-1 text-xs" onClick={() => setAuto((a) => !a)}>
-            {auto ? <Pause className="size-3" /> : <Play className="size-3" />} {auto ? "Pause" : "Autoplay"}
+          <Button
+            size="icon-xs"
+            variant="outline"
+            aria-label={auto ? "Pause" : "Play"}
+            title={auto ? "Pause" : "Play"}
+            aria-pressed={auto}
+            onClick={() => setAuto((a) => !a)}
+          >
+            {auto ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
           </Button>
           <Button size="sm" variant="outline" className="size-7 p-0" onClick={() => setIdx((i) => (i + SLIDES.length - 1) % SLIDES.length)}>
             <ArrowLeft className="size-3.5" />

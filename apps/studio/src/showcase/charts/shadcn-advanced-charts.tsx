@@ -516,9 +516,15 @@ export function ShadcnLiveLineDemo() {
           <Badge variant="outline" className="font-mono text-[10px]">
             {running ? "LIVE" : "PAUSED"}
           </Badge>
-          <Button size="sm" variant="outline" onClick={() => setRunning((v) => !v)} className="h-7 gap-1 px-2 text-xs">
-            {running ? <Pause className="size-3" /> : <Play className="size-3" />}
-            {running ? "Pause" : "Resume"}
+          <Button
+            size="icon-xs"
+            variant="outline"
+            aria-label={running ? "Pause" : "Play"}
+            title={running ? "Pause" : "Play"}
+            aria-pressed={running}
+            onClick={() => setRunning((v) => !v)}
+          >
+            {running ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
           </Button>
         </div>
       }
@@ -729,12 +735,18 @@ export function ShadcnGlobeDemo() {
       subtitle="Rotating 3D edge network projection"
       actions={
         <div className="flex items-center gap-1.5">
-          <Button size="sm" variant="outline" onClick={() => setSpin((s) => !s)} className="h-7 gap-1 px-2 text-xs">
-            {spin ? <Pause className="size-3" /> : <Play className="size-3" />}
-            {spin ? "Pause" : "Spin"}
+          <Button
+            size="icon-xs"
+            variant="outline"
+            aria-label={spin ? "Pause" : "Play"}
+            title={spin ? "Pause" : "Play"}
+            aria-pressed={spin}
+            onClick={() => setSpin((s) => !s)}
+          >
+            {spin ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
           </Button>
-          <Button size="sm" variant="ghost" onClick={() => setLon(25)} className="h-7 px-2 text-xs">
-            <RotateCcw className="size-3" />
+          <Button size="icon-xs" variant="ghost" aria-label="Reset rotation" title="Reset" onClick={() => setLon(25)}>
+            <RotateCcw className="size-3.5" />
           </Button>
         </div>
       }

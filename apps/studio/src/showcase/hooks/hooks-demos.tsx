@@ -109,11 +109,17 @@ export function HooksTimingDebounceDemo() {
         <Badge variant="outline">useCountdown · useInterval · useTimeout</Badge>
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className="font-mono text-base font-semibold tabular-nums">{countdown}s</span>
-          <Button size="sm" variant="outline" className="h-7 gap-1" onClick={running ? stopCountdown : startCountdown}>
-            {running ? <Pause className="size-3" /> : <Play className="size-3" />} {running ? "Pause" : "Start"}
+          <Button
+            size="icon-xs"
+            variant="outline"
+            aria-label={running ? "Pause" : "Play"}
+            title={running ? "Pause" : "Play"}
+            onClick={running ? stopCountdown : startCountdown}
+          >
+            {running ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
           </Button>
-          <Button size="sm" variant="ghost" className="h-7 px-2" onClick={resetCountdown}>
-            <RotateCcw className="size-3" />
+          <Button size="icon-xs" variant="ghost" aria-label="Reset" title="Reset" onClick={resetCountdown}>
+            <RotateCcw className="size-3.5" />
           </Button>
         </div>
         <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -215,13 +221,23 @@ export function HooksBrowserLifecycleDemo() {
       <div className="space-y-3 rounded-[var(--ui-radius-panel)] border border-border bg-card p-5">
         <Badge variant="outline">useCopyToClipboard · useScrollLock · useDocumentTitle · useScript</Badge>
         <div className="flex flex-wrap items-center gap-2">
-          <Button size="sm" variant="outline" className="h-8 gap-1.5 text-xs" onClick={() => void copy("pnpm add @navin_hill/ui-studio-theme")}>
+          <Button
+            size="icon-sm"
+            variant="outline"
+            aria-label={copiedText ? "Copied" : "Copy install command"}
+            title={copiedText ? "Copied" : "Copy install command"}
+            onClick={() => void copy("pnpm add @navin_hill/ui-studio-theme")}
+          >
             {copiedText ? <Check className="size-3.5 text-primary" /> : <Copy className="size-3.5" />}
-            {copiedText ? "Copied!" : "Copy Install Command"}
           </Button>
-          <Button size="sm" variant={scrollLock.isLocked ? "destructive" : "outline"} className="h-8 gap-1.5 text-xs" onClick={scrollLock.isLocked ? scrollLock.unlock : scrollLock.lock}>
+          <Button
+            size="icon-sm"
+            variant={scrollLock.isLocked ? "destructive" : "outline"}
+            aria-label={scrollLock.isLocked ? "Unlock scroll" : "Lock scroll"}
+            title={scrollLock.isLocked ? "Unlock scroll" : "Lock scroll"}
+            onClick={scrollLock.isLocked ? scrollLock.unlock : scrollLock.lock}
+          >
             {scrollLock.isLocked ? <Lock className="size-3.5" /> : <Unlock className="size-3.5" />}
-            {scrollLock.isLocked ? "Unlock Scroll" : "Lock Scroll"}
           </Button>
         </div>
       </div>

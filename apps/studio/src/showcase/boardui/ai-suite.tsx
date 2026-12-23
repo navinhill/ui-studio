@@ -741,13 +741,15 @@ export function BoardWebSearchDemo() {
       <div className="flex items-center justify-between gap-2">
         <button
           type="button"
+          aria-label="Replay live search"
+          title="Replay live search"
           onClick={() => {
             setExpanded(true)
             setRevealed(0)
           }}
-          className="border-border bg-background hover:bg-[var(--ui-control-hover-bg)] inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[var(--ui-radius-control)] border px-3 text-xs font-medium shadow-[var(--shadow-xs)] transition-colors"
+          className="border-border bg-background hover:bg-[var(--ui-control-hover-bg)] inline-flex size-8 cursor-pointer items-center justify-center rounded-[var(--ui-radius-control)] border shadow-[var(--shadow-xs)] transition-colors"
         >
-          <RotateCcw className="size-3.5" /> Replay live search
+          <RotateCcw className="size-3.5" />
         </button>
         <span className="text-muted-foreground text-xs">
           {isRunning ? "Streaming search trail..." : "Research complete · 11 sources"}

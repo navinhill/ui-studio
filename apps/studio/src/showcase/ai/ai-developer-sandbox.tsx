@@ -125,9 +125,14 @@ export function AiDevMetadataDemo() {
       <div className="flex flex-col gap-3 rounded-[var(--ui-radius-panel)] border border-border bg-card p-5">
         <div className="flex items-center justify-between">
           <Badge variant="outline">EnvironmentVariables · SchemaDisplay</Badge>
-          <Button size="sm" variant="ghost" className="h-7 gap-1 text-xs" onClick={() => setRevealed((v) => !v)}>
-            {revealed ? <EyeOff className="size-3" /> : <Eye className="size-3" />}
-            {revealed ? "Mask" : "Reveal"}
+          <Button
+            size="icon-xs"
+            variant="ghost"
+            aria-label={revealed ? "Mask secrets" : "Reveal secrets"}
+            title={revealed ? "Mask" : "Reveal"}
+            onClick={() => setRevealed((v) => !v)}
+          >
+            {revealed ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
           </Button>
         </div>
         <div className="space-y-1.5">

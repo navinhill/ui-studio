@@ -214,12 +214,11 @@ export function SideNav({ entries, brand, sub, compact = false, footer, classNam
   )
 }
 
-/** Toolbar action built on the catalog Button. */
+/** Toolbar action built on the catalog Button (icon-only per Studio header rules). */
 export function ToolbarButton({ icon, label, primary = false }: { icon: PhosphorIconName; label: string; primary?: boolean }) {
   return (
-    <Button type="button" size="sm" variant={primary ? "default" : "outline"}>
+    <Button type="button" size="icon-sm" variant={primary ? "default" : "outline"} aria-label={label} title={label}>
       <PhosphorGlyph name={icon} size={14} weight={primary ? "bold" : "regular"} />
-      {label}
     </Button>
   )
 }

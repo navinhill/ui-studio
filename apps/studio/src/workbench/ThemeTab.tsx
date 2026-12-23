@@ -240,8 +240,8 @@ export function ThemeTab({ theme, savedTheme, mode, syncModes, updateTheme, open
                 />
               </label>
               {colors.background.image ? (
-                <WorkbenchButton aria-label="Remove background image" onClick={() => updateBackgroundOptions({ image: null })}>
-                  <X className="size-4" />Remove
+                <WorkbenchButton aria-label="Remove background image" title="Remove background image" onClick={() => updateBackgroundOptions({ image: null })}>
+                  <X className="size-4" />
                 </WorkbenchButton>
               ) : null}
             </div>

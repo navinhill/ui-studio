@@ -23,6 +23,11 @@
 - **Framework-Agnostic Layering:** Keep `packages/theme` (`culori` only) and `packages/builder` (`@navin_hill/ui-studio-theme` + `zod` only) free of React, DOM, and Next.js dependencies. Never introduce `next/*` imports into clean-room packages or registry items.
 - **Preserve Published Legacy Packages:** Keep `packages/ui` and `packages/shell` (v0.1.6, consumed by `studio-admin`) unbroken until an intentional `v1.0.0` major consolidation.
 - **Personal Dev Velocity:** Keep hygiene strictly rent-paying (focused unit tests, library/catalog integrity checks, typecheck, production build, browser verification). Avoid security theater, synthetic gates, or tests that freeze transient counts or shapes.
+- **Studio UI Chrome Rules:** Uniform every component, block, app, shell, and builder to the system with zero one-offs:
+  - Header and toolbar buttons are icon-only (~90%), never 3 words, and almost never 2 words. Common expected actions (`Export`, `Save`, `Play`/`Pause`/`Live`, `Send`/`Submit`, `Clear`/`Refresh`/`Reset`/`Restore`, `Undo`/`Redo`, `Edit`, `Copy`, `Share`, `Print`, `Reply`/`Message`, `New`/`Add`, `Delete`/`Remove`, `Search`, `Tidy`, `Preview`/`Code`, `Shell`, `Page`/`Flow`) never carry visible text labels (keep `aria-label` + `title`). Sidebar nav items keep their text labels.
+  - Never use the magic wand icon (`Wand`, `Wand2`, `WandSparkles`) anywhere in the repo. Use `File` consistently as the canonical `Page` icon across the Studio.
+  - Keep zero main-content header on every non-builder page (float theme/workbench icons directly over the top-right with no container or divider); only the two builders (`Visual Builder`, `Backgrounds`), sidebars, panels, and Workbench carry headers.
+  - Keep the collapsed sidebar `n_h` mark stationary at its expanded coordinates; hovering anywhere on the collapsed rail morphs it to the expand icon and fades back to `n_h` after ~1.6s if unclicked.
 - **Progressive Disclosure:** Keep context lean. Load detailed docs (`docs/`) and skill instructions (`.agents/skills/*/SKILL.md`) only when the task enters that domain.
 
 ## Repository Layout
@@ -63,4 +68,4 @@ Only read a skill's `SKILL.md` when your task matches its trigger.
    - Studio & catalog: `pnpm --filter @navin_hill/studio test:library` → `pnpm typecheck` → `pnpm --filter @navin_hill/studio build`
    - Browser verification (with `pnpm dev` on `:4330`): `pnpm --filter @navin_hill/studio test:e2e`
    - Registry (when registry sources change): `pnpm build:registry`
-4. Keep the repo clean (never commit build caches, `.env`, or transient files) and preserve unrelated workspace changes.
+4. Keep the repo clean (never commit build caches, `.env`, or transient files), preserve unrelated workspace changes, and **commit and push work to `origin` after every session**.
