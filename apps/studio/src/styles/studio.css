@@ -107,12 +107,13 @@ code, pre, .font-mono {
 .studio-catalog-toolbar {
   display: flex;
   height: var(--ui-shell-toolbar-height);
+  min-height: var(--ui-shell-toolbar-height);
   flex-shrink: 0;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
   border-bottom: var(--ui-divider-width) solid var(--ui-divider);
-  padding-inline: calc(var(--spacing) * 3);
+  padding-inline: calc(var(--spacing) * 2.5);
   box-shadow: var(--ui-divider-glow-bottom);
 }
 .studio-catalog-nav { flex: 1; overflow-x: hidden; overflow-y: auto; padding-block: calc(var(--spacing) * 3); }
@@ -327,8 +328,7 @@ code, pre, .font-mono {
   flex: 0 0 58px;
 }
 .studio-catalog-toolbar--rail {
-  justify-content: center;
-  padding-inline: 0;
+  justify-content: flex-start;
 }
 .studio-catalog-rail {
   display: flex;
@@ -962,7 +962,8 @@ html[data-scrollbar="hidden"] ::-webkit-scrollbar { display: none !important; wi
   justify-content: space-between;
   gap: calc(var(--spacing) * 2);
   border-bottom: var(--ui-divider-width) solid var(--ui-divider);
-  padding-inline: calc(var(--spacing) * 3.5);
+  padding-inline: calc(var(--spacing) * 2.5);
+  box-shadow: var(--ui-divider-glow-bottom);
 }
 .studio-builder-panel-body {
   min-height: 0;

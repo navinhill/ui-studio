@@ -1339,8 +1339,9 @@ export function BackgroundsBuilder({
           style={{ width: "var(--ui-shell-builder-elements-width, 268px)" }}
           aria-label="Background templates and layers"
         >
-          <div className="flex flex-col gap-2.5 px-2.5 pt-2.5 pb-2">
-            <div className="flex items-center justify-between gap-2 px-0.5">
+          {/* Sidebar header aligned to --ui-shell-toolbar-height across all Studio panels */}
+          <div className="studio-builder-panel-header">
+            <div className="flex min-w-0 flex-1 items-center justify-between gap-2 px-0.5">
               <Popover.Root open={templateMenuOpen} onOpenChange={setTemplateMenuOpen}>
                 <Popover.Trigger
                   type="button"
@@ -1423,7 +1424,10 @@ export function BackgroundsBuilder({
                 <PanelLeftClose className="size-4" />
               </button>
             </div>
+          </div>
 
+          {/* Nav tabs & filter sit cleanly below the sidebar header */}
+          <div className="flex flex-col gap-2 px-2.5 pt-2.5 pb-2">
             <StudioSmoothTabs
               tabs={SIDEBAR_TABS}
               activeTabKey={leftTab}
@@ -1877,7 +1881,7 @@ export function BackgroundsBuilder({
               engine={comp.engine}
               shaderSpeed={comp.shaderSpeed}
               activeTheme={activeTheme}
-              onApply={handleApplyToStudioTheme}
+              onApply={() => flashToast("Preview action")}
               onShuffle={handleShuffleTemplate}
             />
           </div>

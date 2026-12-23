@@ -580,9 +580,9 @@ export function StudioSidebar({
 
   return (
     <aside className="studio-catalog">
-      <div className="flex flex-col gap-2.5 px-2.5 pt-2.5 pb-2">
-        {/* Top row: workspace/profile selector and sidebar collapse toggle */}
-        <div className="flex items-center justify-between gap-2 px-0.5" data-sidebar-header-top="">
+      {/* Sidebar header aligned to --ui-shell-toolbar-height across all Studio panels */}
+      <div className="studio-catalog-toolbar" data-sidebar-header-top="">
+        <div className="flex min-w-0 flex-1 items-center justify-between gap-2 px-0.5">
           <Popover.Root open={selectorOpen} onOpenChange={setSelectorOpen}>
             <Popover.Trigger
               type="button"
@@ -705,15 +705,19 @@ export function StudioSidebar({
             <PanelLeftClose className="size-4" />
           </button>
         </div>
+      </div>
 
-        {/* Section tabs row (optional via Workbench -> Shell -> Layout -> Nav tabs) */}
-        {showTabs ? (
-          <SmoothTabBar
-            activeTabKey={activeTabKey}
-            onSelect={(key) => setPickedTab({ tab: key, groupId: activeGroup?.id })}
-            idFor={idFor}
-          />
-        ) : null}
+      {/* Nav tabs and inline search sit cleanly below the sidebar header */}
+      {showTabs || showSearch ? (
+        <div className="flex flex-col gap-2 px-2.5 pt-2.5 pb-1">
+          {/* Section tabs row (optional via Workbench -> Shell -> Layout -> Nav tabs) */}
+          {showTabs ? (
+            <SmoothTabBar
+              activeTabKey={activeTabKey}
+              onSelect={(key) => setPickedTab({ tab: key, groupId: activeGroup?.id })}
+              idFor={idFor}
+            />
+          ) : null}
 
         {/* Inline sidebar search row (optional via Workbench -> Shell -> Layout -> Sidebar search) */}
         {showSearch ? (
@@ -767,7 +771,8 @@ export function StudioSidebar({
             )}
           </div>
         ) : null}
-      </div>
+        </div>
+      ) : null}
 
       <nav className="studio-catalog-nav px-2 pt-1 pb-3" aria-label="Component catalog">
         {showSearch && normalizedQuery ? (

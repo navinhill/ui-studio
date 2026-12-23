@@ -591,9 +591,9 @@ export default function App() {
             onMouseEnter={handleRailMouseEnter}
             onMouseLeave={handleRailMouseLeave}
           >
-            {/* Stationary n_h logo locked to exact expanded coordinates (left 16px, top 14px);
+            {/* Stationary n_h logo locked to exact expanded coordinates inside the shared toolbar header;
                 morphs to expand icon on sidebar hover and fades back to n_h after ~1.6s if unclicked. */}
-            <div className="flex flex-col px-2.5 pt-2.5 pb-1">
+            <div className="studio-catalog-toolbar studio-catalog-toolbar--rail">
               <div className="flex items-center px-0.5">
                 <button
                   type="button"
