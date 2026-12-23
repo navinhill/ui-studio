@@ -15,6 +15,15 @@ export type DocumentMode = (typeof DOCUMENT_MODES)[number]
 export const NODE_KINDS = ["container", "bento-grid", "bento-tile", "widget", "marketing", "slot"] as const
 export type NodeKind = (typeof NODE_KINDS)[number]
 
+export const PLACEMENT_ROLES = ["element", "container", "block", "chrome", "overlay", "background"] as const
+export type PlacementRole = (typeof PLACEMENT_ROLES)[number]
+
+export const SCREEN_TRANSITIONS = ["slide", "fade", "expand", "none"] as const
+export type ScreenTransition = (typeof SCREEN_TRANSITIONS)[number]
+
+export const SCREEN_DEVICES = ["phone", "tablet", "desktop"] as const
+export type ScreenDevice = (typeof SCREEN_DEVICES)[number]
+
 export const BENTO_TILE_VARIANTS = ["card", "elevated", "outline", "accent", "flush"] as const
 export type BentoTileVariant = (typeof BENTO_TILE_VARIANTS)[number]
 
@@ -26,6 +35,17 @@ export type MotionPreset = (typeof MOTION_PRESETS)[number]
 
 export const SURFACE_OVERRIDES = ["transparent", "shell", "rail", "panel", "surface"] as const
 export type SurfaceOverride = (typeof SURFACE_OVERRIDES)[number]
+
+export const BACKDROP_KINDS = ["none", "color", "gradient", "pattern", "shader", "image"] as const
+export type BackdropKind = (typeof BACKDROP_KINDS)[number]
+
+export interface BackdropConfig {
+  kind: BackdropKind
+  token?: string
+  variant?: string
+  imageUrl?: string
+  opacity?: number
+}
 
 export const SHELL_VARIANTS = [
   "sidebar",
@@ -106,6 +126,10 @@ export interface ScreenNode {
   title: string
   route: string
   icon?: string
+  device?: ScreenDevice
+  canvasPos?: { x: number; y: number }
+  backdrop?: BackdropConfig
+  note?: string
   rootIds: NodeId[]
   layout?: ScreenLayoutOverrides
   state?: Record<string, unknown>
@@ -117,6 +141,8 @@ export interface OverlayNode {
   description?: string
   kind: "dialog" | "sheet" | "drawer"
   side?: "left" | "right" | "bottom"
+  canvasPos?: { x: number; y: number }
+  backdrop?: BackdropConfig
   rootIds: NodeId[]
 }
 
@@ -124,8 +150,10 @@ export interface BaseNode {
   id: NodeId
   kind: NodeKind
   label?: string
+  note?: string
   hidden?: Responsive<boolean>
   surface?: SurfaceOverride
+  backdrop?: BackdropConfig
   motion?: {
     preset: MotionPreset
     delayMs?: number
@@ -140,8 +168,10 @@ export type ContainerLayout =
       align?: "start" | "center" | "end" | "stretch"
       justify?: "start" | "center" | "end" | "between"
       wrap?: boolean
+      connected?: boolean
+      padding?: PaddingScale
     }
-  | { type: "grid"; cols: Responsive<number>; gap: number }
+  | { type: "grid"; cols: Responsive<number>; gap: number; padding?: PaddingScale }
   | { type: "split"; orientation: "horizontal" | "vertical"; defaultSizes: number[]; minSizes?: number[] }
   | { type: "tabs"; tabs: Array<{ id: string; label: string; childId: NodeId }> }
   | { type: "section"; maxWidth: "full" | "content" | "narrow"; paddingY: PaddingScale; anchor?: string }
@@ -187,9 +217,11 @@ export type DataSource =
   | { id: string; label: string; kind: "http"; url: string; method?: "GET" | "POST"; sampleData: unknown[] }
 
 export type ActionBinding =
-  | { kind: "navigate"; screenId: ScreenId }
-  | { kind: "open-overlay"; overlayId: OverlayId }
+  | { kind: "navigate"; screenId: ScreenId; transition?: ScreenTransition }
+  | { kind: "back"; transition?: ScreenTransition }
+  | { kind: "open-overlay"; overlayId: OverlayId; transition?: ScreenTransition }
   | { kind: "close-overlay" }
+  | { kind: "toggle-state"; key?: string; label?: string; icon?: string }
   | { kind: "set-state"; key: string; value: unknown }
   | { kind: "mutate-resource"; resource: string; op: "put" | "remove" }
   | { kind: "external-link"; href: string }
@@ -241,6 +273,11 @@ export interface StudioDocument {
 }
 
 export type ParentTarget =
+  | { kind: "screen"; screenId: ScreenId }
+  | { kind: "overlay"; overlayId: OverlayId }
+  | { kind: "node"; nodeId: NodeId }
+
+export type BackdropTarget =
   | { kind: "screen"; screenId: ScreenId }
   | { kind: "overlay"; overlayId: OverlayId }
   | { kind: "node"; nodeId: NodeId }

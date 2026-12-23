@@ -1,4 +1,5 @@
 export {
+  BACKDROP_KINDS,
   BENTO_COLUMN_PRESETS,
   BENTO_TILE_VARIANTS,
   BREAKPOINTS,
@@ -7,10 +8,16 @@ export {
   MOTION_PRESETS,
   NODE_KINDS,
   PADDING_SCALES,
+  PLACEMENT_ROLES,
+  SCREEN_DEVICES,
+  SCREEN_TRANSITIONS,
   SHELL_VARIANTS,
   SURFACE_OVERRIDES,
   type ActionBinding,
   type AppProjectMeta,
+  type BackdropConfig,
+  type BackdropKind,
+  type BackdropTarget,
   type BaseNode,
   type BentoGridNode,
   type BentoTileNode,
@@ -33,10 +40,13 @@ export {
   type OverlayNode,
   type PaddingScale,
   type ParentTarget,
+  type PlacementRole,
   type Responsive,
+  type ScreenDevice,
   type ScreenId,
   type ScreenLayoutOverrides,
   type ScreenNode,
+  type ScreenTransition,
   type ShellChromeConfig,
   type ShellVariant,
   type SlotNode,
@@ -48,29 +58,42 @@ export {
 export {
   actionBindingSchema,
   builderNodeSchema,
+  checkDocument,
   dataSourceSchema,
   nodeChildren,
   studioDocumentSchema,
   validateDocument,
+  type Diagnostic,
+  type ValidationReport,
 } from "./validate.ts"
 
 export {
   addNode,
+  addOverlay,
   addScreen,
   createNodeId,
   duplicateNode,
   findParentTarget,
+  insertBesideNode,
+  insertStackedNode,
   moveNode,
   removeNode,
+  removeOverlay,
   removeScreen,
   reorderChildren,
   resizeBentoTile,
+  setBackdrop,
   setBentoColumns,
   setDocumentTheme,
+  setNodeAction,
   shuffleChildren,
+  tidyScreen,
   updateChrome,
   updateNode,
   updateNodeProps,
+  updateOverlay,
+  updateScreen,
+  wrapNodeInContainer,
 } from "./operations.ts"
 
 export {
@@ -93,14 +116,20 @@ export {
   defaultBentoTileVariant,
   describeBlock,
   getBlockDefinition,
+  getBlockRole,
   getBlocksByCategory,
+  getTriggerSlots,
+  isChromeBlock,
   normalizePropsForBlock,
   type BlockCategory,
   type BlockDefinition,
   type BlockEmitResult,
   type ImportSpec,
   type InspectorField,
+  type NavSlotItem,
 } from "./blocks.ts"
+
+export { PRIMITIVE_BLOCK_DEFINITIONS } from "./primitives.ts"
 
 export {
   BUILDER_PRESETS,
@@ -117,3 +146,13 @@ export {
   exportStaticHtml,
   parseDocumentJson,
 } from "./export.ts"
+
+export {
+  createShareLink,
+  decodeShareLink,
+  DOC_PARAM,
+  DOCZ_PARAM,
+  encodeShareParam,
+  hasSharePayload,
+  shareableDocument,
+} from "./share.ts"

@@ -428,27 +428,17 @@
     {
       "id": "builders",
       "kind": "builders",
-      "title": "Builders",
-      "description": "Drag-and-drop Visual App Builder and Responsive Bento Grid Builder backed by ThemeParams and multi-target export.",
+      "title": "Builder",
+      "description": "Unified spatial Visual Builder for composing screens, docked chrome, controls, Bento grids, triggers, Bezier flows, and live interactive previews.",
       "items": [
         {
-          "name": "app-builder",
-          "title": "App Builder",
-          "description": "Compose multi-screen apps, shells, dashboards, charts, tables, forms, and marketing pages visually with live theming and five export targets.",
+          "name": "studio",
+          "title": "Visual Builder",
+          "description": "Compose multi-screen apps, Bento grids, docked navigation, overlays, and live Bezier flows on one unified canvas with multi-project storage and clean code export.",
           "source": "src/builder/BuilderWorkspace.tsx",
           "docs": false,
           "demos": [
-            { "id": "builder-app", "file": "builder#app", "rtl": false, "mountable": true, "blockedBy": [] }
-          ]
-        },
-        {
-          "name": "bento-builder",
-          "title": "Bento Builder",
-          "description": "Responsive 12-column Bento grid builder with drag-to-reorder tiles, corner-drag resizing, column presets, layout shuffle, and clean code export.",
-          "source": "src/builder/BuilderWorkspace.tsx",
-          "docs": false,
-          "demos": [
-            { "id": "builder-bento", "file": "builder#bento", "rtl": false, "mountable": true, "blockedBy": [] }
+            { "id": "builder-studio", "file": "builder#studio", "rtl": false, "mountable": true, "blockedBy": [] }
           ]
         }
       ]

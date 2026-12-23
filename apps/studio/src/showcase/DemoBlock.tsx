@@ -337,20 +337,12 @@ export function DemoBlock({
                   ) : null}
                   <div className="bg-border my-1 h-px" />
                   <a
-                    href="#/builders/app-builder"
-                    onClick={() => setMenuOpen(false)}
-                    className="hover:bg-[var(--ui-control-hover-bg)] flex w-full items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium transition-colors"
-                  >
-                    <Layers className="text-muted-foreground size-3.5" />
-                    Open in App Builder
-                  </a>
-                  <a
-                    href="#/builders/bento-builder"
+                    href="#/builders/studio"
                     onClick={() => setMenuOpen(false)}
                     className="hover:bg-[var(--ui-control-hover-bg)] flex w-full items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium transition-colors"
                   >
                     <LayoutGrid className="text-muted-foreground size-3.5" />
-                    Open in Bento Builder
+                    Open in Visual Builder
                   </a>
                 </Popover.Popup>
               </Popover.Positioner>

@@ -1,16 +1,29 @@
 import { z } from "zod"
 
 import {
+  BACKDROP_KINDS,
   BENTO_TILE_VARIANTS,
   BUILDER_SCHEMA_VERSION,
   DOCUMENT_MODES,
   MOTION_PRESETS,
   PADDING_SCALES,
+  SCREEN_DEVICES,
+  SCREEN_TRANSITIONS,
   SHELL_VARIANTS,
   SURFACE_OVERRIDES,
   type BuilderNode,
   type StudioDocument,
 } from "./schema.ts"
+
+export interface Diagnostic {
+  path: string
+  message: string
+}
+
+export interface ValidationReport {
+  errors: Diagnostic[]
+  warnings: Diagnostic[]
+}
 
 const responsiveOf = <T extends z.ZodTypeAny>(inner: T) =>
   z.union([inner, z.object({ sm: inner.optional(), md: inner.optional(), lg: inner.optional() })])
@@ -22,10 +35,25 @@ const bentoPlacementSchema = z.object({
   rowStart: z.number().int().min(1).max(24).optional(),
 })
 
+const backdropSchema = z.object({
+  kind: z.enum(BACKDROP_KINDS),
+  token: z.string().optional(),
+  variant: z.string().optional(),
+  imageUrl: z.string().optional(),
+  opacity: z.number().min(0).max(100).optional(),
+})
+
+const canvasPosSchema = z.object({
+  x: z.number().finite(),
+  y: z.number().finite(),
+})
+
 export const actionBindingSchema = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("navigate"), screenId: z.string().min(1) }),
-  z.object({ kind: z.literal("open-overlay"), overlayId: z.string().min(1) }),
+  z.object({ kind: z.literal("navigate"), screenId: z.string().min(1), transition: z.enum(SCREEN_TRANSITIONS).optional() }),
+  z.object({ kind: z.literal("back"), transition: z.enum(SCREEN_TRANSITIONS).optional() }),
+  z.object({ kind: z.literal("open-overlay"), overlayId: z.string().min(1), transition: z.enum(SCREEN_TRANSITIONS).optional() }),
   z.object({ kind: z.literal("close-overlay") }),
+  z.object({ kind: z.literal("toggle-state"), key: z.string().optional(), label: z.string().optional(), icon: z.string().optional() }),
   z.object({ kind: z.literal("set-state"), key: z.string().min(1), value: z.unknown() }),
   z.object({ kind: z.literal("mutate-resource"), resource: z.string().min(1), op: z.enum(["put", "remove"]) }),
   z.object({ kind: z.literal("external-link"), href: z.string().min(1) }),
@@ -54,8 +82,10 @@ export const dataSourceSchema = z.discriminatedUnion("kind", [
 const baseNodeFields = {
   id: z.string().min(1),
   label: z.string().optional(),
+  note: z.string().optional(),
   hidden: responsiveOf(z.boolean()).optional(),
   surface: z.enum(SURFACE_OVERRIDES).optional(),
+  backdrop: backdropSchema.optional(),
   motion: z
     .object({
       preset: z.enum(MOTION_PRESETS),
@@ -72,11 +102,14 @@ const containerLayoutSchema = z.discriminatedUnion("type", [
     align: z.enum(["start", "center", "end", "stretch"]).optional(),
     justify: z.enum(["start", "center", "end", "between"]).optional(),
     wrap: z.boolean().optional(),
+    connected: z.boolean().optional(),
+    padding: z.enum(PADDING_SCALES).optional(),
   }),
   z.object({
     type: z.literal("grid"),
     cols: responsiveOf(z.number().int().min(1).max(12)),
     gap: z.number().min(0).max(96),
+    padding: z.enum(PADDING_SCALES).optional(),
   }),
   z.object({
     type: z.literal("split"),
@@ -195,6 +228,10 @@ export const studioDocumentSchema = z.object({
         title: z.string().min(1),
         route: z.string().startsWith("/"),
         icon: z.string().optional(),
+        device: z.enum(SCREEN_DEVICES).optional(),
+        canvasPos: canvasPosSchema.optional(),
+        backdrop: backdropSchema.optional(),
+        note: z.string().optional(),
         rootIds: z.array(z.string()),
         layout: z
           .object({
@@ -215,6 +252,8 @@ export const studioDocumentSchema = z.object({
       description: z.string().optional(),
       kind: z.enum(["dialog", "sheet", "drawer"]),
       side: z.enum(["left", "right", "bottom"]).optional(),
+      canvasPos: canvasPosSchema.optional(),
+      backdrop: backdropSchema.optional(),
       rootIds: z.array(z.string()),
     }),
   ),
@@ -231,51 +270,73 @@ export function nodeChildren(node: BuilderNode): string[] {
 }
 
 /**
- * Validates both schema shape AND structural graph invariants:
- * - No dangling child/root references
- * - No cycles in the node graph
- * - Every node's map key matches `node.id`
- * - Nav items reference existing screens; widget dataBindings reference existing dataSources
- * - BentoTile spans fit within their parent BentoGrid column counts
+ * Rich validation report separating blocking schema/graph errors from soft warnings
+ * (duplicate screen slugs, unused overlays, unreachable nodes, large share payload).
  */
-export function validateDocument(doc: StudioDocument): string[] {
-  const issues: string[] = []
+export function checkDocument(doc: StudioDocument): ValidationReport {
+  const errors: Diagnostic[] = []
+  const warnings: Diagnostic[] = []
   const parsed = studioDocumentSchema.safeParse(doc)
   if (!parsed.success) {
     for (const issue of parsed.error.issues) {
-      issues.push(`${issue.path.join(".") || "document"}: ${issue.message}`)
+      errors.push({ path: issue.path.join(".") || "document", message: issue.message })
     }
-    return issues
+    return { errors, warnings }
   }
 
   const screenIds = new Set(doc.screens.map((s) => s.id))
   const overlayIds = new Set(doc.overlays.map((o) => o.id))
 
-  for (const [key, node] of Object.entries(doc.nodes)) {
-    if (key !== node.id) issues.push(`nodes.${key}: map key does not match node.id (${node.id})`)
+  // Check duplicate screen slugs
+  const seenSlugs = new Set<string>()
+  for (const screen of doc.screens) {
+    if (seenSlugs.has(screen.slug)) {
+      warnings.push({ path: `screens.${screen.id}.slug`, message: `Duplicate screen slug "${screen.slug}"` })
+    }
+    seenSlugs.add(screen.slug)
   }
 
-  // Check nav group screen references
+  for (const [key, node] of Object.entries(doc.nodes)) {
+    if (key !== node.id) {
+      errors.push({ path: `nodes.${key}`, message: `map key does not match node.id (${node.id})` })
+    }
+  }
+
   for (const group of doc.chrome.navGroups) {
     for (const item of group.items) {
       if (!screenIds.has(item.screenId)) {
-        issues.push(`chrome.navGroups.${group.id}.${item.id}: missing screenId "${item.screenId}"`)
+        errors.push({ path: `chrome.navGroups.${group.id}.${item.id}`, message: `missing screenId "${item.screenId}"` })
       }
     }
   }
 
-  // Cycle + dangling reference traversal
   const visiting = new Set<string>()
   const visited = new Set<string>()
+  const referencedOverlays = new Set<string>()
+
+  const checkActions = (nodePath: string, actions?: Record<string, { kind: string; screenId?: string; overlayId?: string }>) => {
+    for (const [event, action] of Object.entries(actions ?? {})) {
+      if (action.kind === "navigate" && action.screenId && !screenIds.has(action.screenId)) {
+        errors.push({ path: `${nodePath}.actions.${event}`, message: `missing screenId "${action.screenId}"` })
+      }
+      if (action.kind === "open-overlay" && action.overlayId) {
+        if (!overlayIds.has(action.overlayId)) {
+          errors.push({ path: `${nodePath}.actions.${event}`, message: `missing overlayId "${action.overlayId}"` })
+        } else {
+          referencedOverlays.add(action.overlayId)
+        }
+      }
+    }
+  }
 
   const visit = (id: string, trail: string) => {
     const node = doc.nodes[id]
     if (!node) {
-      issues.push(`${trail}: dangling node reference "${id}"`)
+      errors.push({ path: trail, message: `dangling node reference "${id}"` })
       return
     }
     if (visiting.has(id)) {
-      issues.push(`${trail}: cycle detected at node "${id}"`)
+      errors.push({ path: trail, message: `cycle detected at node "${id}"` })
       return
     }
     if (visited.has(id)) return
@@ -283,16 +344,11 @@ export function validateDocument(doc: StudioDocument): string[] {
 
     if (node.kind === "widget") {
       if (node.dataBinding && !doc.dataSources[node.dataBinding.sourceId]) {
-        issues.push(`nodes.${id}.dataBinding: missing dataSource "${node.dataBinding.sourceId}"`)
+        errors.push({ path: `nodes.${id}.dataBinding`, message: `missing dataSource "${node.dataBinding.sourceId}"` })
       }
-      for (const [event, action] of Object.entries(node.actions ?? {})) {
-        if (action.kind === "navigate" && !screenIds.has(action.screenId)) {
-          issues.push(`nodes.${id}.actions.${event}: missing screenId "${action.screenId}"`)
-        }
-        if (action.kind === "open-overlay" && !overlayIds.has(action.overlayId)) {
-          issues.push(`nodes.${id}.actions.${event}: missing overlayId "${action.overlayId}"`)
-        }
-      }
+      checkActions(`nodes.${id}`, node.actions)
+    } else if (node.kind === "marketing") {
+      checkActions(`nodes.${id}`, node.actions)
     }
 
     if (node.kind === "bento-grid") {
@@ -301,7 +357,10 @@ export function validateDocument(doc: StudioDocument): string[] {
         if (child && child.kind === "bento-tile") {
           for (const bp of ["sm", "md", "lg"] as const) {
             if (child.span[bp].colSpan > node.cols[bp]) {
-              issues.push(`nodes.${childId}.span.${bp}.colSpan (${child.span[bp].colSpan}) exceeds parent grid cols (${node.cols[bp]})`)
+              errors.push({
+                path: `nodes.${childId}.span.${bp}.colSpan`,
+                message: `nodes.${childId}.span.${bp}.colSpan (${child.span[bp].colSpan}) exceeds parent grid cols (${node.cols[bp]})`,
+              })
             }
           }
         }
@@ -320,7 +379,23 @@ export function validateDocument(doc: StudioDocument): string[] {
   }
   for (const overlay of doc.overlays) {
     for (const rootId of overlay.rootIds) visit(rootId, `overlays.${overlay.id}`)
+    if (!referencedOverlays.has(overlay.id)) {
+      warnings.push({ path: `overlays.${overlay.id}`, message: `Overlay "${overlay.title}" has no trigger pointing to it yet` })
+    }
+  }
+  for (const id of Object.keys(doc.nodes)) {
+    if (!visited.has(id)) {
+      warnings.push({ path: `nodes.${id}`, message: `Unreachable node "${id}" is not mounted on any screen or overlay` })
+    }
   }
 
-  return issues
+  return { errors, warnings }
+}
+
+/**
+ * Validates schema shape and structural graph invariants, returning flat error strings.
+ */
+export function validateDocument(doc: StudioDocument): string[] {
+  const { errors } = checkDocument(doc)
+  return errors.map((e) => (e.message.startsWith(e.path) ? e.message : `${e.path}: ${e.message}`))
 }

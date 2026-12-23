@@ -118,14 +118,10 @@ export function LandingPage({
           </div>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
-            <Button nativeButton={false} render={<a href="#/builders/app-builder" />} className="gap-2">
+            <Button nativeButton={false} render={<a href="#/builders/studio" />} className="gap-2">
               <LayoutGrid className="size-4" />
-              Open App Builder
+              Open Visual Builder
               <ArrowRight className="size-3.5" />
-            </Button>
-            <Button nativeButton={false} variant="outline" render={<a href="#/builders/bento-builder" />} className="gap-2">
-              <Layers className="size-4" />
-              Bento Builder
             </Button>
             <Button variant="secondary" onClick={onOpenWorkbench} className="gap-2">
               <SlidersHorizontal className="size-4" />
@@ -166,13 +162,13 @@ export function LandingPage({
             <p className="workbench-label text-muted-foreground">Visual Composition First</p>
             <h2 className="font-heading text-xl font-semibold tracking-tight md:text-2xl">Studio Builders</h2>
           </div>
-          <a href="#/builders/app-builder" className="text-primary inline-flex items-center gap-1 text-xs font-medium hover:underline">
+          <a href="#/builders/studio" className="text-primary inline-flex items-center gap-1 text-xs font-medium hover:underline">
             Launch workspace <ArrowRight className="size-3.5" />
           </a>
         </div>
         <div className="grid gap-4 md:grid-cols-2">
           <a
-            href="#/builders/app-builder"
+            href="#/builders/studio"
             className="group flex flex-col justify-between gap-4 rounded-[var(--ui-radius-panel)] border border-border bg-card p-6 transition-all hover:border-primary/50 hover:shadow-[var(--shadow-md)]"
           >
             <div className="space-y-2">
@@ -180,16 +176,16 @@ export function LandingPage({
                 <span className="inline-flex size-9 items-center justify-center rounded-[var(--ui-radius-control)] bg-primary/10 text-primary">
                   <LayoutGrid className="size-4" />
                 </span>
-                <Badge variant="secondary">5 Export Targets</Badge>
+                <Badge variant="secondary">Unified Spatial Canvas</Badge>
               </div>
-              <h3 className="font-heading text-lg font-semibold group-hover:text-primary">App Builder</h3>
+              <h3 className="font-heading text-lg font-semibold group-hover:text-primary">Visual Builder</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
-                Assemble multi-screen applications with live shell switching across Sidebar, Inset, Dual-Rail, Top Nav,
-                Hybrid, and Workstation layouts, inspector controls, undo history, and clean code export.
+                Compose multi-screen apps, docked chrome, horizontal control groups, backdrops, overlays, and Bezier
+                trigger flows with live interactive preview and clean code export.
               </p>
             </div>
             <span className="text-primary inline-flex items-center gap-1.5 text-xs font-medium">
-              Open App Builder <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+              Open Visual Builder <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
             </span>
           </a>
 
@@ -204,7 +200,7 @@ export function LandingPage({
                 </span>
                 <Badge variant="secondary">12-Column Grid</Badge>
               </div>
-              <h3 className="font-heading text-lg font-semibold group-hover:text-primary">Bento Builder</h3>
+              <h3 className="font-heading text-lg font-semibold group-hover:text-primary">Bento Starter</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
                 Responsive 12-column Bento layout canvas with drag-to-reorder tiles, corner-drag span resizing, smart
                 presets, shuffle layouts, live token preview, and instant production code export.

@@ -51,8 +51,7 @@ interface CommandCatalogEntry {
 }
 
 const FEATURED_SHORTCUTS: Record<string, string> = {
-  "builders/app-builder": "G A",
-  "builders/bento-builder": "G B",
+  "builders/studio": "G B",
   "components/typography": "G T",
   "icons/icon-browser": "G I",
 }

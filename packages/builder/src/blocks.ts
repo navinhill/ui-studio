@@ -1,8 +1,13 @@
 import { z } from "zod"
 
-import type { BentoTilePlacement, Breakpoint } from "./schema.ts"
+import type { BentoTilePlacement, Breakpoint, BuilderNode, PlacementRole } from "./schema.ts"
+import { PRIMITIVE_BLOCK_DEFINITIONS, type NavSlotItem } from "./primitives.ts"
 
 export type BlockCategory =
+  | "controls"
+  | "navigation"
+  | "content"
+  | "inputs"
   | "app-metrics"
   | "charts"
   | "data"
@@ -13,7 +18,7 @@ export type BlockCategory =
 export interface InspectorField {
   key: string
   label: string
-  control: "text" | "textarea" | "number" | "boolean" | "select"
+  control: "text" | "textarea" | "number" | "boolean" | "select" | "icon"
   options?: Array<{ value: string; label: string }>
   min?: number
   max?: number
@@ -33,6 +38,7 @@ export interface BlockEmitResult {
 export interface BlockDefinition<TProps = Record<string, unknown>> {
   type: string
   kind: "widget" | "marketing"
+  role?: PlacementRole
   category: BlockCategory
   title: string
   description: string
@@ -40,6 +46,7 @@ export interface BlockDefinition<TProps = Record<string, unknown>> {
   defaultProps: TProps
   propSchema: z.ZodType<TProps>
   inspector: InspectorField[]
+  triggerSlots?: Array<{ slot: string; label: string }>
   registryDeps: string[]
   npmDeps: string[]
   emitJsx: (props: TProps) => BlockEmitResult
@@ -807,6 +814,7 @@ export const BLOCK_DEFINITIONS: BlockDefinition<Record<string, unknown>>[] = [
 </article>`
     },
   },
+  ...PRIMITIVE_BLOCK_DEFINITIONS,
 ]
 
 export const BLOCK_MAP: ReadonlyMap<string, BlockDefinition<Record<string, unknown>>> = new Map(
@@ -815,6 +823,29 @@ export const BLOCK_MAP: ReadonlyMap<string, BlockDefinition<Record<string, unkno
 
 export function getBlockDefinition(type: string): BlockDefinition<Record<string, unknown>> | undefined {
   return BLOCK_MAP.get(type)
+}
+
+export function getBlockRole(type: string): PlacementRole {
+  return BLOCK_MAP.get(type)?.role ?? "block"
+}
+
+export function isChromeBlock(type: string): boolean {
+  return getBlockRole(type) === "chrome"
+}
+
+/** Returns all triggerable slots for any node (single-click controls, cards, or multi-item nav/tab bars). */
+export function getTriggerSlots(node: BuilderNode): Array<{ slot: string; label: string }> {
+  if (node.kind !== "widget" && node.kind !== "marketing") return []
+  const def = BLOCK_MAP.get(node.blockType)
+  if (node.blockType === "nav-rail" || node.blockType === "bottom-nav" || node.blockType === "floating-toolbar" || node.blockType === "ui-tabs") {
+    const items = Array.isArray(node.props.items) ? (node.props.items as NavSlotItem[]) : []
+    return items.map((item, idx) => ({
+      slot: `item:${idx}`,
+      label: item.label?.trim() || `Item ${idx + 1}`,
+    }))
+  }
+  if (def?.triggerSlots?.length) return def.triggerSlots
+  return [{ slot: "click", label: "On Click" }]
 }
 
 export function getBlocksByCategory(category: BlockCategory) {
@@ -828,6 +859,10 @@ export function normalizePropsForBlock(type: string, input: Record<string, unkno
 }
 
 export const BLOCK_CATEGORY_LABELS: Record<BlockCategory, string> = {
+  controls: "Controls",
+  navigation: "Navigation & Chrome",
+  content: "Content",
+  inputs: "Inputs",
   "app-metrics": "App Metrics",
   charts: "Charts",
   data: "Tables & Data",
@@ -844,3 +879,5 @@ export function describeBlock(type: string): string {
   const def = BLOCK_MAP.get(type)
   return def ? `${def.title} · ${str(def.category)}` : type
 }
+
+export type { NavSlotItem }

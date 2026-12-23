@@ -121,14 +121,49 @@ function emitNodeJsx(doc: StudioDocument, nodeId: NodeId, imports: ImportSpec[])
   if (node.kind === "container") {
     const container = node as ContainerNode
     const childrenJsx = container.children.map((cid) => emitNodeJsx(doc, cid, imports)).filter(Boolean).join("\n")
+    const padCls =
+      container.layout.type === "stack" || container.layout.type === "grid"
+        ? container.layout.padding === "sm"
+          ? "p-3"
+          : container.layout.padding === "md"
+            ? "p-5"
+            : container.layout.padding === "lg"
+              ? "p-7"
+              : ""
+        : ""
+    const surfaceCls =
+      container.surface === "panel"
+        ? "rounded-[var(--ui-radius-panel)] border bg-card text-card-foreground shadow-xs"
+        : container.surface === "surface"
+          ? "rounded-[var(--ui-radius-panel)] bg-muted/40"
+          : ""
+
     if (container.layout.type === "grid") {
       const cols = typeof container.layout.cols === "number" ? container.layout.cols : (container.layout.cols.lg ?? 2)
-      return `<div className="grid grid-cols-1 md:grid-cols-${cols}" style={{ gap: ${container.layout.gap} }}>\n${indent(childrenJsx, 2)}\n</div>`
+      const cls = [`grid grid-cols-1 md:grid-cols-${cols}`, surfaceCls, padCls].filter(Boolean).join(" ")
+      return `<div className="${cls}" style={{ gap: ${container.layout.gap} }}>\n${indent(childrenJsx, 2)}\n</div>`
     }
     if (container.layout.type === "section") {
-      return `<section className="mx-auto w-full max-w-6xl py-8">\n${indent(childrenJsx, 2)}\n</section>`
+      const cls = ["mx-auto w-full max-w-6xl py-8", surfaceCls].filter(Boolean).join(" ")
+      return `<section className="${cls}">\n${indent(childrenJsx, 2)}\n</section>`
     }
-    return `<div className="flex flex-col" style={{ gap: ${"gap" in container.layout ? container.layout.gap : 16} }}>\n${indent(childrenJsx, 2)}\n</div>`
+    if (container.layout.type === "stack") {
+      const dir = typeof container.layout.direction === "string" ? container.layout.direction : (container.layout.direction.lg ?? "vertical")
+      const isRow = dir === "horizontal"
+      const cls = [
+        "flex",
+        isRow ? "flex-row" : "flex-col",
+        container.layout.wrap ? "flex-wrap" : "",
+        container.layout.align === "center" ? "items-center" : container.layout.align === "end" ? "items-end" : container.layout.align === "start" ? "items-start" : "",
+        container.layout.justify === "between" ? "justify-between" : container.layout.justify === "center" ? "justify-center" : container.layout.justify === "end" ? "justify-end" : "",
+        surfaceCls,
+        padCls,
+      ]
+        .filter(Boolean)
+        .join(" ")
+      return `<div className="${cls}" style={{ gap: ${container.layout.gap} }}>\n${indent(childrenJsx, 2)}\n</div>`
+    }
+    return `<div className="${["flex flex-col", surfaceCls].filter(Boolean).join(" ")}" style={{ gap: 16 }}>\n${indent(childrenJsx, 2)}\n</div>`
   }
 
   return ""
@@ -193,11 +228,17 @@ function emitNodeHtml(doc: StudioDocument, nodeId: NodeId): string {
   if (node.kind === "container") {
     const container = node as ContainerNode
     const inner = container.children.map((cid) => emitNodeHtml(doc, cid)).join("\n")
+    const cardCls = container.surface === "panel" ? " us-card" : ""
     if (container.layout.type === "grid") {
       const cols = typeof container.layout.cols === "number" ? container.layout.cols : (container.layout.cols.lg ?? 2)
-      return `<div class="us-grid" style="--grid-cols:${cols};gap:${container.layout.gap}px;">\n${indent(inner, 2)}\n</div>`
+      return `<div class="us-grid${cardCls}" style="--grid-cols:${cols};gap:${container.layout.gap}px;">\n${indent(inner, 2)}\n</div>`
     }
-    return `<div class="us-stack">\n${indent(inner, 2)}\n</div>`
+    if (container.layout.type === "stack") {
+      const dir = typeof container.layout.direction === "string" ? container.layout.direction : (container.layout.direction.lg ?? "vertical")
+      const baseCls = dir === "horizontal" ? "us-row-gap" : "us-stack"
+      return `<div class="${baseCls}${cardCls}" style="gap:${container.layout.gap}px;">\n${indent(inner, 2)}\n</div>`
+    }
+    return `<div class="us-stack${cardCls}">\n${indent(inner, 2)}\n</div>`
   }
 
   return ""

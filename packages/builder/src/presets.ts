@@ -157,6 +157,266 @@ const s = (lg: number, lgRows: number, md: number, mdRows = lgRows, sm = 1): Rec
 
 export const BUILDER_PRESETS: BuilderPresetMeta[] = [
   {
+    id: "studio-flow-starter",
+    title: "Workspace Flow Starter",
+    description: "Multi-screen interactive workspace with docked navigation rail, connected actions, list rows, detail screen, and modal overlay.",
+    mode: "app",
+    create: (theme) => {
+      const homeId = "screen_home"
+      const detailId = "screen_detail"
+      const overlayId = "overlay_compose"
+      const nodes: Record<NodeId, BuilderNode> = {
+        chrome_rail: {
+          id: "chrome_rail",
+          kind: "widget",
+          label: "Navigation Rail",
+          blockType: "nav-rail",
+          props: {
+            items: [
+              { id: "home", label: "Home", icon: "home" },
+              { id: "inbox", label: "Details", icon: "inbox" },
+              { id: "saved", label: "Saved", icon: "heart" },
+              { id: "settings", label: "Settings", icon: "settings" },
+            ],
+            selectedIndex: 0,
+            railState: "collapsed",
+            showHeaderToggle: true,
+          },
+          actions: {
+            "item:1": { kind: "navigate", screenId: detailId, transition: "slide" },
+            "item:3": { kind: "open-overlay", overlayId, transition: "expand" },
+          },
+        },
+        chrome_top: {
+          id: "chrome_top",
+          kind: "widget",
+          label: "Top App Bar",
+          blockType: "top-bar",
+          props: { title: "Workspace", leadingIcon: "menu", trailingIcon: "plus", size: "md", bordered: true },
+          actions: {
+            trailing: { kind: "open-overlay", overlayId, transition: "expand" },
+          },
+        },
+        btn_fav: {
+          id: "btn_fav",
+          kind: "widget",
+          label: "Favorite",
+          blockType: "ui-button",
+          props: { label: "Favorite", icon: "star", variant: "default", size: "sm", fullWidth: false, pill: true },
+          actions: {
+            click: { kind: "toggle-state", key: "favorited", label: "Favorited", icon: "check" },
+          },
+        },
+        btn_share: {
+          id: "btn_share",
+          kind: "widget",
+          label: "Share",
+          blockType: "ui-button",
+          props: { label: "Share", icon: "share-2", variant: "secondary", size: "sm", fullWidth: false, pill: true },
+          actions: {
+            click: { kind: "open-overlay", overlayId, transition: "expand" },
+          },
+        },
+        row_actions: {
+          id: "row_actions",
+          kind: "container",
+          label: "Action Group",
+          surface: "transparent",
+          layout: { type: "stack", direction: "horizontal", gap: 3, align: "center", connected: true, padding: "none" },
+          children: ["btn_fav", "btn_share"],
+        },
+        list_inbox: {
+          id: "list_inbox",
+          kind: "widget",
+          label: "Inbox",
+          blockType: "ui-list-item",
+          props: { title: "Inbox", supporting: "12 unread workspace updates", leadingIcon: "inbox", trailingIcon: "chevron-right", showSwitch: false, checked: false, surface: "subtle" },
+          actions: {
+            click: { kind: "navigate", screenId: detailId, transition: "slide" },
+          },
+        },
+        list_starred: {
+          id: "list_starred",
+          kind: "widget",
+          label: "Starred",
+          blockType: "ui-list-item",
+          props: { title: "Starred", supporting: "Pinned blocks and design specs", leadingIcon: "star", trailingIcon: "chevron-right", showSwitch: false, checked: false, surface: "subtle" },
+          actions: {
+            click: { kind: "navigate", screenId: detailId, transition: "fade" },
+          },
+        },
+        list_archive: {
+          id: "list_archive",
+          kind: "widget",
+          label: "Archive",
+          blockType: "ui-list-item",
+          props: { title: "Archive", supporting: "Completed releases and snapshots", leadingIcon: "archive", trailingIcon: "chevron-right", showSwitch: false, checked: false, surface: "subtle" },
+        },
+        stack_list: {
+          id: "stack_list",
+          kind: "container",
+          label: "Message List",
+          surface: "transparent",
+          layout: { type: "stack", direction: "vertical", gap: 3, align: "stretch", connected: true, padding: "none" },
+          children: ["list_inbox", "list_starred", "list_archive"],
+        },
+        // Detail screen nodes
+        detail_top: {
+          id: "detail_top",
+          kind: "widget",
+          label: "Detail Header",
+          blockType: "top-bar",
+          props: { title: "Inbox Details", leadingIcon: "arrow-left", trailingIcon: "more-horizontal", size: "md", bordered: true },
+          actions: {
+            leading: { kind: "back", transition: "slide" },
+          },
+        },
+        detail_heading: {
+          id: "detail_heading",
+          kind: "widget",
+          label: "Heading",
+          blockType: "ui-text",
+          props: { text: "Design System Launch", role: "heading", align: "left", muted: false },
+        },
+        detail_copy: {
+          id: "detail_copy",
+          kind: "widget",
+          label: "Summary",
+          blockType: "ui-text",
+          props: { text: "Compose buttons, inputs, cards, and bento grids on one canvas and wire screens with live transitions.", role: "body", align: "left", muted: true },
+        },
+        detail_back: {
+          id: "detail_back",
+          kind: "widget",
+          label: "Back Button",
+          blockType: "ui-button",
+          props: { label: "Back to Home", icon: "arrow-left", variant: "outline", size: "sm", fullWidth: false, pill: false },
+          actions: {
+            click: { kind: "navigate", screenId: homeId, transition: "slide" },
+          },
+        },
+        detail_card: {
+          id: "detail_card",
+          kind: "container",
+          label: "Detail Card",
+          surface: "panel",
+          layout: { type: "stack", direction: "vertical", gap: 12, align: "start", padding: "md" },
+          children: ["detail_heading", "detail_copy", "detail_back"],
+        },
+        // Overlay nodes
+        ov_input: {
+          id: "ov_input",
+          kind: "widget",
+          label: "Project Title",
+          blockType: "ui-input",
+          props: { label: "Item Title", placeholder: "Enter a title", helper: "Saved directly to workspace", inputType: "text" },
+        },
+        ov_switch: {
+          id: "ov_switch",
+          kind: "widget",
+          label: "Notify Team",
+          blockType: "ui-switch",
+          props: { label: "Notify team members", description: "", checked: true },
+        },
+        ov_cancel: {
+          id: "ov_cancel",
+          kind: "widget",
+          label: "Cancel",
+          blockType: "ui-button",
+          props: { label: "Cancel", icon: "", variant: "outline", size: "sm", fullWidth: false, pill: false },
+          actions: { click: { kind: "close-overlay" } },
+        },
+        ov_save: {
+          id: "ov_save",
+          kind: "widget",
+          label: "Save",
+          blockType: "ui-button",
+          props: { label: "Save Changes", icon: "check", variant: "default", size: "sm", fullWidth: false, pill: false },
+          actions: { click: { kind: "close-overlay" } },
+        },
+        ov_actions: {
+          id: "ov_actions",
+          kind: "container",
+          label: "Dialog Actions",
+          surface: "transparent",
+          layout: { type: "stack", direction: "horizontal", gap: 8, align: "center", justify: "end", padding: "none" },
+          children: ["ov_cancel", "ov_save"],
+        },
+      }
+
+      return {
+        version: BUILDER_SCHEMA_VERSION,
+        id: "studio-flow-starter",
+        name: "Workspace Flow",
+        description: "Multi-screen interactive workspace with docked navigation rail, connected actions, and modal overlay.",
+        mode: "app",
+        theme: structuredClone(theme ?? createDefaultTheme()),
+        app: {
+          slug: "workspace-flow",
+          title: "Workspace Flow",
+          baseRoute: "/workspace/workspace-flow",
+          mount: "content-panel",
+          capabilities: ["data"],
+        },
+        chrome: {
+          shellVariant: "minimal",
+          brandTitle: "Workspace Flow",
+          showHeader: false,
+          headerMode: "hidden",
+          showNav: false,
+          navMode: "hidden",
+          showFooter: false,
+          navGroups: [
+            {
+              id: "nav_primary",
+              label: "Workspace",
+              items: [
+                { id: "nav_home", label: "Home", screenId: homeId },
+                { id: "nav_detail", label: "Details", screenId: detailId },
+              ],
+            },
+          ],
+          headerActions: [],
+        },
+        screens: [
+          {
+            id: homeId,
+            slug: "home",
+            title: "Home",
+            route: "/",
+            device: "tablet",
+            canvasPos: { x: 0, y: 0 },
+            rootIds: ["chrome_rail", "chrome_top", "row_actions", "stack_list"],
+            layout: { surface: "flat", density: "comfortable", maxWidth: "full", padding: "md" },
+          },
+          {
+            id: detailId,
+            slug: "details",
+            title: "Details",
+            route: "/details",
+            device: "phone",
+            canvasPos: { x: 920, y: 0 },
+            rootIds: ["detail_top", "detail_card"],
+            layout: { surface: "flat", density: "comfortable", maxWidth: "full", padding: "md" },
+          },
+        ],
+        overlays: [
+          {
+            id: overlayId,
+            title: "Quick Action",
+            description: "Triggered from Share or Top Bar",
+            kind: "dialog",
+            canvasPos: { x: 1400, y: 40 },
+            rootIds: ["ov_input", "ov_switch", "ov_actions"],
+          },
+        ],
+        nodes,
+        dataSources: {},
+        updatedAt: new Date().toISOString(),
+      }
+    },
+  },
+  {
     id: "bento-blank",
     title: "Blank Page",
     description: "Empty 12-column canvas with ghost slots ready for your first elements.",

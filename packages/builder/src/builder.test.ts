@@ -3,16 +3,20 @@ import { test } from "node:test"
 
 import {
   addNode,
+  addOverlay,
   addScreen,
   BENTO_COLUMN_PRESETS,
   BLOCK_DEFINITIONS,
   BUILDER_PRESETS,
   canRedo,
   canUndo,
+  checkDocument,
   commitHistory,
   createHistory,
   createNodeId,
   createPresetDocument,
+  createShareLink,
+  decodeShareLink,
   duplicateNode,
   exportAppManifest,
   exportCliInstall,
@@ -20,20 +24,28 @@ import {
   exportScreenTsx,
   exportStaticHtml,
   flushHistoryGroup,
+  insertBesideNode,
+  insertStackedNode,
   moveNode,
   parseDocumentJson,
   redoHistory,
   removeNode,
+  removeOverlay,
   removeScreen,
   reorderChildren,
   resizeBentoTile,
+  setBackdrop,
   setBentoColumns,
+  setNodeAction,
   shuffleChildren,
+  tidyScreen,
   undoHistory,
   updateNodeProps,
   validateDocument,
+  wrapNodeInContainer,
   type BentoGridNode,
   type BentoTileNode,
+  type ContainerNode,
   type WidgetNode,
 } from "./index.ts"
 
@@ -223,4 +235,84 @@ test("all 5 exporters produce clean, deterministic outputs and JSON round-trips"
   const roundTrip = parseDocumentJson(json)
   assert.equal(roundTrip.ok, true)
   if (roundTrip.ok) assert.equal(roundTrip.doc.id, doc.id)
+})
+
+test("bottom-up composition: insertBesideNode (x-axis), insertStackedNode (y-axis), wrap, backdrop, overlays, triggers, tidy, and share link", async () => {
+  let doc = createPresetDocument("studio-flow-starter")
+  assert.deepEqual(validateDocument(doc), [])
+
+  // Insert a third button beside btn_share inside the existing horizontal row
+  const extraBtn: WidgetNode = {
+    id: createNodeId("btn"),
+    kind: "widget",
+    label: "Export",
+    blockType: "ui-button",
+    props: { label: "Export", icon: "download", variant: "outline", size: "sm", fullWidth: false, pill: true },
+  }
+  doc = insertBesideNode(doc, "btn_share", extraBtn, "right")
+  const row = doc.nodes["row_actions"] as ContainerNode
+  assert.equal(row.children.length, 3)
+  assert.equal(row.children[2], extraBtn.id)
+
+  // Insert a button beside detail_heading (not in a horizontal row yet) -> auto-wraps into a horizontal stack
+  const badge: WidgetNode = {
+    id: createNodeId("badge"),
+    kind: "widget",
+    label: "New",
+    blockType: "ui-badge",
+    props: { label: "New", icon: "sparkles", variant: "secondary", checked: false },
+  }
+  doc = insertBesideNode(doc, "detail_heading", badge, "right")
+  const detailCard = doc.nodes["detail_card"] as ContainerNode
+  const wrappedRow = doc.nodes[detailCard.children[0]!] as ContainerNode
+  assert.equal(wrappedRow.kind, "container")
+  assert.equal(wrappedRow.layout.type, "stack")
+  if (wrappedRow.layout.type === "stack") assert.equal(wrappedRow.layout.direction, "horizontal")
+  assert.deepEqual(wrappedRow.children, ["detail_heading", badge.id])
+
+  // Removing badge unwraps the anonymous 1-child horizontal wrapper cleanly
+  doc = removeNode(doc, badge.id)
+  assert.equal((doc.nodes["detail_card"] as ContainerNode).children[0], "detail_heading")
+  assert.equal(doc.nodes[wrappedRow.id], undefined)
+
+  // Stacked vertical insert + backdrop binding + overlay CRUD + trigger binding
+  const divider: WidgetNode = {
+    id: createNodeId("div"),
+    kind: "widget",
+    label: "Divider",
+    blockType: "ui-divider",
+    props: { label: "" },
+  }
+  doc = insertStackedNode(doc, "detail_copy", divider, "bottom")
+  assert.ok((doc.nodes["detail_card"] as ContainerNode).children.includes(divider.id))
+
+  doc = setBackdrop(doc, { kind: "screen", screenId: "screen_home" }, { kind: "pattern", variant: "dots", opacity: 60 })
+  assert.equal(doc.screens[0]!.backdrop?.variant, "dots")
+
+  const ov = addOverlay(doc, { title: "Filters", kind: "sheet", side: "right", rootIds: [] })
+  doc = ov.doc
+  doc = setNodeAction(doc, extraBtn.id, "click", { kind: "open-overlay", overlayId: ov.overlayId, transition: "slide" })
+  assert.deepEqual(validateDocument(doc), [])
+
+  // Diagnostic check warns on unused overlays after removing the trigger
+  doc = setNodeAction(doc, extraBtn.id, "click", undefined)
+  const report = checkDocument(doc)
+  assert.equal(report.errors.length, 0)
+  assert.ok(report.warnings.some((w) => w.path.includes(ov.overlayId)))
+
+  // Wrap in container + Tidy
+  const wrapped = wrapNodeInContainer(doc, "detail_back", { surface: "panel" })
+  doc = wrapped.doc
+  assert.ok(wrapped.containerId)
+  doc = removeOverlay(doc, ov.overlayId)
+  doc = tidyScreen(doc, "screen_home")
+  assert.deepEqual(validateDocument(doc), [])
+
+  // Share link round-trip (raw deflate + base64url)
+  const link = await createShareLink(doc, "http://127.0.0.1:4330")
+  assert.ok(link.includes("#/builders/studio?docz=") || link.includes("#/builders/studio?doc="))
+  const decoded = await decodeShareLink(link)
+  assert.ok(decoded)
+  assert.equal(decoded!.id, doc.id)
+  assert.equal(decoded!.screens.length, doc.screens.length)
 })

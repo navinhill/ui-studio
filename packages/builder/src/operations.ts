@@ -1,17 +1,26 @@
 import type { ThemeParams } from "@navin_hill/ui-studio-theme"
 
+import { isChromeBlock } from "./blocks.ts"
 import type {
+  ActionBinding,
+  BackdropConfig,
+  BackdropTarget,
   BentoGridNode,
   BentoTileNode,
   BentoTilePlacement,
   Breakpoint,
   BuilderNode,
+  ContainerNode,
   NodeId,
+  OverlayId,
+  OverlayNode,
+  PaddingScale,
   ParentTarget,
   ScreenId,
   ScreenNode,
   ShellChromeConfig,
   StudioDocument,
+  SurfaceOverride,
 } from "./schema.ts"
 import { nodeChildren } from "./validate.ts"
 
@@ -90,6 +99,46 @@ function isDescendant(doc: StudioDocument, ancestorId: NodeId, candidateId: Node
   return false
 }
 
+function isHorizontalStack(node: BuilderNode | undefined): node is ContainerNode {
+  if (!node || node.kind !== "container" || node.layout.type !== "stack") return false
+  const dir = node.layout.direction
+  return dir === "horizontal" || (typeof dir === "object" && dir.lg === "horizontal")
+}
+
+function isVerticalStack(node: BuilderNode | undefined): node is ContainerNode {
+  if (!node || node.kind !== "container" || node.layout.type !== "stack") return false
+  const dir = node.layout.direction
+  return dir === "vertical" || (typeof dir === "object" && dir.lg === "vertical")
+}
+
+/** An anonymous inline row wrapper created by beside-dropping (no card surface or backdrop). */
+function isAnonymousWrapper(node: BuilderNode | undefined): node is ContainerNode {
+  if (!node || node.kind !== "container" || node.layout.type !== "stack") return false
+  if (node.surface && node.surface !== "transparent") return false
+  if (node.backdrop && node.backdrop.kind !== "none") return false
+  if (node.layout.padding && node.layout.padding !== "none") return false
+  return true
+}
+
+function gcUnreachable(doc: StudioDocument): StudioDocument {
+  const reachable = new Set<NodeId>()
+  const mark = (id: NodeId) => {
+    if (reachable.has(id)) return
+    const n = doc.nodes[id]
+    if (!n) return
+    reachable.add(id)
+    for (const cid of nodeChildren(n)) mark(cid)
+  }
+  for (const s of doc.screens) for (const r of s.rootIds) mark(r)
+  for (const o of doc.overlays) for (const r of o.rootIds) mark(r)
+
+  const prunedNodes: Record<NodeId, BuilderNode> = {}
+  for (const [id, node] of Object.entries(doc.nodes)) {
+    if (reachable.has(id)) prunedNodes[id] = node
+  }
+  return { ...doc, nodes: prunedNodes }
+}
+
 export function addNode(
   doc: StudioDocument,
   target: ParentTarget,
@@ -107,6 +156,151 @@ export function addNode(
     nodes: { ...doc.nodes, ...extraNodes, [node.id]: node },
   }
   return stamp(setChildList(withNodes, target, nextList))
+}
+
+/**
+ * Inserts `newNode` horizontally beside `anchorId` (left or right).
+ * - If `anchorId` is already inside a horizontal stack container, inserts directly into that row.
+ * - Otherwise, wraps `[anchorId, newNode]` in a clean horizontal stack container in-place.
+ */
+export function insertBesideNode(
+  doc: StudioDocument,
+  anchorId: NodeId,
+  newNode: BuilderNode,
+  side: "left" | "right",
+  extraNodes: Record<NodeId, BuilderNode> = {},
+  opts: { connected?: boolean; gap?: number } = {},
+): StudioDocument {
+  const parent = findParentTarget(doc, anchorId)
+  if (!parent) return doc
+  const siblings = getChildList(doc, parent)
+  if (!siblings) return doc
+  const anchorIdx = siblings.indexOf(anchorId)
+  if (anchorIdx === -1) return doc
+
+  if (parent.kind === "node" && isHorizontalStack(doc.nodes[parent.nodeId])) {
+    const insertAt = side === "left" ? anchorIdx : anchorIdx + 1
+    return addNode(doc, parent, newNode, insertAt, extraNodes)
+  }
+
+  const rowId = createNodeId("row")
+  const connected = Boolean(opts.connected)
+  const rowNode: ContainerNode = {
+    id: rowId,
+    kind: "container",
+    label: connected ? "Action Group" : "Row",
+    surface: "transparent",
+    layout: {
+      type: "stack",
+      direction: "horizontal",
+      gap: opts.gap ?? (connected ? 2 : 8),
+      align: "center",
+      wrap: !connected,
+      connected,
+      padding: "none",
+    },
+    children: side === "left" ? [newNode.id, anchorId] : [anchorId, newNode.id],
+  }
+
+  const nextSiblings = [...siblings]
+  nextSiblings.splice(anchorIdx, 1, rowId)
+  const withNodes: StudioDocument = {
+    ...doc,
+    nodes: { ...doc.nodes, ...extraNodes, [newNode.id]: newNode, [rowId]: rowNode },
+  }
+  return stamp(setChildList(withNodes, parent, nextSiblings))
+}
+
+/**
+ * Inserts `newNode` vertically above or below `anchorId`.
+ * - If `anchorId` lives in a vertical stack, screen, overlay, or bento tile, inserts directly as a sibling.
+ * - If `anchorId` lives inside a horizontal row, inserts into the row's vertical parent (or wraps).
+ */
+export function insertStackedNode(
+  doc: StudioDocument,
+  anchorId: NodeId,
+  newNode: BuilderNode,
+  side: "top" | "bottom",
+  extraNodes: Record<NodeId, BuilderNode> = {},
+): StudioDocument {
+  const parent = findParentTarget(doc, anchorId)
+  if (!parent) return doc
+  const siblings = getChildList(doc, parent)
+  if (!siblings) return doc
+  const anchorIdx = siblings.indexOf(anchorId)
+  if (anchorIdx === -1) return doc
+
+  if (
+    parent.kind === "screen" ||
+    parent.kind === "overlay" ||
+    (parent.kind === "node" && (doc.nodes[parent.nodeId]?.kind === "bento-tile" || isVerticalStack(doc.nodes[parent.nodeId])))
+  ) {
+    const insertAt = side === "top" ? anchorIdx : anchorIdx + 1
+    return addNode(doc, parent, newNode, insertAt, extraNodes)
+  }
+
+  // Anchor is inside a horizontal row or grid — wrap anchor + newNode in a vertical stack
+  const stackId = createNodeId("stack")
+  const stackNode: ContainerNode = {
+    id: stackId,
+    kind: "container",
+    label: "Stack",
+    surface: "transparent",
+    layout: { type: "stack", direction: "vertical", gap: 8, align: "stretch", padding: "none" },
+    children: side === "top" ? [newNode.id, anchorId] : [anchorId, newNode.id],
+  }
+  const nextSiblings = [...siblings]
+  nextSiblings.splice(anchorIdx, 1, stackId)
+  const withNodes: StudioDocument = {
+    ...doc,
+    nodes: { ...doc.nodes, ...extraNodes, [newNode.id]: newNode, [stackId]: stackNode },
+  }
+  return stamp(setChildList(withNodes, parent, nextSiblings))
+}
+
+/** Wraps an existing node in a Card or Stack container in-place. */
+export function wrapNodeInContainer(
+  doc: StudioDocument,
+  nodeId: NodeId,
+  opts: {
+    direction?: "vertical" | "horizontal"
+    surface?: SurfaceOverride
+    padding?: PaddingScale
+    connected?: boolean
+    label?: string
+  } = {},
+): { doc: StudioDocument; containerId: NodeId | null } {
+  const parent = findParentTarget(doc, nodeId)
+  if (!parent || !doc.nodes[nodeId]) return { doc, containerId: null }
+  const siblings = getChildList(doc, parent)
+  if (!siblings) return { doc, containerId: null }
+  const idx = siblings.indexOf(nodeId)
+  if (idx === -1) return { doc, containerId: null }
+
+  const containerId = createNodeId("box")
+  const direction = opts.direction ?? "vertical"
+  const container: ContainerNode = {
+    id: containerId,
+    kind: "container",
+    label: opts.label ?? (opts.surface === "panel" ? "Card" : direction === "horizontal" ? "Row" : "Stack"),
+    surface: opts.surface ?? "panel",
+    layout: {
+      type: "stack",
+      direction,
+      gap: opts.connected ? 2 : 12,
+      align: direction === "horizontal" ? "center" : "stretch",
+      connected: opts.connected,
+      padding: opts.padding ?? (opts.surface === "panel" ? "md" : "none"),
+    },
+    children: [nodeId],
+  }
+
+  const nextSiblings = [...siblings]
+  nextSiblings.splice(idx, 1, containerId)
+  const nextDoc = stamp(
+    setChildList({ ...doc, nodes: { ...doc.nodes, [containerId]: container } }, parent, nextSiblings),
+  )
+  return { doc: nextDoc, containerId }
 }
 
 export function reorderChildren(
@@ -180,7 +374,6 @@ export function shuffleChildren(doc: StudioDocument, target: ParentTarget, seed?
     next[i] = next[j]!
     next[j] = tmp
   }
-  // Guarantee a visible change when possible
   if (next.every((id, idx) => id === list[idx])) {
     const first = next.shift()!
     next.push(first)
@@ -215,6 +408,56 @@ export function updateNodeProps(
   })
 }
 
+export function setNodeAction(
+  doc: StudioDocument,
+  nodeId: NodeId,
+  slot: string,
+  action: ActionBinding | undefined,
+): StudioDocument {
+  const existing = doc.nodes[nodeId]
+  if (!existing || (existing.kind !== "widget" && existing.kind !== "marketing")) return doc
+  const nextActions = { ...(existing.actions ?? {}) }
+  if (action) nextActions[slot] = action
+  else delete nextActions[slot]
+  return stamp({
+    ...doc,
+    nodes: {
+      ...doc.nodes,
+      [nodeId]: {
+        ...existing,
+        actions: Object.keys(nextActions).length ? nextActions : undefined,
+      },
+    },
+  })
+}
+
+/** Binds or clears a backdrop on a Screen, Overlay, or Container/Tile node without consuming a layout slot. */
+export function setBackdrop(
+  doc: StudioDocument,
+  target: BackdropTarget,
+  backdrop: BackdropConfig | undefined,
+): StudioDocument {
+  const normalized = backdrop && backdrop.kind !== "none" ? backdrop : undefined
+  if (target.kind === "screen") {
+    return stamp({
+      ...doc,
+      screens: doc.screens.map((s) => (s.id === target.screenId ? { ...s, backdrop: normalized } : s)),
+    })
+  }
+  if (target.kind === "overlay") {
+    return stamp({
+      ...doc,
+      overlays: doc.overlays.map((o) => (o.id === target.overlayId ? { ...o, backdrop: normalized } : o)),
+    })
+  }
+  const existing = doc.nodes[target.nodeId]
+  if (!existing) return doc
+  return stamp({
+    ...doc,
+    nodes: { ...doc.nodes, [existing.id]: { ...existing, backdrop: normalized } },
+  })
+}
+
 export function resizeBentoTile(
   doc: StudioDocument,
   tileId: NodeId,
@@ -242,7 +485,6 @@ export function resizeBentoTile(
   return stamp({ ...doc, nodes: { ...doc.nodes, [tileId]: nextTile } })
 }
 
-/** Updates BentoGrid column counts and proportionally clamps child tile spans so the document stays valid. */
 export function setBentoColumns(
   doc: StudioDocument,
   gridId: NodeId,
@@ -308,26 +550,23 @@ export function removeNode(doc: StudioDocument, nodeId: NodeId): StudioDocument 
   let nextDoc = doc
   if (parent) {
     const list = getChildList(doc, parent)
-    if (list) nextDoc = setChildList(doc, parent, list.filter((id) => id !== nodeId))
+    if (list) {
+      const remaining = list.filter((id) => id !== nodeId)
+      nextDoc = setChildList(doc, parent, remaining)
+      // Automatically unwrap an anonymous single-child row/stack wrapper so trees stay clean
+      if (parent.kind === "node" && remaining.length === 1 && isAnonymousWrapper(nextDoc.nodes[parent.nodeId])) {
+        const grandParent = findParentTarget(nextDoc, parent.nodeId)
+        if (grandParent) {
+          const gpList = getChildList(nextDoc, grandParent)
+          if (gpList) {
+            const replaced = gpList.map((id) => (id === parent.nodeId ? remaining[0]! : id))
+            nextDoc = setChildList(nextDoc, grandParent, replaced)
+          }
+        }
+      }
+    }
   }
-
-  // Garbage-collect unreachable nodes
-  const reachable = new Set<NodeId>()
-  const mark = (id: NodeId) => {
-    if (reachable.has(id)) return
-    const n = nextDoc.nodes[id]
-    if (!n) return
-    reachable.add(id)
-    for (const cid of nodeChildren(n)) mark(cid)
-  }
-  for (const s of nextDoc.screens) for (const r of s.rootIds) mark(r)
-  for (const o of nextDoc.overlays) for (const r of o.rootIds) mark(r)
-
-  const prunedNodes: Record<NodeId, BuilderNode> = {}
-  for (const [id, node] of Object.entries(nextDoc.nodes)) {
-    if (reachable.has(id)) prunedNodes[id] = node
-  }
-  return stamp({ ...nextDoc, nodes: prunedNodes })
+  return stamp(gcUnreachable(nextDoc))
 }
 
 export function addScreen(doc: StudioDocument, screen: Omit<ScreenNode, "id">): { doc: StudioDocument; screenId: ScreenId } {
@@ -350,6 +589,17 @@ export function addScreen(doc: StudioDocument, screen: Omit<ScreenNode, "id">): 
   }
 }
 
+export function updateScreen(
+  doc: StudioDocument,
+  screenId: ScreenId,
+  patch: Partial<Omit<ScreenNode, "id">>,
+): StudioDocument {
+  return stamp({
+    ...doc,
+    screens: doc.screens.map((s) => (s.id === screenId ? { ...s, ...patch } : s)),
+  })
+}
+
 export function removeScreen(doc: StudioDocument, screenId: ScreenId): StudioDocument {
   if (doc.screens.length <= 1) return doc
   const nextScreens = doc.screens.filter((s) => s.id !== screenId)
@@ -357,27 +607,152 @@ export function removeScreen(doc: StudioDocument, screenId: ScreenId): StudioDoc
     ...g,
     items: g.items.filter((i) => i.screenId !== screenId),
   }))
+  // Clean up any actions targeting the removed screen
+  const nextNodes: Record<NodeId, BuilderNode> = {}
+  for (const [id, node] of Object.entries(doc.nodes)) {
+    if ((node.kind === "widget" || node.kind === "marketing") && node.actions) {
+      const cleaned: Record<string, ActionBinding> = {}
+      for (const [slot, act] of Object.entries(node.actions)) {
+        if (act.kind === "navigate" && act.screenId === screenId) continue
+        cleaned[slot] = act
+      }
+      nextNodes[id] = { ...node, actions: Object.keys(cleaned).length ? cleaned : undefined }
+    } else {
+      nextNodes[id] = node
+    }
+  }
   const nextDoc: StudioDocument = {
     ...doc,
     screens: nextScreens,
     chrome: { ...doc.chrome, navGroups: nextNavGroups },
+    nodes: nextNodes,
   }
-  // Prune nodes that only belonged to the removed screen
-  const reachable = new Set<NodeId>()
-  const mark = (id: NodeId) => {
-    if (reachable.has(id)) return
-    const n = nextDoc.nodes[id]
-    if (!n) return
-    reachable.add(id)
-    for (const cid of nodeChildren(n)) mark(cid)
+  return stamp(gcUnreachable(nextDoc))
+}
+
+export function addOverlay(
+  doc: StudioDocument,
+  overlay: Omit<OverlayNode, "id">,
+  extraNodes: Record<NodeId, BuilderNode> = {},
+): { doc: StudioDocument; overlayId: OverlayId } {
+  const overlayId = createNodeId("overlay")
+  const created: OverlayNode = { ...overlay, id: overlayId }
+  return {
+    overlayId,
+    doc: stamp({
+      ...doc,
+      overlays: [...doc.overlays, created],
+      nodes: { ...doc.nodes, ...extraNodes },
+    }),
   }
-  for (const s of nextDoc.screens) for (const r of s.rootIds) mark(r)
-  for (const o of nextDoc.overlays) for (const r of o.rootIds) mark(r)
-  const prunedNodes: Record<NodeId, BuilderNode> = {}
-  for (const [id, node] of Object.entries(nextDoc.nodes)) {
-    if (reachable.has(id)) prunedNodes[id] = node
+}
+
+export function updateOverlay(
+  doc: StudioDocument,
+  overlayId: OverlayId,
+  patch: Partial<Omit<OverlayNode, "id">>,
+): StudioDocument {
+  return stamp({
+    ...doc,
+    overlays: doc.overlays.map((o) => (o.id === overlayId ? { ...o, ...patch } : o)),
+  })
+}
+
+export function removeOverlay(doc: StudioDocument, overlayId: OverlayId): StudioDocument {
+  const nextOverlays = doc.overlays.filter((o) => o.id !== overlayId)
+  const nextNodes: Record<NodeId, BuilderNode> = {}
+  for (const [id, node] of Object.entries(doc.nodes)) {
+    if ((node.kind === "widget" || node.kind === "marketing") && node.actions) {
+      const cleaned: Record<string, ActionBinding> = {}
+      for (const [slot, act] of Object.entries(node.actions)) {
+        if (act.kind === "open-overlay" && act.overlayId === overlayId) continue
+        cleaned[slot] = act
+      }
+      nextNodes[id] = { ...node, actions: Object.keys(cleaned).length ? cleaned : undefined }
+    } else {
+      nextNodes[id] = node
+    }
   }
-  return stamp({ ...nextDoc, nodes: prunedNodes })
+  return stamp(gcUnreachable({ ...doc, overlays: nextOverlays, nodes: nextNodes }))
+}
+
+/**
+ * Rule-based reversible Tidy for one screen (inspired by m3e-canvas Tidy, adapted for structured CSS Grid/Flex):
+ * 1. Canonicalizes docked chrome order (nav-rail, top-bar, body, bottom-nav, floating-toolbar)
+ * 2. Unwraps redundant single-child anonymous stack wrappers
+ * 3. Snaps stack gaps to 4px grid rhythm and balances BentoGrid orphan tiles cleanly
+ */
+export function tidyScreen(doc: StudioDocument, screenId: ScreenId): StudioDocument {
+  const screen = doc.screens.find((s) => s.id === screenId)
+  if (!screen) return doc
+
+  const nextNodes: Record<NodeId, BuilderNode> = { ...doc.nodes }
+
+  const unwrapList = (ids: NodeId[]): NodeId[] => {
+    const out: NodeId[] = []
+    for (const id of ids) {
+      const n = nextNodes[id]
+      if (!n) continue
+      if (n.kind === "container" && n.layout.type === "stack" && isAnonymousWrapper(n)) {
+        const cleanedKids = unwrapList(n.children)
+        if (cleanedKids.length === 0) continue
+        if (cleanedKids.length === 1) {
+          out.push(cleanedKids[0]!)
+          continue
+        }
+        const snappedGap = Math.max(2, Math.round(n.layout.gap / 4) * 4)
+        nextNodes[id] = {
+          ...n,
+          layout: { ...n.layout, gap: n.layout.connected ? 2 : snappedGap },
+          children: cleanedKids,
+        }
+        out.push(id)
+        continue
+      }
+      if (n.kind === "container") {
+        const cleanedKids = unwrapList(n.children)
+        nextNodes[id] = { ...n, children: cleanedKids }
+      } else if (n.kind === "bento-grid") {
+        // Pack dense and balance final row orphan tile on lg if it leaves a small hole
+        const tiles = n.children.filter((cid) => nextNodes[cid]?.kind === "bento-tile")
+        const maxCols = n.cols.lg
+        let rowUsed = 0
+        for (let i = 0; i < tiles.length; i++) {
+          const tile = nextNodes[tiles[i]!] as BentoTileNode
+          const span = Math.min(maxCols, tile.span.lg.colSpan)
+          if (rowUsed + span > maxCols) rowUsed = 0
+          rowUsed += span
+          const isLast = i === tiles.length - 1
+          if (isLast && rowUsed > 0 && rowUsed < maxCols && maxCols - rowUsed <= 4) {
+            const expanded = Math.min(maxCols, span + (maxCols - rowUsed))
+            nextNodes[tile.id] = {
+              ...tile,
+              span: { ...tile.span, lg: { ...tile.span.lg, colSpan: expanded } },
+            }
+          }
+        }
+        nextNodes[id] = { ...n, dense: true, gap: Math.max(8, Math.round(n.gap / 4) * 4) }
+      }
+      out.push(id)
+    }
+    return out
+  }
+
+  const cleanedRoots = unwrapList(screen.rootIds)
+
+  // Canonicalize chrome ordering at screen root
+  const chromeRank = (id: NodeId): number => {
+    const n = nextNodes[id]
+    if (!n || n.kind !== "widget" || !isChromeBlock(n.blockType)) return 2
+    if (n.blockType === "nav-rail") return 0
+    if (n.blockType === "top-bar") return 1
+    if (n.blockType === "bottom-nav") return 3
+    return 4
+  }
+  const orderedRoots = [...cleanedRoots].sort((a, b) => chromeRank(a) - chromeRank(b))
+
+  const nextScreens = doc.screens.map((s) => (s.id === screenId ? { ...s, rootIds: orderedRoots } : s))
+  return stamp(gcUnreachable({ ...doc, screens: nextScreens, nodes: nextNodes }))
 }
 
 export function updateChrome(doc: StudioDocument, patch: Partial<ShellChromeConfig>): StudioDocument {

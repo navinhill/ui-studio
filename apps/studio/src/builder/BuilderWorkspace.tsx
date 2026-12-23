@@ -1,680 +1,339 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
-  closestCenter,
-  DndContext,
-  DragOverlay,
-  KeyboardSensor,
-  PointerSensor,
-  pointerWithin,
-  useDraggable,
-  useDroppable,
-  useSensor,
-  useSensors,
-  type CollisionDetection,
-  type DragEndEvent,
-  type DragStartEvent,
-} from "@dnd-kit/core"
-import { rectSortingStrategy, SortableContext, sortableKeyboardCoordinates, useSortable } from "@dnd-kit/sortable"
-import { CSS } from "@dnd-kit/utilities"
-import {
+  Check,
   ChevronDown,
   ChevronRight,
   Copy,
-  GripVertical,
+  Download,
+  FolderOpen,
+  GitBranch,
+  Hand,
   Laptop,
   Layers,
+  Link2,
+  Maximize2,
   Minus,
   Moon,
+  MousePointer2,
   PanelLeft,
-  PanelLeftClose,
   PanelLeftOpen,
   PanelRight,
-  PanelRightClose,
+  Play,
   Plus,
   Redo2,
-  RotateCcw,
   Search,
-  Share,
-  Shuffle,
   SlidersHorizontal,
   Smartphone,
+  Sparkles,
   Sun,
   Tablet,
   Trash2,
   Undo2,
+  Wand2,
 } from "lucide-react"
 
 import {
   addNode,
+  addOverlay,
   addScreen,
-  BENTO_COLUMN_PRESETS,
-  BUILDER_PRESETS,
   canRedo,
   canUndo,
   commitHistory,
   createHistory,
   createNodeId,
   createPresetDocument,
+  createShareLink,
+  decodeShareLink,
   defaultBentoTileVariant,
   duplicateNode,
-  flushHistoryGroup,
+  findParentTarget,
   getBlockDefinition,
+  getBlockRole,
+  hasSharePayload,
+  insertBesideNode,
+  insertStackedNode,
+  moveNode,
   redoHistory,
   removeNode,
+  removeOverlay,
   removeScreen,
-  reorderChildren,
   resizeBentoTile,
+  setBackdrop,
   setBentoColumns,
-  shuffleChildren,
+  setNodeAction,
+  tidyScreen,
   undoHistory,
-  updateChrome,
   updateNode,
   updateNodeProps,
+  updateOverlay,
+  updateScreen,
+  wrapNodeInContainer,
+  type ActionBinding,
+  type BackdropConfig,
+  type BackdropTarget,
   type BentoGridNode,
   type BentoTileNode,
   type Breakpoint,
+  type BuilderNode,
   type CommitHistoryOptions,
   type ContainerNode,
   type NodeId,
-  type ParentTarget,
+  type OverlayId,
+  type OverlayNode,
+  type PlacementRole,
+  type ScreenDevice,
   type ScreenId,
-  type ShellVariant,
+  type ScreenTransition,
   type StudioDocument,
   type WidgetNode,
 } from "@navin_hill/ui-studio-builder"
-import { CONTROL_RANGES, type ShellSettings, type ThemeParams } from "@navin_hill/ui-studio-theme"
-import { Badge } from "@/registry/bases/base/ui/badge"
-import { Button } from "@/registry/bases/base/ui/button"
+import type { ShellSettings, ThemeParams } from "@navin_hill/ui-studio-theme"
 import { Input } from "@/registry/bases/base/ui/input"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/bases/base/ui/select"
-import { Separator } from "@/registry/bases/base/ui/separator"
-import { Switch } from "@/registry/bases/base/ui/switch"
 
-import { EdgeResize } from "../components/EdgeResize"
 import { NavinHillLogo } from "../components/NavinHillLogo"
-import { fetchAgentBuilds, readBuildQueryParam, subscribeAgentBuilds, type AgentBuildRecord } from "./agent-bridge"
-import { LiveElementPreview } from "./BlockPreviewThumb"
-import { BlockRenderer } from "./BlockRenderer"
-import { PALETTE_ENTRY_MAP, PALETTE_SECTIONS, type PaletteEntry, type PaletteSectionId } from "./catalog-parts"
+import { fetchAgentBuilds, readBuildQueryParam, subscribeAgentBuilds } from "./agent-bridge"
+import { PALETTE_SECTIONS, type PaletteEntry, type PaletteSectionId } from "./catalog-parts"
 import { ExportDialog } from "./ExportDialog"
-import { NodeInspector } from "./NodeInspector"
-import { clearBuilderDocument, loadBuilderDocument, saveBuilderDocument } from "./storage"
+import { FlowArrows } from "./FlowArrows"
+import { BuilderIcon } from "./icon-map"
+import { NodeInspector, type InspectorSelection } from "./NodeInspector"
+import { PreviewModal } from "./PreviewModal"
+import {
+  createProjectSaver,
+  LAST_PROJECT_KEY,
+  openProjectsBackend,
+  receiveProject,
+  resolveInitialProject,
+  type ProjectBackend,
+  type ProjectMeta,
+  type ProjectSaver,
+} from "./projects"
+import { ProjectsDialog } from "./ProjectsDialog"
+import {
+  DEVICE_FRAME_DIMENSIONS,
+  OverlaySurface,
+  ScreenSurface,
+  type DragPayload,
+  type DropIntent,
+} from "./ScreenRenderer"
 
-const VIEWPORT_WIDTHS: Record<Breakpoint, string> = {
-  lg: "100%",
-  md: "768px",
-  sm: "410px",
+const MIN_ZOOM = 0.25
+const MAX_ZOOM = 2.2
+const FRAME_GAP = 100
+
+function defaultScreenPositions(doc: StudioDocument): Map<ScreenId, { x: number; y: number }> {
+  const map = new Map<ScreenId, { x: number; y: number }>()
+  let cursorX = 0
+  for (const s of doc.screens) {
+    if (s.canvasPos) {
+      map.set(s.id, s.canvasPos)
+      cursorX = Math.max(cursorX, s.canvasPos.x + DEVICE_FRAME_DIMENSIONS[s.device ?? "tablet"].width + FRAME_GAP)
+    } else {
+      map.set(s.id, { x: cursorX, y: 0 })
+      cursorX += DEVICE_FRAME_DIMENSIONS[s.device ?? "tablet"].width + FRAME_GAP
+    }
+  }
+  return map
 }
 
-const SHELL_VARIANT_OPTIONS: Array<{ value: ShellVariant; label: string }> = [
-  { value: "sidebar", label: "Sidebar Shell" },
-  { value: "inset", label: "Inset Floating" },
-  { value: "dual-rail", label: "Dual Rail" },
-  { value: "top-nav", label: "Top Navigation" },
-  { value: "hybrid", label: "Hybrid Shell" },
-  { value: "workstation", label: "Workstation Split" },
-  { value: "minimal", label: "Minimal Focus" },
-]
+function defaultOverlayPositions(doc: StudioDocument, screenMap: Map<ScreenId, { x: number; y: number }>): Map<OverlayId, { x: number; y: number }> {
+  const map = new Map<OverlayId, { x: number; y: number }>()
+  let maxX = 0
+  for (const s of doc.screens) {
+    const pos = screenMap.get(s.id) ?? { x: 0, y: 0 }
+    maxX = Math.max(maxX, pos.x + DEVICE_FRAME_DIMENSIONS[s.device ?? "tablet"].width)
+  }
+  let cursorY = 0
+  for (const ov of doc.overlays) {
+    if (ov.canvasPos) {
+      map.set(ov.id, ov.canvasPos)
+    } else {
+      map.set(ov.id, { x: maxX + FRAME_GAP, y: cursorY })
+      cursorY += 340
+    }
+  }
+  return map
+}
 
-/**
- * Uniform floating action toolbar pinned cleanly to the top-right corner
- * of every tile, section, or container item across both Bento and App builders.
- */
-function ItemActionBar({
-  visible,
-  dragAttributes,
-  dragListeners,
-  span,
-  maxCols,
-  onResize,
-  onDuplicate,
-  onRemove,
-}: {
-  visible: boolean
-  dragAttributes?: Record<string, unknown>
-  dragListeners?: Record<string, unknown>
-  span?: { colSpan: number; rowSpan: number }
-  maxCols?: number
-  onResize?: (patch: { colSpan?: number; rowSpan?: number }) => void
-  onDuplicate: () => void
-  onRemove: () => void
-}) {
-  return (
-    <div
-      data-builder-action-bar=""
-      onClick={(e) => e.stopPropagation()}
-      className={
-        "bg-[var(--ui-panel)] text-foreground border-[var(--ui-divider)] absolute -top-4 right-2 z-20 flex h-8 w-fit items-center gap-0.5 rounded-[var(--ui-radius-control)] border px-1.5 shadow-[var(--shadow-md)] transition-opacity " +
-        (visible ? "opacity-100" : "pointer-events-none opacity-0 group-hover:pointer-events-auto group-hover:opacity-100")
+function createNodesFromEntry(entry: PaletteEntry): { root: BuilderNode; extra: Record<NodeId, BuilderNode> } {
+  if (entry.role === "container") {
+    if (entry.containerKind === "bento-grid") {
+      const grid: BentoGridNode = {
+        id: createNodeId("bento"),
+        kind: "bento-grid",
+        label: "Bento Grid",
+        cols: { sm: 1, md: 6, lg: 12 },
+        rowHeight: 148,
+        gap: 16,
+        dense: true,
+        children: [],
       }
-    >
-      {dragListeners ? (
+      return { root: grid, extra: {} }
+    }
+    const isRow = entry.containerKind === "row"
+    const isCard = entry.containerKind === "card"
+    const container: ContainerNode = {
+      id: createNodeId(isCard ? "card" : isRow ? "row" : "stack"),
+      kind: "container",
+      label: entry.title,
+      surface: isCard ? "panel" : "transparent",
+      layout: {
+        type: "stack",
+        direction: isRow ? "horizontal" : "vertical",
+        gap: isRow ? 8 : 12,
+        align: isRow ? "center" : "stretch",
+        wrap: isRow,
+        padding: isCard ? "md" : "none",
+      },
+      children: [],
+    }
+    return { root: container, extra: {} }
+  }
+
+  const def = getBlockDefinition(entry.blockType)
+  const id = createNodeId(def?.kind === "marketing" ? "m" : "w")
+  const props = { ...(def?.defaultProps ?? {}), ...(entry.defaultProps ?? {}) }
+  const node: BuilderNode =
+    def?.kind === "marketing"
+      ? { id, kind: "marketing", label: entry.title, blockType: entry.blockType, props }
+      : { id, kind: "widget", label: entry.title, blockType: entry.blockType, props }
+  return { root: node, extra: {} }
+}
+
+function wrapInBentoTile(entry: PaletteEntry, inner: BuilderNode, grid: BentoGridNode): { tile: BentoTileNode; extra: Record<NodeId, BuilderNode> } {
+  const tileId = createNodeId("t")
+  const lgSpan = Math.min(grid.cols.lg, entry.defaultSpan.lg.colSpan)
+  const mdSpan = Math.min(grid.cols.md, entry.defaultSpan.md.colSpan)
+  const smSpan = Math.min(grid.cols.sm, entry.defaultSpan.sm.colSpan)
+  const tile: BentoTileNode = {
+    id: tileId,
+    kind: "bento-tile",
+    label: entry.title,
+    span: {
+      sm: { colSpan: smSpan, rowSpan: 1 },
+      md: { colSpan: mdSpan, rowSpan: entry.defaultSpan.md.rowSpan },
+      lg: { colSpan: lgSpan, rowSpan: entry.defaultSpan.lg.rowSpan },
+    },
+    variant: defaultBentoTileVariant(entry.blockType),
+    padding: "none",
+    children: [inner.id],
+  }
+  return { tile, extra: { [inner.id]: inner } }
+}
+
+function LayersTree({
+  doc,
+  selection,
+  onSelect,
+  onFocusFrame,
+}: {
+  doc: StudioDocument
+  selection: InspectorSelection
+  onSelect: (sel: InspectorSelection) => void
+  onFocusFrame: (pos: { x: number; y: number }, width: number, height: number) => void
+}) {
+  const screenPos = useMemo(() => defaultScreenPositions(doc), [doc])
+  const overlayPos = useMemo(() => defaultOverlayPositions(doc, screenPos), [doc, screenPos])
+
+  const renderNode = (nodeId: NodeId, depth: number) => {
+    const node = doc.nodes[nodeId]
+    if (!node) return null
+    const selected = selection?.kind === "node" && selection.nodeId === nodeId
+    const children =
+      node.kind === "container" || node.kind === "bento-grid" || node.kind === "bento-tile" ? node.children : []
+    return (
+      <div key={nodeId}>
         <button
           type="button"
-          aria-label="Drag item"
-          title="Drag to reorder"
-          className="text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground inline-flex size-7 cursor-grab items-center justify-center rounded-[var(--ui-radius-control)] active:cursor-grabbing"
-          {...(dragAttributes ?? {})}
-          {...(dragListeners ?? {})}
+          onClick={() => onSelect({ kind: "node", nodeId })}
+          style={{ paddingLeft: 12 + depth * 14 }}
+          className={
+            "flex w-full items-center gap-1.5 rounded-[var(--ui-radius-control)] py-1 pr-2 text-left text-xs transition-colors " +
+            (selected ? "bg-primary/14 text-primary font-medium" : "text-foreground/80 hover:bg-muted")
+          }
         >
-          <GripVertical className="size-3.5" />
+          <span className="truncate">{node.label || (node.kind === "widget" || node.kind === "marketing" ? node.blockType : node.kind)}</span>
         </button>
-      ) : null}
-
-      {span && maxCols && onResize ? (
-        <>
-          <span className="bg-[var(--ui-divider)] mx-0.5 h-4 w-px" aria-hidden="true" />
-          <button
-            type="button"
-            aria-label="Narrow tile"
-            title="Narrow tile"
-            disabled={span.colSpan <= 1}
-            onClick={() => onResize({ colSpan: span.colSpan - 1 })}
-            className="text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground inline-flex size-7 items-center justify-center rounded-[var(--ui-radius-control)] disabled:opacity-30"
-          >
-            <Minus className="size-3.5" />
-          </button>
-          <span className="text-muted-foreground px-1 text-center font-mono text-[11px] font-medium tabular-nums">
-            {Math.min(maxCols, span.colSpan)}×{span.rowSpan}
-          </span>
-          <button
-            type="button"
-            aria-label="Widen tile"
-            title="Widen tile"
-            disabled={span.colSpan >= maxCols}
-            onClick={() => onResize({ colSpan: span.colSpan + 1 })}
-            className="text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground inline-flex size-7 items-center justify-center rounded-[var(--ui-radius-control)] disabled:opacity-30"
-          >
-            <Plus className="size-3.5" />
-          </button>
-        </>
-      ) : null}
-
-      <span className="bg-[var(--ui-divider)] mx-0.5 h-4 w-px" aria-hidden="true" />
-      <button
-        type="button"
-        aria-label="Duplicate item"
-        title="Duplicate"
-        onClick={onDuplicate}
-        className="text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground inline-flex size-7 items-center justify-center rounded-[var(--ui-radius-control)]"
-      >
-        <Copy className="size-3.5" />
-      </button>
-      <button
-        type="button"
-        aria-label="Delete item"
-        title="Delete"
-        onClick={onRemove}
-        className="text-muted-foreground hover:bg-destructive/15 hover:text-destructive inline-flex size-7 items-center justify-center rounded-[var(--ui-radius-control)]"
-      >
-        <Trash2 className="size-3.5" />
-      </button>
-    </div>
-  )
-}
-
-const smartCollisionDetection: CollisionDetection = (args) => {
-  const pointerCollisions = pointerWithin(args)
-  if (pointerCollisions.length > 0) return pointerCollisions
-  return closestCenter(args)
-}
-
-function DraggablePaletteCard({
-  entry,
-  previewSpan,
-  onClick,
-  onHover,
-}: {
-  entry: PaletteEntry
-  previewSpan: string | null
-  onClick: () => void
-  onHover: (id: string | null) => void
-}) {
-  const { attributes, listeners, setNodeRef, isDragging } = useDraggable({
-    id: `palette:${entry.id}`,
-    data: { source: "palette", entry },
-  })
-  return (
-    <div
-      ref={setNodeRef}
-      data-builder-block={entry.id}
-      onClick={onClick}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault()
-          onClick()
-        }
-      }}
-      onMouseEnter={() => onHover(entry.id)}
-      onMouseLeave={() => onHover(null)}
-      onFocus={() => onHover(entry.id)}
-      onBlur={() => onHover(null)}
-      {...attributes}
-      {...listeners}
-      className={
-        "group/item border-border/80 bg-card/60 hover:border-primary/60 hover:bg-[var(--ui-control-hover-bg)] flex shrink-0 cursor-grab flex-col gap-1.5 rounded-[var(--ui-radius-control)] border p-1.5 text-left transition-all active:cursor-grabbing " +
-        (isDragging ? "opacity-40" : "")
-      }
-    >
-      <LiveElementPreview entry={entry} />
-      <div className="flex items-center justify-between gap-2 px-1 pb-0.5">
-        <span className="truncate text-xs font-medium">{entry.title}</span>
-        <span className="flex shrink-0 items-center gap-1">
-          {previewSpan ? (
-            <span className="text-muted-foreground font-mono text-[10px]">{previewSpan}</span>
-          ) : null}
-          <Plus className="text-muted-foreground group-hover/item:text-primary size-3.5 transition-colors" />
-        </span>
+        {children.map((cid) => renderNode(cid, depth + 1))}
       </div>
-    </div>
-  )
-}
-
-function DroppableNextGhost({
-  id,
-  data,
-  colSpan,
-  rowSpan,
-  isEmpty,
-  previewEntry,
-  isPaletteDragging,
-  onClick,
-  labelFallback,
-}: {
-  id: string
-  data: Record<string, unknown>
-  colSpan?: number
-  rowSpan?: number
-  isEmpty: boolean
-  previewEntry?: PaletteEntry
-  isPaletteDragging: boolean
-  onClick: () => void
-  labelFallback: string
-}) {
-  const { setNodeRef, isOver } = useDroppable({ id, data })
-  const active = isOver || Boolean(previewEntry)
-  return (
-    <button
-      ref={setNodeRef}
-      type="button"
-      data-builder-ghost="next"
-      data-drop-over={isOver ? "true" : "false"}
-      onClick={(e) => {
-        e.stopPropagation()
-        onClick()
-      }}
-      style={
-        colSpan && rowSpan
-          ? {
-              gridColumn: `span ${colSpan} / span ${colSpan}`,
-              gridRow: `span ${rowSpan} / span ${rowSpan}`,
-            }
-          : undefined
-      }
-      className={
-        "group/ghost flex min-h-[120px] flex-col items-center justify-center gap-2 rounded-[var(--ui-radius-panel)] border-2 border-dashed px-4 py-5 text-center transition-all " +
-        (isOver
-          ? "border-primary bg-primary/12 text-primary ring-2 ring-primary/30 shadow-sm"
-          : active
-            ? "border-primary/70 bg-primary/[0.06] text-primary shadow-sm"
-            : isEmpty
-              ? "border-primary/45 bg-primary/[0.03] text-foreground hover:border-primary/70 hover:bg-primary/[0.06]"
-              : "border-border/80 bg-muted/15 text-muted-foreground hover:border-primary/50 hover:bg-primary/[0.04] hover:text-foreground")
-      }
-    >
-      <span
-        className={
-          "inline-flex size-8 items-center justify-center rounded-full border border-dashed transition-colors " +
-          (active ? "border-primary/60 bg-primary/10 text-primary" : "border-border bg-background/80")
-        }
-      >
-        <Plus className="size-4" />
-      </span>
-      <div className="space-y-0.5">
-        <div className="text-xs font-medium">
-          {isOver && previewEntry
-            ? `Drop ${previewEntry.title} here`
-            : previewEntry
-              ? `Place ${previewEntry.title}`
-              : labelFallback}
-        </div>
-        {colSpan && rowSpan ? (
-          <div className="text-muted-foreground font-mono text-[10px]">
-            {colSpan}×{rowSpan} · {isPaletteDragging ? "Drop into this slot" : previewEntry ? "Click or drag to place" : "Drag or click from Elements"}
-          </div>
-        ) : null}
-      </div>
-    </button>
-  )
-}
-
-function DroppableBlueprintSlot({
-  id,
-  gridId,
-  colSpan,
-  rowSpan,
-  activeEntry,
-}: {
-  id: string
-  gridId: NodeId
-  colSpan: number
-  rowSpan: number
-  activeEntry?: PaletteEntry
-}) {
-  const { setNodeRef, isOver } = useDroppable({
-    id,
-    data: { kind: "bento-blueprint", gridId, colSpan, rowSpan },
-  })
-  return (
-    <div
-      ref={setNodeRef}
-      data-builder-ghost="blueprint"
-      data-drop-over={isOver ? "true" : "false"}
-      style={{
-        gridColumn: `span ${colSpan} / span ${colSpan}`,
-        gridRow: `span ${rowSpan} / span ${rowSpan}`,
-      }}
-      className={
-        "flex flex-col justify-between rounded-[var(--ui-radius-panel)] border border-dashed p-4 transition-all " +
-        (isOver
-          ? "border-primary bg-primary/12 text-primary border-2 opacity-100 ring-2 ring-primary/30"
-          : activeEntry
-            ? "border-primary/35 bg-primary/[0.03] opacity-85"
-            : "border-border/60 bg-muted/10 opacity-70")
-      }
-    >
-      {isOver && activeEntry ? (
-        <div className="m-auto flex flex-col items-center gap-1 text-center">
-          <Plus className="size-4" />
-          <span className="text-xs font-medium">Drop {activeEntry.title}</span>
-          <span className="font-mono text-[10px] opacity-80">{colSpan}×{rowSpan}</span>
-        </div>
-      ) : (
-        <>
-          <div className="flex items-center justify-between">
-            <span className="bg-muted-foreground/15 h-2 w-20 rounded-full" />
-            <span className="text-muted-foreground/60 font-mono text-[10px]">{colSpan}×{rowSpan}</span>
-          </div>
-          <div className="space-y-2">
-            <span className="bg-muted-foreground/10 block h-2 w-3/4 rounded-full" />
-            <span className="bg-muted-foreground/10 block h-2 w-1/2 rounded-full" />
-          </div>
-        </>
-      )}
-    </div>
-  )
-}
-
-function SortableBentoTile({
-  tile,
-  gridId,
-  index,
-  doc,
-  breakpoint,
-  maxCols,
-  gridRef,
-  rowHeight,
-  gap,
-  selected,
-  paletteDragging,
-  onSelect,
-  onResize,
-  onResizeEnd,
-  onDuplicate,
-  onRemove,
-}: {
-  tile: BentoTileNode
-  gridId: NodeId
-  index: number
-  doc: StudioDocument
-  breakpoint: Breakpoint
-  maxCols: number
-  gridRef: React.RefObject<HTMLDivElement | null>
-  rowHeight: number
-  gap: number
-  selected: boolean
-  paletteDragging: boolean
-  onSelect: () => void
-  onResize: (patch: { colSpan?: number; rowSpan?: number }, dragging?: boolean) => void
-  onResizeEnd: () => void
-  onDuplicate: () => void
-  onRemove: () => void
-}) {
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging, isOver } = useSortable({
-    id: tile.id,
-    data: { source: "tile", gridId, tileId: tile.id, index },
-  })
-  const span = tile.span[breakpoint]
-  const childId = tile.children[0]
-  const child = childId ? doc.nodes[childId] : null
-
-  const startCornerResize = (event: React.PointerEvent) => {
-    event.preventDefault()
-    event.stopPropagation()
-    const gridEl = gridRef.current
-    if (!gridEl) return
-    const rect = gridEl.getBoundingClientRect()
-    const colWidth = (rect.width - gap * (maxCols - 1)) / Math.max(1, maxCols)
-    const startX = event.clientX
-    const startY = event.clientY
-    const startCols = span.colSpan
-    const startRows = span.rowSpan
-    let lastCols = startCols
-    let lastRows = startRows
-
-    const onMove = (moveEvent: PointerEvent) => {
-      const dx = moveEvent.clientX - startX
-      const dy = moveEvent.clientY - startY
-      const nextCols = Math.max(1, Math.min(maxCols, startCols + Math.round(dx / Math.max(40, colWidth + gap))))
-      const nextRows = Math.max(1, Math.min(4, startRows + Math.round(dy / Math.max(60, rowHeight + gap))))
-      if (nextCols !== lastCols || nextRows !== lastRows) {
-        lastCols = nextCols
-        lastRows = nextRows
-        onResize({ colSpan: nextCols, rowSpan: nextRows }, true)
-      }
-    }
-    const onUp = () => {
-      window.removeEventListener("pointermove", onMove)
-      window.removeEventListener("pointerup", onUp)
-      onResizeEnd()
-    }
-    window.addEventListener("pointermove", onMove)
-    window.addEventListener("pointerup", onUp)
+    )
   }
 
-  const variantRing =
-    tile.variant === "elevated"
-      ? "shadow-[var(--shadow-md)]"
-      : tile.variant === "accent"
-        ? "ring-1 ring-primary/50"
-        : ""
-
-  const showPaletteDropTarget = paletteDragging && isOver
-
   return (
-    <div
-      ref={setNodeRef}
-      data-builder-tile={tile.id}
-      data-drop-over={showPaletteDropTarget ? "true" : "false"}
-      onClick={(e) => { e.stopPropagation(); onSelect() }}
-      style={{
-        transform: paletteDragging ? undefined : CSS.Transform.toString(transform),
-        transition: paletteDragging ? undefined : transition,
-        gridColumn: `span ${Math.min(maxCols, span.colSpan)} / span ${Math.min(maxCols, span.colSpan)}`,
-        gridRow: `span ${span.rowSpan} / span ${span.rowSpan}`,
-      }}
-      className={
-        "group relative min-w-0 rounded-[var(--ui-radius-panel)] transition-shadow " +
-        variantRing +
-        (isDragging ? " z-30 opacity-80 shadow-xl" : "") +
-        (showPaletteDropTarget
-          ? " ring-2 ring-primary ring-offset-2 ring-offset-background"
-          : selected
-            ? " ring-2 ring-primary ring-offset-2 ring-offset-background"
-            : " hover:ring-1 hover:ring-primary/40")
-      }
-    >
-      {showPaletteDropTarget ? (
-        <div className="bg-primary text-primary-foreground pointer-events-none absolute -top-3 left-3 z-30 rounded-full px-2.5 py-0.5 text-[10px] font-medium shadow-sm">
-          Insert here
-        </div>
-      ) : null}
-      <ItemActionBar
-        visible={selected}
-        dragAttributes={attributes as unknown as Record<string, unknown>}
-        dragListeners={listeners as unknown as Record<string, unknown>}
-        span={span}
-        maxCols={maxCols}
-        onResize={(patch) => onResize(patch, false)}
-        onDuplicate={onDuplicate}
-        onRemove={onRemove}
-      />
-
-      <div className="h-full w-full">
-        {child && (child.kind === "widget" || child.kind === "marketing") ? (
-          <BlockRenderer blockType={child.blockType} props={child.props} />
-        ) : (
-          <div className="border-border bg-card flex h-full items-center justify-center rounded-[var(--ui-radius-panel)] border p-4 text-xs text-muted-foreground">
-            Empty tile
-          </div>
-        )}
+    <div className="flex flex-col gap-3 p-2.5 text-xs">
+      <div className="flex flex-col gap-1">
+        <span className="workbench-label text-muted-foreground px-1">Screens</span>
+        {doc.screens.map((s) => {
+          const active = selection?.kind === "screen" && selection.screenId === s.id
+          const dims = DEVICE_FRAME_DIMENSIONS[s.device ?? "tablet"]
+          return (
+            <div key={s.id} className="space-y-0.5">
+              <button
+                type="button"
+                onClick={() => {
+                  onSelect({ kind: "screen", screenId: s.id })
+                  const pos = screenPos.get(s.id)
+                  if (pos) onFocusFrame(pos, dims.width, dims.minHeight)
+                }}
+                className={
+                  "flex w-full items-center justify-between gap-2 rounded-[var(--ui-radius-control)] px-2 py-1.5 text-left font-medium transition-colors " +
+                  (active ? "bg-primary/14 text-primary" : "text-foreground hover:bg-muted")
+                }
+              >
+                <span className="truncate">{s.title}</span>
+                <span className="text-muted-foreground font-mono text-[10px]">{s.device ?? "tablet"}</span>
+              </button>
+              <div className="space-y-0.5">{s.rootIds.map((id) => renderNode(id, 1))}</div>
+            </div>
+          )
+        })}
       </div>
 
-      <button
-        type="button"
-        aria-label="Drag to resize tile"
-        title="Drag corner to resize"
-        onPointerDown={startCornerResize}
-        className={
-          "border-primary/70 absolute right-1.5 bottom-1.5 z-20 size-3.5 cursor-nwse-resize rounded-br-[3px] border-r-2 border-b-2 transition-opacity " +
-          (selected ? "opacity-90" : "opacity-0 group-hover:opacity-75")
-        }
-      />
-    </div>
-  )
-}
-
-function SortableSectionCard({
-  nodeId,
-  index,
-  selected,
-  paletteDragging,
-  onSelect,
-  onDuplicate,
-  onRemove,
-  children,
-}: {
-  nodeId: NodeId
-  index: number
-  selected: boolean
-  paletteDragging: boolean
-  onSelect: () => void
-  onDuplicate: () => void
-  onRemove: () => void
-  children: React.ReactNode
-}) {
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging, isOver } = useSortable({
-    id: nodeId,
-    data: { source: "section", nodeId, index },
-  })
-  const showPaletteDropTarget = paletteDragging && isOver
-  return (
-    <div
-      ref={setNodeRef}
-      data-builder-section={nodeId}
-      data-drop-over={showPaletteDropTarget ? "true" : "false"}
-      onClick={(e) => { e.stopPropagation(); onSelect() }}
-      style={{
-        transform: paletteDragging ? undefined : CSS.Transform.toString(transform),
-        transition: paletteDragging ? undefined : transition,
-      }}
-      className={
-        "group relative rounded-[var(--ui-radius-panel)] " +
-        (isDragging ? "z-30 opacity-80" : "") +
-        (showPaletteDropTarget
-          ? " ring-2 ring-primary ring-offset-2 ring-offset-background"
-          : selected
-            ? " ring-2 ring-primary ring-offset-2 ring-offset-background"
-            : " hover:ring-1 hover:ring-primary/40")
-      }
-    >
-      {showPaletteDropTarget ? (
-        <div className="bg-primary text-primary-foreground pointer-events-none absolute -top-3 left-3 z-30 rounded-full px-2.5 py-0.5 text-[10px] font-medium shadow-sm">
-          Insert here
+      {doc.overlays.length > 0 ? (
+        <div className="flex flex-col gap-1">
+          <span className="workbench-label text-muted-foreground px-1">Overlays</span>
+          {doc.overlays.map((o) => {
+            const active = selection?.kind === "overlay" && selection.overlayId === o.id
+            return (
+              <div key={o.id} className="space-y-0.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    onSelect({ kind: "overlay", overlayId: o.id })
+                    const pos = overlayPos.get(o.id)
+                    if (pos) onFocusFrame(pos, 340, 280)
+                  }}
+                  className={
+                    "flex w-full items-center justify-between gap-2 rounded-[var(--ui-radius-control)] px-2 py-1.5 text-left font-medium transition-colors " +
+                    (active ? "bg-primary/14 text-primary" : "text-foreground hover:bg-muted")
+                  }
+                >
+                  <span className="truncate">{o.title}</span>
+                  <span className="text-muted-foreground font-mono text-[10px]">{o.kind}</span>
+                </button>
+                <div className="space-y-0.5">{o.rootIds.map((id) => renderNode(id, 1))}</div>
+              </div>
+            )
+          })}
         </div>
       ) : null}
-      <ItemActionBar
-        visible={selected}
-        dragAttributes={attributes as unknown as Record<string, unknown>}
-        dragListeners={listeners as unknown as Record<string, unknown>}
-        onDuplicate={onDuplicate}
-        onRemove={onRemove}
-      />
-      {children}
     </div>
   )
-}
-
-/** Ambient blueprint ghost skeleton rendered when starting from a Blank Page. */
-function getBlankBlueprintSlots(cols: number): Array<{ colSpan: number; rowSpan: number }> {
-  if (cols >= 12) {
-    return [
-      { colSpan: 3, rowSpan: 1 },
-      { colSpan: 3, rowSpan: 1 },
-      { colSpan: 6, rowSpan: 1 },
-      { colSpan: 8, rowSpan: 2 },
-      { colSpan: 4, rowSpan: 2 },
-    ]
-  }
-  if (cols === 6) {
-    return [
-      { colSpan: 3, rowSpan: 1 },
-      { colSpan: 3, rowSpan: 1 },
-      { colSpan: 6, rowSpan: 2 },
-    ]
-  }
-  if (cols === 4) {
-    return [
-      { colSpan: 2, rowSpan: 1 },
-      { colSpan: 2, rowSpan: 1 },
-      { colSpan: 2, rowSpan: 1 },
-    ]
-  }
-  if (cols === 3) {
-    return [
-      { colSpan: 1, rowSpan: 1 },
-      { colSpan: 2, rowSpan: 1 },
-      { colSpan: 1, rowSpan: 1 },
-    ]
-  }
-  if (cols === 2) {
-    return [
-      { colSpan: 1, rowSpan: 1 },
-      { colSpan: 2, rowSpan: 1 },
-    ]
-  }
-  return [
-    { colSpan: 1, rowSpan: 1 },
-    { colSpan: 1, rowSpan: 1 },
-  ]
 }
 
 export function BuilderWorkspace({
-  mode,
+  mode = "app",
   activeTheme,
-  onUpdateShell,
   onApplyTheme,
   dark,
   onToggleDark,
   workbenchOpen,
   onToggleWorkbench,
   showShellToggles = false,
-  showCommandTrigger = false,
-  onOpenCommand,
   sidebarHidden = false,
   onOpenSidebar,
 }: {
-  mode: "bento" | "app"
+  mode?: "bento" | "app" | "studio"
   activeTheme: ThemeParams
   onUpdateShell?: (patch: Partial<ShellSettings>) => void
   onApplyTheme?: (theme: ThemeParams) => void
@@ -688,1343 +347,1420 @@ export function BuilderWorkspace({
   sidebarHidden?: boolean
   onOpenSidebar?: () => void
 }) {
-  const slotKey = mode === "bento" ? "bento-builder" : "app-builder"
-  const defaultPresetId = mode === "bento" ? "bento-product-12" : "app-saas-dashboard"
+  const initialPreset = mode === "bento" ? "bento-product-12" : "studio-flow-starter"
 
-  const [history, setHistory] = useState(() => createHistory(loadBuilderDocument(slotKey, defaultPresetId, activeTheme)))
+  const [history, setHistory] = useState(() => createHistory(createPresetDocument(initialPreset, activeTheme)))
   const doc = history.present
-  const [activeScreenId, setActiveScreenId] = useState<ScreenId>(() => doc.screens[0]!.id)
-  const [selectedId, setSelectedId] = useState<NodeId | null>(null)
-  const [breakpoint, setBreakpoint] = useState<Breakpoint>("lg")
+
+  const [backend, setBackend] = useState<ProjectBackend | null>(null)
+  const [activeProject, setActiveProject] = useState<ProjectMeta | null>(null)
+  const saverRef = useRef<ProjectSaver | null>(null)
+
+  const [selection, setSelection] = useState<InspectorSelection>(null)
+  const [selectedLinkId, setSelectedLinkId] = useState<string | null>(null)
+  const [tool, setTool] = useState<"select" | "hand">("select")
+  const [spacePanning, setSpacePanning] = useState(false)
+  const [view, setView] = useState({ x: 80, y: 76, z: 0.85 })
+  const [showFlows, setShowFlows] = useState(true)
   const [leftOpen, setLeftOpen] = useState(true)
-  const [leftTab, setLeftTab] = useState<"blocks" | "screens">("blocks")
-  const [inspectorOpen, setInspectorOpen] = useState(true)
-  const [exportOpen, setExportOpen] = useState(false)
-  const [hoveredEntryId, setHoveredEntryId] = useState<string | null>(null)
-  const [activeDragEntry, setActiveDragEntry] = useState<PaletteEntry | null>(null)
-  const [blockQuery, setBlockQuery] = useState("")
-  const [agentBuilds, setAgentBuilds] = useState<AgentBuildRecord[]>([])
-  const [activeAgentBuildId, setActiveAgentBuildId] = useState<string | null>(() => readBuildQueryParam())
-  const lastSyncedBuildStamp = useRef<string>("")
+  const [leftTab, setLeftTab] = useState<"parts" | "layers">("parts")
+  const [rightOpen, setRightOpen] = useState(true)
+  const [searchQuery, setSearchQuery] = useState("")
   const [openSections, setOpenSections] = useState<Set<PaletteSectionId>>(
-    () => new Set(mode === "bento" ? ["core", "charts"] : ["core", "components", "charts"]),
+    () => new Set(["controls", "navigation", "containers", "content", "overlays", "backdrops"]),
   )
+  const [activeDrag, setActiveDrag] = useState<DragPayload | null>(null)
+  const [previewOpen, setPreviewOpen] = useState(false)
+  const [projectsOpen, setProjectsOpen] = useState(false)
+  const [exportOpen, setExportOpen] = useState(false)
+  const [shareCopied, setShareCopied] = useState(false)
+  const [toastMsg, setToastMsg] = useState<string | null>(null)
 
-  const gridRef = useRef<HTMLDivElement | null>(null)
-  const canvasScrollRef = useRef<HTMLElement | null>(null)
-  const blockSearchRef = useRef<HTMLInputElement | null>(null)
-  const pendingScrollIdRef = useRef<NodeId | null>(null)
+  const viewportRef = useRef<HTMLDivElement | null>(null)
+  const stageRef = useRef<HTMLDivElement | null>(null)
+  const lastAgentStamp = useRef("")
 
-  const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
-  )
+  const flashToast = useCallback((msg: string) => {
+    setToastMsg(msg)
+    window.setTimeout(() => setToastMsg((cur) => (cur === msg ? null : cur)), 2200)
+  }, [])
 
   const commit = useCallback((updater: (current: StudioDocument) => StudioDocument, options?: CommitHistoryOptions) => {
     setHistory((prev) => commitHistory(prev, updater(prev.present), options))
   }, [])
 
-  // Persist current document locally
-  useEffect(() => {
-    saveBuilderDocument(slotKey, doc)
-  }, [slotKey, doc])
-
-  // Live Agent MCP Preview bridge: loads published agent builds and live-syncs updates via SSE
+  // Initialize IndexedDB Multi-Project backend + handle incoming #docz= share links
   useEffect(() => {
     let alive = true
-    const syncBuilds = async () => {
-      const list = await fetchAgentBuilds()
+    void (async () => {
+      const b = await openProjectsBackend()
       if (!alive) return
-      const matching = list.filter((b) => b.mode === mode)
-      setAgentBuilds(matching)
+      setBackend(b)
 
-      const requestedId = readBuildQueryParam()
-      const targetId = requestedId ?? activeAgentBuildId
+      const incomingShare = hasSharePayload(window.location.hash) ? await decodeShareLink(window.location.hash) : null
+      if (!alive) return
+
+      const initial = await resolveInitialProject(b, null, () => createPresetDocument(initialPreset, activeTheme))
+      if (!alive) return
+
+      if (incomingShare) {
+        const received = await receiveProject(b, initial.meta, incomingShare)
+        if (!alive) return
+        setActiveProject(received)
+        setHistory(createHistory(incomingShare))
+        try {
+          localStorage.setItem(LAST_PROJECT_KEY, received.id)
+        } catch {}
+        flashToast(`Opened shared project: ${incomingShare.name}`)
+        // Clean docz from hash without reloading
+        window.history.replaceState(null, "", "#/builders/studio")
+      } else if (initial.doc) {
+        setActiveProject(initial.meta)
+        setHistory(createHistory({ ...initial.doc, theme: structuredClone(activeTheme) }))
+      }
+    })()
+    return () => {
+      alive = false
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // Bind atomic ProjectSaver whenever activeProject changes
+  useEffect(() => {
+    if (!backend || !activeProject) return
+    const saver = createProjectSaver(backend, activeProject, (updatedMeta) => {
+      setActiveProject(updatedMeta)
+    })
+    saverRef.current = saver
+    saver.push(doc)
+    return () => {
+      saver.dispose()
+      saverRef.current = null
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [backend, activeProject?.id])
+
+  // Push document edits into atomic saver
+  useEffect(() => {
+    saverRef.current?.push(doc)
+  }, [doc])
+
+  // Live MCP Agent Bridge (?build=<id> + SSE in dev mode only so static builds have zero 404s)
+  useEffect(() => {
+    if (!import.meta.env.DEV) return
+    let alive = true
+    const syncBuild = async () => {
+      const targetId = readBuildQueryParam()
       if (!targetId) return
-      const match = matching.find((b) => b.id === targetId)
+      const builds = await fetchAgentBuilds()
+      if (!alive) return
+      const match = builds.find((b) => b.id === targetId)
       if (!match) return
       const stamp = `${match.id}:${match.updatedAt}`
-      if (stamp === lastSyncedBuildStamp.current) return
-      lastSyncedBuildStamp.current = stamp
-      setActiveAgentBuildId(match.id)
+      if (stamp === lastAgentStamp.current) return
+      lastAgentStamp.current = stamp
       setHistory(createHistory(match.doc))
-      setActiveScreenId(match.doc.screens[0]?.id ?? "screen-1")
-      setSelectedId(null)
+      setSelection(null)
       if (match.doc.theme && onApplyTheme) onApplyTheme(match.doc.theme)
     }
-
-    void syncBuilds()
-    const unsubscribe = subscribeAgentBuilds(() => {
-      void syncBuilds()
-    })
+    void syncBuild()
+    const unsub = subscribeAgentBuilds(() => void syncBuild())
     const onHash = () => {
-      const nextId = readBuildQueryParam()
-      if (nextId) {
-        setActiveAgentBuildId(nextId)
-        lastSyncedBuildStamp.current = ""
-        void syncBuilds()
-      }
+      lastAgentStamp.current = ""
+      void syncBuild()
     }
     window.addEventListener("hashchange", onHash)
     return () => {
       alive = false
-      unsubscribe()
+      unsub()
       window.removeEventListener("hashchange", onHash)
     }
-  }, [mode, activeAgentBuildId, onApplyTheme])
+  }, [onApplyTheme])
 
-  // Keep activeScreenId valid after undo/preset switches
-  const activeScreen = useMemo(
-    () => doc.screens.find((s) => s.id === activeScreenId) ?? doc.screens[0]!,
-    [doc.screens, activeScreenId],
-  )
+  const screenPositions = useMemo(() => defaultScreenPositions(doc), [doc])
+  const overlayPositions = useMemo(() => defaultOverlayPositions(doc, screenPositions), [doc, screenPositions])
+
+  const fitCanvas = useCallback(() => {
+    const vp = viewportRef.current
+    if (!vp) return
+    let minX = Infinity
+    let minY = Infinity
+    let maxX = -Infinity
+    let maxY = -Infinity
+    for (const s of doc.screens) {
+      const pos = screenPositions.get(s.id) ?? { x: 0, y: 0 }
+      const dims = DEVICE_FRAME_DIMENSIONS[s.device ?? "tablet"]
+      minX = Math.min(minX, pos.x)
+      minY = Math.min(minY, pos.y - 36)
+      maxX = Math.max(maxX, pos.x + dims.width)
+      maxY = Math.max(maxY, pos.y + dims.minHeight)
+    }
+    for (const o of doc.overlays) {
+      const pos = overlayPositions.get(o.id) ?? { x: 0, y: 0 }
+      minX = Math.min(minX, pos.x)
+      minY = Math.min(minY, pos.y - 36)
+      maxX = Math.max(maxX, pos.x + 340)
+      maxY = Math.max(maxY, pos.y + 300)
+    }
+    if (!Number.isFinite(minX)) return
+    const pad = 72
+    const rect = vp.getBoundingClientRect()
+    const contentW = Math.max(320, maxX - minX)
+    const contentH = Math.max(320, maxY - minY)
+    const z = Math.max(MIN_ZOOM, Math.min(1.05, Math.min((rect.width - pad * 2) / contentW, (rect.height - pad * 2) / contentH)))
+    const x = (rect.width - contentW * z) / 2 - minX * z
+    const y = (rect.height - contentH * z) / 2 - minY * z + 18
+    setView({ x, y, z })
+  }, [doc.screens, doc.overlays, screenPositions, overlayPositions])
+
+  // Auto-fit once after initial mount
+  const didFitRef = useRef(false)
   useEffect(() => {
-    if (activeScreen.id !== activeScreenId) setActiveScreenId(activeScreen.id)
-  }, [activeScreen.id, activeScreenId])
+    if (didFitRef.current) return
+    didFitRef.current = true
+    const id = requestAnimationFrame(() => fitCanvas())
+    return () => cancelAnimationFrame(id)
+  }, [fitCanvas])
 
-  // Auto-scroll newly added element into view ONLY when it falls outside the canvas viewport
-  useEffect(() => {
-    const targetId = pendingScrollIdRef.current
-    if (!targetId) return
-    pendingScrollIdRef.current = null
-
-    const frame = requestAnimationFrame(() => {
-      const scroller = canvasScrollRef.current
-      if (!scroller) return
-      const el = scroller.querySelector<HTMLElement>(
-        `[data-builder-tile="${targetId}"], [data-builder-section="${targetId}"]`,
-      )
-      if (!el) return
-      const elRect = el.getBoundingClientRect()
-      const scrollerRect = scroller.getBoundingClientRect()
-      const isOutside =
-        elRect.top < scrollerRect.top + 8 ||
-        elRect.bottom > scrollerRect.bottom - 8 ||
-        elRect.left < scrollerRect.left + 8 ||
-        elRect.right > scrollerRect.right - 8
-      if (isOutside) {
-        el.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" })
-      }
+  const focusFrame = useCallback((pos: { x: number; y: number }, width: number, height: number) => {
+    const vp = viewportRef.current
+    if (!vp) return
+    const rect = vp.getBoundingClientRect()
+    const z = Math.min(1, Math.max(0.55, Math.min((rect.width - 140) / width, (rect.height - 160) / height)))
+    setView({
+      x: (rect.width - width * z) / 2 - pos.x * z,
+      y: (rect.height - height * z) / 2 - pos.y * z + 12,
+      z,
     })
-    return () => cancelAnimationFrame(frame)
-  }, [doc])
+  }, [])
 
-  // Keyboard Undo / Redo / Escape
+  // Active Screen fallback for Export / Preview / Click-to-Add
+  const activeScreenId: ScreenId = useMemo(() => {
+    if (selection?.kind === "screen") return selection.screenId
+    if (selection?.kind === "node") {
+      // Walk up to owning screen
+      let cur: NodeId = selection.nodeId
+      for (let i = 0; i < 20; i++) {
+        const p = findParentTarget(doc, cur)
+        if (!p) break
+        if (p.kind === "screen") return p.screenId
+        if (p.kind === "node") cur = p.nodeId
+        else break
+      }
+    }
+    return doc.screens[0]!.id
+  }, [selection, doc])
+
+  // Role-Aware Smart Drop Handler!
+  const handleSmartDrop = useCallback(
+    (intent: DropIntent, payload: DragPayload) => {
+      // 1. Backdrop drop -> bind directly onto Screen, Overlay, or Container (zero slot consumed!)
+      if (payload.role === "background" && payload.entry?.backdrop) {
+        const target: BackdropTarget =
+          intent.targetKind === "screen"
+            ? { kind: "screen", screenId: intent.targetId }
+            : intent.targetKind === "overlay"
+              ? { kind: "overlay", overlayId: intent.targetId }
+              : { kind: "node", nodeId: intent.targetId }
+        commit((cur) => setBackdrop(cur, target, payload.entry!.backdrop))
+        flashToast(`Applied ${payload.entry.title} backdrop`)
+        return
+      }
+
+      // 2. Overlay drop -> create companion Overlay frame on spatial canvas
+      if (payload.role === "overlay" && payload.entry) {
+        const kind = payload.entry.overlayKind ?? "dialog"
+        const btnClose: WidgetNode = {
+          id: createNodeId("btn"),
+          kind: "widget",
+          label: "Close",
+          blockType: "ui-button",
+          props: { label: "Done", icon: "check", variant: "default", size: "sm", fullWidth: false, pill: false },
+          actions: { click: { kind: "close-overlay" } },
+        }
+        let createdId: OverlayId = ""
+        commit((cur) => {
+          const added = addOverlay(
+            cur,
+            {
+              title: payload.entry!.title,
+              description: "Wire any button Trigger to open this overlay",
+              kind,
+              side: kind === "sheet" ? "right" : kind === "drawer" ? "bottom" : undefined,
+              rootIds: [btnClose.id],
+            },
+            { [btnClose.id]: btnClose },
+          )
+          createdId = added.overlayId
+          return added.doc
+        })
+        if (createdId) setSelection({ kind: "overlay", overlayId: createdId })
+        return
+      }
+
+      // 3. Moving an existing node on canvas
+      if (payload.source === "node" && payload.nodeId) {
+        const movedId = payload.nodeId
+        if (intent.targetKind === "screen") {
+          commit((cur) => moveNode(cur, movedId, { kind: "screen", screenId: intent.targetId }))
+        } else if (intent.targetKind === "overlay") {
+          commit((cur) => moveNode(cur, movedId, { kind: "overlay", overlayId: intent.targetId }))
+        } else if (intent.targetKind === "node" && intent.targetId !== movedId) {
+          const targetNode = doc.nodes[intent.targetId]
+          if (!targetNode) return
+          if (intent.placement === "inside" && (targetNode.kind === "container" || targetNode.kind === "bento-tile" || targetNode.kind === "bento-grid")) {
+            commit((cur) => moveNode(cur, movedId, { kind: "node", nodeId: intent.targetId }))
+          } else if (intent.placement === "left" || intent.placement === "right") {
+            // Reparent beside target node horizontally!
+            commit((cur) => {
+              const moving = cur.nodes[movedId]
+              if (!moving) return cur
+              const parent = findParentTarget(cur, movedId)
+              if (!parent) return cur
+              // Clone subtree removal via move/detach cleanly
+              const subtree: Record<NodeId, BuilderNode> = {}
+              const collect = (id: NodeId) => {
+                const n = cur.nodes[id]
+                if (!n) return
+                subtree[id] = n
+                if (n.kind === "container" || n.kind === "bento-grid" || n.kind === "bento-tile") {
+                  for (const cid of n.children) collect(cid)
+                }
+              }
+              collect(movedId)
+              const without = removeNode(cur, movedId)
+              if (!without.nodes[intent.targetId]) return cur
+              const { [movedId]: rootMoved, ...restSubtree } = subtree
+              return insertBesideNode(without, intent.targetId, rootMoved!, intent.placement as "left" | "right", restSubtree)
+            })
+          } else {
+            // Vertical insert above/below
+            const parent = findParentTarget(doc, intent.targetId)
+            if (parent) {
+              const siblings =
+                parent.kind === "screen"
+                  ? doc.screens.find((s) => s.id === parent.screenId)?.rootIds
+                  : parent.kind === "overlay"
+                    ? doc.overlays.find((o) => o.id === parent.overlayId)?.rootIds
+                    : (doc.nodes[parent.nodeId] as ContainerNode | BentoGridNode | BentoTileNode | undefined)?.children
+              const idx = siblings?.indexOf(intent.targetId) ?? 0
+              const destIdx = intent.placement === "top" ? idx : idx + 1
+              commit((cur) => moveNode(cur, movedId, parent, destIdx))
+            }
+          }
+        }
+        return
+      }
+
+      // 4. Dropping a NEW PaletteEntry
+      if (payload.source === "palette" && payload.entry) {
+        const entry = payload.entry
+        const { root, extra } = createNodesFromEntry(entry)
+
+        // Chrome always docks to the owning Screen root
+        if (entry.role === "chrome") {
+          const targetScreenId = intent.targetKind === "screen" ? intent.targetId : activeScreenId
+          commit((cur) => addNode(cur, { kind: "screen", screenId: targetScreenId }, root, undefined, extra))
+          setSelection({ kind: "node", nodeId: root.id })
+          return
+        }
+
+        if (intent.targetKind === "screen") {
+          commit((cur) => addNode(cur, { kind: "screen", screenId: intent.targetId }, root, undefined, extra))
+          setSelection({ kind: "node", nodeId: root.id })
+          return
+        }
+
+        if (intent.targetKind === "overlay") {
+          commit((cur) => addNode(cur, { kind: "overlay", overlayId: intent.targetId }, root, undefined, extra))
+          setSelection({ kind: "node", nodeId: root.id })
+          return
+        }
+
+        const targetNode = doc.nodes[intent.targetId]
+        if (!targetNode) return
+
+        // Dropping into a BentoGrid wraps in a BentoTile automatically
+        if (targetNode.kind === "bento-grid" && intent.placement === "inside") {
+          const { tile, extra: tileExtra } = wrapInBentoTile(entry, root, targetNode)
+          commit((cur) => addNode(cur, { kind: "node", nodeId: targetNode.id }, tile, undefined, { ...extra, ...tileExtra }))
+          setSelection({ kind: "node", nodeId: tile.id })
+          return
+        }
+
+        // Dropping inside a Container or BentoTile appends directly (building blocks naturally!)
+        if (intent.placement === "inside" && (targetNode.kind === "container" || targetNode.kind === "bento-tile")) {
+          commit((cur) => addNode(cur, { kind: "node", nodeId: targetNode.id }, root, undefined, extra))
+          setSelection({ kind: "node", nodeId: root.id })
+          return
+        }
+
+        // Dropping Left / Right of an element forms or joins a horizontal x-axis flex row!
+        if (intent.placement === "left" || intent.placement === "right") {
+          const sameButtonPair =
+            targetNode.kind === "widget" &&
+            root.kind === "widget" &&
+            (targetNode.blockType === "ui-button" || targetNode.blockType === "ui-icon-button") &&
+            (root.blockType === "ui-button" || root.blockType === "ui-icon-button")
+          commit((cur) =>
+            insertBesideNode(cur, intent.targetId, root, intent.placement as "left" | "right", extra, {
+              connected: sameButtonPair,
+            }),
+          )
+          setSelection({ kind: "node", nodeId: root.id })
+          return
+        }
+
+        // Dropping Top / Bottom stacks cleanly on y-axis
+        commit((cur) => insertStackedNode(cur, intent.targetId, root, intent.placement as "top" | "bottom", extra))
+        setSelection({ kind: "node", nodeId: root.id })
+      }
+    },
+    [doc, activeScreenId, commit, flashToast],
+  )
+
+  // Quick click-to-add from palette (respects selection context!)
+  const handlePaletteClick = useCallback(
+    (entry: PaletteEntry) => {
+      if (entry.role === "overlay") {
+        handleSmartDrop({ targetKind: "screen", targetId: activeScreenId, placement: "inside" }, { source: "palette", entry, role: entry.role })
+        return
+      }
+      if (entry.role === "background") {
+        const target: DropIntent =
+          selection?.kind === "node" && doc.nodes[selection.nodeId]?.kind === "container"
+            ? { targetKind: "node", targetId: selection.nodeId, placement: "inside" }
+            : selection?.kind === "overlay"
+              ? { targetKind: "overlay", targetId: selection.overlayId, placement: "inside" }
+              : { targetKind: "screen", targetId: activeScreenId, placement: "inside" }
+        handleSmartDrop(target, { source: "palette", entry, role: entry.role })
+        return
+      }
+      if (entry.role === "chrome") {
+        handleSmartDrop({ targetKind: "screen", targetId: activeScreenId, placement: "inside" }, { source: "palette", entry, role: entry.role })
+        return
+      }
+      if (selection?.kind === "overlay") {
+        handleSmartDrop({ targetKind: "overlay", targetId: selection.overlayId, placement: "inside" }, { source: "palette", entry, role: entry.role })
+        return
+      }
+      if (selection?.kind === "node") {
+        const sel = doc.nodes[selection.nodeId]
+        if (sel && (sel.kind === "container" || sel.kind === "bento-grid" || sel.kind === "bento-tile")) {
+          handleSmartDrop({ targetKind: "node", targetId: sel.id, placement: "inside" }, { source: "palette", entry, role: entry.role })
+          return
+        }
+        if (sel && sel.kind === "widget" && getBlockRole(sel.blockType) === "element" && entry.role === "element") {
+          handleSmartDrop({ targetKind: "node", targetId: sel.id, placement: "bottom" }, { source: "palette", entry, role: entry.role })
+          return
+        }
+      }
+      handleSmartDrop({ targetKind: "screen", targetId: activeScreenId, placement: "inside" }, { source: "palette", entry, role: entry.role })
+    },
+    [selection, doc, activeScreenId, handleSmartDrop],
+  )
+
+  // Panning & Zooming
+  const startPan = (e: React.PointerEvent) => {
+    const startX = e.clientX
+    const startY = e.clientY
+    const origX = view.x
+    const origY = view.y
+    const onMove = (ev: PointerEvent) => {
+      setView((v) => ({ ...v, x: origX + (ev.clientX - startX), y: origY + (ev.clientY - startY) }))
+    }
+    const onUp = () => {
+      window.removeEventListener("pointermove", onMove)
+      window.removeEventListener("pointerup", onUp)
+    }
+    window.addEventListener("pointermove", onMove)
+    window.addEventListener("pointerup", onUp)
+  }
+
+  const startFrameDrag = (
+    e: React.PointerEvent,
+    kind: "screen" | "overlay",
+    id: string,
+    origPos: { x: number; y: number },
+  ) => {
+    e.stopPropagation()
+    const startX = e.clientX
+    const startY = e.clientY
+    const zoom = view.z
+    let moved = false
+    const onMove = (ev: PointerEvent) => {
+      const dx = Math.round((ev.clientX - startX) / zoom)
+      const dy = Math.round((ev.clientY - startY) / zoom)
+      if (Math.abs(dx) > 2 || Math.abs(dy) > 2) moved = true
+      if (!moved) return
+      const nextPos = { x: origPos.x + dx, y: origPos.y + dy }
+      if (kind === "screen") {
+        commit((cur) => updateScreen(cur, id, { canvasPos: nextPos }), { groupKey: `drag-frame:${id}` })
+      } else {
+        commit((cur) => updateOverlay(cur, id, { canvasPos: nextPos }), { groupKey: `drag-overlay:${id}` })
+      }
+    }
+    const onUp = () => {
+      window.removeEventListener("pointermove", onMove)
+      window.removeEventListener("pointerup", onUp)
+    }
+    window.addEventListener("pointermove", onMove)
+    window.addEventListener("pointerup", onUp)
+  }
+
+  // Wheel pan + Ctrl/Cmd zoom around cursor
+  useEffect(() => {
+    const vp = viewportRef.current
+    if (!vp) return
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || e.metaKey) {
+        e.preventDefault()
+        const rect = vp.getBoundingClientRect()
+        const cx = e.clientX - rect.left
+        const cy = e.clientY - rect.top
+        const factor = Math.exp(-e.deltaY * 0.002)
+        setView((v) => {
+          const nextZ = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, v.z * factor))
+          const ratio = nextZ / v.z
+          return { x: cx - (cx - v.x) * ratio, y: cy - (cy - v.y) * ratio, z: nextZ }
+        })
+      } else {
+        // Only pan canvas if not scrolling inside a scrollable body with overflow
+        const scrollable = (e.target as HTMLElement | null)?.closest(".overflow-y-auto")
+        if (scrollable && scrollable.scrollHeight > scrollable.clientHeight + 2) return
+        e.preventDefault()
+        setView((v) => ({ ...v, x: v.x - e.deltaX, y: v.y - e.deltaY }))
+      }
+    }
+    vp.addEventListener("wheel", onWheel, { passive: false })
+    return () => vp.removeEventListener("wheel", onWheel)
+  }, [])
+
+  // Keyboard shortcuts (V, H, Space, P, Undo/Redo, Delete, Duplicate, Zoom)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null
-      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") {
+      const inEditable = Boolean(target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable))
+      if (inEditable) return
+
+      if (e.code === "Space" && !e.repeat) {
         e.preventDefault()
-        setHistory((h) => (e.shiftKey ? redoHistory(h) : undoHistory(h)))
-      } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "y") {
-        e.preventDefault()
-        setHistory((h) => redoHistory(h))
-      } else if (e.key === "Escape") {
-        setSelectedId(null)
+        setSpacePanning(true)
+        return
       }
+
+      const mod = e.metaKey || e.ctrlKey
+      if (mod && e.key.toLowerCase() === "z") {
+        e.preventDefault()
+        setHistory((prev) => (e.shiftKey ? redoHistory(prev) : undoHistory(prev)))
+        return
+      }
+      if (mod && e.key.toLowerCase() === "y") {
+        e.preventDefault()
+        setHistory((prev) => redoHistory(prev))
+        return
+      }
+      if (mod && e.key.toLowerCase() === "d" && selection?.kind === "node") {
+        e.preventDefault()
+        commit((cur) => duplicateNode(cur, selection.nodeId).doc)
+        return
+      }
+      if ((e.key === "Delete" || e.key === "Backspace") && selection?.kind === "node") {
+        e.preventDefault()
+        const id = selection.nodeId
+        setSelection(null)
+        commit((cur) => removeNode(cur, id))
+        return
+      }
+      if (e.key.toLowerCase() === "v" && !mod) setTool("select")
+      else if (e.key.toLowerCase() === "h" && !mod) setTool("hand")
+      else if (e.key.toLowerCase() === "p" && !mod) setPreviewOpen((v) => !v)
+      else if (e.key === "0" && !mod) fitCanvas()
+      else if ((e.key === "=" || e.key === "+") && !mod) setView((v) => ({ ...v, z: Math.min(MAX_ZOOM, v.z * 1.15) }))
+      else if (e.key === "-" && !mod) setView((v) => ({ ...v, z: Math.max(MIN_ZOOM, v.z / 1.15) }))
+      else if (e.key === "Escape") {
+        setSelection(null)
+        setSelectedLinkId(null)
+      }
+    }
+    const onKeyUp = (e: KeyboardEvent) => {
+      if (e.code === "Space") setSpacePanning(false)
     }
     window.addEventListener("keydown", onKeyDown)
-    return () => window.removeEventListener("keydown", onKeyDown)
-  }, [])
-
-  const primaryBentoGrid = useMemo<BentoGridNode | null>(() => {
-    for (const rootId of activeScreen.rootIds) {
-      const node = doc.nodes[rootId]
-      if (node?.kind === "bento-grid") return node
+    window.addEventListener("keyup", onKeyUp)
+    return () => {
+      window.removeEventListener("keydown", onKeyDown)
+      window.removeEventListener("keyup", onKeyUp)
     }
-    return null
-  }, [activeScreen.rootIds, doc.nodes])
+  }, [selection, commit, fitCanvas])
 
-  const liveDocForExport = useMemo<StudioDocument>(
-    () => ({ ...doc, theme: activeTheme }),
-    [doc, activeTheme],
-  )
-
-  const handleAddEntry = (
-    entry: PaletteEntry,
-    placement?: {
-      gridId?: NodeId
-      index?: number
-      spanOverride?: { colSpan: number; rowSpan: number }
-    },
-  ) => {
-    const def = getBlockDefinition(entry.blockType)
-    if (!def) return
-    const innerId = createNodeId(def.kind === "marketing" ? "m" : "w")
-    const mergedProps = { ...def.defaultProps, ...(entry.defaultProps ?? {}) }
-    const innerNode: WidgetNode | StudioDocument["nodes"][string] =
-      def.kind === "marketing"
-        ? { id: innerId, kind: "marketing", label: entry.title, blockType: def.type, props: mergedProps }
-        : { id: innerId, kind: "widget", label: entry.title, blockType: def.type, props: mergedProps }
-
-    const targetGridNode = placement?.gridId ? doc.nodes[placement.gridId] : primaryBentoGrid
-    const grid = targetGridNode?.kind === "bento-grid" ? targetGridNode : null
-
-    if (grid) {
-      const tileId = createNodeId("t")
-      const cols = grid.cols
-      const span = {
-        sm: { colSpan: Math.min(cols.sm, entry.defaultSpan.sm.colSpan), rowSpan: entry.defaultSpan.sm.rowSpan },
-        md: { colSpan: Math.min(cols.md, entry.defaultSpan.md.colSpan), rowSpan: entry.defaultSpan.md.rowSpan },
-        lg: { colSpan: Math.min(cols.lg, entry.defaultSpan.lg.colSpan), rowSpan: entry.defaultSpan.lg.rowSpan },
-      }
-      if (placement?.spanOverride) {
-        span[breakpoint] = {
-          colSpan: Math.max(1, Math.min(cols[breakpoint], placement.spanOverride.colSpan)),
-          rowSpan: Math.max(1, Math.min(4, placement.spanOverride.rowSpan)),
-        }
-      }
-      const tile: BentoTileNode = {
-        id: tileId,
-        kind: "bento-tile",
-        label: entry.title,
-        span,
-        variant: defaultBentoTileVariant(def.type),
-        padding: "none",
-        children: [innerId],
-      }
-      pendingScrollIdRef.current = tileId
-      commit((current) =>
-        addNode(current, { kind: "node", nodeId: grid.id }, tile, placement?.index, { [innerId]: innerNode }),
-      )
-      setSelectedId(tileId)
-      return
+  const handleCopyShareLink = async () => {
+    try {
+      const link = await createShareLink(doc, `${window.location.origin}${window.location.pathname}`)
+      await navigator.clipboard.writeText(link)
+      setShareCopied(true)
+      flashToast("Copied portable share link")
+      window.setTimeout(() => setShareCopied(false), 1600)
+    } catch {
+      flashToast("Unable to copy share link")
     }
-
-    pendingScrollIdRef.current = innerId
-    commit((current) => addNode(current, { kind: "screen", screenId: activeScreen.id }, innerNode, placement?.index))
-    setSelectedId(innerId)
-  }
-
-  const focusElementsPanel = () => {
-    setLeftOpen(true)
-    setLeftTab("blocks")
-    requestAnimationFrame(() => blockSearchRef.current?.focus())
-  }
-
-  const handleDragStart = (event: DragStartEvent) => {
-    const data = event.active.data.current as { source?: string; entry?: PaletteEntry } | undefined
-    if (data?.source === "palette" && data.entry) {
-      setActiveDragEntry(data.entry)
-    } else {
-      setActiveDragEntry(null)
-    }
-  }
-
-  const handleDragEnd = (event: DragEndEvent) => {
-    const { active, over } = event
-    const activeData = active.data.current as
-      | { source: "palette"; entry: PaletteEntry }
-      | { source: "tile"; gridId: NodeId; tileId: NodeId; index: number }
-      | { source: "section"; nodeId: NodeId; index: number }
-      | undefined
-
-    setActiveDragEntry(null)
-    if (!over || !activeData) return
-
-    // 1. Drag from Elements palette onto a specific slot (blueprint slot, end ghost, existing tile, or screen section)
-    if (activeData.source === "palette") {
-      const overData = over.data.current as
-        | { kind: "bento-blueprint"; gridId: NodeId; colSpan: number; rowSpan: number }
-        | { kind: "bento-end"; gridId: NodeId }
-        | { kind: "screen-end"; screenId: ScreenId }
-        | { source: "tile"; gridId: NodeId; tileId: NodeId; index: number }
-        | { source: "section"; nodeId: NodeId; index: number }
-        | undefined
-      if (!overData) return
-
-      if ("kind" in overData && overData.kind === "bento-blueprint") {
-        handleAddEntry(activeData.entry, {
-          gridId: overData.gridId,
-          spanOverride: { colSpan: overData.colSpan, rowSpan: overData.rowSpan },
-        })
-        return
-      }
-      if ("kind" in overData && overData.kind === "bento-end") {
-        handleAddEntry(activeData.entry, { gridId: overData.gridId })
-        return
-      }
-      if ("kind" in overData && overData.kind === "screen-end") {
-        handleAddEntry(activeData.entry)
-        return
-      }
-      if ("source" in overData && overData.source === "tile") {
-        handleAddEntry(activeData.entry, { gridId: overData.gridId, index: overData.index })
-        return
-      }
-      if ("source" in overData && overData.source === "section") {
-        handleAddEntry(activeData.entry, { index: overData.index })
-        return
-      }
-      return
-    }
-
-    if (active.id === over.id) return
-
-    // 2. Reordering existing Bento tiles
-    if (activeData.source === "tile") {
-      const gridNode = doc.nodes[activeData.gridId]
-      if (!gridNode || gridNode.kind !== "bento-grid") return
-      const from = gridNode.children.indexOf(String(active.id))
-      const overId = String(over.id)
-      const to =
-        overId === `drop:bento-end:${gridNode.id}`
-          ? gridNode.children.length - 1
-          : gridNode.children.indexOf(overId)
-      if (from === -1 || to === -1 || from === to) return
-      commit((current) => reorderChildren(current, { kind: "node", nodeId: gridNode.id }, from, to))
-      return
-    }
-
-    // 3. Reordering existing Screen sections
-    if (activeData.source === "section") {
-      const from = activeScreen.rootIds.indexOf(String(active.id))
-      const to = activeScreen.rootIds.indexOf(String(over.id))
-      if (from === -1 || to === -1 || from === to) return
-      commit((current) => reorderChildren(current, { kind: "screen", screenId: activeScreen.id }, from, to))
-    }
-  }
-
-  const handleShuffle = () => {
-    const target: ParentTarget = primaryBentoGrid
-      ? { kind: "node", nodeId: primaryBentoGrid.id }
-      : { kind: "screen", screenId: activeScreen.id }
-    commit((current) => shuffleChildren(current, target))
-  }
-
-  const handlePresetChange = (presetId: string) => {
-    if (presetId.startsWith("agent:")) {
-      const id = presetId.slice(6)
-      const match = agentBuilds.find((b) => b.id === id)
-      if (!match) return
-      setActiveAgentBuildId(match.id)
-      lastSyncedBuildStamp.current = `${match.id}:${match.updatedAt}`
-      setHistory((h) => commitHistory(h, match.doc))
-      setActiveScreenId(match.doc.screens[0]!.id)
-      setSelectedId(null)
-      if (match.doc.theme && onApplyTheme) onApplyTheme(match.doc.theme)
-      return
-    }
-    setActiveAgentBuildId(null)
-    lastSyncedBuildStamp.current = ""
-    const next = createPresetDocument(presetId, activeTheme)
-    setHistory((h) => commitHistory(h, next))
-    setActiveScreenId(next.screens[0]!.id)
-    setSelectedId(null)
-  }
-
-  const handleReset = () => {
-    clearBuilderDocument(slotKey)
-    const fresh = createPresetDocument(defaultPresetId, activeTheme)
-    setHistory(createHistory(fresh))
-    setActiveScreenId(fresh.screens[0]!.id)
-    setSelectedId(null)
   }
 
   const handleAddScreen = () => {
-    const idx = doc.screens.length + 1
-    const gridId = createNodeId("bento")
-    const grid: BentoGridNode = {
-      id: gridId,
-      kind: "bento-grid",
-      label: "Bento Grid",
-      cols: { sm: 1, md: 6, lg: 12 },
-      rowHeight: 148,
-      gap: 16,
-      dense: true,
-      children: [],
+    let maxX = 0
+    for (const s of doc.screens) {
+      const pos = screenPositions.get(s.id) ?? { x: 0, y: 0 }
+      maxX = Math.max(maxX, pos.x + DEVICE_FRAME_DIMENSIONS[s.device ?? "tablet"].width)
     }
-    commit((current) => {
-      const added = addScreen(current, {
-        slug: `view-${idx}`,
-        title: `View ${idx}`,
-        route: `/view-${idx}`,
-        rootIds: [],
+    const n = doc.screens.length + 1
+    let newId: ScreenId = ""
+    commit((cur) => {
+      const topBar: WidgetNode = {
+        id: createNodeId("bar"),
+        kind: "widget",
+        label: "Top App Bar",
+        blockType: "top-bar",
+        props: { title: `Screen ${n}`, leadingIcon: "arrow-left", trailingIcon: "", size: "md", bordered: true },
+        actions: { leading: { kind: "back", transition: "slide" } },
+      }
+      const added = addScreen(cur, {
+        slug: `screen-${n}`,
+        title: `Screen ${n}`,
+        route: `/screen-${n}`,
+        device: "phone",
+        canvasPos: { x: maxX + FRAME_GAP, y: 0 },
+        rootIds: [topBar.id],
         layout: { surface: "flat", density: "comfortable", maxWidth: "full", padding: "md" },
       })
-      setActiveScreenId(added.screenId)
-      return addNode(added.doc, { kind: "screen", screenId: added.screenId }, grid)
+      newId = added.screenId
+      return { ...added.doc, nodes: { ...added.doc.nodes, [topBar.id]: topBar } }
     })
+    if (newId) setSelection({ kind: "screen", screenId: newId })
   }
 
-  const toggleSection = (sectionId: PaletteSectionId) => {
-    setOpenSections((current) => {
-      const next = new Set(current)
-      if (next.has(sectionId)) next.delete(sectionId)
-      else next.add(sectionId)
-      return next
-    })
-  }
-
-  const presetOptions = useMemo(
-    () => (mode === "bento" ? BUILDER_PRESETS.filter((p) => p.mode === "bento") : BUILDER_PRESETS),
-    [mode],
-  )
-
-  const hoveredEntry = activeDragEntry ?? (hoveredEntryId ? PALETTE_ENTRY_MAP.get(hoveredEntryId) : undefined)
-  const paletteDragging = activeDragEntry !== null
-
-  const renderBentoGrid = (grid: BentoGridNode) => {
-    const cols = grid.cols[breakpoint]
-    const isEmpty = grid.children.length === 0
-    const defaultGhostCols = isEmpty
-      ? (cols >= 12 ? 6 : cols >= 6 ? 3 : cols >= 4 ? 2 : cols >= 3 ? 2 : 1)
-      : (cols >= 12 ? 4 : cols >= 6 ? 3 : 1)
-    const defaultGhostRows = isEmpty && cols >= 12 ? 2 : 1
-    const ghostColSpan = hoveredEntry ? Math.min(cols, hoveredEntry.defaultSpan[breakpoint].colSpan) : defaultGhostCols
-    const ghostRowSpan = hoveredEntry ? hoveredEntry.defaultSpan[breakpoint].rowSpan : defaultGhostRows
-
-    return (
-      <SortableContext items={grid.children} strategy={rectSortingStrategy}>
-        <div
-          ref={gridRef}
-          data-builder-bento={grid.id}
-          style={{
-            display: "grid",
-            gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
-            gap: `${grid.gap}px`,
-            gridAutoRows: `minmax(${grid.rowHeight}px, auto)`,
-            gridAutoFlow: grid.dense ? "dense" : "row",
-          }}
-        >
-          {grid.children.map((childId, idx) => {
-            const tile = doc.nodes[childId]
-            if (!tile || tile.kind !== "bento-tile") return null
-            return (
-              <SortableBentoTile
-                key={tile.id}
-                tile={tile}
-                gridId={grid.id}
-                index={idx}
-                doc={doc}
-                breakpoint={breakpoint}
-                maxCols={cols}
-                gridRef={gridRef}
-                rowHeight={grid.rowHeight}
-                gap={grid.gap}
-                selected={selectedId === tile.id}
-                paletteDragging={paletteDragging}
-                onSelect={() => setSelectedId(tile.id)}
-                onResize={(patch, dragging) =>
-                  commit(
-                    (c) => resizeBentoTile(c, tile.id, breakpoint, patch),
-                    dragging ? { groupKey: `resize:${tile.id}`, windowMs: 10000 } : undefined,
-                  )
-                }
-                onResizeEnd={() => setHistory((h) => flushHistoryGroup(h))}
-                onDuplicate={() => {
-                  commit((c) => {
-                    const res = duplicateNode(c, tile.id)
-                    if (res.newId) {
-                      pendingScrollIdRef.current = res.newId
-                      setSelectedId(res.newId)
-                    }
-                    return res.doc
-                  })
-                }}
-                onRemove={() => {
-                  commit((c) => removeNode(c, tile.id))
-                  if (selectedId === tile.id) setSelectedId(null)
-                }}
-              />
-            )
-          })}
-
-          {/* Active Empty Space Ghost droppable slot */}
-          <DroppableNextGhost
-            id={`drop:bento-end:${grid.id}`}
-            data={{ kind: "bento-end", gridId: grid.id }}
-            colSpan={ghostColSpan}
-            rowSpan={ghostRowSpan}
-            isEmpty={isEmpty}
-            previewEntry={hoveredEntry}
-            isPaletteDragging={paletteDragging}
-            onClick={focusElementsPanel}
-            labelFallback="Next element places here"
-          />
-
-          {/* Individual droppable blueprint slots when starting on a Blank Page */}
-          {isEmpty
-            ? getBlankBlueprintSlots(cols).map((slot, idx) => (
-                <DroppableBlueprintSlot
-                  key={idx}
-                  id={`drop:blueprint:${grid.id}:${idx}`}
-                  gridId={grid.id}
-                  colSpan={Math.min(cols, slot.colSpan)}
-                  rowSpan={slot.rowSpan}
-                  activeEntry={activeDragEntry ?? undefined}
-                />
-              ))
-            : null}
-        </div>
-      </SortableContext>
-    )
-  }
-
-  const renderRootNode = (rootId: NodeId) => {
-    const node = doc.nodes[rootId]
-    if (!node) return null
-    if (node.kind === "bento-grid") return renderBentoGrid(node)
-    if (node.kind === "container") {
-      const container = node as ContainerNode
-      const cols = container.layout.type === "grid"
-        ? (typeof container.layout.cols === "number" ? container.layout.cols : (container.layout.cols[breakpoint] ?? 1))
-        : 1
-      return (
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
-            gap: `${"gap" in container.layout ? container.layout.gap : 16}px`,
-          }}
-        >
-          {container.children.map((cid) => {
-            const child = doc.nodes[cid]
-            if (!child || (child.kind !== "widget" && child.kind !== "marketing")) return null
-            const isSelected = selectedId === cid
-            return (
-              <div
-                key={cid}
-                data-builder-tile={cid}
-                onClick={(e) => { e.stopPropagation(); setSelectedId(cid) }}
-                className={
-                  "group relative rounded-[var(--ui-radius-panel)] " +
-                  (isSelected ? "ring-2 ring-primary ring-offset-2 ring-offset-background" : "hover:ring-1 hover:ring-primary/40")
-                }
-              >
-                <ItemActionBar
-                  visible={isSelected}
-                  onDuplicate={() => {
-                    commit((c) => {
-                      const res = duplicateNode(c, cid)
-                      if (res.newId) {
-                        pendingScrollIdRef.current = res.newId
-                        setSelectedId(res.newId)
-                      }
-                      return res.doc
-                    })
-                  }}
-                  onRemove={() => {
-                    commit((c) => removeNode(c, cid))
-                    if (selectedId === cid) setSelectedId(null)
-                  }}
-                />
-                <BlockRenderer blockType={child.blockType} props={child.props} />
-              </div>
-            )
-          })}
-        </div>
+  const handleAddOverlay = () => {
+    const btnClose: WidgetNode = {
+      id: createNodeId("btn"),
+      kind: "widget",
+      label: "Done",
+      blockType: "ui-button",
+      props: { label: "Done", icon: "check", variant: "default", size: "sm", fullWidth: false, pill: false },
+      actions: { click: { kind: "close-overlay" } },
+    }
+    let createdId: OverlayId = ""
+    commit((cur) => {
+      const added = addOverlay(
+        cur,
+        {
+          title: `Overlay ${cur.overlays.length + 1}`,
+          description: "Triggered modal or sheet",
+          kind: "dialog",
+          rootIds: [btnClose.id],
+        },
+        { [btnClose.id]: btnClose },
       )
-    }
-    if (node.kind === "widget" || node.kind === "marketing") {
-      return <BlockRenderer blockType={node.blockType} props={node.props} />
-    }
-    return null
+      createdId = added.overlayId
+      return added.doc
+    })
+    if (createdId) setSelection({ kind: "overlay", overlayId: createdId })
   }
 
-  const activeColPreset = primaryBentoGrid
-    ? BENTO_COLUMN_PRESETS.find((p) => p.cols.lg === primaryBentoGrid.cols.lg)?.id ?? "12-col"
-    : "12-col"
+  const filteredSections = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase()
+    if (!q) return PALETTE_SECTIONS
+    return PALETTE_SECTIONS.map((s) => ({
+      ...s,
+      entries: s.entries.filter(
+        (e) =>
+          e.title.toLowerCase().includes(q) ||
+          (e.subtitle ?? "").toLowerCase().includes(q) ||
+          e.role.includes(q),
+      ),
+    })).filter((s) => s.entries.length > 0)
+  }, [searchQuery])
 
-  const normalizedQuery = blockQuery.trim().toLowerCase()
+  const effectivePan = tool === "hand" || spacePanning
+  const activeBreakpoint: Breakpoint =
+    DEVICE_FRAME_DIMENSIONS[doc.screens.find((s) => s.id === activeScreenId)?.device ?? "tablet"].breakpoint
 
   return (
-    <div className="flex h-full min-h-0 flex-col overflow-hidden" data-builder-mode={mode}>
-      {/* Studio-aligned Builder Header: exact --ui-shell-toolbar-height matching catalog & workbench */}
-      <header className="studio-builder-header">
-        <div className="flex min-w-0 items-center gap-2">
-          {sidebarHidden ? (
-            <>
-              <a href="#/" aria-label="n_h home" className="inline-flex shrink-0 items-center text-foreground transition-opacity hover:opacity-80">
-                <NavinHillLogo className="h-[18px] w-[31px]" />
-              </a>
-              <button
-                type="button"
-                onClick={onOpenSidebar}
-                aria-label="Open sidebar"
-                title="Open sidebar"
-                className="studio-icon-button"
-              >
-                <PanelLeftOpen className="size-4" />
-              </button>
-              <span className="bg-[var(--ui-divider)] mx-0.5 h-4 w-px shrink-0" aria-hidden="true" />
-            </>
-          ) : null}
-
-          <button
-            type="button"
-            onClick={() => setLeftOpen((v) => !v)}
-            data-active={leftOpen ? "true" : "false"}
-            aria-pressed={leftOpen}
-            aria-label="Toggle elements panel"
-            title="Elements panel"
-            className="studio-icon-button"
-          >
-            <PanelLeft className="size-4" />
-          </button>
-
-          <Select
-            value={activeAgentBuildId ? `agent:${activeAgentBuildId}` : doc.id}
-            onValueChange={(v) => v && handlePresetChange(String(v))}
-          >
-            <SelectTrigger className="h-8 w-44 text-xs xl:w-52" aria-label="Starter preset">
-              <SelectValue>
-                {activeAgentBuildId
-                  ? (agentBuilds.find((b) => b.id === activeAgentBuildId)?.title ?? doc.name)
-                  : (presetOptions.find((p) => p.id === doc.id)?.title ?? doc.name)}
-              </SelectValue>
-            </SelectTrigger>
-            <SelectContent>
-              {agentBuilds.map((b) => (
-                <SelectItem key={`agent:${b.id}`} value={`agent:${b.id}`}>
-                  {b.title}
-                </SelectItem>
-              ))}
-              {presetOptions.map((p) => (
-                <SelectItem key={p.id} value={p.id}>
-                  {p.title}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-
-          {mode === "app" ? (
-            <Select
-              value={doc.chrome.shellVariant ?? "sidebar"}
-              onValueChange={(val) => {
-                if (!val) return
-                const next = val as ShellVariant
-                commit((c) =>
-                  updateChrome(c, {
-                    shellVariant: next,
-                    showNav: next !== "minimal" && next !== "top-nav",
-                    showHeader: next !== "minimal",
-                  }),
-                )
-              }}
-            >
-              <SelectTrigger className="hidden h-8 w-36 text-xs xl:inline-flex" aria-label="App shell layout">
-                <SelectValue>
-                  {SHELL_VARIANT_OPTIONS.find((o) => o.value === (doc.chrome.shellVariant ?? "sidebar"))?.label ?? "Sidebar Shell"}
-                </SelectValue>
-              </SelectTrigger>
-              <SelectContent>
-                {SHELL_VARIANT_OPTIONS.map((opt) => (
-                  <SelectItem key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          ) : null}
-
-          {primaryBentoGrid ? (
-            <div
-              className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] hidden items-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5 lg:flex"
-              role="group"
-              aria-label="Grid columns"
-            >
-              {BENTO_COLUMN_PRESETS.map((preset) => {
-                const active = activeColPreset === preset.id
-                return (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    aria-pressed={active}
-                    title={`${preset.label} columns`}
-                    onClick={() => commit((c) => setBentoColumns(c, primaryBentoGrid.id, { ...preset.cols }))}
-                    className={
-                      "inline-flex h-6 min-w-7 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] px-2 font-mono text-[11px] font-medium transition-colors " +
-                      (active
-                        ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
-                        : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
-                    }
-                  >
-                    {preset.label}
-                  </button>
-                )
-              })}
-            </div>
-          ) : null}
-        </div>
-
-        {/* Naturally centered Viewport Switcher inside the Builder Header */}
-        <div
-          className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex items-center gap-0.5 justify-self-center rounded-[var(--ui-radius-control)] border p-0.5"
-          role="group"
-          aria-label="Viewport size"
-        >
-          {(
-            [
-              ["lg", Laptop, "Desktop"],
-              ["md", Tablet, "Tablet"],
-              ["sm", Smartphone, "Mobile"],
-            ] as const
-          ).map(([bp, Icon, label]) => {
-            const active = breakpoint === bp
-            return (
-              <button
-                key={bp}
-                type="button"
-                title={label}
-                aria-label={label}
-                aria-pressed={active}
-                onClick={() => setBreakpoint(bp)}
-                className={
-                  "inline-flex size-7 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
-                  (active
-                    ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
-                    : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
-                }
-              >
-                <Icon className="size-3.5" />
-              </button>
-            )
-          })}
-        </div>
-
-        <div className="flex shrink-0 items-center justify-self-end gap-1">
-          <button
-            type="button"
-            onClick={handleShuffle}
-            aria-label="Shuffle layout"
-            title="Shuffle layout"
-            className="studio-icon-button"
-          >
-            <Shuffle className="size-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setHistory((h) => undoHistory(h))}
-            disabled={!canUndo(history)}
-            aria-label="Undo"
-            title="Undo"
-            className="studio-icon-button disabled:pointer-events-none disabled:opacity-35"
-          >
-            <Undo2 className="size-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setHistory((h) => redoHistory(h))}
-            disabled={!canRedo(history)}
-            aria-label="Redo"
-            title="Redo"
-            className="studio-icon-button disabled:pointer-events-none disabled:opacity-35"
-          >
-            <Redo2 className="size-4" />
-          </button>
-          <button
-            type="button"
-            onClick={handleReset}
-            aria-label="Reset starter"
-            title="Reset starter"
-            className="studio-icon-button"
-          >
-            <RotateCcw className="size-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setExportOpen(true)}
-            aria-label="Export"
-            title="Export"
-            className="studio-icon-button"
-          >
-            <Share className="size-4" />
-          </button>
-
-          <span className="bg-[var(--ui-divider)] mx-1 h-4 w-px shrink-0" aria-hidden="true" />
-
-          <button
-            type="button"
-            onClick={() => setInspectorOpen((v) => !v)}
-            data-active={inspectorOpen ? "true" : "false"}
-            aria-pressed={inspectorOpen}
-            aria-label="Toggle inspector panel"
-            title="Inspector panel"
-            className="studio-icon-button"
-          >
-            <PanelRight className="size-4" />
-          </button>
-
-          {showCommandTrigger && onOpenCommand ? (
+    <div className="bg-[var(--ui-surface,var(--background))] text-foreground relative flex h-full min-h-0 w-full overflow-hidden">
+      {/* LEFT ICON RAIL + COLLAPSIBLE PARTS / LAYERS PANEL */}
+      <aside className="border-border bg-[var(--ui-panel,var(--card))] z-20 flex h-full shrink-0 border-r">
+        {/* Crisp vertical icon rail */}
+        <div className="border-border flex w-12 flex-col items-center gap-1.5 border-r py-2.5">
+          {sidebarHidden && onOpenSidebar ? (
             <button
               type="button"
-              onClick={onOpenCommand}
-              aria-label="Open command search"
-              data-global-command-trigger=""
-              title="Search Studio · ⌘K"
-              className="border-border bg-[var(--ui-control-bg)] text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground inline-flex h-8 cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] border px-2.5 text-xs font-medium transition-colors"
+              onClick={onOpenSidebar}
+              title="Open Studio Sidebar"
+              className="text-muted-foreground hover:bg-muted hover:text-foreground mb-1 inline-flex size-8 items-center justify-center rounded-[var(--ui-radius-control)]"
             >
-              <Search className="size-3.5 shrink-0" />
-              <span className="hidden xl:inline">Search</span>
-              <kbd className="border-border bg-background/80 rounded border px-1 font-mono text-[10px]">⌘K</kbd>
+              <PanelLeftOpen className="size-4" />
             </button>
-          ) : null}
-
-          {showShellToggles ? (
-            <>
-              <span className="bg-[var(--ui-divider)] mx-1 h-4 w-px shrink-0" aria-hidden="true" />
-              <button
-                type="button"
-                onClick={onToggleDark}
-                aria-pressed={dark}
-                aria-label={dark ? "Use light mode" : "Use dark mode"}
-                title={dark ? "Switch to light mode" : "Switch to dark mode"}
-                className="studio-icon-button"
-              >
-                {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
-              </button>
-              <button
-                type="button"
-                onClick={onToggleWorkbench}
-                aria-label="Open workbench"
-                aria-pressed={workbenchOpen}
-                data-active={workbenchOpen ? "true" : "false"}
-                title="Theme workbench"
-                className="studio-icon-button"
-              >
-                <SlidersHorizontal className="size-4" />
-              </button>
-            </>
-          ) : null}
-        </div>
-      </header>
-
-      {/* Main 3-Pane Independently Scrolling Builder Body (unified DndContext for drag-from-palette + reorder) */}
-      <DndContext
-        sensors={sensors}
-        collisionDetection={smartCollisionDetection}
-        onDragStart={handleDragStart}
-        onDragCancel={() => setActiveDragEntry(null)}
-        onDragEnd={handleDragEnd}
-      >
-      <div className="flex min-h-0 flex-1 overflow-hidden">
-        {/* Left Elements / Screens Panel */}
-        {leftOpen ? (
-          <aside
-            className="studio-builder-panel studio-builder-panel--left shrink-0"
-            style={{ width: "var(--ui-shell-builder-elements-width, 268px)" }}
-            aria-label="Elements panel"
+          ) : (
+            <a href="#/" title="n_h Studio" className="mb-1 inline-flex size-8 items-center justify-center">
+              <NavinHillLogo variant="icon" className="size-4" />
+            </a>
+          )}
+          <button
+            type="button"
+            title="Parts Palette"
+            onClick={() => {
+              if (leftOpen && leftTab === "parts") setLeftOpen(false)
+              else {
+                setLeftTab("parts")
+                setLeftOpen(true)
+              }
+            }}
+            className={
+              "inline-flex size-8 items-center justify-center rounded-[var(--ui-radius-control)] transition-colors " +
+              (leftOpen && leftTab === "parts"
+                ? "bg-primary/14 text-primary"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground")
+            }
           >
-            <div className="studio-builder-panel-header">
-              {mode === "app" ? (
-                <div className="flex items-center gap-1" role="tablist" aria-label="Left panel views">
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={leftTab === "blocks"}
-                    data-active={leftTab === "blocks" ? "true" : "false"}
-                    onClick={() => setLeftTab("blocks")}
-                    className="workbench-label hover:bg-[var(--ui-control-hover-bg)] data-[active=true]:bg-[var(--ui-control-active-bg)] data-[active=true]:text-primary rounded-[var(--ui-radius-control)] px-2 py-1 transition-colors"
-                  >
-                    Elements
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={leftTab === "screens"}
-                    data-active={leftTab === "screens" ? "true" : "false"}
-                    onClick={() => setLeftTab("screens")}
-                    className="workbench-label hover:bg-[var(--ui-control-hover-bg)] data-[active=true]:bg-[var(--ui-control-active-bg)] data-[active=true]:text-primary inline-flex items-center gap-1.5 rounded-[var(--ui-radius-control)] px-2 py-1 transition-colors"
-                  >
-                    <Layers className="size-3" />
-                    Screens
-                    <span className="text-muted-foreground font-mono text-[10px]">{doc.screens.length}</span>
-                  </button>
-                </div>
-              ) : (
-                <span className="workbench-label text-muted-foreground">Elements</span>
-              )}
+            <Plus className="size-4" />
+          </button>
+          <button
+            type="button"
+            title="Layers & Screens"
+            onClick={() => {
+              if (leftOpen && leftTab === "layers") setLeftOpen(false)
+              else {
+                setLeftTab("layers")
+                setLeftOpen(true)
+              }
+            }}
+            className={
+              "inline-flex size-8 items-center justify-center rounded-[var(--ui-radius-control)] transition-colors " +
+              (leftOpen && leftTab === "layers"
+                ? "bg-primary/14 text-primary"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground")
+            }
+          >
+            <Layers className="size-4" />
+          </button>
+          <div className="flex-1" />
+          <button
+            type="button"
+            title="Projects"
+            onClick={() => setProjectsOpen(true)}
+            className="text-muted-foreground hover:bg-muted hover:text-foreground inline-flex size-8 items-center justify-center rounded-[var(--ui-radius-control)]"
+          >
+            <FolderOpen className="size-4" />
+          </button>
+        </div>
+
+        {/* Left Panel Drawer */}
+        {leftOpen ? (
+          <div className="flex h-full w-64 flex-col overflow-hidden">
+            <div className="border-border flex h-11 shrink-0 items-center justify-between border-b px-3">
+              <span className="font-heading text-xs font-semibold">
+                {leftTab === "parts" ? "Parts" : "Layers"}
+              </span>
               <button
                 type="button"
                 onClick={() => setLeftOpen(false)}
-                aria-label="Close elements panel"
-                title="Close elements panel"
-                className="studio-icon-button size-7"
+                title="Collapse panel"
+                className="text-muted-foreground hover:text-foreground inline-flex size-6 items-center justify-center rounded-[var(--ui-radius-control)]"
               >
-                <PanelLeftClose className="size-3.5" />
+                <PanelLeft className="size-3.5" />
               </button>
             </div>
 
-            <div className="studio-builder-panel-body">
-              {leftTab === "screens" && mode === "app" ? (
-                <div className="flex flex-col gap-4 p-3.5 text-xs">
-                  <div className="flex items-center justify-between">
-                    <span className="workbench-label text-muted-foreground">App Screens</span>
-                    <Button type="button" size="sm" variant="outline" className="h-7 px-2 text-[11px]" onClick={handleAddScreen}>
-                      <Plus className="mr-1 size-3" />
-                      New
-                    </Button>
-                  </div>
-                  <div className="flex flex-col gap-1">
-                    {doc.screens.map((s) => (
-                      <div
-                        key={s.id}
-                        className={
-                          "flex items-center justify-between gap-1 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 transition-colors " +
-                          (s.id === activeScreen.id
-                            ? "bg-[var(--ui-control-active-bg)] text-primary font-medium"
-                            : "hover:bg-[var(--ui-control-hover-bg)]")
-                        }
-                      >
-                        <button type="button" className="flex-1 text-left" onClick={() => { setActiveScreenId(s.id); setSelectedId(null) }}>
-                          {s.title}
-                        </button>
-                        {doc.screens.length > 1 ? (
-                          <button
-                            type="button"
-                            aria-label={`Remove ${s.title}`}
-                            className="text-muted-foreground hover:text-destructive"
-                            onClick={() => commit((c) => removeScreen(c, s.id))}
-                          >
-                            <Trash2 className="size-3" />
-                          </button>
-                        ) : null}
-                      </div>
-                    ))}
-                  </div>
-                  <Separator />
-                  <div className="flex flex-col gap-3">
-                    <span className="workbench-label text-muted-foreground">App Shell Chrome</span>
-                    <div className="flex flex-col gap-1">
-                      <span className="text-muted-foreground text-[11px]">Shell Layout</span>
-                      <Select
-                        value={doc.chrome.shellVariant ?? "sidebar"}
-                        onValueChange={(val) => {
-                          if (!val) return
-                          const next = val as ShellVariant
-                          commit((c) =>
-                            updateChrome(c, {
-                              shellVariant: next,
-                              showNav: next !== "minimal" && next !== "top-nav",
-                              showHeader: next !== "minimal",
-                            }),
-                          )
-                        }}
-                      >
-                        <SelectTrigger className="h-8 text-xs">
-                          <SelectValue>
-                            {SHELL_VARIANT_OPTIONS.find((o) => o.value === (doc.chrome.shellVariant ?? "sidebar"))?.label ?? "Sidebar Shell"}
-                          </SelectValue>
-                        </SelectTrigger>
-                        <SelectContent>
-                          {SHELL_VARIANT_OPTIONS.map((opt) => (
-                            <SelectItem key={opt.value} value={opt.value}>
-                              {opt.label}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span>Sidebar Navigation</span>
-                      <Switch checked={doc.chrome.showNav} onCheckedChange={(v) => commit((c) => updateChrome(c, { showNav: Boolean(v) }))} />
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span>Top Header</span>
-                      <Switch checked={doc.chrome.showHeader} onCheckedChange={(v) => commit((c) => updateChrome(c, { showHeader: Boolean(v) }))} />
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                <div className="flex flex-col gap-2.5 p-3">
+            {leftTab === "parts" ? (
+              <>
+                <div className="border-border shrink-0 border-b p-2.5">
                   <div className="relative">
                     <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2" />
                     <Input
-                      ref={blockSearchRef}
-                      value={blockQuery}
-                      onChange={(e) => setBlockQuery(e.target.value)}
-                      placeholder="Filter elements..."
-                      aria-label="Filter elements"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Search parts, chrome, backdrops..."
                       className="h-8 pl-8 text-xs"
                     />
                   </div>
-
-                  <div className="flex flex-col gap-2">
-                    {PALETTE_SECTIONS.map((section) => {
-                      const entries = normalizedQuery
-                        ? section.entries.filter(
-                            (entry) =>
-                              entry.title.toLowerCase().includes(normalizedQuery) ||
-                              (entry.subtitle?.toLowerCase().includes(normalizedQuery) ?? false) ||
-                              section.title.toLowerCase().includes(normalizedQuery),
-                          )
-                        : section.entries
-                      if (!entries.length) return null
-                      const isOpen = normalizedQuery.length > 0 || openSections.has(section.id)
-                      return (
-                        <section
-                          key={section.id}
-                          data-builder-category={section.id}
-                          className="border-[var(--ui-divider)] bg-[var(--ui-card-section-bg)] overflow-hidden rounded-[var(--ui-radius-panel)] border"
-                        >
-                          <button
-                            type="button"
-                            aria-expanded={isOpen}
-                            onClick={() => toggleSection(section.id)}
-                            className="hover:bg-[var(--ui-control-hover-bg)] flex min-h-9 w-full items-center justify-between gap-2 px-3 py-2 text-left transition-colors"
-                          >
-                            <span className="workbench-label text-muted-foreground">{section.title}</span>
-                            <span className="flex items-center gap-1.5">
-                              <span className="text-muted-foreground font-mono text-[10px]">{entries.length}</span>
-                              {isOpen ? (
-                                <ChevronDown className="text-muted-foreground size-3.5 shrink-0" />
-                              ) : (
-                                <ChevronRight className="text-muted-foreground size-3.5 shrink-0" />
-                              )}
-                            </span>
-                          </button>
-
-                          {isOpen ? (
-                            <div
-                              data-builder-section-scroll={section.id}
-                              className="border-[var(--ui-divider)] flex max-h-[324px] flex-col gap-2 overflow-y-auto overscroll-contain border-t p-2"
-                            >
-                              {entries.map((entry) => {
-                                const previewSpan = primaryBentoGrid
-                                  ? `${Math.min(primaryBentoGrid.cols[breakpoint], entry.defaultSpan[breakpoint].colSpan)}×${entry.defaultSpan[breakpoint].rowSpan}`
-                                  : null
-                                return (
-                                  <DraggablePaletteCard
-                                    key={entry.id}
-                                    entry={entry}
-                                    previewSpan={previewSpan}
-                                    onClick={() => handleAddEntry(entry)}
-                                    onHover={(id) =>
-                                      setHoveredEntryId((cur) => (id ? id : cur === entry.id ? null : cur))
-                                    }
-                                  />
-                                )
-                              })}
-                            </div>
-                          ) : null}
-                        </section>
-                      )
-                    })}
-                  </div>
                 </div>
-              )}
-            </div>
-            {activeTheme.shell.resizing.panel && onUpdateShell ? (
-              <EdgeResize
-                axis="vertical"
-                edge="right"
-                label="Resize builder elements panel"
-                value={activeTheme.shell.builderElementsWidth}
-                min={CONTROL_RANGES.shell.builderElementsWidth.min}
-                max={CONTROL_RANGES.shell.builderElementsWidth.max}
-                onChange={(builderElementsWidth) => onUpdateShell({ builderElementsWidth })}
-              />
-            ) : null}
-          </aside>
-        ) : null}
-
-        {/* Center Main Content Area: Independent Canvas Scroller */}
-        <section
-          ref={canvasScrollRef}
-          data-builder-canvas=""
-          className="min-w-0 min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-5 pb-10"
-          onClick={() => setSelectedId(null)}
-        >
-            {(() => {
-              const shellVariant: ShellVariant = doc.chrome.shellVariant ?? "sidebar"
-              const isInset = mode === "app" && shellVariant === "inset"
-              const isDualRail = mode === "app" && shellVariant === "dual-rail"
-              const isTopNav = mode === "app" && shellVariant === "top-nav"
-              const isHybrid = mode === "app" && shellVariant === "hybrid"
-              const isWorkstation = mode === "app" && shellVariant === "workstation"
-              const isMinimal = mode === "app" && shellVariant === "minimal"
-              const showLeftNav = mode === "app" && doc.chrome.showNav && breakpoint !== "sm" && !isTopNav && !isMinimal
-
-              return (
-            <div
-              data-app-shell-variant={mode === "app" ? shellVariant : "bento"}
-              style={{ width: VIEWPORT_WIDTHS[breakpoint], maxWidth: "100%" }}
-              className={
-                "border-[var(--ui-divider)] mx-auto flex min-h-[600px] flex-col overflow-hidden rounded-[var(--ui-radius-shell)] border shadow-sm transition-[width] duration-200 " +
-                (isInset ? "bg-[var(--ui-rail,var(--muted)/40)]" : "bg-background")
-              }
-            >
-              {mode === "app" && (doc.chrome.showHeader || isTopNav || isHybrid || isWorkstation) ? (
-                <div className="border-[var(--ui-divider)] bg-card/80 flex items-center justify-between gap-3 border-b px-4 py-2.5">
-                  <div className="flex items-center gap-3">
-                    <span className="font-heading text-sm font-semibold">{doc.chrome.brandTitle || doc.name}</span>
-                    {isTopNav || isHybrid ? (
-                      <nav className="hidden items-center gap-1 sm:flex" aria-label="Top app navigation">
-                        {doc.screens.map((s) => (
-                          <button
-                            key={s.id}
-                            type="button"
-                            onClick={(e) => { e.stopPropagation(); setActiveScreenId(s.id); setSelectedId(null) }}
-                            className={
-                              "rounded-[var(--ui-radius-control)] px-2 py-1 text-xs transition-colors " +
-                              (s.id === activeScreen.id ? "bg-[var(--ui-control-active-bg)] text-primary font-medium" : "text-muted-foreground hover:text-foreground")
-                            }
-                          >
-                            {s.title}
-                          </button>
-                        ))}
-                      </nav>
-                    ) : (
-                      <Badge variant="outline" className="text-[10px]">{activeScreen.title}</Badge>
-                    )}
-                  </div>
-                  <span className="text-muted-foreground font-mono text-[11px]">
-                    {doc.app.baseRoute}{activeScreen.route === "/" ? "" : activeScreen.route}
-                  </span>
-                </div>
-              ) : null}
-
-              <div className="flex min-h-0 flex-1">
-                {isDualRail && breakpoint !== "sm" ? (
-                  <div className="border-[var(--ui-divider)] bg-[var(--ui-rail,var(--muted)/40)] flex w-11 shrink-0 flex-col items-center gap-2 border-r py-3">
-                    <span className="bg-primary text-primary-foreground flex size-6 items-center justify-center rounded text-[10px] font-bold">
-                      {(doc.chrome.brandTitle || doc.name).slice(0, 1).toUpperCase()}
-                    </span>
-                    {doc.screens.map((s, idx) => (
-                      <button
-                        key={s.id}
-                        type="button"
-                        title={s.title}
-                        onClick={(e) => { e.stopPropagation(); setActiveScreenId(s.id); setSelectedId(null) }}
-                        className={
-                          "flex size-7 items-center justify-center rounded-[var(--ui-radius-control)] font-mono text-[10px] " +
-                          (s.id === activeScreen.id ? "bg-[var(--ui-control-active-bg)] text-primary font-semibold" : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)]")
-                        }
-                      >
-                        {idx + 1}
-                      </button>
-                    ))}
-                  </div>
-                ) : null}
-
-                {showLeftNav ? (
-                  <nav
-                    className={
-                      "border-[var(--ui-divider)] bg-sidebar text-sidebar-foreground flex w-44 shrink-0 flex-col gap-1 p-3 " +
-                      (isInset ? "" : "border-r")
-                    }
-                    aria-label="Composed app navigation"
-                  >
-                    <span className="workbench-label text-muted-foreground px-2 pb-1">
-                      {isWorkstation ? "Explorer" : "Workspace"}
-                    </span>
-                    {doc.screens.map((s) => (
-                      <button
-                        key={s.id}
-                        type="button"
-                        onClick={(e) => { e.stopPropagation(); setActiveScreenId(s.id); setSelectedId(null) }}
-                        className={
-                          "rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs transition-colors " +
-                          (s.id === activeScreen.id ? "bg-sidebar-accent text-sidebar-accent-foreground font-medium" : "hover:bg-sidebar-accent/50")
-                        }
-                      >
-                        {s.title}
-                      </button>
-                    ))}
-                  </nav>
-                ) : null}
-
-                <div
-                  className={
-                    "min-w-0 flex-1 " +
-                    (isInset
-                      ? "p-2.5 pl-0"
-                      : isMinimal
-                        ? "mx-auto w-full max-w-3xl px-6 py-8"
-                        : "px-5 pt-6 pb-6")
-                  }
-                >
-                  <div
-                    className={
-                      isInset
-                        ? "border-[var(--ui-divider)] bg-background h-full rounded-[var(--ui-radius-panel)] border px-5 pt-6 pb-6 shadow-xs"
-                        : "h-full"
-                    }
-                  >
-                  {activeScreen.rootIds.length === 1 && primaryBentoGrid ? (
-                    renderBentoGrid(primaryBentoGrid)
-                  ) : (
-                    <SortableContext items={activeScreen.rootIds} strategy={rectSortingStrategy}>
-                      <div className="flex flex-col gap-7">
-                        {activeScreen.rootIds.map((rootId, idx) => {
-                          const node = doc.nodes[rootId]
-                          if (!node) return null
-                          if (node.kind === "bento-grid") {
-                            return <div key={rootId}>{renderBentoGrid(node)}</div>
+                <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-2.5">
+                  {filteredSections.map((section) => {
+                    const expanded = searchQuery.trim().length > 0 || openSections.has(section.id)
+                    return (
+                      <div key={section.id} className="space-y-1.5">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setOpenSections((prev) => {
+                              const next = new Set(prev)
+                              if (next.has(section.id)) next.delete(section.id)
+                              else next.add(section.id)
+                              return next
+                            })
                           }
-                          return (
-                            <SortableSectionCard
-                              key={rootId}
-                              nodeId={rootId}
-                              index={idx}
-                              selected={selectedId === rootId}
-                              paletteDragging={paletteDragging}
-                              onSelect={() => setSelectedId(rootId)}
-                              onDuplicate={() => {
-                                commit((c) => {
-                                  const res = duplicateNode(c, rootId)
-                                  if (res.newId) {
-                                    pendingScrollIdRef.current = res.newId
-                                    setSelectedId(res.newId)
-                                  }
-                                  return res.doc
-                                })
-                              }}
-                              onRemove={() => {
-                                commit((c) => removeNode(c, rootId))
-                                if (selectedId === rootId) setSelectedId(null)
-                              }}
-                            >
-                              {renderRootNode(rootId)}
-                            </SortableSectionCard>
-                          )
-                        })}
-
-                        {/* Empty Space Ghost for non-bento screens */}
-                        {!primaryBentoGrid ? (
-                          <DroppableNextGhost
-                            id={`drop:screen-end:${activeScreen.id}`}
-                            data={{ kind: "screen-end", screenId: activeScreen.id }}
-                            isEmpty={activeScreen.rootIds.length === 0}
-                            previewEntry={hoveredEntry}
-                            isPaletteDragging={paletteDragging}
-                            onClick={focusElementsPanel}
-                            labelFallback="Next section places here"
-                          />
+                          className="text-muted-foreground hover:text-foreground flex w-full items-center justify-between px-1 text-[11px] font-medium"
+                        >
+                          <span>{section.title}</span>
+                          {expanded ? <ChevronDown className="size-3.5" /> : <ChevronRight className="size-3.5" />}
+                        </button>
+                        {expanded ? (
+                          <div className="grid grid-cols-2 gap-1.5">
+                            {section.entries.map((entry) => (
+                              <button
+                                key={entry.id}
+                                type="button"
+                                draggable
+                                onDragStart={(e) => {
+                                  e.dataTransfer.setData("text/plain", entry.id)
+                                  e.dataTransfer.effectAllowed = "copy"
+                                  setActiveDrag({ source: "palette", entry, role: entry.role })
+                                }}
+                                onDragEnd={() => setActiveDrag(null)}
+                                onClick={() => handlePaletteClick(entry)}
+                                title={entry.subtitle ? `${entry.title} — ${entry.subtitle}` : entry.title}
+                                className="border-border/80 bg-background/70 hover:border-primary/60 hover:bg-accent/35 group flex flex-col items-center justify-center gap-1.5 rounded-[var(--ui-radius-panel)] border px-2 py-2.5 text-center transition-colors active:cursor-grabbing"
+                              >
+                                <span className="text-muted-foreground group-hover:text-primary inline-flex size-6 items-center justify-center transition-colors">
+                                  <BuilderIcon name={entry.icon || (entry.role === "background" ? "sparkles" : "layers")} className="size-4" />
+                                </span>
+                                <span className="line-clamp-2 text-[11px] leading-tight font-medium">{entry.title}</span>
+                              </button>
+                            ))}
+                          </div>
                         ) : null}
                       </div>
-                    </SortableContext>
-                  )}
-                  </div>
+                    )
+                  })}
                 </div>
-
-                {isHybrid && breakpoint === "lg" ? (
-                  <aside className="border-[var(--ui-divider)] bg-[var(--ui-panel,var(--card))] hidden w-44 shrink-0 flex-col gap-2 border-l p-3 text-[11px] xl:flex">
-                    <span className="workbench-label text-[10px] text-muted-foreground">Context</span>
-                    <div className="border-border text-muted-foreground rounded-[var(--ui-radius-control)] border border-dashed p-2.5">
-                      Hybrid shell right context drawer
-                    </div>
-                  </aside>
-                ) : null}
+              </>
+            ) : (
+              <div className="min-h-0 flex-1 overflow-y-auto">
+                <LayersTree
+                  doc={doc}
+                  selection={selection}
+                  onSelect={(sel) => {
+                    setSelection(sel)
+                    setRightOpen(true)
+                  }}
+                  onFocusFrame={focusFrame}
+                />
               </div>
-
-              {isWorkstation ? (
-                <footer className="border-[var(--ui-divider)] bg-[var(--ui-panel,var(--card))] text-muted-foreground flex h-6 shrink-0 items-center justify-between border-t px-3 font-mono text-[10px]">
-                  <span>{doc.chrome.brandTitle || doc.name} · {activeScreen.title}</span>
-                  <span>{doc.app.baseRoute}{activeScreen.route === "/" ? "" : activeScreen.route}</span>
-                </footer>
-              ) : null}
-            </div>
-              )
-            })()}
-          </section>
-
-        {/* Right Contextual Inspector Panel */}
-        {inspectorOpen ? (
-          <aside
-            className="studio-builder-panel studio-builder-panel--right shrink-0"
-            style={{ width: "var(--ui-shell-builder-inspector-width, 280px)" }}
-            aria-label="Inspector panel"
-          >
-            {activeTheme.shell.resizing.panel && onUpdateShell ? (
-              <EdgeResize
-                axis="vertical"
-                edge="left"
-                label="Resize builder inspector panel"
-                value={activeTheme.shell.builderInspectorWidth}
-                min={CONTROL_RANGES.shell.builderInspectorWidth.min}
-                max={CONTROL_RANGES.shell.builderInspectorWidth.max}
-                onChange={(builderInspectorWidth) => onUpdateShell({ builderInspectorWidth })}
-              />
-            ) : null}
-            <div className="studio-builder-panel-header">
-              <span className="workbench-label text-muted-foreground">Inspector</span>
-              <button
-                type="button"
-                onClick={() => setInspectorOpen(false)}
-                aria-label="Close inspector panel"
-                title="Close inspector panel"
-                className="studio-icon-button size-7"
-              >
-                <PanelRightClose className="size-3.5" />
-              </button>
-            </div>
-            <div className="studio-builder-panel-body">
-              <NodeInspector
-                doc={doc}
-                selectedId={selectedId}
-                breakpoint={breakpoint}
-                parentGrid={primaryBentoGrid}
-                onResizeTile={(tileId, patch) => commit((c) => resizeBentoTile(c, tileId, breakpoint, patch))}
-                onChangeTileVariant={(tileId, variant) =>
-                  commit((c) => updateNode<BentoTileNode>(c, tileId, (t) => ({ ...t, variant })))
-                }
-                onUpdateGrid={(gridId, patch) =>
-                  commit((c) => updateNode<BentoGridNode>(c, gridId, (g) => ({ ...g, ...patch })), { groupKey: `grid:${gridId}` })
-                }
-                onUpdateProps={(nodeId, patch, groupKey) =>
-                  commit((c) => updateNodeProps(c, nodeId, patch), groupKey ? { groupKey } : undefined)
-                }
-                onDuplicate={(nodeId) => {
-                  commit((c) => {
-                    const res = duplicateNode(c, nodeId)
-                    if (res.newId) {
-                      pendingScrollIdRef.current = res.newId
-                      setSelectedId(res.newId)
-                    }
-                    return res.doc
-                  })
-                }}
-                onDelete={(nodeId) => {
-                  commit((c) => removeNode(c, nodeId))
-                  setSelectedId(null)
-                }}
-                onUpdateAppMeta={(patch, groupKey) =>
-                  commit(
-                    (c) => ({
-                      ...c,
-                      name: patch.name ?? c.name,
-                      chrome: patch.name ? { ...c.chrome, brandTitle: patch.name } : c.chrome,
-                      app: { ...c.app, ...patch },
-                    }),
-                    groupKey ? { groupKey } : undefined,
-                  )
-                }
-              />
-            </div>
-          </aside>
-        ) : null}
-      </div>
-      <DragOverlay dropAnimation={null}>
-        {activeDragEntry ? (
-          <div className="border-primary bg-[var(--ui-panel)] text-foreground pointer-events-none flex w-56 items-center justify-between gap-2 rounded-[var(--ui-radius-control)] border px-3 py-2 shadow-[var(--shadow-lg)]">
-            <div className="flex min-w-0 items-center gap-2">
-              <GripVertical className="text-primary size-3.5 shrink-0" />
-              <span className="truncate text-xs font-medium">{activeDragEntry.title}</span>
-            </div>
-            {primaryBentoGrid ? (
-              <span className="bg-primary/15 text-primary shrink-0 rounded px-1.5 py-0.5 font-mono text-[10px] font-medium">
-                {Math.min(primaryBentoGrid.cols[breakpoint], activeDragEntry.defaultSpan[breakpoint].colSpan)}×
-                {activeDragEntry.defaultSpan[breakpoint].rowSpan}
-              </span>
-            ) : null}
+            )}
           </div>
         ) : null}
-      </DragOverlay>
-      </DndContext>
+      </aside>
+
+      {/* CENTER SPATIAL PAN & ZOOM CANVAS */}
+      <div
+        ref={viewportRef}
+        onPointerDown={(e) => {
+          if (e.button === 1 || effectivePan) {
+            e.preventDefault()
+            startPan(e)
+            return
+          }
+          if (e.target === e.currentTarget || (e.target as HTMLElement).dataset.canvasBg === "true") {
+            setSelection(null)
+            setSelectedLinkId(null)
+          }
+        }}
+        onDragOver={(e) => {
+          if (activeDrag?.role === "overlay") {
+            e.preventDefault()
+          }
+        }}
+        onDrop={(e) => {
+          if (activeDrag?.role === "overlay") {
+            e.preventDefault()
+            handleSmartDrop({ targetKind: "screen", targetId: activeScreenId, placement: "inside" }, activeDrag)
+            setActiveDrag(null)
+          }
+        }}
+        className={
+          "relative min-w-0 flex-1 overflow-hidden select-none " +
+          (effectivePan ? "cursor-grab active:cursor-grabbing" : "cursor-default")
+        }
+        style={{
+          backgroundImage: "radial-gradient(color-mix(in oklch, var(--foreground) 11%, transparent) 1px, transparent 1px)",
+          backgroundSize: `${Math.max(12, 20 * view.z)}px ${Math.max(12, 20 * view.z)}px`,
+          backgroundPosition: `${view.x}px ${view.y}px`,
+        }}
+      >
+        {/* TOP FLOATING TOOLBAR PILL (compact icon-first pill bar, fits cleanly at any viewport) */}
+        <div
+          onPointerDown={(e) => e.stopPropagation()}
+          className="pointer-events-none absolute top-3 right-3 left-3 z-40 flex items-center justify-between gap-1.5"
+        >
+          {/* Project title pill on top-left */}
+          <button
+            type="button"
+            onClick={() => setProjectsOpen(true)}
+            title="Switch or manage projects"
+            className="bg-card/92 border-border pointer-events-auto flex h-9 max-w-36 shrink items-center gap-1.5 rounded-full border px-2.5 text-xs font-semibold shadow-[var(--shadow-md)] backdrop-blur-md transition-colors hover:border-primary/50"
+          >
+            <FolderOpen className="text-primary size-3.5 shrink-0" />
+            <span className="truncate">{doc.name}</span>
+          </button>
+
+          {/* Center floating pill bar */}
+          <div className="bg-card/92 border-border pointer-events-auto flex h-9 shrink-0 items-center gap-0.5 rounded-full border px-1 shadow-[var(--shadow-md)] backdrop-blur-md">
+            <button
+              type="button"
+              title="Select tool (V)"
+              onClick={() => setTool("select")}
+              className={
+                "inline-flex size-7 items-center justify-center rounded-full transition-colors " +
+                (tool === "select" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground")
+              }
+            >
+              <MousePointer2 className="size-3.5" />
+            </button>
+            <button
+              type="button"
+              title="Hand pan tool (H or Space)"
+              onClick={() => setTool("hand")}
+              className={
+                "inline-flex size-7 items-center justify-center rounded-full transition-colors " +
+                (tool === "hand" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground")
+              }
+            >
+              <Hand className="size-3.5" />
+            </button>
+
+            <span className="bg-border mx-0.5 h-4 w-px" />
+
+            <button
+              type="button"
+              title="Add screen"
+              onClick={handleAddScreen}
+              className="text-foreground/85 hover:bg-muted inline-flex size-7 items-center justify-center rounded-full transition-colors"
+            >
+              <Plus className="size-3.5" />
+            </button>
+            <button
+              type="button"
+              title="Add dialog or sheet overlay"
+              onClick={handleAddOverlay}
+              className="text-foreground/85 hover:bg-muted inline-flex size-7 items-center justify-center rounded-full transition-colors"
+            >
+              <Sparkles className="size-3.5" />
+            </button>
+            <button
+              type="button"
+              title="Interactive Preview (P)"
+              onClick={() => setPreviewOpen(true)}
+              className="bg-primary text-primary-foreground inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-xs font-medium transition-opacity hover:opacity-90"
+            >
+              <Play className="size-3 fill-current" />
+              <span>Play</span>
+            </button>
+
+            <span className="bg-border mx-0.5 h-4 w-px" />
+
+            <button
+              type="button"
+              title="Undo (Ctrl+Z)"
+              disabled={!canUndo(history)}
+              onClick={() => setHistory((prev) => undoHistory(prev))}
+              className="text-foreground/85 hover:bg-muted inline-flex size-7 items-center justify-center rounded-full disabled:opacity-35"
+            >
+              <Undo2 className="size-3.5" />
+            </button>
+            <button
+              type="button"
+              title="Redo (Ctrl+Shift+Z)"
+              disabled={!canRedo(history)}
+              onClick={() => setHistory((prev) => redoHistory(prev))}
+              className="text-foreground/85 hover:bg-muted inline-flex size-7 items-center justify-center rounded-full disabled:opacity-35"
+            >
+              <Redo2 className="size-3.5" />
+            </button>
+            <button
+              type="button"
+              title="Tidy active screen layout"
+              onClick={() => {
+                commit((cur) => tidyScreen(cur, activeScreenId))
+                flashToast("Tidied screen layout")
+              }}
+              className="text-foreground/85 hover:bg-muted inline-flex size-7 items-center justify-center rounded-full"
+            >
+              <Wand2 className="size-3.5" />
+            </button>
+            <button
+              type="button"
+              title="Copy share link"
+              onClick={() => void handleCopyShareLink()}
+              className="text-foreground/85 hover:bg-muted inline-flex size-7 items-center justify-center rounded-full"
+            >
+              {shareCopied ? <Check className="text-primary size-3.5" /> : <Link2 className="size-3.5" />}
+            </button>
+            <button
+              type="button"
+              title="Export TSX, HTML+CSS, Registry CLI, Manifest or JSON"
+              onClick={() => setExportOpen(true)}
+              className="text-foreground/85 hover:bg-muted inline-flex size-7 items-center justify-center rounded-full"
+            >
+              <Download className="size-3.5" />
+            </button>
+          </div>
+
+          {/* Right studio utility toggles */}
+          <div className="pointer-events-auto flex shrink-0 items-center gap-1">
+            {showShellToggles ? (
+              <div className="bg-card/92 border-border flex h-9 items-center gap-0.5 rounded-full border px-1 shadow-[var(--shadow-md)] backdrop-blur-md">
+                <button
+                  type="button"
+                  title={dark ? "Switch to light mode" : "Switch to dark mode"}
+                  onClick={onToggleDark}
+                  className="text-foreground/85 hover:bg-muted inline-flex size-7 items-center justify-center rounded-full"
+                >
+                  {dark ? <Sun className="size-3.5" /> : <Moon className="size-3.5" />}
+                </button>
+                <button
+                  type="button"
+                  title="Theme Workbench"
+                  onClick={onToggleWorkbench}
+                  className={
+                    "inline-flex size-7 items-center justify-center rounded-full transition-colors " +
+                    (workbenchOpen ? "bg-primary text-primary-foreground" : "text-foreground/85 hover:bg-muted")
+                  }
+                >
+                  <SlidersHorizontal className="size-3.5" />
+                </button>
+              </div>
+            ) : null}
+            {!rightOpen ? (
+              <button
+                type="button"
+                title="Open Inspector"
+                onClick={() => setRightOpen(true)}
+                className="bg-card/92 border-border text-foreground/85 hover:bg-muted inline-flex size-9 items-center justify-center rounded-full border shadow-[var(--shadow-md)] backdrop-blur-md"
+              >
+                <PanelRight className="size-3.5" />
+              </button>
+            ) : null}
+          </div>
+        </div>
+
+        {/* TRANSFORMED SPATIAL STAGE */}
+        <div
+          ref={stageRef}
+          data-canvas-bg="true"
+          style={{
+            transform: `translate(${view.x}px, ${view.y}px) scale(${view.z})`,
+            transformOrigin: "0 0",
+          }}
+          className="absolute top-0 left-0 will-change-transform"
+        >
+          {/* Screens */}
+          {doc.screens.map((screen) => {
+            const pos = screenPositions.get(screen.id) ?? { x: 0, y: 0 }
+            const device = screen.device ?? "tablet"
+            const dims = DEVICE_FRAME_DIMENSIONS[device]
+            const isScreenSelected = selection?.kind === "screen" && selection.screenId === screen.id
+
+            return (
+              <div
+                key={screen.id}
+                style={{ left: pos.x, top: pos.y, width: dims.width }}
+                className="absolute flex flex-col gap-2"
+              >
+                {/* Floating Screen Header Pill (device switcher + draggable title, just like screenshot!) */}
+                <div
+                  onPointerDown={(e) => {
+                    if (effectivePan) return
+                    setSelection({ kind: "screen", screenId: screen.id })
+                    startFrameDrag(e, "screen", screen.id, pos)
+                  }}
+                  className="flex cursor-grab items-center justify-between gap-2 px-1 active:cursor-grabbing"
+                >
+                  <div className="flex items-center gap-1.5">
+                    <div
+                      onPointerDown={(e) => e.stopPropagation()}
+                      className="bg-card/95 border-border flex items-center gap-0.5 rounded-full border p-0.5 shadow-xs"
+                    >
+                      {(
+                        [
+                          { id: "phone", icon: Smartphone, label: "Phone" },
+                          { id: "tablet", icon: Tablet, label: "Tablet" },
+                          { id: "desktop", icon: Laptop, label: "Desktop" },
+                        ] as const
+                      ).map(({ id, icon: Icon, label }) => (
+                        <button
+                          key={id}
+                          type="button"
+                          title={label}
+                          onClick={() => commit((cur) => updateScreen(cur, screen.id, { device: id }))}
+                          className={
+                            "inline-flex size-6 items-center justify-center rounded-full transition-colors " +
+                            (device === id
+                              ? "bg-primary text-primary-foreground"
+                              : "text-muted-foreground hover:text-foreground")
+                          }
+                        >
+                          <Icon className="size-3" />
+                        </button>
+                      ))}
+                    </div>
+                    <span className="text-foreground text-xs font-semibold">{screen.title}</span>
+                  </div>
+
+                  {doc.screens.length > 1 ? (
+                    <button
+                      type="button"
+                      title="Delete screen"
+                      onPointerDown={(e) => e.stopPropagation()}
+                      onClick={() => {
+                        if (selection?.kind === "screen" && selection.screenId === screen.id) setSelection(null)
+                        commit((cur) => removeScreen(cur, screen.id))
+                      }}
+                      className="text-muted-foreground hover:text-destructive inline-flex size-6 items-center justify-center rounded-full"
+                    >
+                      <Trash2 className="size-3.5" />
+                    </button>
+                  ) : null}
+                </div>
+
+                {/* Device Bezel Frame */}
+                <div
+                  data-flow-target={`screen:${screen.id}`}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    setSelection({ kind: "screen", screenId: screen.id })
+                    setSelectedLinkId(null)
+                  }}
+                  style={{ minHeight: dims.minHeight }}
+                  className={
+                    "bg-background relative flex flex-col overflow-hidden rounded-[22px] border-[3px] shadow-[var(--shadow-lg,0_16px_40px_rgba(0,0,0,0.14))] transition-all " +
+                    (isScreenSelected
+                      ? "border-primary ring-4 ring-primary/15"
+                      : "border-foreground/20 hover:border-foreground/35")
+                  }
+                >
+                  <ScreenSurface
+                    screen={screen}
+                    ctx={{
+                      doc,
+                      breakpoint: dims.breakpoint,
+                      selectedNodeId: selection?.kind === "node" ? selection.nodeId : null,
+                      activeDrag,
+                      onSelectNode: (nodeId) => {
+                        setSelection({ kind: "node", nodeId })
+                        setSelectedLinkId(null)
+                        setRightOpen(true)
+                      },
+                      onStartNodeDrag: (nodeId, role) => setActiveDrag({ source: "node", nodeId, role }),
+                      onEndDrag: () => setActiveDrag(null),
+                      onSmartDrop: (intent, payload) => {
+                        handleSmartDrop(intent, payload)
+                        setActiveDrag(null)
+                      },
+                      onDuplicateNode: (nodeId) => {
+                        const res = duplicateNode(doc, nodeId)
+                        commit(() => res.doc)
+                        if (res.newId) setSelection({ kind: "node", nodeId: res.newId })
+                      },
+                      onDeleteNode: (nodeId) => {
+                        setSelection(null)
+                        commit((cur) => removeNode(cur, nodeId))
+                      },
+                      onResizeTile: (tileId, patch) =>
+                        commit((cur) => resizeBentoTile(cur, tileId, dims.breakpoint, patch)),
+                    }}
+                  />
+                </div>
+              </div>
+            )
+          })}
+
+          {/* Companion Overlays (Dialog / Sheet / Drawer frames on spatial canvas) */}
+          {doc.overlays.map((overlay) => {
+            const pos = overlayPositions.get(overlay.id) ?? { x: 920, y: 540 }
+            const isOverlaySelected = selection?.kind === "overlay" && selection.overlayId === overlay.id
+            return (
+              <div
+                key={overlay.id}
+                style={{ left: pos.x, top: pos.y, width: 340 }}
+                className="absolute flex flex-col gap-2"
+              >
+                <div
+                  onPointerDown={(e) => {
+                    if (effectivePan) return
+                    setSelection({ kind: "overlay", overlayId: overlay.id })
+                    startFrameDrag(e, "overlay", overlay.id, pos)
+                  }}
+                  className="flex cursor-grab items-center justify-between gap-2 px-1 active:cursor-grabbing"
+                >
+                  <div className="flex items-center gap-1.5">
+                    <span className="bg-chart-2/15 text-chart-2 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase">
+                      {overlay.kind}
+                    </span>
+                    <span className="text-foreground text-xs font-semibold">{overlay.title}</span>
+                  </div>
+                  <button
+                    type="button"
+                    title="Delete overlay"
+                    onPointerDown={(e) => e.stopPropagation()}
+                    onClick={() => {
+                      if (isOverlaySelected) setSelection(null)
+                      commit((cur) => removeOverlay(cur, overlay.id))
+                    }}
+                    className="text-muted-foreground hover:text-destructive inline-flex size-6 items-center justify-center rounded-full"
+                  >
+                    <Trash2 className="size-3.5" />
+                  </button>
+                </div>
+
+                <div
+                  data-flow-target={`overlay:${overlay.id}`}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    setSelection({ kind: "overlay", overlayId: overlay.id })
+                    setSelectedLinkId(null)
+                  }}
+                  className={
+                    "rounded-[var(--ui-radius-panel)] transition-all " +
+                    (isOverlaySelected ? "ring-2 ring-primary ring-offset-2 ring-offset-background" : "")
+                  }
+                >
+                  <OverlaySurface
+                    overlay={overlay}
+                    ctx={{
+                      doc,
+                      breakpoint: "sm",
+                      selectedNodeId: selection?.kind === "node" ? selection.nodeId : null,
+                      activeDrag,
+                      onSelectNode: (nodeId) => {
+                        setSelection({ kind: "node", nodeId })
+                        setSelectedLinkId(null)
+                        setRightOpen(true)
+                      },
+                      onStartNodeDrag: (nodeId, role) => setActiveDrag({ source: "node", nodeId, role }),
+                      onEndDrag: () => setActiveDrag(null),
+                      onSmartDrop: (intent, payload) => {
+                        handleSmartDrop(intent, payload)
+                        setActiveDrag(null)
+                      },
+                      onDuplicateNode: (nodeId) => {
+                        const res = duplicateNode(doc, nodeId)
+                        commit(() => res.doc)
+                        if (res.newId) setSelection({ kind: "node", nodeId: res.newId })
+                      },
+                      onDeleteNode: (nodeId) => {
+                        setSelection(null)
+                        commit((cur) => removeNode(cur, nodeId))
+                      },
+                    }}
+                  />
+                </div>
+              </div>
+            )
+          })}
+
+          {/* Interactive Cubic Bezier Flow Curves */}
+          <FlowArrows
+            stageRef={stageRef}
+            doc={doc}
+            zoom={view.z}
+            visible={showFlows}
+            selectedLinkId={selectedLinkId}
+            onSelectLink={setSelectedLinkId}
+            onChangeTransition={(nodeId, slot, transition: ScreenTransition) => {
+              commit((cur) => {
+                const n = cur.nodes[nodeId]
+                if (!n || (n.kind !== "widget" && n.kind !== "marketing")) return cur
+                const existing = n.actions?.[slot]
+                if (!existing || (existing.kind !== "navigate" && existing.kind !== "open-overlay")) return cur
+                return setNodeAction(cur, nodeId, slot, { ...existing, transition })
+              })
+            }}
+            onRemoveLink={(nodeId, slot) => commit((cur) => setNodeAction(cur, nodeId, slot, undefined))}
+          />
+        </div>
+
+        {/* BOTTOM-RIGHT FLOATING CONTROLS (Flow Toggle + Zoom Pill, just like screenshot!) */}
+        <div
+          onPointerDown={(e) => e.stopPropagation()}
+          className="absolute right-4 bottom-4 z-40 flex items-center gap-2"
+        >
+          <button
+            type="button"
+            title={showFlows ? "Hide Bezier flow arrows" : "Show Bezier flow arrows"}
+            onClick={() => setShowFlows((v) => !v)}
+            className={
+              "bg-card/92 border-border flex h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-medium shadow-[var(--shadow-md)] backdrop-blur-md transition-colors " +
+              (showFlows ? "text-primary border-primary/40" : "text-muted-foreground hover:text-foreground")
+            }
+          >
+            <GitBranch className="size-3.5" />
+            Flows
+          </button>
+
+          <div className="bg-card/92 border-border flex h-9 items-center gap-0.5 rounded-full border px-1.5 shadow-[var(--shadow-md)] backdrop-blur-md">
+            <button
+              type="button"
+              title="Zoom out (-)"
+              onClick={() => setView((v) => ({ ...v, z: Math.max(MIN_ZOOM, v.z / 1.15) }))}
+              className="text-muted-foreground hover:text-foreground inline-flex size-7 items-center justify-center rounded-full"
+            >
+              <Minus className="size-3.5" />
+            </button>
+            <span className="w-11 text-center font-mono text-[11px] font-medium tabular-nums">
+              {Math.round(view.z * 100)}%
+            </span>
+            <button
+              type="button"
+              title="Zoom in (+)"
+              onClick={() => setView((v) => ({ ...v, z: Math.min(MAX_ZOOM, v.z * 1.15) }))}
+              className="text-muted-foreground hover:text-foreground inline-flex size-7 items-center justify-center rounded-full"
+            >
+              <Plus className="size-3.5" />
+            </button>
+            <button
+              type="button"
+              title="Fit all screens (0)"
+              onClick={fitCanvas}
+              className="text-muted-foreground hover:text-foreground inline-flex size-7 items-center justify-center rounded-full"
+            >
+              <Maximize2 className="size-3.5" />
+            </button>
+          </div>
+        </div>
+
+        {/* Transient status toast */}
+        {toastMsg ? (
+          <div className="bg-popover text-popover-foreground border-border pointer-events-none absolute bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-full border px-3.5 py-1.5 text-xs font-medium shadow-[var(--shadow-md)]">
+            {toastMsg}
+          </div>
+        ) : null}
+      </div>
+
+      {/* RIGHT TWO-TAB INSPECTOR (Design | Trigger) */}
+      {rightOpen ? (
+        <aside className="border-border bg-[var(--ui-panel,var(--card))] z-20 flex h-full w-76 shrink-0 flex-col border-l">
+          <div className="border-border flex h-11 shrink-0 items-center justify-between border-b px-3">
+            <span className="font-heading text-xs font-semibold">Inspector</span>
+            <button
+              type="button"
+              title="Close inspector"
+              onClick={() => setRightOpen(false)}
+              className="text-muted-foreground hover:text-foreground inline-flex size-6 items-center justify-center rounded-[var(--ui-radius-control)]"
+            >
+              <PanelRight className="size-3.5" />
+            </button>
+          </div>
+          <div className="min-h-0 flex-1 overflow-y-auto">
+            <NodeInspector
+              doc={doc}
+              selection={selection}
+              breakpoint={activeBreakpoint}
+              onUpdateScreen={(screenId, patch) => commit((cur) => updateScreen(cur, screenId, patch))}
+              onDeleteScreen={(screenId) => {
+                setSelection(null)
+                commit((cur) => removeScreen(cur, screenId))
+              }}
+              onUpdateOverlay={(overlayId, patch) => commit((cur) => updateOverlay(cur, overlayId, patch))}
+              onDeleteOverlay={(overlayId) => {
+                setSelection(null)
+                commit((cur) => removeOverlay(cur, overlayId))
+              }}
+              onUpdateContainer={(nodeId, updater) => commit((cur) => updateNode<ContainerNode>(cur, nodeId, updater))}
+              onUpdateGrid={(gridId, patch) =>
+                commit((cur) => updateNode<BentoGridNode>(cur, gridId, (g) => ({ ...g, ...patch })))
+              }
+              onSetGridColumns={(gridId, cols) => commit((cur) => setBentoColumns(cur, gridId, cols))}
+              onResizeTile={(tileId, patch) => commit((cur) => resizeBentoTile(cur, tileId, activeBreakpoint, patch))}
+              onChangeTileVariant={(tileId, variant) =>
+                commit((cur) => updateNode<BentoTileNode>(cur, tileId, (t) => ({ ...t, variant })))
+              }
+              onUpdateProps={(nodeId, patch, groupKey) =>
+                commit((cur) => updateNodeProps(cur, nodeId, patch), groupKey ? { groupKey } : undefined)
+              }
+              onSetAction={(nodeId, slot, action: ActionBinding | undefined) =>
+                commit((cur) => setNodeAction(cur, nodeId, slot, action))
+              }
+              onSetBackdrop={(target: BackdropTarget, backdrop: BackdropConfig | undefined) =>
+                commit((cur) => setBackdrop(cur, target, backdrop))
+              }
+              onAddBeside={(nodeId, side) => {
+                const sibling: WidgetNode = {
+                  id: createNodeId("btn"),
+                  kind: "widget",
+                  label: "Action",
+                  blockType: "ui-button",
+                  props: { label: "Secondary", icon: "", variant: "secondary", size: "sm", fullWidth: false, pill: true },
+                }
+                commit((cur) => insertBesideNode(cur, nodeId, sibling, side, {}, { connected: true }))
+                setSelection({ kind: "node", nodeId: sibling.id })
+              }}
+              onWrapInCard={(nodeId) => {
+                let containerId: NodeId | null = null
+                commit((cur) => {
+                  const res = wrapNodeInContainer(cur, nodeId, { surface: "panel", padding: "md", label: "Card" })
+                  containerId = res.containerId
+                  return res.doc
+                })
+                if (containerId) setSelection({ kind: "node", nodeId: containerId })
+              }}
+              onDuplicate={(nodeId) => {
+                const res = duplicateNode(doc, nodeId)
+                commit(() => res.doc)
+                if (res.newId) setSelection({ kind: "node", nodeId: res.newId })
+              }}
+              onDelete={(nodeId) => {
+                setSelection(null)
+                commit((cur) => removeNode(cur, nodeId))
+              }}
+              onUpdateAppMeta={(patch, groupKey) =>
+                commit(
+                  (cur) => ({
+                    ...cur,
+                    name: patch.name ?? cur.name,
+                    app: { ...cur.app, ...patch },
+                  }),
+                  groupKey ? { groupKey } : undefined,
+                )
+              }
+            />
+          </div>
+        </aside>
+      ) : null}
+
+      {/* MODALS */}
+      <PreviewModal
+        open={previewOpen}
+        doc={doc}
+        initialScreenId={activeScreenId}
+        onClose={() => setPreviewOpen(false)}
+      />
+
+      <ProjectsDialog
+        open={projectsOpen}
+        onOpenChange={setProjectsOpen}
+        backend={backend}
+        activeProjectId={activeProject?.id ?? null}
+        activeTheme={activeTheme}
+        onSelectProject={(meta, loadedDoc) => {
+          setActiveProject(meta)
+          setHistory(createHistory(loadedDoc))
+          setSelection(null)
+          setSelectedLinkId(null)
+          try {
+            localStorage.setItem(LAST_PROJECT_KEY, meta.id)
+          } catch {}
+          requestAnimationFrame(() => fitCanvas())
+        }}
+      />
 
       <ExportDialog
         open={exportOpen}
         onOpenChange={setExportOpen}
-        doc={liveDocForExport}
-        screenId={activeScreen.id}
+        doc={doc}
+        screenId={activeScreenId}
         dark={dark}
         onImportDocument={(imported) => {
-          setHistory((h) => commitHistory(h, imported))
-          setActiveScreenId(imported.screens[0]!.id)
-          setSelectedId(null)
+          commit(() => imported)
+          setSelection(null)
+          flashToast(`Imported ${imported.name}`)
         }}
       />
     </div>

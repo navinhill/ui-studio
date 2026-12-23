@@ -1,30 +1,45 @@
-import { BLOCK_DEFINITIONS, type BentoTilePlacement, type Breakpoint } from "@navin_hill/ui-studio-builder"
+import {
+  BLOCK_DEFINITIONS,
+  getBlockRole,
+  type BackdropConfig,
+  type BentoTilePlacement,
+  type Breakpoint,
+  type PlacementRole,
+} from "@navin_hill/ui-studio-builder"
 
 import { groups } from "../showcase/modules"
+import { BACKDROP_PRESETS } from "./backdrops"
 
 export type PaletteSectionId =
+  | "controls"
+  | "navigation"
+  | "containers"
+  | "content"
+  | "overlays"
+  | "backdrops"
   | "core"
+  | "charts"
+  | "marketing"
   | "components"
   | "tables"
-  | "charts"
-  | "ai"
-  | "motion"
-  | "backgrounds"
-  | "forms"
   | "blocks"
   | "shells"
   | "apps"
-  | "marketing"
 
 export interface PaletteEntry {
   id: string
   sectionId: PaletteSectionId
+  role: PlacementRole
   title: string
   subtitle?: string
+  icon?: string
   previewKind: string
   blockType: string
   defaultProps?: Record<string, unknown>
   defaultSpan: Record<Breakpoint, BentoTilePlacement>
+  containerKind?: "card" | "row" | "stack" | "bento-grid"
+  overlayKind?: "dialog" | "sheet" | "drawer"
+  backdrop?: BackdropConfig
 }
 
 export interface PaletteSection {
@@ -45,109 +60,225 @@ const span = (lg: number, lgRows: number, md = Math.min(6, lg), sm = 1): Record<
   lg: { colSpan: lg, rowSpan: lgRows },
 })
 
-function componentSpan(name: string): Record<Breakpoint, BentoTilePlacement> {
-  if (
-    [
-      "pro-data-table",
-      "media-primitives",
-      "node-workflow-canvas",
-      "network-graph",
-      "code-editor",
-      "terminal-surface",
-      "rich-text-editor",
-      "stat-cards",
-      "settings-modal",
-      "sidebar",
-    ].includes(name)
-  ) {
-    return span(12, 3, 6)
-  }
-  if (["data-table", "calendar", "carousel", "resizable", "command", "questionnaire", "file-tree", "notification-center", "toast"].includes(name)) {
-    return span(6, 2, 6)
-  }
-  if (["accordion", "card", "chart", "code-block", "color-picker", "date-picker", "dialog", "drawer", "empty", "field", "form", "item", "menubar", "scroll-area", "sheet", "social-buttons", "table", "tabs", "token-input", "typography"].includes(name)) {
-    return span(6, 2, 6)
-  }
-  return span(4, 1, 3)
-}
-
-function componentPreviewKind(name: string): string {
-  if (["sidebar", "menubar", "breadcrumb", "pagination", "tabs", "tabs-patterns", "file-tree", "navigation-menu"].includes(name)) return "nav"
-  if (["table", "data-table", "pro-data-table", "item"].includes(name)) return "data-table-card"
-  if (["calendar", "date-picker", "time-field"].includes(name)) return "calendar"
-  if (["code-block", "code-editor", "terminal-surface", "kbd"].includes(name)) return "code"
-  if (["chart", "network-graph", "node-workflow-canvas"].includes(name)) return "chart-evil-area"
-  if (["progress", "meter", "slider", "spinner", "skeleton", "stat-cards"].includes(name)) return "stat-progress"
-  if (["input", "input-patterns", "textarea", "rich-text-editor", "input-group", "input-otp", "field", "select", "native-select", "combobox", "checkbox", "radio-group", "switch", "label", "questionnaire", "color-picker", "number-field", "search-field", "tag-group", "token-input"].includes(name)) return "form-card"
-  if (["button", "button-group", "social-buttons", "toggle", "toggle-group", "badge", "avatar", "marker"].includes(name)) return "controls"
-  if (["dialog", "alert-dialog", "alert-dialog-confirmation", "drawer", "sheet", "popover", "hover-card", "dropdown-menu", "dropdown-menu-examples", "context-menu", "command", "tooltip", "settings-modal", "notification-center", "toast", "announcement"].includes(name)) return "overlay"
-  return "bento-feature-card"
-}
-
-function chartPreviewKind(name: string): string {
-  const lower = name.toLowerCase()
-  if (lower.includes("pie") || lower.includes("donut") || lower.includes("sunburst")) return "chart-pie"
-  if (lower.includes("radar")) return "chart-radar"
-  if (lower.includes("radial")) return "chart-radial"
-  if (lower.includes("line") || lower.includes("multi-series") || lower.includes("candlestick")) return "chart-line"
-  if (lower.includes("bar") || lower.includes("histogram") || lower.includes("waterfall") || lower.includes("gantt") || lower.includes("funnel")) return "chart-tanstack-series"
-  if (lower.includes("heatmap") || lower.includes("waffle") || lower.includes("hexbin") || lower.includes("treemap")) return "chart-heatmap"
-  if (lower.includes("sankey") || lower.includes("stream")) return "chart-sankey"
-  return "chart-evil-area"
+const PRIMITIVE_ICON: Record<string, string> = {
+  "ui-button": "plus",
+  "ui-icon-button": "star",
+  "ui-badge": "sparkles",
+  "ui-text": "file",
+  "ui-list-item": "inbox",
+  "ui-input": "edit",
+  "ui-select": "chevron-down",
+  "ui-switch": "sliders",
+  "ui-checkbox": "check",
+  "ui-slider": "sliders",
+  "ui-tabs": "layers",
+  "ui-progress": "activity",
+  "ui-divider": "more-horizontal",
+  "ui-image": "image",
+  "top-bar": "menu",
+  "nav-rail": "layers",
+  "bottom-nav": "compass",
+  "floating-toolbar": "sparkles",
 }
 
 function buildPaletteSections(): PaletteSection[] {
-  const coreDefs = BLOCK_DEFINITIONS.filter(
-    (d) => d.type !== "catalog-part" && d.category !== "marketing" && d.category !== "charts",
+  const fromDef = (def: (typeof BLOCK_DEFINITIONS)[number], sectionId: PaletteSectionId): PaletteEntry => ({
+    id: `${sectionId}:${def.type}`,
+    sectionId,
+    role: getBlockRole(def.type),
+    title: stripParens(def.title),
+    icon: PRIMITIVE_ICON[def.type],
+    previewKind: def.type,
+    blockType: def.type,
+    defaultSpan: def.defaultBentoSpan,
+  })
+
+  // 1. Controls & Inputs (role: element — snaps inline into rows, stacks, cards, tiles)
+  const controlEntries = BLOCK_DEFINITIONS.filter((d) => d.category === "controls" || d.category === "inputs").map((d) =>
+    fromDef(d, "controls"),
   )
-  const coreEntries: PaletteEntry[] = coreDefs.map((def) => ({
-    id: `core:${def.type}`,
-    sectionId: "core",
-    title: stripParens(def.title),
-    previewKind: def.type,
-    blockType: def.type,
-    defaultSpan: def.defaultBentoSpan,
+
+  // 2. Navigation & Docked Chrome
+  const navEntries = BLOCK_DEFINITIONS.filter((d) => d.category === "navigation").map((d) => fromDef(d, "navigation"))
+
+  // 3. Containers & Layout (accept nested drops!)
+  const containerEntries: PaletteEntry[] = [
+    {
+      id: "container:card",
+      sectionId: "containers",
+      role: "container",
+      title: "Composable Card",
+      subtitle: "Drop elements inside",
+      icon: "folder",
+      previewKind: "container-card",
+      blockType: "container-card",
+      containerKind: "card",
+      defaultSpan: span(6, 2, 6),
+    },
+    {
+      id: "container:row",
+      sectionId: "containers",
+      role: "container",
+      title: "Horizontal Row",
+      subtitle: "Side-by-side x group",
+      icon: "layers",
+      previewKind: "container-row",
+      blockType: "container-row",
+      containerKind: "row",
+      defaultSpan: span(12, 1, 6),
+    },
+    {
+      id: "container:stack",
+      sectionId: "containers",
+      role: "container",
+      title: "Vertical Stack",
+      subtitle: "Ordered y column",
+      icon: "layers",
+      previewKind: "container-stack",
+      blockType: "container-stack",
+      containerKind: "stack",
+      defaultSpan: span(6, 2, 6),
+    },
+    {
+      id: "container:bento-grid",
+      sectionId: "containers",
+      role: "container",
+      title: "Bento Grid",
+      subtitle: "12-col responsive grid",
+      icon: "grid",
+      previewKind: "bento-grid",
+      blockType: "bento-grid",
+      containerKind: "bento-grid",
+      defaultSpan: span(12, 2, 6),
+    },
+  ]
+
+  // 4. Content Elements
+  const contentEntries = BLOCK_DEFINITIONS.filter((d) => d.category === "content").map((d) => fromDef(d, "content"))
+
+  // 5. Overlays (register into doc.overlays[] — never eat a grid tile!)
+  const overlayEntries: PaletteEntry[] = [
+    {
+      id: "overlay:dialog",
+      sectionId: "overlays",
+      role: "overlay",
+      title: "Dialog Modal",
+      subtitle: "Centered modal trigger",
+      icon: "layers",
+      previewKind: "overlay",
+      blockType: "overlay-dialog",
+      overlayKind: "dialog",
+      defaultSpan: span(6, 2, 6),
+    },
+    {
+      id: "overlay:sheet",
+      sectionId: "overlays",
+      role: "overlay",
+      title: "Side Sheet",
+      subtitle: "Slide-over right panel",
+      icon: "layers",
+      previewKind: "overlay",
+      blockType: "overlay-sheet",
+      overlayKind: "sheet",
+      defaultSpan: span(6, 2, 6),
+    },
+    {
+      id: "overlay:drawer",
+      sectionId: "overlays",
+      role: "overlay",
+      title: "Bottom Drawer",
+      subtitle: "Bottom sheet overlay",
+      icon: "layers",
+      previewKind: "overlay",
+      blockType: "overlay-drawer",
+      overlayKind: "drawer",
+      defaultSpan: span(6, 2, 6),
+    },
+  ]
+
+  // 6. Backdrops (drop onto any Screen or Card to bind backdrop — zero layout slot consumed!)
+  const backdropEntries: PaletteEntry[] = BACKDROP_PRESETS.map((preset) => ({
+    id: `backdrop:${preset.id}`,
+    sectionId: "backdrops",
+    role: "background",
+    title: preset.title,
+    subtitle: preset.description,
+    icon: "sparkles",
+    previewKind: "backdrop",
+    blockType: preset.id,
+    backdrop: preset.config,
+    defaultSpan: span(12, 1, 6),
   }))
 
-  const marketingDefs = BLOCK_DEFINITIONS.filter((d) => d.category === "marketing")
-  const marketingEntries: PaletteEntry[] = marketingDefs.map((def) => ({
-    id: `marketing:${def.type}`,
-    sectionId: "marketing",
-    title: stripParens(def.title),
-    previewKind: def.type,
-    blockType: def.type,
-    defaultSpan: def.defaultBentoSpan,
-  }))
+  // 7. Data, Metrics & Workspace Blocks
+  const coreEntries = BLOCK_DEFINITIONS.filter(
+    (d) =>
+      d.type !== "catalog-part" &&
+      (d.category === "app-metrics" || d.category === "data" || d.category === "forms" || d.category === "workspace"),
+  ).map((d) => fromDef(d, "core"))
 
-  // Components
-  const compGroup = groups.find((g) => g.id === "components")
-  const componentEntries: PaletteEntry[] = []
-  for (const item of compGroup?.items ?? []) {
+  // 8. Charts
+  const chartBlockEntries = BLOCK_DEFINITIONS.filter((d) => d.category === "charts").map((d) => fromDef(d, "charts"))
+  const chartsGroup = groups.find((g) => g.id === "charts")
+  const catalogChartEntries: PaletteEntry[] = []
+  for (const item of chartsGroup?.items ?? []) {
     const demo = item.demos.find((d) => d.mountable && !d.rtl)
     if (!demo) continue
     const cleanTitle = stripParens(item.title)
-    componentEntries.push({
-      id: `component:${item.name}`,
-      sectionId: "components",
+    catalogChartEntries.push({
+      id: `chart:${item.name}`,
+      sectionId: "charts",
+      role: "block",
       title: cleanTitle,
-      subtitle: "Component",
-      previewKind: componentPreviewKind(item.name),
+      subtitle: "Chart",
+      previewKind: "chart-evil-area",
       blockType: "catalog-part",
       defaultProps: {
-        partId: `components/${item.name}`,
+        partId: `charts/${item.name}`,
         demoFile: demo.file,
         shellName: "",
         title: cleanTitle,
         subtitle: "",
-        group: "components",
-        registryItem: `ui-${item.name}`,
-        showFrame: true,
+        group: "charts",
+        registryItem: `chart-${item.name}`,
+        showFrame: false,
       },
-      defaultSpan: componentSpan(item.name),
+      defaultSpan: span(6, 2, 6),
     })
   }
 
-  // Data Tables
+  // 9. Marketing & Bento Spotlight
+  const marketingEntries = BLOCK_DEFINITIONS.filter((d) => d.category === "marketing").map((d) => fromDef(d, "marketing"))
+
+  // 10. Catalog Blocks & Tables (full Studio catalog bridge)
+  const blocksGroup = groups.find((g) => g.id === "blocks")
+  const blockCatalogEntries: PaletteEntry[] = []
+  for (const item of blocksGroup?.items ?? []) {
+    const demo = item.demos.find((d) => d.mountable && !d.rtl)
+    if (!demo) continue
+    const cleanTitle = stripParens(item.title)
+    blockCatalogEntries.push({
+      id: `block:${item.name}`,
+      sectionId: "blocks",
+      role: "block",
+      title: cleanTitle,
+      subtitle: "Studio Block",
+      previewKind: "bento-feature-card",
+      blockType: "catalog-part",
+      defaultProps: {
+        partId: `blocks/${item.name}`,
+        demoFile: demo.file,
+        shellName: "",
+        title: cleanTitle,
+        subtitle: "",
+        group: "blocks",
+        registryItem: `block-${item.name}`,
+        showFrame: false,
+      },
+      defaultSpan: span(12, 3, 6),
+    })
+  }
+
   const tablesGroup = groups.find((g) => g.id === "tables")
   const tableEntries: PaletteEntry[] = []
   for (const item of tablesGroup?.items ?? []) {
@@ -157,6 +288,7 @@ function buildPaletteSections(): PaletteSection[] {
     tableEntries.push({
       id: `table:${item.name}`,
       sectionId: "tables",
+      role: "block",
       title: cleanTitle,
       subtitle: "Data Table",
       previewKind: "data-table-card",
@@ -175,249 +307,25 @@ function buildPaletteSections(): PaletteSection[] {
     })
   }
 
-  // Charts — every individual chart across shadcn, EvilCharts, and TanStack
-  const chartsGroup = groups.find((g) => g.id === "charts")
-  const chartEntries: PaletteEntry[] = []
-  for (const item of chartsGroup?.items ?? []) {
-    if (item.name === "all") continue
-    const demo = item.demos.find((d) => d.mountable && !d.rtl)
-    if (!demo) continue
-    const cleanTitle = stripParens(item.title)
-    const isEvil = item.name.startsWith("evil-")
-    const isTanStack = item.name.startsWith("tanstack-")
-    const subtitle = isEvil ? "EvilCharts" : isTanStack ? "TanStack Charts" : "shadcn Charts"
-    chartEntries.push({
-      id: `chart:${item.name}`,
-      sectionId: "charts",
-      title: cleanTitle,
-      subtitle,
-      previewKind: chartPreviewKind(item.name),
-      blockType: "catalog-part",
-      defaultProps: {
-        partId: `charts/${item.name}`,
-        demoFile: demo.file,
-        shellName: "",
-        title: cleanTitle,
-        subtitle: "",
-        group: "charts",
-        registryItem: isTanStack ? "charts-tanstack" : isEvil ? "evil-charts-suite" : item.name,
-        showFrame: false,
-      },
-      defaultSpan: span(6, 2, 6),
-    })
-  }
-
-  // AI Suite
-  const aiGroup = groups.find((g) => g.id === "ai")
-  const aiEntries: PaletteEntry[] = []
-  for (const item of aiGroup?.items ?? []) {
-    const demo = item.demos.find((d) => d.mountable && !d.rtl)
-    if (!demo) continue
-    const cleanTitle = stripParens(item.title)
-    aiEntries.push({
-      id: `ai:${item.name}`,
-      sectionId: "ai",
-      title: cleanTitle,
-      subtitle: "AI Interface",
-      previewKind: "ai-chat-card",
-      blockType: "catalog-part",
-      defaultProps: {
-        partId: `ai/${item.name}`,
-        demoFile: demo.file,
-        shellName: "",
-        title: cleanTitle,
-        subtitle: "",
-        group: "ai",
-        registryItem: `ai-${item.name}`,
-        showFrame: false,
-      },
-      defaultSpan: span(6, 2, 6),
-    })
-  }
-
-  // Motion & 3D Effects
-  const motionGroup = groups.find((g) => g.id === "motion")
-  const motionEntries: PaletteEntry[] = []
-  for (const item of motionGroup?.items ?? []) {
-    const demo = item.demos.find((d) => d.mountable && !d.rtl)
-    if (!demo) continue
-    const cleanTitle = stripParens(item.title)
-    motionEntries.push({
-      id: `motion:${item.name}`,
-      sectionId: "motion",
-      title: cleanTitle,
-      subtitle: "Motion",
-      previewKind: "bento-feature-card",
-      blockType: "catalog-part",
-      defaultProps: {
-        partId: `motion/${item.name}`,
-        demoFile: demo.file,
-        shellName: "",
-        title: cleanTitle,
-        subtitle: "",
-        group: "motion",
-        registryItem: "motion-primitives",
-        showFrame: true,
-      },
-      defaultSpan: span(6, 2, 6),
-    })
-  }
-
-  // Backgrounds
-  const bgGroup = groups.find((g) => g.id === "backgrounds")
-  const bgEntries: PaletteEntry[] = []
-  for (const item of bgGroup?.items ?? []) {
-    const demo = item.demos.find((d) => d.mountable && !d.rtl)
-    if (!demo) continue
-    const cleanTitle = stripParens(item.title)
-    bgEntries.push({
-      id: `background:${item.name}`,
-      sectionId: "backgrounds",
-      title: cleanTitle,
-      subtitle: "Background",
-      previewKind: "bento-feature-card",
-      blockType: "catalog-part",
-      defaultProps: {
-        partId: `backgrounds/${item.name}`,
-        demoFile: demo.file,
-        shellName: "",
-        title: cleanTitle,
-        subtitle: "",
-        group: "backgrounds",
-        registryItem: "backgrounds-suite",
-        showFrame: false,
-      },
-      defaultSpan: span(6, 2, 6),
-    })
-  }
-
-  // Forms & Hooks
-  const formsGroup = groups.find((g) => g.id === "forms")
-  const formEntries: PaletteEntry[] = []
-  for (const item of formsGroup?.items ?? []) {
-    const demo = item.demos.find((d) => d.mountable && !d.rtl)
-    if (!demo) continue
-    const cleanTitle = stripParens(item.title)
-    formEntries.push({
-      id: `form:${item.name}`,
-      sectionId: "forms",
-      title: cleanTitle,
-      subtitle: "Forms & Hooks",
-      previewKind: "form-card",
-      blockType: "catalog-part",
-      defaultProps: {
-        partId: `forms/${item.name}`,
-        demoFile: demo.file,
-        shellName: "",
-        title: cleanTitle,
-        subtitle: "",
-        group: "forms",
-        registryItem: item.name === "form-hooks" ? "form-hooks" : "forms-masterclass",
-        showFrame: true,
-      },
-      defaultSpan: span(6, 2, 6),
-    })
-  }
-
-  // Blocks
-  const blocksGroup = groups.find((g) => g.id === "blocks")
-  const blockEntries: PaletteEntry[] = []
-  for (const item of blocksGroup?.items ?? []) {
-    const demo = item.demos.find((d) => d.mountable && !d.rtl)
-    if (!demo) continue
-    const cleanTitle = stripParens(item.title)
-    blockEntries.push({
-      id: `block:${item.name}`,
-      sectionId: "blocks",
-      title: cleanTitle,
-      subtitle: "Block",
-      previewKind: "bento-feature-card",
-      blockType: "catalog-part",
-      defaultProps: {
-        partId: `blocks/${item.name}`,
-        demoFile: demo.file,
-        shellName: "",
-        title: cleanTitle,
-        subtitle: "",
-        group: "blocks",
-        registryItem: `block-${item.name}`,
-        showFrame: false,
-      },
-      defaultSpan: span(12, 3, 6),
-    })
-  }
-
-  // Shells
-  const shellsGroup = groups.find((g) => g.id === "shells")
-  const shellEntries: PaletteEntry[] = []
-  for (const item of shellsGroup?.items ?? []) {
-    const demo = item.demos.find((d) => d.mountable && !d.rtl)
-    if (!demo) continue
-    const cleanTitle = stripParens(item.title)
-    shellEntries.push({
-      id: `shell:${item.name}`,
-      sectionId: "shells",
-      title: cleanTitle,
-      subtitle: "Shell",
-      previewKind: "app-shell",
-      blockType: "catalog-part",
-      defaultProps: {
-        partId: `shells/${item.name}`,
-        demoFile: demo.file,
-        shellName: "",
-        title: cleanTitle,
-        subtitle: "",
-        group: "shells",
-        registryItem: "shells-structural-suite",
-        showFrame: false,
-      },
-      defaultSpan: span(12, 3, 6),
-    })
-  }
-
-  // Curated Apps
-  const appsGroup = groups.find((g) => g.id === "apps")
-  const appEntries: PaletteEntry[] = []
-  for (const item of appsGroup?.items ?? []) {
-    const cleanTitle = stripParens(item.title)
-    appEntries.push({
-      id: `app:${item.name}`,
-      sectionId: "apps",
-      title: cleanTitle,
-      subtitle: "App Module",
-      previewKind: "app-shell",
-      blockType: "catalog-part",
-      defaultProps: {
-        partId: `apps/${item.name}`,
-        demoFile: "",
-        shellName: item.name,
-        title: cleanTitle,
-        subtitle: "",
-        group: "apps",
-        registryItem: `app-${item.name}`,
-        showFrame: false,
-      },
-      defaultSpan: span(12, 3, 6),
-    })
-  }
-
-  return [
-    { id: "core", title: "Core Blocks", entries: coreEntries },
-    { id: "components", title: "Components", entries: componentEntries },
-    { id: "tables", title: "Data Tables", entries: tableEntries },
-    { id: "charts", title: "Charts", entries: chartEntries },
-    { id: "ai", title: "AI", entries: aiEntries },
-    { id: "motion", title: "Motion", entries: motionEntries },
-    { id: "backgrounds", title: "Backgrounds", entries: bgEntries },
-    { id: "forms", title: "Forms & Hooks", entries: formEntries },
-    { id: "blocks", title: "Blocks", entries: blockEntries },
-    { id: "shells", title: "Shells", entries: shellEntries },
-    { id: "apps", title: "Apps", entries: appEntries },
+  const sections: PaletteSection[] = [
+    { id: "controls", title: "Controls & Inputs", entries: controlEntries },
+    { id: "navigation", title: "Navigation & Chrome", entries: navEntries },
+    { id: "containers", title: "Containers & Layout", entries: containerEntries },
+    { id: "content", title: "Content", entries: contentEntries },
+    { id: "overlays", title: "Overlays", entries: overlayEntries },
+    { id: "backdrops", title: "Backdrops", entries: backdropEntries },
+    { id: "core", title: "App Blocks", entries: coreEntries },
+    { id: "charts", title: "Charts", entries: [...chartBlockEntries, ...catalogChartEntries.slice(0, 24)] },
     { id: "marketing", title: "Marketing & Bento", entries: marketingEntries },
+    { id: "tables", title: "Tables", entries: tableEntries },
+    { id: "blocks", title: "Studio Blocks", entries: blockCatalogEntries },
   ]
+
+  return sections.filter((s) => s.entries.length > 0)
 }
 
 export const PALETTE_SECTIONS: PaletteSection[] = buildPaletteSections()
+
 export const PALETTE_ENTRY_MAP: ReadonlyMap<string, PaletteEntry> = new Map(
   PALETTE_SECTIONS.flatMap((section) => section.entries.map((entry) => [entry.id, entry] as const)),
 )

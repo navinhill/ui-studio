@@ -650,8 +650,8 @@ export default function App() {
                   ) : item && group ? (
                     group.kind === "builders" ? (
                       <BuilderWorkspace
-                        key={item.name}
-                        mode={item.name === "bento-builder" ? "bento" : "app"}
+                        key="unified-studio-builder"
+                        mode={route.name === "bento-builder" ? "bento" : "studio"}
                         activeTheme={theme}
                         onUpdateShell={(patch) => updateTheme((current) => ({ ...current, shell: { ...current.shell, ...patch } }))}
                         onApplyTheme={(nextTheme) => setTheme(cloneTheme(nextTheme))}
