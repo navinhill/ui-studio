@@ -3,7 +3,9 @@ import {
   Home,
   LayoutList,
   Moon,
-  PanelLeft,
+  PanelLeftClose,
+  PanelLeftOpen,
+  PanelRightOpen,
   Search,
   SlidersHorizontal,
   Sun,
@@ -173,7 +175,7 @@ export function StudioCommandPalette({
               value="Theme Workbench Customize Colors Typography Shell"
               onSelect={() => runAndClose(onToggleWorkbench)}
             >
-              <SlidersHorizontal className="size-4 shrink-0" />
+              <PanelRightOpen className="size-4 shrink-0" />
               <span>Toggle Theme Workbench</span>
               <CommandShortcut>⌘.</CommandShortcut>
             </CommandItem>
@@ -188,7 +190,7 @@ export function StudioCommandPalette({
               value="Toggle Sidebar Collapse Expand Rail"
               onSelect={() => runAndClose(onToggleSidebar)}
             >
-              <PanelLeft className="size-4 shrink-0" />
+              {sidebarCollapsed ? <PanelLeftOpen className="size-4 shrink-0" /> : <PanelLeftClose className="size-4 shrink-0" />}
               <span>{sidebarCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}</span>
               <CommandShortcut>⌘B</CommandShortcut>
             </CommandItem>

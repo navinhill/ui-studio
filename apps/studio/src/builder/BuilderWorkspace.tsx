@@ -28,19 +28,17 @@ import {
   Moon,
   MoreHorizontal,
   MousePointer2,
-  PanelLeft,
   PanelLeftClose,
   PanelLeftOpen,
-  PanelRight,
   PanelRightClose,
-  PanelTop,
+  PanelRightOpen,
+  Play,
   Plus,
   Redo2,
   RotateCcw,
   Search,
   Share,
   Shuffle,
-  SlidersHorizontal,
   Smartphone,
   Sparkles,
   Sun,
@@ -212,7 +210,7 @@ function createNodesFromEntry(entry: PaletteEntry): { root: BuilderNode; extra: 
         id: createNodeId("bento"),
         kind: "bento-grid",
         label: "Bento Grid",
-        cols: { sm: 1, md: 6, lg: 12 },
+        cols: { sm: 1, md: 4, lg: 8 },
         rowHeight: 148,
         gap: 16,
         dense: true,
@@ -1782,8 +1780,8 @@ export function BuilderWorkspace({
     (hoveredEntryId ? PALETTE_ENTRY_MAP.get(hoveredEntryId) : undefined)
 
   const activeColPreset = primaryBentoGrid
-    ? BENTO_COLUMN_PRESETS.find((p) => p.cols.lg === primaryBentoGrid.cols.lg)?.id ?? "12-col"
-    : "12-col"
+    ? BENTO_COLUMN_PRESETS.find((p) => p.cols.lg === primaryBentoGrid.cols.lg)?.id ?? null
+    : null
 
   const normalizedQuery = blockQuery.trim().toLowerCase()
   const effectivePan = tool === "hand" || spacePanning
@@ -2533,59 +2531,50 @@ export function BuilderWorkspace({
       {/* Center Main Column: Header + Reclaimed Canvas */}
       <div className="studio-builder-main @container">
         <header className="studio-builder-header">
-          {/* Left Header Controls: Sidebar toggles + Simple Shell Toggle + Bento Columns */}
-          <div className="flex min-w-0 items-center gap-1.5">
-            {sidebarHidden ? (
-              <>
-                <a
-                  href="#/"
-                  aria-label="n_h home"
-                  className="inline-flex shrink-0 items-center text-foreground transition-opacity hover:opacity-80"
-                >
-                  <NavinHillLogo className="h-[18px] w-[31px]" />
-                </a>
+          {/* Left Track: Collapsed Left-Panel Open Toggle + Grid Columns immediately before centered Screen Size */}
+          <div className="flex min-w-0 items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-1.5">
+              {sidebarHidden ? (
+                <>
+                  <a
+                    href="#/"
+                    aria-label="n_h home"
+                    className="inline-flex shrink-0 items-center text-foreground transition-opacity hover:opacity-80"
+                  >
+                    <NavinHillLogo className="h-[18px] w-[31px]" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={onOpenSidebar}
+                    aria-label="Open sidebar"
+                    title="Open sidebar"
+                    className="studio-icon-button"
+                  >
+                    <PanelLeftOpen className="size-4" />
+                  </button>
+                  {!leftOpen ? <span className="bg-[var(--ui-divider)] mx-0.5 h-4 w-px shrink-0" aria-hidden="true" /> : null}
+                </>
+              ) : null}
+
+              {!leftOpen ? (
                 <button
                   type="button"
-                  onClick={onOpenSidebar}
-                  aria-label="Open sidebar"
-                  title="Open sidebar"
+                  onClick={() => setLeftOpen(true)}
+                  aria-label="Open elements panel"
+                  title="Open elements panel"
                   className="studio-icon-button"
                 >
                   <PanelLeftOpen className="size-4" />
                 </button>
-                <span className="bg-[var(--ui-divider)] mx-0.5 h-4 w-px shrink-0" aria-hidden="true" />
-              </>
-            ) : null}
-
-            <button
-              type="button"
-              onClick={() => setLeftOpen((v) => !v)}
-              data-active={leftOpen ? "true" : "false"}
-              aria-pressed={leftOpen}
-              aria-label="Toggle elements panel"
-              title="Elements & Layers panel"
-              className="studio-icon-button"
-            >
-              <PanelLeft className="size-4" />
-            </button>
-
-            <button
-              type="button"
-              onClick={handleToggleShell}
-              aria-pressed={shellEnabled}
-              aria-label={shellEnabled ? "Disable shell" : "Enable shell"}
-              data-active={shellEnabled ? "true" : "false"}
-              title={shellEnabled ? `Shell active (${activeShellVariant}) — switch to Canvas Only` : `Enable ${workbenchBuilderShell} shell`}
-              className="studio-icon-button"
-            >
-              <PanelTop className="size-4 shrink-0" />
-            </button>
+              ) : null}
+            </div>
 
             {primaryBentoGrid ? (
               <div
-                className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] hidden items-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5 @[960px]:flex"
+                className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex h-8 shrink-0 items-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5"
                 role="group"
                 aria-label="Grid columns"
+                data-builder-grid-group=""
               >
                 {BENTO_COLUMN_PRESETS.map((preset) => {
                   const active = activeColPreset === preset.id
@@ -2597,7 +2586,7 @@ export function BuilderWorkspace({
                       title={`${preset.label} columns`}
                       onClick={() => commit((c) => setBentoColumns(c, primaryBentoGrid.id, { ...preset.cols }))}
                       className={
-                        "inline-flex h-6 min-w-6 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] px-1.5 font-mono text-[11px] font-medium transition-colors " +
+                        "inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] font-mono text-[11px] font-medium transition-colors " +
                         (active
                           ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
                           : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
@@ -2611,137 +2600,131 @@ export function BuilderWorkspace({
             ) : null}
           </div>
 
-          {/* Center Controls — ZERO LAYOUT SHIFT between Page and Flow:
-              1) Screen Size (pixel-exact in both modes)
-              2) Page | Flow (pixel-exact width, height & x in both modes)
-              3) Select | Hand Pan (placed AFTER Page|Flow in fixed-width slot so nothing left of it moves!) */}
-          <div className="flex items-center justify-self-center gap-1.5">
-            <div
-              className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex h-8 shrink-0 items-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5"
-              role="group"
-              aria-label="Viewport size"
-              data-builder-viewport-group=""
-            >
-              {(
-                [
-                  ["lg", Laptop, "Desktop"],
-                  ["md", Tablet, "Tablet"],
-                  ["sm", Smartphone, "Mobile"],
-                ] as const
-              ).map(([bp, Icon, label]) => {
-                const active = breakpoint === bp
-                return (
+          {/* Center Track: Independently Centered Screen Size Group ONLY */}
+          <div
+            className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex h-8 shrink-0 items-center justify-self-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5"
+            role="group"
+            aria-label="Viewport size"
+            data-builder-viewport-group=""
+          >
+            {(
+              [
+                ["lg", Laptop, "Desktop"],
+                ["md", Tablet, "Tablet"],
+                ["sm", Smartphone, "Mobile"],
+              ] as const
+            ).map(([bp, Icon, label]) => {
+              const active = breakpoint === bp
+              return (
+                <button
+                  key={bp}
+                  type="button"
+                  title={label}
+                  aria-label={label}
+                  aria-pressed={active}
+                  onClick={() => handleViewportSelect(bp)}
+                  className={
+                    "inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
+                    (active
+                      ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
+                      : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
+                  }
+                >
+                  <Icon className="size-3.5" />
+                </button>
+              )
+            })}
+          </div>
+
+          {/* Right Track: Page/Play immediately after Screen Size + Action Split Groups & Panel Open Toggles on far right */}
+          <div className="flex min-w-0 items-center justify-between gap-2">
+            <div className="flex shrink-0 items-center gap-1.5">
+              <div
+                className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex h-8 shrink-0 items-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5"
+                role="group"
+                aria-label="Canvas mode"
+                data-builder-view-group=""
+              >
+                <button
+                  type="button"
+                  title="Page"
+                  aria-label="Page view"
+                  aria-pressed={viewMode === "page"}
+                  onClick={() => setViewMode("page")}
+                  className={
+                    "inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
+                    (viewMode === "page"
+                      ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
+                      : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
+                  }
+                >
+                  <File className="size-3.5 shrink-0" />
+                </button>
+                <button
+                  type="button"
+                  title="Play"
+                  aria-label="Play flow"
+                  aria-pressed={viewMode === "flow"}
+                  onClick={() => setViewMode("flow")}
+                  className={
+                    "inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
+                    (viewMode === "flow"
+                      ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
+                      : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
+                  }
+                >
+                  <Play className="size-3.5 shrink-0" />
+                </button>
+              </div>
+
+              {viewMode === "flow" ? (
+                <div
+                  className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex h-8 shrink-0 items-center justify-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5"
+                  role="group"
+                  aria-label="Flow canvas tools"
+                  data-builder-flow-tools=""
+                >
                   <button
-                    key={bp}
                     type="button"
-                    title={label}
-                    aria-label={label}
-                    aria-pressed={active}
-                    onClick={() => handleViewportSelect(bp)}
+                    title="Select tool (V)"
+                    aria-label="Select tool"
+                    aria-pressed={tool === "select"}
+                    onClick={() => setTool("select")}
                     className={
                       "inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
-                      (active
+                      (tool === "select"
                         ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
                         : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
                     }
                   >
-                    <Icon className="size-3.5" />
+                    <MousePointer2 className="size-3.5" />
                   </button>
-                )
-              })}
+                  <button
+                    type="button"
+                    title="Hand pan tool (H or Space)"
+                    aria-label="Hand pan tool"
+                    aria-pressed={tool === "hand"}
+                    onClick={() => setTool("hand")}
+                    className={
+                      "inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
+                      (tool === "hand"
+                        ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
+                        : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
+                    }
+                  >
+                    <Hand className="size-3.5" />
+                  </button>
+                </div>
+              ) : null}
             </div>
 
-            <div
-              className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex h-8 shrink-0 items-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5"
-              role="group"
-              aria-label="Canvas mode"
-              data-builder-view-group=""
-            >
-              <button
-                type="button"
-                title="Page"
-                aria-label="Page view"
-                aria-pressed={viewMode === "page"}
-                onClick={() => setViewMode("page")}
-                className={
-                  "inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
-                  (viewMode === "page"
-                    ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
-                    : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
-                }
+            <div className="flex shrink-0 items-center gap-1.5">
+              {/* Tidy & Alignment Split Button Group */}
+              <div
+                role="group"
+                aria-label="Layout tidy actions"
+                className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] hidden h-8 shrink-0 items-center divide-x divide-[var(--ui-divider)] overflow-hidden rounded-[var(--ui-radius-control)] border @[920px]:inline-flex"
               >
-                <File className="size-3.5 shrink-0" />
-              </button>
-              <button
-                type="button"
-                title="Flow"
-                aria-label="Flow view"
-                aria-pressed={viewMode === "flow"}
-                onClick={() => setViewMode("flow")}
-                className={
-                  "inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
-                  (viewMode === "flow"
-                    ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
-                    : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
-                }
-              >
-                <GitBranch className="size-3.5 shrink-0" />
-              </button>
-            </div>
-
-            <div
-              className={
-                "border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex h-8 w-[64px] shrink-0 items-center justify-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5 transition-opacity " +
-                (viewMode === "flow" ? "opacity-100" : "pointer-events-none opacity-0")
-              }
-              role="group"
-              aria-label="Flow canvas tools"
-              aria-hidden={viewMode !== "flow"}
-              data-builder-flow-tools=""
-            >
-              <button
-                type="button"
-                tabIndex={viewMode === "flow" ? 0 : -1}
-                title="Select tool (V)"
-                aria-label="Select tool"
-                aria-pressed={tool === "select"}
-                onClick={() => setTool("select")}
-                className={
-                  "inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
-                  (tool === "select"
-                    ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
-                    : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
-                }
-              >
-                <MousePointer2 className="size-3.5" />
-              </button>
-              <button
-                type="button"
-                tabIndex={viewMode === "flow" ? 0 : -1}
-                title="Hand pan tool (H or Space)"
-                aria-label="Hand pan tool"
-                aria-pressed={tool === "hand"}
-                onClick={() => setTool("hand")}
-                className={
-                  "inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
-                  (tool === "hand"
-                    ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
-                    : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
-                }
-              >
-                <Hand className="size-3.5" />
-              </button>
-            </div>
-          </div>
-
-          {/* Right Header Controls: Split Button Groups (Tidy, Undo, Export) + Inspector + Shell Toggles */}
-          <div className="flex shrink-0 items-center justify-self-end gap-1.5">
-            {/* Tidy & Alignment Split Button Group */}
-            <div
-              role="group"
-              aria-label="Layout tidy actions"
-              className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] hidden h-8 shrink-0 items-center divide-x divide-[var(--ui-divider)] overflow-hidden rounded-[var(--ui-radius-control)] border @[760px]:inline-flex"
-            >
               <button
                 type="button"
                 onClick={() => {
@@ -2985,59 +2968,60 @@ export function BuilderWorkspace({
               </Popover.Root>
             </div>
 
-            <span className="bg-[var(--ui-divider)] mx-0.5 h-4 w-px shrink-0" aria-hidden="true" />
+              {!inspectorOpen ? (
+                <>
+                  <span className="bg-[var(--ui-divider)] mx-0.5 h-4 w-px shrink-0" aria-hidden="true" />
+                  <button
+                    type="button"
+                    onClick={() => setInspectorOpen(true)}
+                    aria-label="Open inspector panel"
+                    title="Open inspector panel"
+                    className="studio-icon-button"
+                  >
+                    <PanelRightOpen className="size-4" />
+                  </button>
+                </>
+              ) : null}
 
-            <button
-              type="button"
-              onClick={() => setInspectorOpen((v) => !v)}
-              data-active={inspectorOpen ? "true" : "false"}
-              aria-pressed={inspectorOpen}
-              aria-label="Toggle inspector panel"
-              title="Inspector panel"
-              className="studio-icon-button"
-            >
-              <PanelRight className="size-4" />
-            </button>
-
-            {showCommandTrigger && onOpenCommand ? (
-              <button
-                type="button"
-                onClick={onOpenCommand}
-                aria-label="Open command search"
-                data-global-command-trigger=""
-                title="Search Studio (⌘K)"
-                className="studio-icon-button"
-              >
-                <Search className="size-4 shrink-0" />
-              </button>
-            ) : null}
-
-            {showShellToggles ? (
-              <>
-                <span className="bg-[var(--ui-divider)] mx-0.5 h-4 w-px shrink-0" aria-hidden="true" />
+              {showCommandTrigger && onOpenCommand ? (
                 <button
                   type="button"
-                  onClick={onToggleDark}
-                  aria-pressed={dark}
-                  aria-label={dark ? "Use light mode" : "Use dark mode"}
-                  title={dark ? "Switch to light mode" : "Switch to dark mode"}
+                  onClick={onOpenCommand}
+                  aria-label="Open command search"
+                  data-global-command-trigger=""
+                  title="Search Studio (⌘K)"
                   className="studio-icon-button"
                 >
-                  {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+                  <Search className="size-4 shrink-0" />
                 </button>
-                <button
-                  type="button"
-                  onClick={onToggleWorkbench}
-                  aria-label="Open workbench"
-                  aria-pressed={workbenchOpen}
-                  data-active={workbenchOpen ? "true" : "false"}
-                  title="Theme workbench"
-                  className="studio-icon-button"
-                >
-                  <SlidersHorizontal className="size-4" />
-                </button>
-              </>
-            ) : null}
+              ) : null}
+
+              {showShellToggles ? (
+                <>
+                  <span className="bg-[var(--ui-divider)] mx-0.5 h-4 w-px shrink-0" aria-hidden="true" />
+                  <button
+                    type="button"
+                    onClick={onToggleDark}
+                    aria-pressed={dark}
+                    aria-label={dark ? "Use light mode" : "Use dark mode"}
+                    title={dark ? "Switch to light mode" : "Switch to dark mode"}
+                    className="studio-icon-button"
+                  >
+                    {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onToggleWorkbench}
+                    aria-label="Open workbench"
+                    aria-pressed={workbenchOpen}
+                    title="Open workbench"
+                    className="studio-icon-button"
+                  >
+                    <PanelRightOpen className="size-4" />
+                  </button>
+                </>
+              ) : null}
+            </div>
           </div>
         </header>
 
@@ -3735,9 +3719,9 @@ export function BuilderWorkspace({
                 onClick={() => setInspectorOpen(false)}
                 aria-label="Close inspector panel"
                 title="Close inspector panel"
-                className="studio-icon-button size-7"
+                className="studio-icon-button size-7 shrink-0"
               >
-                <PanelRightClose className="size-3.5" />
+                <PanelRightClose className="size-4" />
               </button>
             </div>
             <div className="studio-builder-panel-body">

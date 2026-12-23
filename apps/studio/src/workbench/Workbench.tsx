@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import { Moon, SlidersHorizontal, Sun } from "lucide-react"
+import { Moon, PanelRightClose, Sun } from "lucide-react"
 
 import { auditMode, auditSummary, CONTROL_RANGES, THEME_PRESET_GROUPS, THEME_PRESETS, THEME_STYLES, type Mode, type ThemeParams } from "@navin_hill/ui-studio-theme"
 
@@ -151,12 +151,10 @@ export function Workbench({
             type="button"
             onClick={onClose}
             aria-label="Close workbench"
-            aria-pressed="true"
-            data-active="true"
-            title="Theme workbench"
+            title="Close workbench"
             className="studio-icon-button"
           >
-            <SlidersHorizontal className="size-4" />
+            <PanelRightClose className="size-4" />
           </button>
         </div>
       </header>

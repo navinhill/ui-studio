@@ -3,7 +3,7 @@ import { Popover } from "@base-ui/react/popover"
 import {
   Moon,
   PanelLeftOpen,
-  SlidersHorizontal,
+  PanelRightOpen,
   Sun,
 } from "lucide-react"
 import type { PanelImperativeHandle } from "react-resizable-panels"
@@ -469,10 +469,10 @@ export default function App() {
             onClick={() => setWorkbenchOpen((open) => !open)}
             aria-label="Open workbench"
             aria-pressed={false}
-            title="Theme workbench"
+            title="Open workbench"
             className="studio-icon-button"
           >
-            <SlidersHorizontal className="size-4" />
+            <PanelRightOpen className="size-4" />
           </button>
         </>
       )}

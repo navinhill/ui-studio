@@ -58,12 +58,11 @@ export const SHELL_VARIANTS = [
 ] as const
 export type ShellVariant = (typeof SHELL_VARIANTS)[number]
 
-/** Industry-standard bento column presets. */
+/** Standard responsive bento column presets (4, 6, 8). */
 export const BENTO_COLUMN_PRESETS = [
-  { id: "12-col", label: "12", cols: { sm: 1, md: 6, lg: 12 } },
   { id: "4-col", label: "4", cols: { sm: 1, md: 2, lg: 4 } },
-  { id: "3-col", label: "3", cols: { sm: 1, md: 2, lg: 3 } },
-  { id: "2-col", label: "2", cols: { sm: 1, md: 2, lg: 2 } },
+  { id: "6-col", label: "6", cols: { sm: 1, md: 3, lg: 6 } },
+  { id: "8-col", label: "8", cols: { sm: 1, md: 4, lg: 8 } },
 ] as const
 
 export type Responsive<T> = T | Partial<Record<Breakpoint, T>>

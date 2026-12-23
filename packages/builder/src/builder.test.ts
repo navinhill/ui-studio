@@ -133,12 +133,12 @@ test("addNode, reorderChildren, shuffleChildren, resizeBentoTile, setBentoColumn
 
   // Resize tile (clamped safely to grid cols)
   doc = resizeBentoTile(doc, tileId, "lg", { colSpan: 99, rowSpan: 3 })
-  assert.equal((doc.nodes[tileId] as BentoTileNode).span.lg.colSpan, 12)
+  assert.equal((doc.nodes[tileId] as BentoTileNode).span.lg.colSpan, 8)
   assert.equal((doc.nodes[tileId] as BentoTileNode).span.lg.rowSpan, 3)
 
-  // Switch grid to 3-column preset — spans clamp cleanly and doc remains valid
-  doc = setBentoColumns(doc, "bento_root", { sm: 1, md: 2, lg: 3 })
-  assert.equal((doc.nodes[tileId] as BentoTileNode).span.lg.colSpan, 3)
+  // Switch grid to 4-column preset — spans clamp cleanly and doc remains valid
+  doc = setBentoColumns(doc, "bento_root", { sm: 1, md: 2, lg: 4 })
+  assert.equal((doc.nodes[tileId] as BentoTileNode).span.lg.colSpan, 4)
   assert.deepEqual(validateDocument(doc), [])
 
   // Reorder + Shuffle
@@ -194,14 +194,14 @@ test("multi-screen add/remove and undo/redo history", () => {
   // Rapid grouped commits coalesce into a single undo step; flushing starts a fresh step
   const firstTileId = (hist.present.nodes["bento_root"] as BentoGridNode).children[0]!
   const basePastLen = hist.past.length
-  hist = commitHistory(hist, resizeBentoTile(hist.present, firstTileId, "lg", { colSpan: 5 }), { groupKey: "resize:1", now: 1000 })
-  hist = commitHistory(hist, resizeBentoTile(hist.present, firstTileId, "lg", { colSpan: 6 }), { groupKey: "resize:1", now: 1200 })
-  hist = commitHistory(hist, resizeBentoTile(hist.present, firstTileId, "lg", { colSpan: 7 }), { groupKey: "resize:1", now: 1500 })
+  hist = commitHistory(hist, resizeBentoTile(hist.present, firstTileId, "lg", { colSpan: 3 }), { groupKey: "resize:1", now: 1000 })
+  hist = commitHistory(hist, resizeBentoTile(hist.present, firstTileId, "lg", { colSpan: 4 }), { groupKey: "resize:1", now: 1200 })
+  hist = commitHistory(hist, resizeBentoTile(hist.present, firstTileId, "lg", { colSpan: 5 }), { groupKey: "resize:1", now: 1500 })
   assert.equal(hist.past.length, basePastLen + 1)
-  assert.equal((hist.present.nodes[firstTileId] as BentoTileNode).span.lg.colSpan, 7)
+  assert.equal((hist.present.nodes[firstTileId] as BentoTileNode).span.lg.colSpan, 5)
 
   hist = flushHistoryGroup(hist)
-  hist = commitHistory(hist, resizeBentoTile(hist.present, firstTileId, "lg", { colSpan: 8 }), { groupKey: "resize:1", now: 1600 })
+  hist = commitHistory(hist, resizeBentoTile(hist.present, firstTileId, "lg", { colSpan: 6 }), { groupKey: "resize:1", now: 1600 })
   assert.equal(hist.past.length, basePastLen + 2)
 })
 
@@ -210,7 +210,7 @@ test("all 5 exporters produce clean, deterministic outputs and JSON round-trips"
 
   const tsx = exportScreenTsx(doc)
   assert.ok(tsx.includes("export default function OverviewPage()"))
-  assert.ok(tsx.includes("grid-cols-1 md:grid-cols-6 lg:grid-cols-12"))
+  assert.ok(tsx.includes("grid-cols-1 md:grid-cols-3 lg:grid-cols-6"))
   assert.ok(!tsx.includes("@navin_hill/ui-studio-builder"), "Exported TSX must have zero builder runtime lock-in")
 
   const html = exportStaticHtml(doc)

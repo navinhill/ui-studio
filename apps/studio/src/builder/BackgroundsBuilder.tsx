@@ -12,18 +12,16 @@ import {
   Moon,
   MoreHorizontal,
   Palette,
-  PanelLeft,
   PanelLeftClose,
   PanelLeftOpen,
-  PanelRight,
   PanelRightClose,
+  PanelRightOpen,
   Pause,
   Play,
   RotateCcw,
   Search,
   Share,
   Shuffle,
-  SlidersHorizontal,
   Smartphone,
   Sparkles,
   Sun,
@@ -55,6 +53,7 @@ import { Button } from "@/registry/bases/base/ui/button"
 import { EdgeResize } from "../components/EdgeResize"
 import { NavinHillLogo } from "../components/NavinHillLogo"
 import { StudioSmoothTabs } from "../components/StudioSidebar"
+import { BackgroundPreviewOverlay, type BackgroundOverlayMode } from "./BackgroundPreviewOverlay"
 import {
   BackgroundColorMixControls,
   blendTone,
@@ -86,7 +85,7 @@ type PatternOverlay =
   | "concentric-rings"
   | "perspective-grid"
 
-type PreviewOverlayMode = "clean" | "hero" | "card" | "shell"
+type PreviewOverlayMode = BackgroundOverlayMode
 
 export interface BackgroundComposition {
   id: string
@@ -1533,95 +1532,42 @@ export function BackgroundsBuilder({
       {/* Center Canvas Column */}
       <div className="studio-builder-main @container">
         <header className="studio-builder-header">
-          {/* Left Header */}
-          <div className="flex min-w-0 items-center gap-1.5">
-            {sidebarHidden ? (
-              <>
-                <a
-                  href="#/"
-                  aria-label="n_h home"
-                  className="inline-flex shrink-0 items-center text-foreground transition-opacity hover:opacity-80"
-                >
-                  <NavinHillLogo className="h-[18px] w-[31px]" />
-                </a>
+          {/* Left Track: Collapsed Left-Panel Open Toggle + Overlay Selector immediately before centered Screen Size */}
+          <div className="flex min-w-0 items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-1.5">
+              {sidebarHidden ? (
+                <>
+                  <a
+                    href="#/"
+                    aria-label="n_h home"
+                    className="inline-flex shrink-0 items-center text-foreground transition-opacity hover:opacity-80"
+                  >
+                    <NavinHillLogo className="h-[18px] w-[31px]" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={onOpenSidebar}
+                    aria-label="Open sidebar"
+                    title="Open sidebar"
+                    className="studio-icon-button"
+                  >
+                    <PanelLeftOpen className="size-4" />
+                  </button>
+                  {!leftOpen ? <span className="bg-[var(--ui-divider)] mx-0.5 h-4 w-px shrink-0" aria-hidden="true" /> : null}
+                </>
+              ) : null}
+
+              {!leftOpen ? (
                 <button
                   type="button"
-                  onClick={onOpenSidebar}
-                  aria-label="Open sidebar"
-                  title="Open sidebar"
+                  onClick={() => setLeftOpen(true)}
+                  aria-label="Open templates panel"
+                  title="Open templates panel"
                   className="studio-icon-button"
                 >
                   <PanelLeftOpen className="size-4" />
                 </button>
-                <span className="bg-[var(--ui-divider)] mx-0.5 h-4 w-px shrink-0" aria-hidden="true" />
-              </>
-            ) : null}
-
-            <button
-              type="button"
-              onClick={() => setLeftOpen((v) => !v)}
-              data-active={leftOpen ? "true" : "false"}
-              aria-pressed={leftOpen}
-              aria-label="Toggle templates panel"
-              title="Templates & Layers"
-              className="studio-icon-button"
-            >
-              <PanelLeft className="size-4" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setPaused((p) => !p)}
-              aria-pressed={paused}
-              aria-label={paused ? "Play" : "Pause"}
-              title={paused ? "Play" : "Pause"}
-              className="studio-icon-button"
-            >
-              {paused ? <Play className="size-4" /> : <Pause className="size-4" />}
-            </button>
-
-            <button
-              type="button"
-              onClick={handleApplyToStudioTheme}
-              aria-label="Apply"
-              title="Apply to theme"
-              className="bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)] hover:bg-[var(--ui-button-hover-bg)] inline-flex h-8 shrink-0 cursor-pointer items-center justify-center rounded-[var(--ui-radius-control)] px-3 text-xs font-medium transition-colors"
-            >
-              Apply
-            </button>
-          </div>
-
-          {/* Center Controls: Viewport + Single Preview Overlay Selector */}
-          <div className="flex min-w-0 items-center justify-self-center gap-1.5">
-            <div
-              className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex h-8 shrink-0 items-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5"
-              role="group"
-              aria-label="Viewport size"
-            >
-              {(
-                [
-                  ["lg", Laptop, "Desktop"],
-                  ["md", Tablet, "Tablet"],
-                  ["sm", Smartphone, "Mobile"],
-                ] as const
-              ).map(([bp, Icon, label]) => (
-                <button
-                  key={bp}
-                  type="button"
-                  title={label}
-                  aria-label={label}
-                  aria-pressed={breakpoint === bp}
-                  onClick={() => setBreakpoint(bp)}
-                  className={
-                    "inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
-                    (breakpoint === bp
-                      ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
-                      : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
-                  }
-                >
-                  <Icon className="size-3.5" />
-                </button>
-              ))}
+              ) : null}
             </div>
 
             <Select.Root
@@ -1657,13 +1603,70 @@ export function BackgroundsBuilder({
             </Select.Root>
           </div>
 
-          {/* Right Header Controls: Undo Split + Export Split + Inspector + Shell Toggles */}
-          <div className="flex shrink-0 items-center justify-self-end gap-1.5">
-            <div
-              role="group"
-              aria-label="History actions"
-              className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex h-8 shrink-0 items-center divide-x divide-[var(--ui-divider)] overflow-hidden rounded-[var(--ui-radius-control)] border"
-            >
+          {/* Center Track: Independently Centered Screen Size Group ONLY */}
+          <div
+            className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex h-8 shrink-0 items-center justify-self-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5"
+            role="group"
+            aria-label="Viewport size"
+            data-builder-viewport-group=""
+          >
+            {(
+              [
+                ["lg", Laptop, "Desktop"],
+                ["md", Tablet, "Tablet"],
+                ["sm", Smartphone, "Mobile"],
+              ] as const
+            ).map(([bp, Icon, label]) => (
+              <button
+                key={bp}
+                type="button"
+                title={label}
+                aria-label={label}
+                aria-pressed={breakpoint === bp}
+                onClick={() => setBreakpoint(bp)}
+                className={
+                  "inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
+                  (breakpoint === bp
+                    ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
+                    : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
+                }
+              >
+                <Icon className="size-3.5" />
+              </button>
+            ))}
+          </div>
+
+          {/* Right Track: Play + Apply immediately after Screen Size + Action Split Groups & Panel Open Toggles on far right */}
+          <div className="flex min-w-0 items-center justify-between gap-2">
+            <div className="flex shrink-0 items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setPaused((p) => !p)}
+                aria-pressed={paused}
+                aria-label={paused ? "Play" : "Pause"}
+                title={paused ? "Play" : "Pause"}
+                className="studio-icon-button"
+              >
+                {paused ? <Play className="size-4" /> : <Pause className="size-4" />}
+              </button>
+
+              <button
+                type="button"
+                onClick={handleApplyToStudioTheme}
+                aria-label="Apply"
+                title="Apply to theme"
+                className="bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)] hover:bg-[var(--ui-button-hover-bg)] inline-flex h-8 shrink-0 cursor-pointer items-center justify-center rounded-[var(--ui-radius-control)] px-3 text-xs font-medium transition-colors"
+              >
+                Apply
+              </button>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-1.5">
+              <div
+                role="group"
+                aria-label="History actions"
+                className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex h-8 shrink-0 items-center divide-x divide-[var(--ui-divider)] overflow-hidden rounded-[var(--ui-radius-control)] border"
+              >
               <button
                 type="button"
                 disabled={!canUndoBg}
@@ -1802,44 +1805,47 @@ export function BackgroundsBuilder({
               </Popover.Root>
             </div>
 
-            <span className="bg-[var(--ui-divider)] mx-0.5 h-4 w-px shrink-0" aria-hidden="true" />
+              {!inspectorOpen ? (
+                <>
+                  <span className="bg-[var(--ui-divider)] mx-0.5 h-4 w-px shrink-0" aria-hidden="true" />
+                  <button
+                    type="button"
+                    onClick={() => setInspectorOpen(true)}
+                    aria-label="Open inspector panel"
+                    title="Open inspector panel"
+                    className="studio-icon-button"
+                  >
+                    <PanelRightOpen className="size-4" />
+                  </button>
+                </>
+              ) : null}
 
-            <button
-              type="button"
-              onClick={() => setInspectorOpen((v) => !v)}
-              data-active={inspectorOpen ? "true" : "false"}
-              aria-pressed={inspectorOpen}
-              aria-label="Toggle inspector panel"
-              title="Inspector panel"
-              className="studio-icon-button"
-            >
-              <PanelRight className="size-4" />
-            </button>
-
-            {showShellToggles ? (
-              <>
-                <span className="bg-[var(--ui-divider)] mx-0.5 h-4 w-px shrink-0" aria-hidden="true" />
-                <button
-                  type="button"
-                  onClick={onToggleDark}
-                  aria-pressed={dark}
-                  aria-label={dark ? "Use light mode" : "Use dark mode"}
-                  className="studio-icon-button"
-                >
-                  {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
-                </button>
-                <button
-                  type="button"
-                  onClick={onToggleWorkbench}
-                  aria-label="Open workbench"
-                  aria-pressed={workbenchOpen}
-                  data-active={workbenchOpen ? "true" : "false"}
-                  className="studio-icon-button"
-                >
-                  <SlidersHorizontal className="size-4" />
-                </button>
-              </>
-            ) : null}
+              {showShellToggles ? (
+                <>
+                  <span className="bg-[var(--ui-divider)] mx-0.5 h-4 w-px shrink-0" aria-hidden="true" />
+                  <button
+                    type="button"
+                    onClick={onToggleDark}
+                    aria-pressed={dark}
+                    aria-label={dark ? "Use light mode" : "Use dark mode"}
+                    title={dark ? "Switch to light mode" : "Switch to dark mode"}
+                    className="studio-icon-button"
+                  >
+                    {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onToggleWorkbench}
+                    aria-label="Open workbench"
+                    aria-pressed={workbenchOpen}
+                    title="Open workbench"
+                    className="studio-icon-button"
+                  >
+                    <PanelRightOpen className="size-4" />
+                  </button>
+                </>
+              ) : null}
+            </div>
           </div>
         </header>
 
@@ -1856,71 +1862,24 @@ export function BackgroundsBuilder({
               })
             }}
             style={{ width: stageWidth, maxWidth: "100%" }}
-            className="border-[var(--ui-divider)] relative h-full min-h-[420px] overflow-hidden rounded-[var(--ui-radius-shell)] border shadow-[var(--shadow-md)] transition-[width] duration-200"
+            className="border-[var(--ui-divider)] @container relative h-full min-h-[420px] overflow-hidden rounded-[var(--ui-radius-shell)] border shadow-[var(--shadow-md)] transition-[width] duration-200"
           >
             <Suspense fallback={null}>
               <BackgroundStageRenderer comp={comp} colors={colors} paused={paused} pointerPos={pointerPos} />
             </Suspense>
 
-            {/* Optional UI Overlays to test legibility & surface contrast */}
-            {overlayMode === "hero" ? (
-              <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 p-8 text-center">
-                <Badge variant="outline" className="bg-[var(--ui-panel)]/85 backdrop-blur-md">
-                  {comp.category} · {comp.engine}
-                </Badge>
-                <h2 className="font-heading max-w-xl text-3xl font-semibold tracking-tight sm:text-4xl">
-                  {comp.name}
-                </h2>
-                <p className="text-foreground/75 max-w-md text-sm leading-relaxed">
-                  Calibrated speed {comp.shaderSpeed.toFixed(2)} with theme-reactive tokens, layered patterns, and atmospheric depth.
-                </p>
-                <div className="pointer-events-auto flex items-center gap-2 pt-1">
-                  <Button size="sm" onClick={handleApplyToStudioTheme}>Apply</Button>
-                  <Button size="sm" variant="outline" className="bg-[var(--ui-panel)]/75 backdrop-blur-md" onClick={handleShuffleTemplate}>
-                    Next
-                  </Button>
-                </div>
-              </div>
-            ) : overlayMode === "card" ? (
-              <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center p-6">
-                <div className="border-[var(--ui-divider)] bg-[var(--ui-panel)]/85 pointer-events-auto w-full max-w-md rounded-[var(--ui-radius-shell)] border p-6 shadow-[var(--shadow-lg)] backdrop-blur-md">
-                  <div className="workbench-label text-muted-foreground mb-1">Surface Contrast Preview</div>
-                  <h3 className="font-heading text-xl font-semibold">{comp.name}</h3>
-                  <p className="text-muted-foreground mt-2 text-xs leading-relaxed">
-                    Evaluate how your floating 90% solidity panels, dividers, and typography read over this live background composition.
-                  </p>
-                  <div className="mt-4 flex items-center justify-between border-t border-border pt-3">
-                    <span className="font-mono text-[11px] text-muted-foreground">Speed {comp.shaderSpeed.toFixed(2)}</span>
-                    <Button size="sm" onClick={handleApplyToStudioTheme}>Use Background</Button>
-                  </div>
-                </div>
-              </div>
-            ) : overlayMode === "shell" ? (
-              <div className="pointer-events-none absolute inset-0 z-10 flex gap-3 p-4">
-                <div className="border-[var(--ui-divider)] bg-[var(--ui-panel)] hidden w-44 shrink-0 flex-col gap-2 rounded-[var(--ui-radius-shell)] border p-3 shadow-[var(--shadow-md)] sm:flex">
-                  <div className="workbench-label text-muted-foreground px-1">Sidebar</div>
-                  <div className="bg-primary text-primary-foreground rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-xs font-medium">Overview</div>
-                  <div className="text-foreground/75 px-2.5 py-1 text-xs">Analytics</div>
-                  <div className="text-foreground/75 px-2.5 py-1 text-xs">Settings</div>
-                </div>
-                <div className="border-[var(--ui-divider)] bg-[var(--ui-panel)] flex min-w-0 flex-1 flex-col gap-3 rounded-[var(--ui-radius-shell)] border p-4 shadow-[var(--shadow-md)]">
-                  <div className="flex items-center justify-between border-b border-border pb-2.5">
-                    <span className="font-heading text-sm font-semibold">{comp.name}</span>
-                    <Badge variant="secondary" className="text-[10px]">Floating Shell</Badge>
-                  </div>
-                  <div className="grid flex-1 grid-cols-2 gap-3">
-                    <div className="border-border bg-[var(--ui-card-section-bg)] rounded-[var(--ui-radius-panel)] border p-3">
-                      <div className="workbench-label text-muted-foreground">Solidity</div>
-                      <div className="mt-1 font-mono text-lg font-semibold">{Math.round(activeTheme.shell.surfaceOpacity * 100)}%</div>
-                    </div>
-                    <div className="border-border bg-[var(--ui-card-section-bg)] rounded-[var(--ui-radius-panel)] border p-3">
-                      <div className="workbench-label text-muted-foreground">Motion Speed</div>
-                      <div className="mt-1 font-mono text-lg font-semibold">{comp.shaderSpeed.toFixed(2)}</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ) : null}
+            {/* Real responsive ui-studio overlays to evaluate legibility & surface contrast */}
+            <BackgroundPreviewOverlay
+              mode={overlayMode}
+              breakpoint={breakpoint}
+              name={comp.name}
+              category={comp.category}
+              engine={comp.engine}
+              shaderSpeed={comp.shaderSpeed}
+              activeTheme={activeTheme}
+              onApply={handleApplyToStudioTheme}
+              onShuffle={handleShuffleTemplate}
+            />
           </div>
         </section>
       </div>
@@ -1949,9 +1908,10 @@ export function BackgroundsBuilder({
               type="button"
               onClick={() => setInspectorOpen(false)}
               aria-label="Close inspector"
-              className="studio-icon-button size-7"
+              title="Close inspector"
+              className="studio-icon-button size-7 shrink-0"
             >
-              <PanelRightClose className="size-3.5" />
+              <PanelRightClose className="size-4" />
             </button>
           </div>
           <div className="studio-builder-panel-body flex flex-col gap-4 p-3.5 pb-10 text-xs">

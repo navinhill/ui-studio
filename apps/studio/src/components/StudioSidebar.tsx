@@ -20,8 +20,8 @@ import {
   LayoutList,
   Moon,
   PanelLeftClose,
+  PanelRightOpen,
   Search,
-  SlidersHorizontal,
   Sun,
   X,
 } from "lucide-react"
@@ -686,7 +686,7 @@ export function StudioSidebar({
                       }}
                       className="border-border bg-background hover:bg-[var(--ui-control-hover-bg)] flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[var(--ui-radius-control)] border px-2 py-1.5 text-xs font-medium transition-colors"
                     >
-                      <SlidersHorizontal className="size-3.5 shrink-0" />
+                      <PanelRightOpen className="size-3.5 shrink-0" />
                       Customize
                     </button>
                   </div>
