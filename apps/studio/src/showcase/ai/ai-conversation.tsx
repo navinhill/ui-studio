@@ -68,8 +68,8 @@ export function AiChatBubbleScrollerDemo() {
           placeholder="Message assistant..."
           className="h-8 text-xs"
         />
-        <Button size="sm" onClick={send} className="h-8 gap-1.5 text-xs">
-          <Send className="size-3.5" /> Send
+        <Button size="icon-sm" aria-label="Send" title="Send" onClick={send}>
+          <Send className="size-3.5" />
         </Button>
       </div>
     </div>

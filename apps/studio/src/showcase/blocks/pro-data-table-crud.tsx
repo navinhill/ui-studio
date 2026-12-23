@@ -82,22 +82,23 @@ export function ProDataTableCrudBlock() {
         bulkActions={(selected, clear) => (
           <Button
             type="button"
-            size="xs"
+            size="icon-xs"
             variant="destructive"
+            aria-label={`Delete ${selected.length} selected`}
+            title={`Delete ${selected.length} selected`}
             onClick={() => {
               const ids = new Set(selected.map((s) => s.id))
               setRows((prev) => prev.filter((r) => !ids.has(r.id)))
               clear()
             }}
           >
-            <Trash2 className="mr-1 size-3" />
-            Delete {selected.length}
+            <Trash2 className="size-3.5" />
           </Button>
         )}
         toolbarActions={
           <Dialog open={createOpen} onOpenChange={setCreateOpen}>
-            <DialogTrigger render={<Button type="button" size="sm" className="h-8 gap-1.5 text-xs" />}>
-              <Plus className="size-3.5" /> Add product
+            <DialogTrigger render={<Button type="button" size="icon-sm" aria-label="Add product" title="Add product" />}>
+              <Plus className="size-3.5" />
             </DialogTrigger>
             <DialogContent className="max-w-md">
               <DialogHeader>

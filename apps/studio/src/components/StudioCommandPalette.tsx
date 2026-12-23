@@ -58,7 +58,6 @@ const FEATURED_SHORTCUTS: Record<string, string> = {
 
 export function GlobalCommandTrigger({
   onClick,
-  compact = false,
 }: {
   onClick: () => void
   compact?: boolean
@@ -68,17 +67,11 @@ export function GlobalCommandTrigger({
       type="button"
       onClick={onClick}
       aria-label="Open command search"
+      title="Search Studio (⌘K)"
       data-global-command-trigger=""
-      className={
-        "border-border bg-[var(--ui-panel)]/90 text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground inline-flex h-8 cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] border px-2.5 text-xs font-medium shadow-[var(--shadow-xs)] backdrop-blur-sm transition-colors " +
-        (compact ? "w-44" : "w-52")
-      }
+      className="studio-icon-button"
     >
-      <Search className="size-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-      <span className="min-w-0 flex-1 truncate text-left">Search Studio...</span>
-      <kbd className="border-border bg-background/90 text-muted-foreground inline-flex h-5 shrink-0 items-center rounded border px-1.5 font-mono text-[10px] leading-none">
-        ⌘K
-      </kbd>
+      <Search className="size-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
     </button>
   )
 }

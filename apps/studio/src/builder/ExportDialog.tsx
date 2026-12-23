@@ -144,17 +144,24 @@ export function ExportDialog({
             ) : null}
             <Button
               type="button"
-              size="sm"
+              size="icon-sm"
               variant={importOpen ? "default" : "ghost"}
+              aria-label="Import JSON"
+              title="Import JSON"
               onClick={() => setImportOpen((v) => !v)}
             >
-              <Upload className="mr-1.5 size-3.5" />
-              Import JSON
+              <Upload className="size-3.5" />
             </Button>
             {!importOpen ? (
-              <Button type="button" size="sm" variant="outline" onClick={() => downloadText(filename, content, activeTabMeta.mime)}>
-                <Download className="mr-1.5 size-3.5" />
-                Download
+              <Button
+                type="button"
+                size="icon-sm"
+                variant="outline"
+                aria-label="Download"
+                title={`Download ${filename}`}
+                onClick={() => downloadText(filename, content, activeTabMeta.mime)}
+              >
+                <Download className="size-3.5" />
               </Button>
             ) : null}
           </div>

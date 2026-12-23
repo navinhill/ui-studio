@@ -145,27 +145,31 @@ export function CodeEditorDemo() {
         <div className="flex items-center gap-1">
           <Button
             type="button"
-            size="xs"
+            size="icon-xs"
             variant={wrap ? "secondary" : "ghost"}
+            aria-label="Toggle word wrap"
+            title="Word wrap"
+            aria-pressed={wrap}
             onClick={() => setWrap((w) => !w)}
           >
-            <WrapText className="mr-1 size-3.5" /> Wrap
+            <WrapText className="size-3.5" />
           </Button>
           <Button
             type="button"
-            size="xs"
+            size="icon-xs"
             variant="ghost"
+            aria-label={copied ? "Copied" : "Copy code"}
+            title={copied ? "Copied" : "Copy code"}
             onClick={() => {
               navigator.clipboard?.writeText(code).catch(() => undefined)
               setCopied(true)
               window.setTimeout(() => setCopied(false), 1200)
             }}
           >
-            {copied ? <Check className="mr-1 size-3.5" /> : <Copy className="mr-1 size-3.5" />}
-            {copied ? "Copied" : "Copy"}
+            {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
           </Button>
-          <Button type="button" size="xs" variant="outline" onClick={handleSave}>
-            <Save className="mr-1 size-3.5" /> Save
+          <Button type="button" size="icon-xs" variant="outline" aria-label="Save" title="Save" onClick={handleSave}>
+            <Save className="size-3.5" />
           </Button>
         </div>
       </div>

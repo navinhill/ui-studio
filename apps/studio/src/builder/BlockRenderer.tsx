@@ -930,7 +930,9 @@ export function BlockRenderer({
           </CardContent>
           <CardFooter className="gap-2 pt-0">
             <Input placeholder={str(props.placeholder, "Type a message...")} className="h-8 text-xs" readOnly={!isPreview} />
-            <Button size="sm" type="button">Send</Button>
+            <Button size="icon-sm" type="button" aria-label="Send" title="Send" className="shrink-0">
+              <BuilderIcon name="send" className="size-3.5" />
+            </Button>
           </CardFooter>
         </Card>
       )

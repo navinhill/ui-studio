@@ -321,8 +321,8 @@ export function MailApp() {
               className="flex-1 resize-none text-sm"
             />
             <div className="flex justify-end">
-              <Button type="button" size="sm" onClick={sendCompose} className="gap-1.5">
-                <Send className="size-3.5" /> Send Message
+              <Button type="button" size="icon-sm" aria-label="Send" title="Send" onClick={sendCompose}>
+                <Send className="size-3.5" />
               </Button>
             </div>
           </div>
@@ -397,8 +397,8 @@ export function MailApp() {
                 className="resize-none text-xs"
               />
               <div className="flex justify-end">
-                <Button type="button" size="sm" disabled={!replyText.trim()} onClick={sendReply} className="gap-1.5">
-                  <Reply className="size-3.5" /> Reply
+                <Button type="button" size="icon-sm" aria-label="Reply" title="Reply" disabled={!replyText.trim()} onClick={sendReply}>
+                  <Reply className="size-3.5" />
                 </Button>
               </div>
             </footer>

@@ -463,13 +463,14 @@ export function DashboardSurface({
                     <TooltipTrigger
                       render={
                         <Button
-                          size="xs"
+                          size="icon-xs"
                           variant="ghost"
+                          aria-label="Reset all views"
                           onClick={resetDomain}
                         />
                       }
                     >
-                      Reset all
+                      <RotateCcw className="size-3.5" />
                     </TooltipTrigger>
                     <TooltipContent side="bottom">
                       Restore default views
@@ -477,14 +478,20 @@ export function DashboardSurface({
                   </Tooltip>
                 ) : null}
 
-                <Button
-                  size="xs"
-                  onClick={() => setIsEditing(false)}
-                  className="gap-1"
-                >
-                  <Check className="size-3.5" />
-                  <span>Done</span>
-                </Button>
+                <Tooltip>
+                  <TooltipTrigger
+                    render={
+                      <Button
+                        size="icon-xs"
+                        aria-label="Done editing"
+                        onClick={() => setIsEditing(false)}
+                      />
+                    }
+                  >
+                    <Check className="size-3.5" />
+                  </TooltipTrigger>
+                  <TooltipContent side="bottom">Done</TooltipContent>
+                </Tooltip>
               </div>
             ) : null}
           </div>

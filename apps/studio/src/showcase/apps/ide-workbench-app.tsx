@@ -127,21 +127,29 @@ export function IdeWorkbenchApp() {
           </Badge>
         </div>
         <div className="flex items-center gap-1.5">
-          <Button type="button" size="xs" variant="outline" onClick={saveCurrent} className="gap-1">
+          <Button
+            type="button"
+            size="icon-xs"
+            variant="outline"
+            onClick={saveCurrent}
+            aria-label={savedFlash ? "Saved" : "Save"}
+            title={savedFlash ? "Saved" : "Save"}
+          >
             {savedFlash ? <Check className="size-3.5" /> : <Save className="size-3.5" />}
-            {savedFlash ? "Saved" : "Save"}
           </Button>
-          <Button type="button" size="xs" variant="secondary" className="gap-1">
-            <Play className="size-3" /> Run
+          <Button type="button" size="icon-xs" variant="secondary" aria-label="Run" title="Run">
+            <Play className="size-3.5" />
           </Button>
           <Button
             type="button"
-            size="xs"
+            size="icon-xs"
             variant={aiOpen ? "default" : "outline"}
+            aria-pressed={aiOpen}
+            aria-label="Toggle assistant"
+            title="Assistant"
             onClick={() => setAiOpen((v) => !v)}
-            className="gap-1"
           >
-            <Sparkles className="size-3" /> Assistant
+            <Sparkles className="size-3.5" />
           </Button>
         </div>
       </header>

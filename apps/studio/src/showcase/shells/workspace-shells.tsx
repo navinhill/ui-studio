@@ -47,7 +47,7 @@ export function PlanningDashboardShell() {
             </div>
           </div>
           <Button size="icon" variant="outline" aria-label="Notifications" className="relative size-8"><Bell className="size-4" /><span className="absolute top-1.5 right-1.5 size-1.5 rounded-full bg-chart-1" /></Button>
-          <Button size="sm"><Plus className="size-3.5" /> New task</Button>
+          <Button size="icon-sm" aria-label="New task" title="New task"><Plus className="size-4" /></Button>
         </TopBar>
         <div className="min-h-0 flex-1 overflow-auto p-4 @md:p-5">
           <ShellSection id="hero">
@@ -174,7 +174,7 @@ export function SidebarWorkspaceShell() {
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar title="Guests" subtitle="142 invited · 96 attending · 18 pending">
           <div className="hidden @md:block"><Input aria-label="Search guests" placeholder="Search guests" className="h-8 w-44 text-xs" /></div>
-          <Button size="sm"><Plus className="size-3.5" /> Add guest</Button>
+          <Button size="icon-sm" aria-label="Add guest" title="Add guest"><Plus className="size-4" /></Button>
         </TopBar>
         <div className="min-h-0 flex-1 overflow-auto p-4 @md:p-5">
           <ShellSection id="stats">
@@ -256,8 +256,8 @@ export function CollapsedSidebarShell() {
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar title="Seating chart" subtitle="Reception · Rosewood Manor · 44 of 56 seats placed">
           <SoftBadge tone="sage"><StatusDot tone="sage" /> Auto-saved</SoftBadge>
-          <Button variant="outline" size="sm"><Glyph name="SlidersHorizontal" className="size-3.5" /> Layout</Button>
-          <Button size="sm"><Glyph name="Sparkle" className="size-3.5" /> Auto-seat</Button>
+          <Button variant="outline" size="icon-sm" aria-label="Layout" title="Layout"><Glyph name="SlidersHorizontal" className="size-4" /></Button>
+          <Button size="icon-sm" aria-label="Auto-seat" title="Auto-seat"><Glyph name="Sparkle" className="size-4" /></Button>
         </TopBar>
         <div className="min-h-0 flex-1 overflow-auto bg-[var(--ui-card-section-subtle-bg,var(--card))] p-4 @md:p-5">
           <div className="grid gap-4 @2xl:grid-cols-[1fr_250px]">
@@ -330,8 +330,8 @@ export function RsvpTrackerShell() {
     <div className={shellRoot} data-shell="rsvp-tracker">
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar title="RSVP tracker" subtitle="Maya & Jordan · RSVP deadline 18 June 2027" leading={<BrandMark label="Aurelia" compact icon="EnvelopeSimple" />}>
-          <Button variant="outline" size="sm"><Glyph name="DownloadSimple" className="size-3.5" /> Export</Button>
-          <Button size="sm"><Glyph name="Bell" className="size-3.5" /> Send reminders</Button>
+          <Button variant="outline" size="icon-sm" aria-label="Export" title="Export"><Glyph name="DownloadSimple" className="size-4" /></Button>
+          <Button size="icon-sm" aria-label="Send reminders" title="Send reminders"><Glyph name="Bell" className="size-4" /></Button>
         </TopBar>
         <div className="min-h-0 flex-1 overflow-auto p-4 @md:p-5">
           <ShellSection id="stats">
@@ -396,8 +396,8 @@ export function BudgetLedgerShell() {
     <div className={shellRoot} data-shell="budget-ledger">
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar title="Budget ledger" subtitle={"Wedding budget · " + money(total) + " across 5 categories"} leading={<BrandMark label="Aurelia" compact icon="Wallet" />}>
-          <Button variant="outline" size="sm"><Glyph name="DownloadSimple" className="size-3.5" /> Statement</Button>
-          <Button size="sm"><Glyph name="Plus" className="size-3.5" /> Add payment</Button>
+          <Button variant="outline" size="icon-sm" aria-label="Download statement" title="Download statement"><Glyph name="DownloadSimple" className="size-4" /></Button>
+          <Button size="icon-sm" aria-label="Add payment" title="Add payment"><Glyph name="Plus" className="size-4" /></Button>
         </TopBar>
         <div className="min-h-0 flex-1 overflow-auto p-4 @md:p-5">
           <div className="grid gap-4 @2xl:grid-cols-[1.35fr_1fr]">
@@ -501,8 +501,8 @@ export function VendorCrmShell() {
     <div className={shellRoot} data-shell="vendor-crm">
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar title="Vendors" subtitle="5 partners · 2 contracts awaiting signature" leading={<BrandMark label="Maison Vows" compact icon="HandHeart" />}>
-          <Button variant="outline" size="sm"><Glyph name="MagnifyingGlass" className="size-3.5" /> Find vendor</Button>
-          <Button size="sm"><Glyph name="Plus" className="size-3.5" /> Add vendor</Button>
+          <Button variant="outline" size="icon-sm" aria-label="Find vendor" title="Find vendor"><Glyph name="MagnifyingGlass" className="size-4" /></Button>
+          <Button size="icon-sm" aria-label="Add vendor" title="Add vendor"><Glyph name="Plus" className="size-4" /></Button>
         </TopBar>
         <div className="grid min-h-0 flex-1 @lg:grid-cols-[280px_minmax(0,1fr)]">
           <ShellSection id="team">
@@ -535,7 +535,7 @@ export function VendorCrmShell() {
                 </div>
                 <p className="mt-0.5 text-xs text-muted-foreground">{vendor.category} · {vendor.contact} · {vendor.phone}</p>
               </div>
-              <Button variant="outline" size="sm"><Glyph name="ChatCircleDots" className="size-3.5" /> Message</Button>
+              <Button variant="outline" size="icon-sm" aria-label="Message" title="Message"><Glyph name="ChatCircleDots" className="size-4" /></Button>
             </div>
             <div className="mt-4 grid gap-4 @xl:grid-cols-[1.15fr_1fr]">
               <ShellSection id="overview">
@@ -620,8 +620,8 @@ export function SeatingChartShell() {
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar title="Reception floor plan" subtitle={"The Conservatory · " + totalSeated + " of " + totalSeats + " seats placed"}>
           <SoftBadge tone="gold">12 guests unseated</SoftBadge>
-          <Button variant="outline" size="sm"><Glyph name="Eye" className="size-3.5" /> Preview</Button>
-          <Button size="sm"><Glyph name="Sparkle" className="size-3.5" /> Auto-seat</Button>
+          <Button variant="outline" size="icon-sm" aria-label="Preview" title="Preview"><Glyph name="Eye" className="size-4" /></Button>
+          <Button size="icon-sm" aria-label="Auto-seat" title="Auto-seat"><Glyph name="Sparkle" className="size-4" /></Button>
         </TopBar>
         <div className="grid min-h-0 flex-1 gap-4 overflow-auto p-4 @2xl:grid-cols-[minmax(0,1fr)_260px] @md:p-5">
           <ShellSection id="floor">

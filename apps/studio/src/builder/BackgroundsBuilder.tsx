@@ -1,5 +1,6 @@
 import { Suspense, useCallback, useMemo, useRef, useState } from "react"
 import { Popover } from "@base-ui/react/popover"
+import { Select } from "@base-ui/react/select"
 import { Dithering, GodRays, GrainGradient, ImageDithering, MeshGradient, Warp } from "@paper-design/shaders-react"
 import {
   Check,
@@ -28,7 +29,6 @@ import {
   Sun,
   Tablet,
   Undo2,
-  Wand2,
   X,
 } from "lucide-react"
 
@@ -1378,8 +1378,8 @@ export function BackgroundsBuilder({
                         }}
                         className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium"
                       >
-                        <Wand2 className="text-muted-foreground size-3.5" />
-                        Apply to Active Theme
+                        <Check className="text-muted-foreground size-3.5" />
+                        Apply
                       </button>
                       <div className="bg-border my-1.5 h-px" />
                       <div className="text-muted-foreground px-2.5 py-1 text-[10px] font-medium tracking-wider uppercase">
@@ -1573,28 +1573,28 @@ export function BackgroundsBuilder({
               type="button"
               onClick={() => setPaused((p) => !p)}
               aria-pressed={paused}
-              title={paused ? "Resume motion" : "Pause motion"}
-              className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] text-foreground hover:bg-[var(--ui-control-hover-bg)] inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-[var(--ui-radius-control)] border px-2.5 text-xs font-medium transition-colors"
+              aria-label={paused ? "Play" : "Pause"}
+              title={paused ? "Play" : "Pause"}
+              className="studio-icon-button"
             >
-              {paused ? <Play className="size-3.5" /> : <Pause className="size-3.5" />}
-              <span className="hidden @[760px]:inline">{paused ? "Paused" : "Live"}</span>
+              {paused ? <Play className="size-4" /> : <Pause className="size-4" />}
             </button>
 
             <button
               type="button"
               onClick={handleApplyToStudioTheme}
-              title="Apply background settings to active Studio theme"
-              className="bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)] hover:bg-[var(--ui-button-hover-bg)] inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-[var(--ui-radius-control)] px-2.5 text-xs font-medium transition-colors"
+              aria-label="Apply"
+              title="Apply to theme"
+              className="bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)] hover:bg-[var(--ui-button-hover-bg)] inline-flex h-8 shrink-0 cursor-pointer items-center justify-center rounded-[var(--ui-radius-control)] px-3 text-xs font-medium transition-colors"
             >
-              <Wand2 className="size-3.5" />
-              <span className="hidden @[900px]:inline">Apply to Theme</span>
+              Apply
             </button>
           </div>
 
-          {/* Center Controls: Viewport + Preview Overlay Mode */}
+          {/* Center Controls: Viewport + Single Preview Overlay Selector */}
           <div className="flex min-w-0 items-center justify-self-center gap-1.5">
             <div
-              className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] hidden h-8 shrink-0 items-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5 @[700px]:inline-flex"
+              className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex h-8 shrink-0 items-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5"
               role="group"
               aria-label="Viewport size"
             >
@@ -1624,28 +1624,37 @@ export function BackgroundsBuilder({
               ))}
             </div>
 
-            <div
-              className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex h-8 shrink-0 items-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5"
-              role="group"
-              aria-label="Preview overlay"
+            <Select.Root
+              value={overlayMode}
+              onValueChange={(next) => setOverlayMode(next as PreviewOverlayMode)}
             >
-              {PREVIEW_OVERLAY_OPTIONS.map((opt) => (
-                <button
-                  key={opt.value}
-                  type="button"
-                  aria-pressed={overlayMode === opt.value}
-                  onClick={() => setOverlayMode(opt.value)}
-                  className={
-                    "inline-flex h-7 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] px-2 text-[11px] font-medium transition-colors @[780px]:px-2.5 @[780px]:text-xs " +
-                    (overlayMode === opt.value
-                      ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
-                      : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
-                  }
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
+              <Select.Trigger
+                aria-label="Preview overlay"
+                title="Preview overlay"
+                className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] text-foreground hover:bg-[var(--ui-control-hover-bg)] inline-flex h-8 min-w-[74px] shrink-0 cursor-pointer items-center justify-center rounded-[var(--ui-radius-control)] border px-2.5 text-xs font-medium transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
+              >
+                <Select.Value>
+                  {PREVIEW_OVERLAY_OPTIONS.find((o) => o.value === overlayMode)?.label ?? "Clean"}
+                </Select.Value>
+              </Select.Trigger>
+              <Select.Portal>
+                <Select.Positioner side="bottom" align="center" sideOffset={6} className="isolate z-[80]">
+                  <Select.Popup className="border-border bg-[var(--popover)] text-popover-foreground min-w-[110px] rounded-[var(--ui-radius-panel)] border p-1 shadow-[var(--shadow-md)] outline-none">
+                    <Select.List className="grid gap-0.5">
+                      {PREVIEW_OVERLAY_OPTIONS.map((opt) => (
+                        <Select.Item
+                          key={opt.value}
+                          value={opt.value}
+                          className="flex cursor-pointer items-center rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-xs font-medium outline-none data-[highlighted]:bg-[var(--ui-control-hover-bg)] data-[selected]:bg-[var(--ui-control-active-bg)] data-[selected]:text-primary"
+                        >
+                          <Select.ItemText>{opt.label}</Select.ItemText>
+                        </Select.Item>
+                      ))}
+                    </Select.List>
+                  </Select.Popup>
+                </Select.Positioner>
+              </Select.Portal>
+            </Select.Root>
           </div>
 
           {/* Right Header Controls: Undo Split + Export Split + Inspector + Shell Toggles */}
@@ -1726,11 +1735,10 @@ export function BackgroundsBuilder({
                 type="button"
                 onClick={() => void copyPayload(generateBackgroundTsx(comp, colors), "React TSX")}
                 aria-label="Export React TSX"
-                title="Copy React TSX component"
-                className="text-foreground hover:bg-[var(--ui-control-hover-bg)] inline-flex h-full cursor-pointer items-center gap-1.5 px-2.5 text-xs font-medium transition-colors"
+                title="Export React TSX"
+                className="text-foreground hover:bg-[var(--ui-control-hover-bg)] inline-flex h-full cursor-pointer items-center justify-center px-2.5 text-xs font-medium transition-colors"
               >
                 <Share className="size-3.5 shrink-0" />
-                <span className="hidden @[960px]:inline">Export</span>
               </button>
               <Popover.Root open={exportMenuOpen} onOpenChange={setExportMenuOpen}>
                 <Popover.Trigger
@@ -1785,8 +1793,8 @@ export function BackgroundsBuilder({
                         }}
                         className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium"
                       >
-                        <Wand2 className="text-muted-foreground size-3.5" />
-                        Apply to Studio Theme
+                        <Check className="text-muted-foreground size-3.5" />
+                        Apply
                       </button>
                     </Popover.Popup>
                   </Popover.Positioner>
@@ -1867,9 +1875,9 @@ export function BackgroundsBuilder({
                   Calibrated speed {comp.shaderSpeed.toFixed(2)} with theme-reactive tokens, layered patterns, and atmospheric depth.
                 </p>
                 <div className="pointer-events-auto flex items-center gap-2 pt-1">
-                  <Button size="sm" onClick={handleApplyToStudioTheme}>Apply to Theme</Button>
+                  <Button size="sm" onClick={handleApplyToStudioTheme}>Apply</Button>
                   <Button size="sm" variant="outline" className="bg-[var(--ui-panel)]/75 backdrop-blur-md" onClick={handleShuffleTemplate}>
-                    Next Template
+                    Next
                   </Button>
                 </div>
               </div>

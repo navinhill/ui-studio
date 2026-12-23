@@ -162,17 +162,14 @@ export function ProjectsDialog({
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
             <input ref={fileRef} type="file" accept=".json,application/json" className="hidden" onChange={handleImportFile} />
-            <Button type="button" size="sm" variant="outline" className="h-8 gap-1.5 text-xs" onClick={() => fileRef.current?.click()}>
+            <Button type="button" size="icon-sm" variant="outline" aria-label="Import JSON" title="Import JSON" onClick={() => fileRef.current?.click()}>
               <Upload className="size-3.5" />
-              Import
             </Button>
-            <Button type="button" size="sm" variant="outline" className="h-8 gap-1.5 text-xs" onClick={handleExportAll}>
+            <Button type="button" size="icon-sm" variant="outline" aria-label="Export all projects" title="Export all projects" onClick={handleExportAll}>
               <Download className="size-3.5" />
-              Export All
             </Button>
-            <Button type="button" size="sm" className="h-8 gap-1.5 text-xs" onClick={() => setShowNew((v) => !v)}>
+            <Button type="button" size="icon-sm" aria-label={showNew ? "Back to list" : "New project"} title={showNew ? "Back to list" : "New project"} onClick={() => setShowNew((v) => !v)}>
               <Plus className="size-3.5" />
-              {showNew ? "Back to List" : "New Project"}
             </Button>
           </div>
         </div>

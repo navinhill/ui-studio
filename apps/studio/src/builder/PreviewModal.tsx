@@ -153,14 +153,15 @@ export function PreviewModal({
         <div className="flex items-center gap-2">
           <Button
             type="button"
-            size="sm"
+            size="icon"
             variant="outline"
             disabled={stack.length <= 1 && !activeOverlayId}
             onClick={() => goBack()}
-            className="h-8 gap-1.5 text-xs"
+            aria-label="Back"
+            title="Back"
+            className="size-8"
           >
-            <ArrowLeft className="size-3.5" />
-            Back
+            <ArrowLeft className="size-4" />
           </Button>
           <div className="flex items-center gap-1.5 text-xs">
             {doc.screens.map((s) => (
@@ -210,17 +211,18 @@ export function PreviewModal({
           </div>
           <Button
             type="button"
-            size="sm"
+            size="icon"
             variant="ghost"
+            aria-label="Reset preview"
+            title="Reset preview"
             onClick={() => {
               setStack([{ screenId: doc.screens[0]!.id, transition: "none" }])
               setActiveOverlayId(null)
               setToggleState({})
             }}
-            className="h-8 gap-1 text-xs"
+            className="size-8"
           >
-            <RotateCcw className="size-3.5" />
-            Reset
+            <RotateCcw className="size-4" />
           </Button>
           <Button type="button" size="icon" variant="outline" className="size-8" onClick={onClose} title="Exit Preview (Esc)">
             <X className="size-4" />

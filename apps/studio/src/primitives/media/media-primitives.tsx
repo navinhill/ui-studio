@@ -372,9 +372,8 @@ export function MediaLightbox({
                 <span className="text-muted-foreground tabular-nums">
                   {index + 1} / {items.length}
                 </span>
-                <Button type="button" size="sm" variant="outline" onClick={onClose}>
-                  <Download className="mr-1.5 size-3.5" />
-                  Download
+                <Button type="button" size="icon-sm" variant="outline" aria-label="Download" title="Download" onClick={onClose}>
+                  <Download className="size-3.5" />
                 </Button>
               </div>
             </div>
@@ -580,9 +579,11 @@ export function FileDropzone({
             <button
               type="button"
               onClick={() => setQueue([])}
-              className="hover:text-foreground inline-flex items-center gap-1"
+              aria-label="Clear upload queue"
+              title="Clear queue"
+              className="hover:text-foreground inline-flex size-6 items-center justify-center rounded-[var(--ui-radius-control)]"
             >
-              <Trash2 className="size-3" /> Clear
+              <Trash2 className="size-3.5" />
             </button>
           </div>
           {queue.map((item) => (

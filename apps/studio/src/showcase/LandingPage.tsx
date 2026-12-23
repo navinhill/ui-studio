@@ -1,6 +1,7 @@
 import { useMemo } from "react"
 import {
   ArrowRight,
+  Blend,
   Bot,
   Boxes,
   ChartColumn,
@@ -15,7 +16,6 @@ import {
   SlidersHorizontal,
   Sparkles,
   Table2,
-  Wand2,
 } from "lucide-react"
 
 import { applyPreset, FONT_OPTIONS, THEME_PRESETS, THEME_STYLES, type ThemeParams } from "@navin_hill/ui-studio-theme"
@@ -50,7 +50,7 @@ const GROUP_META: Record<string, { icon: typeof LayoutGrid; badge: string }> = {
   charts: { icon: ChartColumn, badge: "3 Engines" },
   ai: { icon: Bot, badge: "AI Suite" },
   motion: { icon: Sparkles, badge: "Motion" },
-  backgrounds: { icon: Wand2, badge: "Shaders" },
+  backgrounds: { icon: Blend, badge: "Shaders" },
   forms: { icon: ClipboardList, badge: "Forms & Hooks" },
   blocks: { icon: Boxes, badge: "Composed" },
   shells: { icon: PanelTop, badge: "Layouts" },

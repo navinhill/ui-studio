@@ -257,18 +257,19 @@ export function PromptComposer({
           </div>
 
           {streaming ? (
-            <Button type="button" size="sm" variant="destructive" onClick={onStop} className="h-7 gap-1.5 text-xs">
-              <Square className="size-3 fill-current" /> Stop
+            <Button type="button" size="icon-xs" variant="destructive" aria-label="Stop" title="Stop" onClick={onStop}>
+              <Square className="size-3 fill-current" />
             </Button>
           ) : (
             <Button
               type="button"
-              size="sm"
+              size="icon-xs"
+              aria-label="Send"
+              title="Send"
               disabled={!value.trim()}
               onClick={onSubmit}
-              className="h-7 gap-1.5 text-xs"
             >
-              <Send className="size-3" /> Send
+              <Send className="size-3" />
             </Button>
           )}
         </div>

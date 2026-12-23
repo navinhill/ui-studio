@@ -70,8 +70,8 @@ export function InvoiceBuilderApp() {
             <h2 className="font-heading text-lg font-semibold tracking-tight">Invoice Builder</h2>
             <p className="text-muted-foreground text-xs">Edit client details, line items, and tax adjustments with live paper preview.</p>
           </div>
-          <Button type="button" size="xs" variant="outline" onClick={() => window.print()} className="gap-1.5">
-            <Printer className="size-3.5" /> Print
+          <Button type="button" size="icon-xs" variant="outline" aria-label="Print" title="Print" onClick={() => window.print()}>
+            <Printer className="size-3.5" />
           </Button>
         </div>
 
@@ -108,8 +108,8 @@ export function InvoiceBuilderApp() {
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
             <Label className="text-xs">Line Items</Label>
-            <Button type="button" size="xs" variant="outline" onClick={addLine} className="gap-1">
-              <Plus className="size-3" /> Add line
+            <Button type="button" size="icon-xs" variant="outline" aria-label="Add line" title="Add line" onClick={addLine}>
+              <Plus className="size-3.5" />
             </Button>
           </div>
           <div className="flex flex-col gap-2">

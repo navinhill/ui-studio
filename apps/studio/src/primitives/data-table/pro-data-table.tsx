@@ -617,9 +617,8 @@ export function ProDataTable<TData extends object>({
           })}
 
           {hasActiveFilters ? (
-            <Button variant="ghost" size="sm" onClick={resetLayout} className="h-8 gap-1 px-2 text-xs">
+            <Button variant="ghost" size="icon-sm" aria-label="Reset filters" title="Reset filters" onClick={resetLayout}>
               <RotateCcw className="size-3.5" />
-              Reset
             </Button>
           ) : null}
         </div>
@@ -630,21 +629,20 @@ export function ProDataTable<TData extends object>({
           <Button
             type="button"
             variant="outline"
-            size="sm"
+            size="icon-sm"
             onClick={() => setCompact((v) => !v)}
+            aria-label={compact ? "Switch to comfortable rows" : "Switch to compact rows"}
             title={compact ? "Switch to comfortable rows" : "Switch to compact rows"}
-            className="h-8 gap-1.5 text-xs"
+            aria-pressed={compact}
           >
             <Rows3 className="size-3.5" />
-            <span className="hidden sm:inline">{compact ? "Compact" : "Comfortable"}</span>
           </Button>
 
           <DropdownMenu>
             <DropdownMenuTrigger
-              render={<Button variant="outline" size="sm" className="h-8 gap-1.5 text-xs" />}
+              render={<Button variant="outline" size="icon-sm" aria-label="Toggle columns" title="Toggle columns" />}
             >
               <Columns3 className="size-3.5" />
-              <span className="hidden sm:inline">Columns</span>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-48">
               <DropdownMenuGroup>
@@ -669,9 +667,8 @@ export function ProDataTable<TData extends object>({
           </DropdownMenu>
 
           {enableCsvExport ? (
-            <Button variant="outline" size="sm" onClick={exportCsv} className="h-8 gap-1.5 text-xs">
+            <Button variant="outline" size="icon-sm" aria-label="Export CSV" title="Export CSV" onClick={exportCsv}>
               <Download className="size-3.5" />
-              <span className="hidden sm:inline">CSV</span>
             </Button>
           ) : null}
         </div>

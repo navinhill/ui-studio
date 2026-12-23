@@ -376,8 +376,9 @@ export function TablecnDataTableDemo() {
           {hasFilters ? (
             <Button
               variant="ghost"
-              size="sm"
-              className="h-8 gap-1 text-xs"
+              size="icon-sm"
+              aria-label="Reset filters"
+              title="Reset filters"
               onClick={() => {
                 setGlobalFilter("")
                 setStatusFilter([])
@@ -386,16 +387,24 @@ export function TablecnDataTableDemo() {
                 setDateAfter("")
               }}
             >
-              Reset <X className="size-3.5" />
+              <X className="size-3.5" />
             </Button>
           ) : null}
         </div>
 
         <div className="flex items-center gap-1.5">
           <Popover>
-            <PopoverTrigger render={<Button variant="outline" size="sm" className="h-8 gap-1.5 text-xs" />}>
+            <PopoverTrigger
+              render={
+                <Button
+                  variant="outline"
+                  size="icon-sm"
+                  aria-label={sorting.length ? `Sort (${sorting.length} active)` : "Sort"}
+                  title={sorting.length ? `Sort (${sorting.length} active)` : "Sort"}
+                />
+              }
+            >
               <ArrowUpDown className="size-3.5" />
-              Sort {sorting.length ? `(${sorting.length})` : ""}
             </PopoverTrigger>
             <PopoverContent align="end" className="w-64 space-y-2 p-3">
               <div className="flex items-center justify-between text-xs font-medium">
@@ -447,9 +456,8 @@ export function TablecnDataTableDemo() {
           </Popover>
 
           <Popover>
-            <PopoverTrigger render={<Button variant="outline" size="sm" className="h-8 gap-1.5 text-xs" />}>
+            <PopoverTrigger render={<Button variant="outline" size="icon-sm" aria-label="Toggle columns" title="Toggle columns" />}>
               <SlidersHorizontal className="size-3.5" />
-              View
             </PopoverTrigger>
             <PopoverContent align="end" className="w-44 p-1.5">
               {table
@@ -469,9 +477,8 @@ export function TablecnDataTableDemo() {
             </PopoverContent>
           </Popover>
 
-          <Button variant="outline" size="sm" onClick={exportCsv} className="h-8 gap-1.5 text-xs">
+          <Button variant="outline" size="icon-sm" aria-label="Export CSV" title="Export CSV" onClick={exportCsv}>
             <Download className="size-3.5" />
-            CSV
           </Button>
         </div>
       </div>
@@ -484,14 +491,14 @@ export function TablecnDataTableDemo() {
           <div className="flex flex-wrap items-center gap-1.5">
             {STATUS_OPTIONS.map((opt) => (
               <Button key={opt.value} size="sm" variant="outline" className="h-7 text-xs" onClick={() => bulkSetStatus(opt.value)}>
-                Set {opt.label}
+                {opt.label}
               </Button>
             ))}
-            <Button size="sm" variant="destructive" className="h-7 gap-1 text-xs" onClick={bulkDelete}>
-              <Trash2 className="size-3" /> Delete
+            <Button size="icon-xs" variant="destructive" aria-label="Delete selected" title="Delete selected" onClick={bulkDelete}>
+              <Trash2 className="size-3.5" />
             </Button>
-            <Button size="sm" variant="ghost" className="h-7 text-xs" onClick={() => setRowSelection({})}>
-              Clear
+            <Button size="icon-xs" variant="ghost" aria-label="Clear selection" title="Clear selection" onClick={() => setRowSelection({})}>
+              <X className="size-3.5" />
             </Button>
           </div>
         </div>

@@ -21,21 +21,25 @@ export function KanbanTasksApp() {
         <div className="inline-flex items-center gap-0.5 rounded-[var(--ui-radius-control)] border border-border bg-card p-0.5">
           <Button
             type="button"
-            size="xs"
+            size="icon-xs"
             variant={view === "board" ? "secondary" : "ghost"}
+            aria-label="Board view"
+            title="Board"
+            aria-pressed={view === "board"}
             onClick={() => setView("board")}
-            className="gap-1.5"
           >
-            <Kanban className="size-3.5" /> Board
+            <Kanban className="size-3.5" />
           </Button>
           <Button
             type="button"
-            size="xs"
+            size="icon-xs"
             variant={view === "list" ? "secondary" : "ghost"}
+            aria-label="List view"
+            title="List"
+            aria-pressed={view === "list"}
             onClick={() => setView("list")}
-            className="gap-1.5"
           >
-            <ListTodo className="size-3.5" /> List
+            <ListTodo className="size-3.5" />
           </Button>
         </div>
       </header>

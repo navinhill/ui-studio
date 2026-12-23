@@ -1,5 +1,6 @@
 import {
   Banknote,
+  Blend,
   Blocks,
   BookOpen,
   Bot,
@@ -43,7 +44,6 @@ import {
   TrendingUp,
   UserRound,
   Users,
-  Wand2,
   type LucideIcon,
 } from "lucide-react"
 
@@ -111,7 +111,7 @@ export const NAV_ICONS: Record<string, LucideIcon> = {
   component: ComponentIcon,
   "clipboard-list": ClipboardList,
   sparkles: Sparkles,
-  "wand-2": Wand2,
+  blend: Blend,
   shapes: Shapes,
   "chart-column": ChartColumn,
   "table-2": Table2,
@@ -161,7 +161,7 @@ export const DEFAULT_GROUP_ICON_KEYS: Record<string, string> = {
   components: "component",
   forms: "clipboard-list",
   motion: "sparkles",
-  backgrounds: "wand-2",
+  backgrounds: "blend",
   icons: "shapes",
   charts: "chart-column",
   tables: "table-2",

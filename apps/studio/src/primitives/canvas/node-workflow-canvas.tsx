@@ -238,13 +238,19 @@ export function NodeWorkflowCanvas({
           ))}
         </div>
         <div className="flex items-center gap-1.5">
-          <Button type="button" size="xs" variant="default" disabled={running} onClick={runSimulation}>
-            <Play className="mr-1 size-3" />
-            {running ? "Running..." : "Simulate Run"}
+          <Button
+            type="button"
+            size="icon-xs"
+            variant="default"
+            aria-label={running ? "Running simulation" : "Simulate run"}
+            title={running ? "Running..." : "Simulate run"}
+            disabled={running}
+            onClick={runSimulation}
+          >
+            <Play className="size-3.5" />
           </Button>
-          <Button type="button" size="xs" variant="ghost" onClick={resetCanvas}>
-            <RotateCcw className="mr-1 size-3" />
-            Reset
+          <Button type="button" size="icon-xs" variant="ghost" aria-label="Reset canvas" title="Reset" onClick={resetCanvas}>
+            <RotateCcw className="size-3.5" />
           </Button>
         </div>
       </div>

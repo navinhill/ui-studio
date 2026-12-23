@@ -33,19 +33,20 @@ export function AiArtifactSandboxDemo() {
           <span className="font-mono text-muted-foreground">ThemeBadge.tsx</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <Button size="sm" variant={tab === "preview" ? "default" : "outline"} className="h-7 text-xs" onClick={() => setTab("preview")}>
-            <Globe className="mr-1 size-3" /> Web Preview
+          <Button size="icon-xs" variant={tab === "preview" ? "default" : "outline"} aria-label="Web preview" title="Web preview" aria-pressed={tab === "preview"} onClick={() => setTab("preview")}>
+            <Globe className="size-3.5" />
           </Button>
-          <Button size="sm" variant={tab === "code" ? "default" : "outline"} className="h-7 text-xs" onClick={() => setTab("code")}>
-            <FileCode2 className="mr-1 size-3" /> Code
+          <Button size="icon-xs" variant={tab === "code" ? "default" : "outline"} aria-label="Code" title="Code" aria-pressed={tab === "code"} onClick={() => setTab("code")}>
+            <FileCode2 className="size-3.5" />
           </Button>
-          <Button size="sm" variant="outline" className="h-7 gap-1 text-xs" onClick={() => setRuns((r) => r + 1)}>
-            <Play className="size-3" /> Run #{runs}
+          <Button size="icon-xs" variant="outline" aria-label={`Run (${runs})`} title={`Run #${runs}`} onClick={() => setRuns((r) => r + 1)}>
+            <Play className="size-3.5" />
           </Button>
           <Button
-            size="sm"
+            size="icon-xs"
             variant="ghost"
-            className="h-7 px-2 text-xs"
+            aria-label={copied ? "Copied" : "Copy code"}
+            title={copied ? "Copied" : "Copy code"}
             onClick={() => {
               void navigator.clipboard?.writeText(code)
               setCopied(true)

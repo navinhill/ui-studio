@@ -18,6 +18,7 @@ import {
   LogOut,
   PanelLeft,
   PanelRight,
+  Plus,
   Search,
   Settings,
   Sparkles,
@@ -450,8 +451,8 @@ export function SidebarApplicationShell({
                 <Button type="button" size="icon-xs" variant="ghost" aria-label="Notifications">
                   <Bell className="size-3.5" />
                 </Button>
-                <Button type="button" size="xs" variant="outline">
-                  New
+                <Button type="button" size="icon-xs" variant="outline" aria-label="New" title="New">
+                  <Plus className="size-3.5" />
                 </Button>
               </div>
             </header>
@@ -641,12 +642,14 @@ export function HybridNavShell({ children }: { children?: ReactNode }) {
         </div>
         <Button
           type="button"
-          size="xs"
+          size="icon-xs"
           variant={inspectorOpen ? "secondary" : "outline"}
+          aria-label="Toggle inspector"
+          title="Inspector"
+          aria-pressed={inspectorOpen}
           onClick={() => setInspectorOpen((o) => !o)}
-          className="gap-1.5"
         >
-          <PanelRight className="size-3.5" /> Inspector
+          <PanelRight className="size-3.5" />
         </Button>
       </header>
 

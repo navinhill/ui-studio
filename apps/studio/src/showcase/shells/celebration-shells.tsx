@@ -28,8 +28,8 @@ export function DayTimelineShell() {
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar title="Day-of timeline" subtitle="Saturday, 26 June 2027 · The Conservatory, Rosewood Manor" leading={<BrandMark label="Eucordia" compact icon="Clock" />}>
           <SoftBadge tone="rose"><Glyph name="Hourglass" className="size-3" /> 45 min to ceremony</SoftBadge>
-          <Button variant="outline" size="sm"><Glyph name="ShareNetwork" className="size-3.5" /> Share run of show</Button>
-          <Button size="sm"><Glyph name="Printer" className="size-3.5" /> Print</Button>
+          <Button variant="outline" size="icon-sm" aria-label="Share run of show" title="Share run of show"><Glyph name="ShareNetwork" className="size-4" /></Button>
+          <Button size="icon-sm" aria-label="Print" title="Print"><Glyph name="Printer" className="size-4" /></Button>
         </TopBar>
         <div className="grid min-h-0 flex-1 gap-4 overflow-auto p-4 @xl:grid-cols-[minmax(0,1fr)_250px] @md:p-5">
           <ShellSection id="timeline">
@@ -127,8 +127,8 @@ export function MoodboardShell() {
     <div className={shellRoot} data-shell="moodboard">
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar title="Moodboard" subtitle="Garden romance · ivory, sage & champagne" leading={<BrandMark label="Maison Vows" compact icon="Palette" />}>
-          <Button variant="outline" size="sm"><Glyph name="ShareNetwork" className="size-3.5" /> Share</Button>
-          <Button size="sm"><Glyph name="Plus" className="size-3.5" /> Pin inspiration</Button>
+          <Button variant="outline" size="icon-sm" aria-label="Share" title="Share"><Glyph name="ShareNetwork" className="size-4" /></Button>
+          <Button size="icon-sm" aria-label="Pin inspiration" title="Pin inspiration"><Glyph name="Plus" className="size-4" /></Button>
         </TopBar>
         <div className="min-h-0 flex-1 overflow-auto p-4 @md:p-5">
           <div className="flex flex-wrap gap-1.5">
@@ -200,8 +200,8 @@ export function PhotoGalleryShell() {
     <div className={shellRoot} data-shell="photo-gallery">
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar title="Photo gallery" subtitle="Shot list & engagement session · Elowen & Co. Studio" leading={<BrandMark label="Eucordia" compact icon="Camera" />}>
-          <Button variant="outline" size="sm"><Glyph name="DownloadSimple" className="size-3.5" /> Download list</Button>
-          <Button size="sm"><Glyph name="Plus" className="size-3.5" /> Add shot</Button>
+          <Button variant="outline" size="icon-sm" aria-label="Download list" title="Download list"><Glyph name="DownloadSimple" className="size-4" /></Button>
+          <Button size="icon-sm" aria-label="Add shot" title="Add shot"><Glyph name="Plus" className="size-4" /></Button>
         </TopBar>
         <div className="grid min-h-0 flex-1 gap-4 overflow-auto p-4 @2xl:grid-cols-[minmax(0,1fr)_260px] @md:p-5">
           <div className="min-w-0">
@@ -274,7 +274,7 @@ export function CeremonyPlaylistShell() {
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar title="Ceremony playlist" subtitle="Processional · Recessional · Reception · 24 tracks" leading={<BrandMark label="Eucordia" compact icon="MusicNotes" />}>
           <SoftBadge tone="gold"><Glyph name="Sparkle" className="size-3" /> Shared with band</SoftBadge>
-          <Button variant="outline" size="sm"><Glyph name="ShareNetwork" className="size-3.5" /> Export playlist</Button>
+          <Button variant="outline" size="icon-sm" aria-label="Export playlist" title="Export playlist"><Glyph name="ShareNetwork" className="size-4" /></Button>
         </TopBar>
         <div className="grid min-h-0 flex-1 gap-4 overflow-auto p-4 @xl:grid-cols-[280px_minmax(0,1fr)] @md:p-5">
           <ShellSection id="player">
@@ -358,8 +358,8 @@ export function InvitationStudioShell() {
     <div className={shellRoot} data-shell="invitation-studio">
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar title="Invitation studio" subtitle="Main invitation · Letterpress suite" leading={<BrandMark label="Press & Petal" compact icon="EnvelopeSimple" />}>
-          <Button variant="outline" size="sm"><Glyph name="Eye" className="size-3.5" /> Proof</Button>
-          <Button size="sm"><Glyph name="Printer" className="size-3.5" /> Send to print</Button>
+          <Button variant="outline" size="icon-sm" aria-label="Proof" title="Proof"><Glyph name="Eye" className="size-4" /></Button>
+          <Button size="icon-sm" aria-label="Print" title="Print"><Glyph name="Printer" className="size-4" /></Button>
         </TopBar>
         <div className="grid min-h-0 flex-1 @lg:grid-cols-[250px_minmax(0,1fr)]">
           <ShellSection id="controls">
@@ -516,7 +516,7 @@ export function GiftRegistryShell() {
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar title="Gift registry" subtitle="Maya & Jordan · 26 June 2027" leading={<BrandMark label="Maya & Jordan" compact icon="Gift" />}>
           <SoftBadge tone="sage"><StatusDot tone="sage" /> {completed} of {totalGifts} gifts funded</SoftBadge>
-          <Button variant="outline" size="sm"><Glyph name="ShareNetwork" className="size-3.5" /> Share registry</Button>
+          <Button variant="outline" size="icon-sm" aria-label="Share registry" title="Share registry"><Glyph name="ShareNetwork" className="size-4" /></Button>
         </TopBar>
         <div className="grid min-h-0 flex-1 gap-4 overflow-auto p-4 @2xl:grid-cols-[minmax(0,1fr)_240px] @md:p-5">
           <div className="min-w-0">

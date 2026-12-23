@@ -13,8 +13,10 @@ import {
   Code2,
   Copy,
   Download,
+  File,
   FileText,
   GitBranch,
+  Grid2x2Check,
   GripVertical,
   Hand,
   Laptop,
@@ -46,7 +48,6 @@ import {
   Trash2,
   Undo2,
   Upload,
-  Wand2,
   X,
 } from "lucide-react"
 
@@ -919,9 +920,8 @@ function LayersHierarchyTree({
       <div className="flex flex-col gap-1.5">
         <div className="flex items-center justify-between">
           <span className="workbench-label text-muted-foreground">Screens</span>
-          <Button type="button" size="sm" variant="outline" className="h-7 px-2 text-[11px]" onClick={onAddScreen}>
-            <Plus className="mr-1 size-3" />
-            New
+          <Button type="button" size="icon-xs" variant="outline" aria-label="New screen" title="New screen" onClick={onAddScreen}>
+            <Plus className="size-3.5" />
           </Button>
         </div>
         <div className="flex flex-col gap-1">
@@ -938,8 +938,9 @@ function LayersHierarchyTree({
                       : "hover:bg-[var(--ui-control-hover-bg)]")
                   }
                 >
-                  <button type="button" className="flex-1 truncate text-left" onClick={() => onSelectScreen(s.id)}>
-                    {s.title}
+                  <button type="button" className="flex flex-1 items-center gap-1.5 truncate text-left" onClick={() => onSelectScreen(s.id)}>
+                    <File className="size-3.5 shrink-0 opacity-75" />
+                    <span className="truncate">{s.title}</span>
                   </button>
                   {doc.screens.length > 1 ? (
                     <button
@@ -966,9 +967,8 @@ function LayersHierarchyTree({
       <div className="flex flex-col gap-1.5">
         <div className="flex items-center justify-between">
           <span className="workbench-label text-muted-foreground">Overlays</span>
-          <Button type="button" size="sm" variant="outline" className="h-7 px-2 text-[11px]" onClick={onAddOverlay}>
-            <Plus className="mr-1 size-3" />
-            New
+          <Button type="button" size="icon-xs" variant="outline" aria-label="New overlay" title="New overlay" onClick={onAddOverlay}>
+            <Plus className="size-3.5" />
           </Button>
         </div>
         {doc.overlays.length === 0 ? (
@@ -2571,17 +2571,12 @@ export function BuilderWorkspace({
               type="button"
               onClick={handleToggleShell}
               aria-pressed={shellEnabled}
+              aria-label={shellEnabled ? "Disable shell" : "Enable shell"}
               data-active={shellEnabled ? "true" : "false"}
-              title={shellEnabled ? `Shell active (${activeShellVariant}) — click to switch to Canvas Only` : `Enable ${workbenchBuilderShell} shell`}
-              className={
-                "border-[var(--ui-divider)] inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-[var(--ui-radius-control)] border px-2.5 text-xs font-medium transition-colors " +
-                (shellEnabled
-                  ? "bg-[var(--ui-control-active-bg)] text-primary border-primary/40"
-                  : "bg-[var(--ui-control-bg)] text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
-              }
+              title={shellEnabled ? `Shell active (${activeShellVariant}) — switch to Canvas Only` : `Enable ${workbenchBuilderShell} shell`}
+              className="studio-icon-button"
             >
-              <PanelTop className="size-3.5 shrink-0" />
-              <span className="hidden @[740px]:inline">Shell</span>
+              <PanelTop className="size-4 shrink-0" />
             </button>
 
             {primaryBentoGrid ? (
@@ -2662,30 +2657,33 @@ export function BuilderWorkspace({
             >
               <button
                 type="button"
+                title="Page"
+                aria-label="Page view"
                 aria-pressed={viewMode === "page"}
                 onClick={() => setViewMode("page")}
                 className={
-                  "inline-flex h-7 w-14 shrink-0 items-center justify-center gap-1 rounded-[calc(var(--ui-radius-control)-2px)] text-xs font-medium transition-colors " +
+                  "inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
                   (viewMode === "page"
                     ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
                     : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
                 }
               >
-                Page
+                <File className="size-3.5 shrink-0" />
               </button>
               <button
                 type="button"
+                title="Flow"
+                aria-label="Flow view"
                 aria-pressed={viewMode === "flow"}
                 onClick={() => setViewMode("flow")}
                 className={
-                  "inline-flex h-7 w-16 shrink-0 items-center justify-center gap-1 rounded-[calc(var(--ui-radius-control)-2px)] text-xs font-medium transition-colors " +
+                  "inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
                   (viewMode === "flow"
                     ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
                     : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
                 }
               >
-                <GitBranch className="size-3 shrink-0" />
-                Flow
+                <GitBranch className="size-3.5 shrink-0" />
               </button>
             </div>
 
@@ -2750,10 +2748,9 @@ export function BuilderWorkspace({
                 }}
                 aria-label="Tidy layout"
                 title="Tidy layout"
-                className="text-foreground hover:bg-[var(--ui-control-hover-bg)] inline-flex h-full cursor-pointer items-center gap-1.5 px-2.5 text-xs font-medium transition-colors"
+                className="text-foreground hover:bg-[var(--ui-control-hover-bg)] inline-flex h-full cursor-pointer items-center justify-center px-2.5 text-xs font-medium transition-colors"
               >
-                <Wand2 className="size-3.5 shrink-0" />
-                <span className="hidden @[1040px]:inline">Tidy</span>
+                <Grid2x2Check className="size-3.5 shrink-0" />
               </button>
               <Popover.Root open={tidyMenuOpen} onOpenChange={setTidyMenuOpen}>
                 <Popover.Trigger
@@ -2778,7 +2775,7 @@ export function BuilderWorkspace({
                         }}
                         className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium"
                       >
-                        <Wand2 className="text-muted-foreground size-3.5" />
+                        <Grid2x2Check className="text-muted-foreground size-3.5" />
                         Tidy Layout
                       </button>
                       <button
@@ -2930,10 +2927,9 @@ export function BuilderWorkspace({
                 onClick={() => setExportOpen(true)}
                 aria-label="Export"
                 title="Export code & manifest"
-                className="text-foreground hover:bg-[var(--ui-control-hover-bg)] inline-flex h-full cursor-pointer items-center gap-1.5 px-2.5 text-xs font-medium transition-colors"
+                className="text-foreground hover:bg-[var(--ui-control-hover-bg)] inline-flex h-full cursor-pointer items-center justify-center px-2.5 text-xs font-medium transition-colors"
               >
                 <Share className="size-3.5 shrink-0" />
-                <span className="hidden @[960px]:inline">Export</span>
               </button>
               <Popover.Root open={exportMenuOpen} onOpenChange={setExportMenuOpen}>
                 <Popover.Trigger
@@ -3007,12 +3003,10 @@ export function BuilderWorkspace({
                 onClick={onOpenCommand}
                 aria-label="Open command search"
                 data-global-command-trigger=""
-                title="Search Studio · ⌘K"
-                className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground inline-flex h-8 cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] border px-2.5 text-xs font-medium transition-colors"
+                title="Search Studio (⌘K)"
+                className="studio-icon-button"
               >
-                <Search className="size-3.5 shrink-0" />
-                <span className="hidden xl:inline">Search</span>
-                <kbd className="border-[var(--ui-divider)] bg-background/80 rounded border px-1 font-mono text-[10px]">⌘K</kbd>
+                <Search className="size-4 shrink-0" />
               </button>
             ) : null}
 

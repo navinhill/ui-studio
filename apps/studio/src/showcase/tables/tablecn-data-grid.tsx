@@ -158,11 +158,11 @@ export function TablecnDataGridDemo() {
           {copiedNotice ? <Badge variant="secondary" className="text-[11px]">{copiedNotice}</Badge> : null}
         </div>
         <div className="flex items-center gap-1.5">
-          <Button size="sm" variant="outline" className="h-8 gap-1.5 text-xs" onClick={copyAllTsv}>
-            <Copy className="size-3.5" /> Copy TSV
+          <Button size="icon-sm" variant="outline" aria-label="Copy TSV" title="Copy TSV" onClick={copyAllTsv}>
+            <Copy className="size-3.5" />
           </Button>
-          <Button size="sm" className="h-8 gap-1.5 text-xs" onClick={addRow}>
-            <Plus className="size-3.5" /> Add Row
+          <Button size="icon-sm" aria-label="Add row" title="Add row" onClick={addRow}>
+            <Plus className="size-3.5" />
           </Button>
         </div>
       </div>

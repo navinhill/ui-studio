@@ -94,8 +94,8 @@ export function ShellPage({ item, breadcrumb }: { item: CatalogItem; breadcrumb?
           <Card className="gap-0 rounded-[var(--ui-radius-panel)] border border-border bg-[var(--ui-card-section-bg)] p-4 text-sm ring-0" data-shell-configurator="">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="workbench-label text-muted-foreground">App configuration</span>
-              <Button type="button" size="xs" variant="ghost" onClick={reset}>
-                <RotateCcw className="size-3" /> Reset
+              <Button type="button" size="icon-xs" variant="ghost" aria-label="Reset configuration" title="Reset configuration" onClick={reset}>
+                <RotateCcw className="size-3.5" />
               </Button>
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-3">

@@ -301,8 +301,8 @@ export function MessagesApp() {
             placeholder={`Message ${active.kind === "channel" ? "#" : ""}${active.name}...`}
             className="h-8 flex-1 text-xs"
           />
-          <Button type="button" size="sm" disabled={!draft.trim()} onClick={sendMessage} className="h-8 gap-1.5 text-xs">
-            <Send className="size-3" /> Send
+          <Button type="button" size="icon-sm" aria-label="Send" title="Send" disabled={!draft.trim()} onClick={sendMessage}>
+            <Send className="size-3.5" />
           </Button>
         </footer>
       </section>
