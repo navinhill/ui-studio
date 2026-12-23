@@ -1640,9 +1640,19 @@ export function BackgroundsBuilder({
             ))}
           </div>
 
-          {/* Right Track: Play + Apply immediately after Screen Size + Action Split Groups & Panel Open Toggles on far right */}
+          {/* Right Track: Apply + Play immediately after Screen Size + Action Split Groups & Panel Open Toggles on far right */}
           <div className="flex min-w-0 items-center justify-between gap-2">
             <div className="flex shrink-0 items-center gap-1.5">
+              <button
+                type="button"
+                onClick={handleApplyToStudioTheme}
+                aria-label="Apply"
+                title="Apply to theme"
+                className="bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)] hover:bg-[var(--ui-button-hover-bg)] inline-flex h-8 shrink-0 cursor-pointer items-center justify-center rounded-[var(--ui-radius-control)] px-3 text-xs font-medium transition-colors"
+              >
+                Apply
+              </button>
+
               <button
                 type="button"
                 onClick={() => setPaused((p) => !p)}
@@ -1652,16 +1662,6 @@ export function BackgroundsBuilder({
                 className="studio-icon-button"
               >
                 {paused ? <Play className="size-4" /> : <Pause className="size-4" />}
-              </button>
-
-              <button
-                type="button"
-                onClick={handleApplyToStudioTheme}
-                aria-label="Apply"
-                title="Apply to theme"
-                className="bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)] hover:bg-[var(--ui-button-hover-bg)] inline-flex h-8 shrink-0 cursor-pointer items-center justify-center rounded-[var(--ui-radius-control)] px-3 text-xs font-medium transition-colors"
-              >
-                Apply
               </button>
             </div>
 
