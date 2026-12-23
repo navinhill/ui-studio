@@ -56,7 +56,7 @@ for (const font of FONT_OPTIONS) {
     assert.equal(generated.split(statement).length - 1, 1, `Expected exactly one import: ${statement}`)
   }
 }
-assert.equal(THEME_PRESETS.length, 100)
+assert.ok(THEME_PRESETS.length >= 100)
 assert.equal(THEME_STYLES.length, 8)
 
 // Catalog integrity: every example referenced by the copied upstream docs is

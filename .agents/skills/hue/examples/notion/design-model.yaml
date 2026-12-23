@@ -1,0 +1,115 @@
+name: "Notion"
+philosophy: "Quiet editorial paper for structured thinking. Pure white and warm alabaster surfaces step back so words, blocks, and subtle monochrome hierarchy command complete attention."
+primary_mode: "light"
+brand_domain: "connected workspace, documents, and knowledge base"
+brand_type: "content-rich"
+mono_for_code: true
+mono_for_metrics: false
+
+ui_studio:
+  id: "brand-notion"
+  title: "Notion"
+  group: "Brands"
+  order: 14
+  inherit_defaults: false
+  fonts:
+    ui: "inter"
+    display: "geist"
+    label: "inter"
+    mono: "ibm-plex-mono"
+
+primitives:
+  colors:
+    neutral:
+      50: "#FFFFFF"
+      100: "#F6F5F4"
+      200: "#ECEAE7"
+      300: "#DCD9D4"
+      400: "#9B9A97"
+      500: "#787774"
+      600: "#555451"
+      700: "#373736"
+      800: "#262625"
+      900: "#1E1E1D"
+      950: "#171716"
+    brand:
+      50: "#EFF6FD"
+      100: "#DCECFB"
+      200: "#B8D9F6"
+      300: "#89C0F0"
+      400: "#529CE0"
+      500: "#2383E2"
+      600: "#1B6AC0"
+      700: "#15549B"
+      800: "#114178"
+      900: "#0D2F57"
+      950: "#081E38"
+    red:   { 50: "#FDF2F2", 500: "#D44C47", 900: "#581D1B" }
+    green: { 50: "#F0F9F4", 500: "#448361", 900: "#193827" }
+    amber: { 50: "#FDF8EE", 500: "#CB912F", 900: "#533A11" }
+  spacing: [0, 2, 4, 8, 12, 16, 24, 32, 48, 64, 96]
+  radii: [0, 4, 8, 12, 16, 999]
+
+tokens:
+  colors:
+    light:
+      background: "{neutral.50}"
+      surface1: "{neutral.100}"
+      surface2: "{neutral.200}"
+      surface3: "{neutral.300}"
+      border: "{neutral.200}"
+      border_visible: "{neutral.300}"
+      text1: "#1A1A1A"
+      text2: "{neutral.600}"
+      text3: "{neutral.500}"
+      text4: "{neutral.400}"
+      accent: "#1A1A1A"
+      accent_subtle: "{neutral.200}"
+      secondary: "{neutral.100}"
+    dark:
+      background: "{neutral.950}"
+      surface1: "{neutral.900}"
+      surface2: "{neutral.800}"
+      surface3: "{neutral.700}"
+      border: "#2E2E2D"
+      border_visible: "{neutral.700}"
+      text1: "#EBEBEA"
+      text2: "{neutral.400}"
+      text3: "{neutral.500}"
+      text4: "{neutral.600}"
+      accent: "{brand.400}"
+      accent_subtle: "{brand.950}"
+      secondary: "#2B2B29"
+    success: "{green.500}"
+    warning: "{amber.500}"
+    error: "{red.500}"
+    success_bg: { light: "{green.50}", dark: "{green.900}" }
+    warning_bg: { light: "{amber.50}", dark: "{amber.900}" }
+    error_bg:   { light: "{red.50}",   dark: "{red.900}" }
+  spacing:
+    2xs: 2
+    xs: 4
+    sm: 8
+    md: 16
+    lg: 24
+    xl: 32
+    2xl: 48
+    3xl: 64
+    4xl: 96
+  radii:
+    element: 4
+    control: 8
+    component: 12
+    container: 16
+    pill: 999
+  typography:
+    display: { family: "Geist", size: "52px", weight: 600, line_height: 1.08 }
+    body: { family: "Inter", size: "15px", weight: 400, line_height: 1.55 }
+    mono: { family: "IBM Plex Mono", size: "13px", weight: 400 }
+  elevation:
+    strategy: "subtle"
+  motion:
+    personality: "smooth"
+    easing: "ease-out"
+    duration_fast: "120ms"
+    duration_normal: "200ms"

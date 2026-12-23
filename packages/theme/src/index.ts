@@ -8,7 +8,7 @@ export { CONTROL_RANGES, TONE_RANGE, clampToRange, formatRange, type RangeSpec }
 export { createDefaultTheme, createDefaultTypography, deriveControls, deriveGraphs, wrapHue } from "./defaults.ts"
 export { buildSelfHostedFontCss, ensureFontLoaded, ensureThemeFontsLoaded } from "./font-loader.ts"
 export { detectFontPairing, FONT_PAIRINGS, type DetectedFontPairing, type FontPairing } from "./font-pairing.ts"
-export { applyPreset, THEME_PRESETS, type ThemePreset } from "./presets.ts"
+export { applyPreset, THEME_PRESET_GROUPS, THEME_PRESETS, type ThemePreset } from "./presets.ts"
 export { resolveMode, resolveTheme, themeCss } from "./resolve.ts"
 export { applyStyle, THEME_STYLES, type StyleDefinition } from "./styles.ts"
 export { validateThemeRanges } from "./validate.ts"

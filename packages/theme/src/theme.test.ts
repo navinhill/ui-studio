@@ -4,7 +4,7 @@ import { test } from "node:test"
 import {
   applyPreset, applyStyle, auditMode, auditSummary, autoInkColor, contrastRatio, CONTROL_RANGES, createDefaultTheme, deriveControls, deriveGraphs,
   detectFontPairing, fixContrast, FONT_OPTIONS, FONT_PAIRINGS, formatRange, formatTone, pickAutoInk,
-  resolveFontSizes, resolveFontWeights, resolveTheme, SHELL_REGIONS, THEME_PRESETS, THEME_STYLES, themeCss, validateThemeRanges,
+  resolveFontSizes, resolveFontWeights, resolveTheme, SHELL_REGIONS, THEME_PRESET_GROUPS, THEME_PRESETS, THEME_STYLES, themeCss, validateThemeRanges,
 } from "./index.ts"
 
 test("default theme resolves shadcn colors, charts, typography and shell geometry", () => {
@@ -243,8 +243,13 @@ test("graphs derive from accent and exports include roots for both modes", () =>
 })
 
 
-test("all 100 curated presets and eight style profiles validate against every slider range", () => {
-  assert.equal(THEME_PRESETS.length, 100)
+test("all curated presets and eight style profiles validate against every slider range", () => {
+  assert.ok(THEME_PRESETS.length >= 100)
+  assert.equal(new Set(THEME_PRESETS.map((preset) => preset.id)).size, THEME_PRESETS.length)
+  assert.equal(THEME_PRESET_GROUPS[0], "navin_hill")
+  for (const requiredGroup of ["navin_hill", "Brands", "Atelier", "TweakCN", "DaisyUI"]) {
+    assert.ok(THEME_PRESET_GROUPS.includes(requiredGroup), `Missing preset group: ${requiredGroup}`)
+  }
   assert.equal(THEME_STYLES.length, 8)
   assert.deepEqual(validateThemeRanges(createDefaultTheme()), [])
   for (const preset of THEME_PRESETS) {
@@ -253,6 +258,28 @@ test("all 100 curated presets and eight style profiles validate against every sl
     assert.equal(theme.colors.light.graphs.length, 5, preset.id)
     assert.equal(theme.colors.dark.graphs.length, 5, preset.id)
     for (const style of THEME_STYLES) assert.deepEqual(validateThemeRanges(applyStyle(theme, style.id)), [], preset.id + "/" + style.id)
+  }
+})
+
+test("navin_hill and hue-pulled Brands presets inherit defaults appropriately and pass WCAG AA in both modes", () => {
+  const baseline = createDefaultTheme()
+  for (const id of ["navin-rose", "navin-teal", "navin-amber"]) {
+    const preset = THEME_PRESETS.find((entry) => entry.id === id)
+    assert.ok(preset, `Missing navin_hill preset: ${id}`)
+    assert.equal(preset.badge, "navin_hill")
+    const applied = applyPreset(id)
+    assert.deepEqual(applied.typography, baseline.typography, `${id} inherits default typography`)
+    assert.deepEqual(applied.radius, baseline.radius, `${id} inherits default radius`)
+    assert.deepEqual(applied.shell, baseline.shell, `${id} inherits default shell layout`)
+    for (const mode of ["light", "dark"] as const) {
+      assert.deepEqual(auditMode(applied, mode).filter((check) => !check.passes).map((c) => c.id), [], `${id} ${mode} WCAG AA`)
+    }
+  }
+  for (const preset of THEME_PRESETS.filter((entry) => entry.badge === "Brands")) {
+    const applied = applyPreset(preset.id)
+    for (const mode of ["light", "dark"] as const) {
+      assert.deepEqual(auditMode(applied, mode).filter((check) => !check.passes).map((c) => c.id), [], `${preset.id} ${mode} WCAG AA`)
+    }
   }
 })
 

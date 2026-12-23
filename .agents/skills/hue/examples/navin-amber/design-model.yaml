@@ -1,0 +1,110 @@
+name: "Navin Amber"
+philosophy: "Sunlit burnt orange tempered by warm parchment and deep espresso. Energetic and bright in presence, muted enough in chroma to live comfortably across long sessions."
+primary_mode: "light"
+brand_domain: "navin_hill design system and studio platform"
+brand_type: "ui-rich"
+mono_for_code: true
+mono_for_metrics: false
+
+ui_studio:
+  id: "navin-amber"
+  title: "Navin Amber"
+  group: "navin_hill"
+  order: 3
+  inherit_defaults: true
+
+primitives:
+  colors:
+    neutral:
+      50: "#FBF7F2"
+      100: "#F5EEE6"
+      200: "#EAE0D4"
+      300: "#D9CBB9"
+      400: "#AA9885"
+      500: "#7C6C5C"
+      600: "#5B4E42"
+      700: "#42372E"
+      800: "#2A221C"
+      900: "#1F1915"
+      950: "#15110E"
+    brand:
+      50: "#FEF4EC"
+      100: "#FCE6D5"
+      200: "#F7C9A6"
+      300: "#F0A975"
+      400: "#E88B4F"
+      500: "#C85F24"
+      600: "#AC4D1B"
+      700: "#8B3D16"
+      800: "#6B2F13"
+      900: "#4A210F"
+      950: "#2C1308"
+    red:   { 50: "#FEF2F2", 500: "#C94440", 900: "#5B1B19" }
+    green: { 50: "#F1FAF4", 500: "#3E8B5F", 900: "#173D27" }
+    amber: { 50: "#FFF9EC", 500: "#C88B29", 900: "#543810" }
+  spacing: [0, 2, 4, 8, 12, 16, 24, 32, 48, 64, 96]
+  radii: [0, 6, 8, 14, 999]
+
+tokens:
+  colors:
+    light:
+      background: "{neutral.50}"
+      surface1: "{neutral.100}"
+      surface2: "{neutral.200}"
+      surface3: "{neutral.300}"
+      border: "{neutral.200}"
+      border_visible: "{neutral.300}"
+      text1: "{neutral.900}"
+      text2: "{neutral.600}"
+      text3: "{neutral.500}"
+      text4: "{neutral.400}"
+      accent: "{brand.500}"
+      accent_subtle: "{brand.100}"
+      secondary: "#F2E2D4"
+    dark:
+      background: "{neutral.950}"
+      surface1: "{neutral.900}"
+      surface2: "{neutral.800}"
+      surface3: "{neutral.700}"
+      border: "{neutral.800}"
+      border_visible: "{neutral.700}"
+      text1: "{neutral.50}"
+      text2: "{neutral.400}"
+      text3: "{neutral.500}"
+      text4: "{neutral.600}"
+      accent: "{brand.400}"
+      accent_subtle: "{brand.950}"
+      secondary: "#3A281E"
+    success: "{green.500}"
+    warning: "{amber.500}"
+    error: "{red.500}"
+    success_bg: { light: "{green.50}", dark: "{green.900}" }
+    warning_bg: { light: "{amber.50}", dark: "{amber.900}" }
+    error_bg:   { light: "{red.50}",   dark: "{red.900}" }
+  spacing:
+    2xs: 2
+    xs: 4
+    sm: 8
+    md: 16
+    lg: 24
+    xl: 32
+    2xl: 48
+    3xl: 64
+    4xl: 96
+  radii:
+    element: 6
+    control: 8
+    component: 8
+    container: 14
+    pill: 999
+  typography:
+    display: { family: "Andada HT", size: "36px", weight: 500, line_height: 1.12 }
+    body: { family: "Vercetti", size: "15px", weight: 400, line_height: 1.55 }
+    mono: { family: "Necto Mono", size: "13px", weight: 400 }
+  elevation:
+    strategy: "subtle"
+  motion:
+    personality: "smooth"
+    easing: "ease-in-out"
+    duration_fast: "140ms"
+    duration_normal: "240ms"

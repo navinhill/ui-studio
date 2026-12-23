@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en" data-brand="rose" data-mode="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>navin_hill Brand Guidelines Sheet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andada+Pro:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-display: "Andada Pro", Georgia, serif;
+      --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+      --font-label: "Instrument Sans", system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+      --radius-shell: 14px;
+      --radius-panel: 8px;
+      --radius-control: 8px;
+      --radius-pill: 999px;
+      --shadow-card: 0 4px 12px -3px rgba(29, 23, 26, 0.09);
+      --background: #FAF6F6;
+      --surface1: #F4EEEE;
+      --surface2: #E9DFDF;
+      --border: #E0D3D3;
+      --text1: #1D171A;
+      --text2: #5A4B4E;
+      --text3: #7B696C;
+      --accent: #A94B63;
+      --accent-fg: #FFFFFF;
+      --secondary: #ECDCE0;
+      --success: #3D8B62;
+      --warning: #C5892F;
+      --error: #C9444B;
+    }
+
+    html[data-brand="rose"][data-mode="dark"] {
+      --background: #141012;
+      --surface1: #1D171A;
+      --surface2: #281F22;
+      --border: #362B2F;
+      --text1: #FAF6F6;
+      --text2: #B8A7AA;
+      --text3: #8D7C80;
+      --accent: #DF839A;
+      --accent-fg: #141012;
+      --secondary: #3A282E;
+      --shadow-card: 0 6px 18px -5px rgba(0, 0, 0, 0.35);
+    }
+
+    html[data-brand="teal"][data-mode="light"] {
+      --background: #F7F6F2;
+      --surface1: #F0EEE8;
+      --surface2: #E4E0D8;
+      --border: #D8D2C8;
+      --text1: #181E1E;
+      --text2: #53544F;
+      --text3: #727068;
+      --accent: #2E6D6E;
+      --accent-fg: #FFFFFF;
+      --secondary: #DFEAE8;
+    }
+
+    html[data-brand="teal"][data-mode="dark"] {
+      --background: #111515;
+      --surface1: #181E1E;
+      --surface2: #222929;
+      --border: #303939;
+      --text1: #F7F6F2;
+      --text2: #B0ACA2;
+      --text3: #848178;
+      --accent: #63A5A3;
+      --accent-fg: #0D1414;
+      --secondary: #233535;
+      --shadow-card: 0 6px 18px -5px rgba(0, 0, 0, 0.35);
+    }
+
+    html[data-brand="amber"][data-mode="light"] {
+      --background: #FBF7F2;
+      --surface1: #F5EEE6;
+      --surface2: #EAE0D4;
+      --border: #DFD2C2;
+      --text1: #1F1915;
+      --text2: #5B4E42;
+      --text3: #7C6C5C;
+      --accent: #C85F24;
+      --accent-fg: #FFFFFF;
+      --secondary: #F2E2D4;
+    }
+
+    html[data-brand="amber"][data-mode="dark"] {
+      --background: #15110E;
+      --surface1: #1F1915;
+      --surface2: #2A221C;
+      --border: #3B3028;
+      --text1: #FBF7F2;
+      --text2: #BFAEA0;
+      --text3: #928070;
+      --accent: #E88B4F;
+      --accent-fg: #15110E;
+      --secondary: #3A281E;
+      --shadow-card: 0 6px 18px -5px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--background);
+      color: var(--text1);
+      font-family: var(--font-body);
+      line-height: 1.55;
+      padding: 32px 24px 96px;
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .sheet {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      gap: 24px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      background: var(--surface1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-shell);
+      box-shadow: var(--shadow-card);
+    }
+
+    .brand-eyebrow {
+      font-family: var(--font-label);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text3);
+    }
+
+    .sheet-title {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+      margin-top: 4px;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--text2);
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .pill-btn.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .panel {
+      background: var(--surface1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-panel);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      gap: 14px;
+    }
+
+    .panel-title {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text3);
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+      gap: 10px;
+    }
+
+    .swatch-card {
+      background: var(--background);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-control);
+      padding: 8px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .swatch-chip {
+      height: 44px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .swatch-bg { background: var(--background); }
+    .swatch-s1 { background: var(--surface1); }
+    .swatch-s2 { background: var(--surface2); }
+    .swatch-accent { background: var(--accent); }
+    .swatch-secondary { background: var(--secondary); }
+    .swatch-ink { background: var(--text1); }
+
+    .swatch-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text1);
+    }
+
+    .swatch-token {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text3);
+    }
+
+    .type-display {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: 0.02em;
+    }
+
+    .type-body {
+      font-size: 15px;
+      color: var(--text2);
+    }
+
+    .type-mono {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text2);
+      background: var(--surface2);
+      padding: 8px 12px;
+      border-radius: var(--radius-control);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-control);
+      padding: 9px 16px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--text1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-control);
+      padding: 9px 16px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge-ok, .badge-warn, .badge-err {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--background);
+    }
+
+    .badge-ok { color: var(--success); }
+    .badge-warn { color: var(--warning); }
+    .badge-err { color: var(--error); }
+
+    .input-demo {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--text1);
+      font-family: var(--font-body);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <header class="topbar">
+      <div>
+        <div class="brand-eyebrow">@navin_hill / ui-studio</div>
+        <h1 class="sheet-title">navin_hill Brand Guidelines</h1>
+      </div>
+      <div class="controls-bar">
+        <button type="button" class="pill-btn active" data-set-brand="rose">Navin Rose</button>
+        <button type="button" class="pill-btn" data-set-brand="teal">Navin Teal</button>
+        <button type="button" class="pill-btn" data-set-brand="amber">Navin Amber</button>
+        <button type="button" class="pill-btn" id="modeToggle">Dark Mode</button>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="panel-title">Core Palette Tokens</div>
+      <div class="swatch-grid">
+        <div class="swatch-card">
+          <div class="swatch-chip swatch-bg"></div>
+          <div class="swatch-name">Canvas</div>
+          <div class="swatch-token">--background</div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip swatch-s1"></div>
+          <div class="swatch-name">Panel</div>
+          <div class="swatch-token">--surface1</div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip swatch-s2"></div>
+          <div class="swatch-name">Rail</div>
+          <div class="swatch-token">--surface2</div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip swatch-accent"></div>
+          <div class="swatch-name">Accent</div>
+          <div class="swatch-token">--accent</div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip swatch-secondary"></div>
+          <div class="swatch-name">Secondary</div>
+          <div class="swatch-token">--secondary</div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip swatch-ink"></div>
+          <div class="swatch-name">Primary Ink</div>
+          <div class="swatch-token">--text1</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="panel">
+        <div class="panel-title">Typography Specimen</div>
+        <div class="type-display">Warm clarity at system scale.</div>
+        <p class="type-body">All three navin_hill presets inherit ui-studio defaults: Andada HT display headings, Vercetti body copy, Instrument Sans micro-labels, and Necto Mono technical readouts.</p>
+        <div class="type-mono">applyPreset("navin-rose" | "navin-teal" | "navin-amber")</div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">Interactive Controls and Radii (14 / 8 / 8 / 999)</div>
+        <div class="action-row">
+          <button type="button" class="btn-primary">Primary Action</button>
+          <button type="button" class="btn-secondary">Secondary Action</button>
+        </div>
+        <input class="input-demo" type="text" value="navin_hill / ui-studio preset preview" aria-label="Sample input">
+        <div class="status-row">
+          <span class="badge-ok">WCAG AA Pass</span>
+          <span class="badge-warn">Draft Tuning</span>
+          <span class="badge-err">Contrast Alert</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const brandBtns = document.querySelectorAll('[data-set-brand]');
+    const modeBtn = document.getElementById('modeToggle');
+
+    brandBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        root.dataset.brand = btn.dataset.setBrand;
+        brandBtns.forEach((b) => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    modeBtn.addEventListener('click', () => {
+      const next = root.dataset.mode === 'dark' ? 'light' : 'dark';
+      root.dataset.mode = next;
+      modeBtn.textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
+      modeBtn.classList.toggle('active', next === 'dark');
+    });
+  </script>
+</body>
+</html>

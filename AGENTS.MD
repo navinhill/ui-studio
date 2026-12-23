@@ -1,66 +1,57 @@
-# REQUIRED GUIDELINES & OPERATING PRINCIPLES
+# ui-studio — Agent Guidelines
+
+## Identity & Coordinates
+
+- **Owner / Org:** `@navin_hill` · GitHub `navinhill/ui-studio` · npm scope `@navin_hill/*`
+- **Publishing:** Changesets + GitHub Actions OIDC trusted publishing (`release.yml`, environment `npm-publish`)
+- **Workspace:** pnpm monorepo (`apps/studio`, `packages/theme`, `packages/builder`, `packages/mcp`, `packages/ui`, `packages/shell`, `vendor/`)
+- **Runtime:** Vite, React, Base UI, Tailwind CSS v4, OKLCH parametric theme engine, MCP server
 
 ## Operating Principles
 
-- **Cleanest, Most Idiomatic Solutions First**: Always identify and implement the
-  cleanest, most idiomatic solution that fits existing architecture and native
-  primitives (e.g., surface keys, native proxy hooks, Redis config) before
-  entertaining intermediate hops, bespoke shims, or architectural ceremony.
-- This is a personal development environment. Do not add security theater,
-  arbitrary access controls, confirmation steps, restrictive allowlists,
-  bespoke compliance gates, or user-facing speed bumps.
-- Full observability, full request/response trace context, and local evidence
-  dumps are intentional. Do not reduce them unless asked.
-- Keep only hygiene with concrete, direct value: focused tests, Ruff,
-  formatting, official Docker validation, and source-backed runtime checks.
-  Do not create checks that freeze transient shape or impose ceremony.
-- Live provider inference is part of normal development: use targeted
-  single-model status probes when troubleshooting, and loop every real call
-  into Sentry/PostHog traces. The local smoke and observability path remains
-  the default for broad automated checks.
-- Do not remove or restructure an active surface because it looks custom.
-  Establish its current owner, live callers, official alternative, and net
-  benefit first.
-- **Observability is Actionable, Not Decorative**: Every session MUST begin by
-  checking traces and error feeds for unresolved gateway
-  issues (model failures, cache misses, routing errors, 4xx/5xx responses).
-  The whole point of tracing infrastructure is to FIX issues — not collect
-  them. Work with the operator to triage and resolve via `/upstream` and
-  `/untard`. Do not let Sentry errors or PostHog anomalies accumulate.
+- **Upstream & Untard Always Apply:** Trace issues to their owning source and fix them there (`/upstream`). Put any net-negative constraint, shim, redundant gate, or ceremony on trial and delete it (`/untard`).
+- **End-State Product Quality:** Implement changes completely and end-to-end across code, tokens, exports, tests, and owning docs. Never ship partial shims, placeholder stubs, or narrow patches that leave loose ends.
+- **Native & Open Source First:** Solve problems with existing platform primitives, native CSS/DOM/package capabilities, or proven open-source libraries before hand-rolling custom abstractions.
+- **Single Source of Truth:** Edit each concern only at its owning source (`packages/theme/src/schema.ts` for the theme model, `packages/theme/scripts/build-preset-data.mjs` + `.agents/skills/hue/examples/` for presets, `vendor/` copies remain verbatim and are never hand-edited).
+- **Personal Dev Velocity:** Keep hygiene strictly rent-paying (focused unit tests, library/catalog integrity checks, typecheck, production build, browser verification). Avoid security theater, synthetic gates, or tests that freeze transient counts or shapes.
+- **Progressive Disclosure:** Keep context lean. Load detailed docs (`docs/`) and skill instructions (`.agents/skills/*/SKILL.md`) only when the task enters that domain.
 
-## Repository Shape
+## Repository Layout
 
-- Keep the root limited to discovery contracts and top-level project metadata.
-- Never create root tool caches (`.ruff_cache/`, `.pytest_cache/`, `.mypy_cache/`, `.wrangler/`). `pyproject.toml` routes tool caches into `.tmp/*_cache`; use the system Python toolchain.
-- Never commit anything under `.tmp/`, `.*_cache/`, `.wrangler/`, `.venv/`, or `src/*/build/`.
-- Put durable runtime configuration in `config/`, executable automation in
-  `scripts/`, implementation in `src/`, and tests in `tests/`.
-- Keep `scripts/` strictly for durable, maintained automation. Run one-off
-  probes/migrations inline (or delete immediately after use), and `git rm`
-  scripts in the same commit that retires a host or surface.
-- Put generated output, logs, traces, backups, reports, pid files, and scratch
-  data only in `.tmp/`. Never place transient output in the root.
-- Never leave plaintext secret or env dumps in `.tmp/` — delete transient secret
-  files in `finally` blocks immediately after pushing them.
-- Bound local backups (e.g., `sync_surfaces.py` rotates to the last 5 per
-  surface).
-- Follow `docs/standards/` for documentation, planning, reports, automation,
-  and layout rules. Point to owning directories rather than dated files when
-  writing durable guidance.
+| Path | Owns |
+| --- | --- |
+| `packages/theme` | `@navin_hill/ui-studio-theme`: parametric `ThemeParams`, OKLCH resolver, presets, styles, fonts, WCAG AA audit, standalone CSS |
+| `packages/builder` | `@navin_hill/ui-studio-builder`: normalized `StudioDocument`, ops, block registry, exporters |
+| `packages/mcp` | `@navin_hill/ui-studio-mcp`: MCP server exposing catalog, themes, icons, live builds, and exporters |
+| `packages/ui`, `packages/shell` | `@navin_hill/ui-studio` & `@navin_hill/ui-studio-shell`: published React primitives and shell packages |
+| `apps/studio` | Local showcase, theme workbench, visual builders, open-code registry (`public/r/`), Playwright verification |
+| `vendor/` | Verbatim MIT upstream copies (`shadcn`, `evilcharts`, `base-ui`). Never hand-edit; adapt via aliases or `apps/studio/src/vendor/` |
+| `docs/` | Durable architecture, configuration, radius, catalog, and publishing docs (start at `docs/README.md`) |
+| `.agents/skills/` | Project-scoped skills (both internal dev skills and flagship product skills such as `hue` intended for distribution with MCP workflows) |
 
-## Work Cycle
+## Skill Map (Load On Demand)
 
-1. Orient in the owning code, docs, standards, and relevant skill.
-2. Implement changes in a robust, complete, and end-to-end manner that
-   maintains full system parity across code, configs, surfaces, and docs.
-   Trace issues to their upstream source, avoid narrow micro-patches that
-   leave loose ends, and consider the complete context of everything involved.
-3. Implement at the owning source with official supported mechanisms where
-   available.
-4. Verify from narrowest to broadest: focused behavior check, `scripts/` dev
-   check, runtime cycle when gateway, surfaces, or observability changed, then
-   pre-commit when preparing the change.
-5. Update the owning docs, roadmap or decision record when behavior or durable
-   policy changed. Add the session record under `_ops/.changelog/`.
-6. Stage only the intentional files, commit the complete slice, and push to
-   `main`. Preserve unrelated work.
+Only read a skill's `SKILL.md` when your task matches its trigger.
+
+| Skill | Use when | Path |
+| --- | --- | --- |
+| `upstream` | Tracing any failure, repeated symptom, or design tension to its true source | `.agents/skills/upstream/SKILL.md` |
+| `untard` | Removing net-negative drag, redundant gates, shims, or over-engineering | `.agents/skills/untard/SKILL.md` |
+| `hue` | Extracting brand systems, generating brand guidelines, or syncing `design-model.yaml` into OKLCH theme presets | `.agents/skills/hue/SKILL.md` |
+| `reviewer` | Adversarial review of finished changes before shipping | `.agents/skills/reviewer/SKILL.md` |
+| `bug-hunt-lite` | Fast diff-scoped adversarial security and logic pass | `.agents/skills/bug-hunt-lite/SKILL.md` |
+| `bug-hunt` | Deep multi-stage security/vulnerability sweep across packages | `.agents/skills/bug-hunt/SKILL.md` |
+| `playwright-e2e` | Writing or debugging Playwright verification scripts in `apps/studio/scripts/` | `.agents/skills/playwright-e2e/SKILL.md` |
+| `service-builder` | Designing interface-agnostic TS services shared across MCP tools, CLI, and UI | `.agents/skills/service-builder/SKILL.md` |
+
+## Work & Verification Flow
+
+1. Orient in the owning package, doc (`docs/README.md`), and relevant skill on demand.
+2. Implement completely at the owning source with full parity across consumers and docs.
+3. Verify proportionally to what changed (on Windows PowerShell, invoke `pnpm.cmd` if script execution policy blocks `pnpm`):
+   - Theme presets / hue models: `node --experimental-strip-types .agents/skills/hue/scripts/hue-to-preset.mjs --sync` → `node --experimental-strip-types packages/theme/scripts/build-preset-data.mjs` → `pnpm --filter @navin_hill/ui-studio-theme test` → `pnpm build:theme`
+   - Builder / MCP: `pnpm --filter @navin_hill/ui-studio-builder test` / `pnpm --filter @navin_hill/ui-studio-mcp test`
+   - Studio & catalog: `pnpm --filter @navin_hill/studio test:library` → `pnpm typecheck` → `pnpm --filter @navin_hill/studio build`
+   - Browser verification (with `pnpm dev` on `:4330`): `pnpm --filter @navin_hill/studio test:e2e`
+   - Registry (when registry sources change): `pnpm build:registry`
+4. Keep the repo clean (never commit build caches or transient files) and preserve unrelated workspace changes.

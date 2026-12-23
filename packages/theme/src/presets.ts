@@ -10,6 +10,11 @@ export interface ThemePreset {
 }
 export const THEME_PRESETS = presetData as ThemePreset[]
 
+/** Ordered unique preset groups derived directly from THEME_PRESETS (single source of truth). */
+export const THEME_PRESET_GROUPS: readonly string[] = [
+  ...new Set(THEME_PRESETS.map((preset) => preset.badge).filter((badge): badge is string => Boolean(badge))),
+]
+
 const MODES = ["light", "dark"] as const satisfies readonly Mode[]
 const CONTROL_KEYS = ["base", "hover", "active", "button", "buttonHover", "buttonActive"] as const satisfies readonly (keyof Controls)[]
 

@@ -1,0 +1,115 @@
+name: "Stripe"
+philosophy: "Financial infrastructure rendered with crisp editorial clarity. Pure white canvases, deep midnight-slate ink, cool architectural surfaces, and unmistakable electric blurple signals."
+primary_mode: "light"
+brand_domain: "payments and financial infrastructure"
+brand_type: "ui-rich"
+mono_for_code: true
+mono_for_metrics: false
+
+ui_studio:
+  id: "brand-stripe"
+  title: "Stripe"
+  group: "Brands"
+  order: 11
+  inherit_defaults: false
+  fonts:
+    ui: "plus-jakarta-sans"
+    display: "plus-jakarta-sans"
+    label: "plus-jakarta-sans"
+    mono: "geist-mono"
+
+primitives:
+  colors:
+    neutral:
+      50: "#FFFFFF"
+      100: "#F6F9FC"
+      200: "#E5EDF5"
+      300: "#CBD6E2"
+      400: "#8792A2"
+      500: "#596778"
+      600: "#3C4C60"
+      700: "#243449"
+      800: "#142438"
+      900: "#0A2540"
+      950: "#061B31"
+    brand:
+      50: "#F2F0FF"
+      100: "#E4DFFF"
+      200: "#C8BFFF"
+      300: "#A594FF"
+      400: "#7E6BFF"
+      500: "#533AFD"
+      600: "#422BD9"
+      700: "#3420B3"
+      800: "#27188A"
+      900: "#1B1161"
+      950: "#110A3E"
+    red:   { 50: "#FEF2F2", 500: "#DF1B41", 900: "#5B1020" }
+    green: { 50: "#ECFDF5", 500: "#00B67A", 900: "#0C4230" }
+    amber: { 50: "#FFFBEB", 500: "#E59819", 900: "#54370B" }
+  spacing: [0, 2, 4, 8, 12, 16, 24, 32, 48, 64, 96]
+  radii: [0, 4, 6, 8, 10]
+
+tokens:
+  colors:
+    light:
+      background: "{neutral.50}"
+      surface1: "{neutral.100}"
+      surface2: "{neutral.200}"
+      surface3: "{neutral.300}"
+      border: "{neutral.200}"
+      border_visible: "{neutral.300}"
+      text1: "{neutral.950}"
+      text2: "{neutral.600}"
+      text3: "{neutral.500}"
+      text4: "{neutral.400}"
+      accent: "{brand.500}"
+      accent_subtle: "{brand.100}"
+      secondary: "{neutral.200}"
+    dark:
+      background: "{neutral.950}"
+      surface1: "{neutral.900}"
+      surface2: "{neutral.800}"
+      surface3: "{neutral.700}"
+      border: "#1F3248"
+      border_visible: "{neutral.700}"
+      text1: "{neutral.50}"
+      text2: "{neutral.300}"
+      text3: "{neutral.400}"
+      text4: "{neutral.500}"
+      accent: "{brand.400}"
+      accent_subtle: "{brand.950}"
+      secondary: "#1B2E46"
+    success: "{green.500}"
+    warning: "{amber.500}"
+    error: "{red.500}"
+    success_bg: { light: "{green.50}", dark: "{green.900}" }
+    warning_bg: { light: "{amber.50}", dark: "{amber.900}" }
+    error_bg:   { light: "{red.50}",   dark: "{red.900}" }
+  spacing:
+    2xs: 2
+    xs: 4
+    sm: 8
+    md: 16
+    lg: 24
+    xl: 32
+    2xl: 48
+    3xl: 64
+    4xl: 96
+  radii:
+    element: 4
+    control: 4
+    component: 6
+    container: 10
+    pill: 999
+  typography:
+    display: { family: "Plus Jakarta Sans", size: "48px", weight: 600, line_height: 1.08 }
+    body: { family: "Plus Jakarta Sans", size: "15px", weight: 400, line_height: 1.55 }
+    mono: { family: "Geist Mono", size: "13px", weight: 400 }
+  elevation:
+    strategy: "subtle"
+  motion:
+    personality: "smooth"
+    easing: "ease-in-out"
+    duration_fast: "140ms"
+    duration_normal: "220ms"

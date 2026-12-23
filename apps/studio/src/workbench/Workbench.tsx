@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { Moon, SlidersHorizontal, Sun } from "lucide-react"
 
-import { auditMode, auditSummary, CONTROL_RANGES, THEME_PRESETS, THEME_STYLES, type Mode, type ThemeParams } from "@navin_hill/ui-studio-theme"
+import { auditMode, auditSummary, CONTROL_RANGES, THEME_PRESET_GROUPS, THEME_PRESETS, THEME_STYLES, type Mode, type ThemeParams } from "@navin_hill/ui-studio-theme"
 
 import { EdgeResize } from "../components/EdgeResize"
 import { SelectField } from "./controls"
@@ -52,7 +52,7 @@ interface WorkbenchProps {
 
 const themeGroups = [
   { options: [{ value: "", label: "Custom" }, { value: "default", label: "Default" }] },
-  ...(["Atelier", "TweakCN", "DaisyUI"] as const).map((group) => ({
+  ...THEME_PRESET_GROUPS.map((group) => ({
     label: group,
     options: THEME_PRESETS.filter((preset) => preset.badge === group).map((preset) => ({ value: preset.id, label: preset.title })),
   })),

@@ -1,0 +1,111 @@
+name: "navin_hill"
+philosophy: "Warm editorial clarity engineered for durable software systems. Softly tinted mineral neutrals, calibrated humanist typography, and three signature colorways (Rose, Warm Teal, Warm Amber) carry light and dark modes with equal intent."
+primary_mode: "light"
+brand_domain: "navin_hill design system, ui-studio workbench, and software products"
+brand_type: "ui-rich"
+mono_for_code: true
+mono_for_metrics: false
+
+primitives:
+  colors:
+    neutral:
+      50: "#FAF6F6"
+      100: "#F4EEEE"
+      200: "#E9DFDF"
+      300: "#D9CBCB"
+      400: "#A89698"
+      500: "#7B696C"
+      600: "#5A4B4E"
+      700: "#423538"
+      800: "#281F22"
+      900: "#1D171A"
+      950: "#141012"
+    brand:
+      50: "#FDF2F4"
+      100: "#F9E2E7"
+      200: "#F2C5CF"
+      300: "#E79CAE"
+      400: "#DF839A"
+      500: "#A94B63"
+      600: "#8F3B51"
+      700: "#742E40"
+      800: "#5A2332"
+      900: "#3B1721"
+      950: "#260E15"
+    teal:
+      50: "#EFF7F6"
+      400: "#63A5A3"
+      500: "#2E6D6E"
+      950: "#0A1B1C"
+    amber:
+      50: "#FEF4EC"
+      400: "#E88B4F"
+      500: "#C85F24"
+      950: "#2C1308"
+    red:   { 50: "#FEF2F2", 500: "#C9444B", 900: "#5C1B20" }
+    green: { 50: "#F1FBF5", 500: "#3D8B62", 900: "#173D2A" }
+    amber_status: { 50: "#FFF9EC", 500: "#C5892F", 900: "#543712" }
+  spacing: [0, 2, 4, 8, 12, 16, 24, 32, 48, 64, 96]
+  radii: [0, 6, 8, 14, 999]
+
+tokens:
+  colors:
+    light:
+      background: "{neutral.50}"
+      surface1: "{neutral.100}"
+      surface2: "{neutral.200}"
+      surface3: "{neutral.300}"
+      border: "{neutral.200}"
+      border_visible: "{neutral.300}"
+      text1: "{neutral.900}"
+      text2: "{neutral.600}"
+      text3: "{neutral.500}"
+      text4: "{neutral.400}"
+      accent: "{brand.500}"
+      accent_subtle: "{brand.100}"
+    dark:
+      background: "{neutral.950}"
+      surface1: "{neutral.900}"
+      surface2: "{neutral.800}"
+      surface3: "{neutral.700}"
+      border: "{neutral.800}"
+      border_visible: "{neutral.700}"
+      text1: "{neutral.50}"
+      text2: "{neutral.400}"
+      text3: "{neutral.500}"
+      text4: "{neutral.600}"
+      accent: "{brand.400}"
+      accent_subtle: "{brand.950}"
+    success: "{green.500}"
+    warning: "{amber_status.500}"
+    error: "{red.500}"
+    success_bg: { light: "{green.50}", dark: "{green.900}" }
+    warning_bg: { light: "{amber_status.50}", dark: "{amber_status.900}" }
+    error_bg:   { light: "{red.50}", dark: "{red.900}" }
+  spacing:
+    2xs: 2
+    xs: 4
+    sm: 8
+    md: 16
+    lg: 24
+    xl: 32
+    2xl: 48
+    3xl: 64
+    4xl: 96
+  radii:
+    element: 6
+    control: 8
+    component: 8
+    container: 14
+    pill: 999
+  typography:
+    display: { family: "Andada Pro", size: "36px", weight: 500, line_height: 1.12 }
+    body: { family: "Plus Jakarta Sans", size: "15px", weight: 400, line_height: 1.55 }
+    mono: { family: "IBM Plex Mono", size: "13px", weight: 400 }
+  elevation:
+    strategy: "subtle"
+  motion:
+    personality: "smooth"
+    easing: "ease-in-out"
+    duration_fast: "140ms"
+    duration_normal: "240ms"

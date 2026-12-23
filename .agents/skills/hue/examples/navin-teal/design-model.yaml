@@ -1,0 +1,110 @@
+name: "Navin Teal"
+philosophy: "Warm stone meets muted coastal teal. Grounded, calm, and legible without ever drifting into clinical cyan, pairing sandstone neutrals with deep mineral teal."
+primary_mode: "light"
+brand_domain: "navin_hill design system and studio platform"
+brand_type: "ui-rich"
+mono_for_code: true
+mono_for_metrics: false
+
+ui_studio:
+  id: "navin-teal"
+  title: "Navin Teal"
+  group: "navin_hill"
+  order: 2
+  inherit_defaults: true
+
+primitives:
+  colors:
+    neutral:
+      50: "#F7F6F2"
+      100: "#F0EEE8"
+      200: "#E4E0D8"
+      300: "#D2CCC2"
+      400: "#9E9A90"
+      500: "#727068"
+      600: "#53544F"
+      700: "#383E3D"
+      800: "#222929"
+      900: "#181E1E"
+      950: "#111515"
+    brand:
+      50: "#EFF7F6"
+      100: "#DCECEB"
+      200: "#BAD9D7"
+      300: "#8DC0BD"
+      400: "#63A5A3"
+      500: "#2E6D6E"
+      600: "#245859"
+      700: "#1C4647"
+      800: "#163637"
+      900: "#102728"
+      950: "#0A1B1C"
+    red:   { 50: "#FEF2F2", 500: "#C94842", 900: "#5B1E1B" }
+    green: { 50: "#F0FAF4", 500: "#3C8A61", 900: "#163C28" }
+    amber: { 50: "#FFF8EC", 500: "#C58A2E", 900: "#543812" }
+  spacing: [0, 2, 4, 8, 12, 16, 24, 32, 48, 64, 96]
+  radii: [0, 6, 8, 14, 999]
+
+tokens:
+  colors:
+    light:
+      background: "{neutral.50}"
+      surface1: "{neutral.100}"
+      surface2: "{neutral.200}"
+      surface3: "{neutral.300}"
+      border: "{neutral.200}"
+      border_visible: "{neutral.300}"
+      text1: "{neutral.900}"
+      text2: "{neutral.600}"
+      text3: "{neutral.500}"
+      text4: "{neutral.400}"
+      accent: "{brand.500}"
+      accent_subtle: "{brand.100}"
+      secondary: "#DFEAE8"
+    dark:
+      background: "{neutral.950}"
+      surface1: "{neutral.900}"
+      surface2: "{neutral.800}"
+      surface3: "{neutral.700}"
+      border: "{neutral.800}"
+      border_visible: "{neutral.700}"
+      text1: "{neutral.50}"
+      text2: "{neutral.400}"
+      text3: "{neutral.500}"
+      text4: "{neutral.600}"
+      accent: "{brand.400}"
+      accent_subtle: "{brand.950}"
+      secondary: "#233535"
+    success: "{green.500}"
+    warning: "{amber.500}"
+    error: "{red.500}"
+    success_bg: { light: "{green.50}", dark: "{green.900}" }
+    warning_bg: { light: "{amber.50}", dark: "{amber.900}" }
+    error_bg:   { light: "{red.50}",   dark: "{red.900}" }
+  spacing:
+    2xs: 2
+    xs: 4
+    sm: 8
+    md: 16
+    lg: 24
+    xl: 32
+    2xl: 48
+    3xl: 64
+    4xl: 96
+  radii:
+    element: 6
+    control: 8
+    component: 8
+    container: 14
+    pill: 999
+  typography:
+    display: { family: "Andada HT", size: "36px", weight: 500, line_height: 1.12 }
+    body: { family: "Vercetti", size: "15px", weight: 400, line_height: 1.55 }
+    mono: { family: "Necto Mono", size: "13px", weight: 400 }
+  elevation:
+    strategy: "subtle"
+  motion:
+    personality: "smooth"
+    easing: "ease-in-out"
+    duration_fast: "140ms"
+    duration_normal: "240ms"

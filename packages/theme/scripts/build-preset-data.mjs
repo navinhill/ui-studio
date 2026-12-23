@@ -341,11 +341,20 @@ const atelierPresets = atelier.map(([id, title, fonts, radius, variant, light, d
   }
 })
 
-const data = [...atelierPresets, ...tweakcnPresets, ...daisyPresets]
+// --- Source 0: hue-generated presets (`navin_hill` brand themes + live-extracted `Brands`) -----
+const huePresetsPath = path.join(sourcesDir, "hue-presets.json")
+const huePresets = fs.existsSync(huePresetsPath) ? JSON.parse(fs.readFileSync(huePresetsPath, "utf8")) : []
+
+const data = [...huePresets, ...atelierPresets, ...tweakcnPresets, ...daisyPresets]
 const ids = new Set(data.map((preset) => preset.id))
 if (ids.size !== data.length) throw new Error("Duplicate preset ids")
-if (data.length !== 100) throw new Error("Expected 100 presets, got " + data.length)
+if (data.length < 100) throw new Error("Expected at least 100 presets, got " + data.length)
 
 fs.writeFileSync(path.join(packageDir, "src/preset-data.json"), JSON.stringify(data) + "\n")
-console.log("Generated", data.length, "presets:", atelierPresets.length, "atelier,", tweakcnPresets.length, "tweakcn,", daisyPresets.length, "daisyui")
+const groupCounts = data.reduce((acc, preset) => {
+  const key = preset.badge ?? "Other"
+  acc[key] = (acc[key] ?? 0) + 1
+  return acc
+}, {})
+console.log("Generated", data.length, "presets:", Object.entries(groupCounts).map(([k, v]) => `${v} ${k}`).join(", "))
 if (unmappedFonts.size) console.log("Unmapped source fonts (fallback used):", [...unmappedFonts].sort().join(", "))
