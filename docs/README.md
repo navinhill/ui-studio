@@ -12,6 +12,7 @@ the workbench, and where the product is heading.
 | [radius-system.md](./radius-system.md) | Confirmed radius mapping, industry-standard 999px pill, and the vendor bridge (token remap + semantic `[data-slot]` overrides). |
 | [catalog.md](./catalog.md) | What the showcase contains: components, charts (shadcn, EvilCharts, TanStack Charts), forms & hooks, tables, shells, icons, demos, what is mounted, what is listed as blocked. |
 | [publishing.md](./publishing.md) | Framework-agnostic publishing architecture: compiled theme package, standalone CSS, open-code registry (`/r/*.json`), and preserving `packages/ui` & `packages/shell` for `studio-admin`. |
+| [observability.md](./observability.md) | Sentry + PostHog instrumentation across Studio (`@sentry/react`, `posthog-js`, source maps, replay, tracing, logs, metrics) and MCP (`@sentry/node`, `posthog-node`), plus root `.env` config. |
 | [roadmap.md](./roadmap.md) | The next plan (visual app setup + publish flow) and the foundation rules that keep it adaptable. |
 | [../packages/theme/MAPPING.md](../packages/theme/MAPPING.md) | Exact source → output contract for the theme engine, preset and font adapters. |
 | [../apps/studio/README.md](../apps/studio/README.md) | How to run, verify and navigate the studio app. |

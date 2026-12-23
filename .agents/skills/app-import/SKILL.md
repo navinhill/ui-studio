@@ -1,88 +1,47 @@
 ---
 name: app-import
-description: Fold an external app into studio-admin as an importable package — register its manifest, migrate its data layer (Path A vs B), map its theme tokens, and wash its provider/LLM calls behind the host contract. Use when adding/importing an app (Sherlock, StoryBoard, Realtor, or any compatible React app) into the content panel, or when wiring the host capability contract (data/storage/chat) for a new app.
+description: Fold a compatible React app into the ui-studio shell and builder ecosystem — declare its AppManifest, adopt semantic theme tokens, and isolate backend/AI dependencies behind the host AppContext capability contract (data/storage/chat). Use when importing or authoring an app package for @navin_hill/ui-studio-shell or @navin_hill/ui-studio-builder.
 ---
 
 # App Import
 
-Import a compatible React app so it renders in the studio-admin content panel,
-appears in the sidebar + settings rail, and adopts the host's identity/auth/data
-model — without coupling to a concrete backend.
+Import or author a React app so it mounts cleanly inside `@navin_hill/ui-studio-shell`
+(content panel, full-bleed, or sandboxed iframe), integrates with sidebar navigation,
+search, and settings, and stays completely decoupled from any concrete backend.
 
-## The contract (north star)
+## The Capability Contract (North Star)
 
-An app imports a **capability**, never a concrete backend. The host provides:
+An app imports **capabilities**, never a concrete backend or provider SDK.
+The host injects `AppProps` (`{ account, ctx }`) defined in `packages/shell/src/context.ts`:
 
 - `account` — resolved tenant (`{ id, isPersonal }`)
-- `data` — `AppDataController` (get/put/remove/list/subscribe), account-scoped
-- `storage` — `StorageAdapter` (bucket put/url/remove)
-- `chat` — `ChatTransport` (model-agnostic stream; Agency Gateway)
+- `ctx.data` — `AppDataController` (`get`, `put`, `remove`, `list`, `subscribe`), scoped to the app & account
+- `ctx.storage` — `StorageAdapter` (`put`, `url`, `remove`)
+- `ctx.chat` — `ChatTransport` (`stream(request, onText)`) — model-agnostic streaming transport
 
-The app never imports `@supabase/supabase-js`, `firebase/firestore`,
-`better-sqlite3`, or `@google/genai`. Described in
-`@navin_hill/ui-studio-shell/context` (node_modules).
+The app never imports database drivers, cloud storage SDKs, or LLM vendor clients directly.
 
-## The shape
+## Owning Modules in `ui-studio`
 
-| Piece                       | Location                                                             |
-| --------------------------- | -------------------------------------------------------------------- |
-| Contract types              | `@navin_hill/ui-studio-shell/{manifest,context}`                     |
-| Registry + mount + settings | `@navin_hill/ui-studio-shell/registry/*`                             |
-| Host AppContext (Supabase)  | `apps/web/lib/apps/app-context.client.ts`                            |
-| App Catalog (Layer 1)       | `apps/web/lib/apps/catalog.ts` (`BUILT_IN_APPS` + `IMPORTABLE_APPS`) |
-| Client loaders (imports)    | `apps/web/lib/apps/loaders.client.ts`                                |
-| Account resolver            | `apps/web/lib/server/workspace/resolve-workspace-account.ts`         |
-| Installed-apps data layer   | `workspace/apps/_lib/{schemas,server}`                               |
-| Schema (Path B)             | `apps/web/supabase/schemas/18-installed-apps.sql`                    |
+| Concern | Owning Path |
+| --- | --- |
+| Capability contract (`AppContext`, `AppProps`) | `packages/shell/src/context.ts` |
+| Manifest schema (`AppManifest`, `AppMount`, `AppCapability`) | `packages/shell/src/manifest.ts` |
+| Host registry & mount runtime | `packages/shell/src/registry/{registry-provider,app-mount,settings}.ts*` |
+| Builder manifest exporter | `packages/builder` (`exportAppManifest`) |
+| Theme tokens & semantic CSS bridge | `packages/theme` (`@navin_hill/ui-studio-theme`) |
 
-## Import recipe
+## Import Recipe
 
-1. **Vet with iframe first (fit/feel).** Register an `iframe` manifest pointing
-   at the app's deployed URL to preview it without a runtime port.
-2. **Choose the data path (the hard decision):**
-   - **Path B (default for permissioned apps)** — migrate tables into `public`
-     with an `account_id` FK, RLS on, column-level grants. The app inherits the
-     tenant model. Authorization is enforced by the host.
-   - **Path A (external)** — keep the app's own Neon/S3/Drive; store non-secret
-     connection metadata in `app_connections`, credentials in Supabase Vault.
-     **Cannot be RLS-enforced** — access control lives in the external system.
-3. **Port the UI.** Copy into `packages/studio-<app>` (published as
-   `@navin_hill/studio-<app>`),
-   swap the router off `react-router-dom` (or keep an internal hash router),
-   read theme **semantic tokens** (never raw hex).
-4. **Wash providers.** Replace direct `@google/genai` etc. with `ctx.chat` /
-   `ctx.data`. Keys stay server-side.
-5. **Register the manifest** in `apps/web/lib/apps/catalog.ts`:
-   - Built-in seed page → `BUILT_IN_APPS` with `mount: 'route'`, `route`, `group`.
-   - Imported package → `IMPORTABLE_APPS` with `mount: 'content-panel'` (or
-     `iframe`/`full-bleed`/`custom`), `capabilities`, optional `settings`.
-   - Put the lazy `loader` in `apps/web/lib/apps/loaders.client.ts` (client-only
-     — a function never crosses the RSC boundary; the catalog holds metadata
-     only).
-     Nav/search/settings all read the registry automatically — **no separate
-     wiring step**. A manifest IS the nav entry, search row, and settings section.
-6. **Ship the schema** when Path B: add `apps/web/supabase/schemas/NN-<app>.sql`,
-   mirror into a migration, add `database.types.ts` rows, enable RLS +
-   column-scoped grants + `account_id = auth.uid() OR has_role_on_account(id)`
-   (personal accounts have no membership row).
+1. **Preview with `iframe` first (optional fit check).** Declare a manifest with `mount: 'iframe'` and `iframe: { src, sandbox }` to verify layout fit before porting code.
+2. **Decouple data & AI calls.** Replace direct database, storage, or LLM client imports with `ctx.data`, `ctx.storage`, and `ctx.chat`. Declare required capabilities in `manifest.capabilities` (`'data' | 'storage' | 'chat'`) so the host verifies them before mounting.
+3. **Adopt semantic theme tokens.** Replace hardcoded colors, fonts, and radii with `@navin_hill/ui-studio-theme` semantic tokens (`--background`, `--card`, `--foreground`, `--primary`, `--border`, `--ui-radius-{shell,panel,control,pill}`). Both light and dark modes work automatically when tokens are respected.
+4. **Normalize routing.** Keep internal navigation self-contained (hash routing or local state) so the app does not fight the host shell's router.
+5. **Define one `AppManifest`.** Provide `appId` (`^[a-z0-9][a-z0-9-]*$`), `title`, `mount` (`'content-panel' | 'full-bleed' | 'iframe' | 'custom'`), `route`, `group`, optional `capabilities`, optional `settings` (`AppSettingsSection`), and a lazy `loader: () => Promise<{ default: ComponentType<AppProps> }>`.
+6. **Verify end-to-end.** Run `pnpm typecheck`, mount the app inside the shell across light & dark modes, and confirm navigation, search, and settings entries resolve strictly from the manifest.
 
-## Constraints / traps
+## Rules & Pitfalls
 
-- **Personal accounts have no membership row.** Every RLS policy must include
-  `account_id = (select auth.uid()) OR has_role_on_account(account_id)`.
-- **`ALTER TYPE ... ADD VALUE` fails inside a migration transaction.** Reuse
-  existing permissions (`settings.manage`) rather than adding enum values.
-- **Column privileges beat RLS for identity columns.** grant `update (cols)`,
-  never table-level UPDATE on tables with `account_id`/FK identity columns.
-- **`cleanupUnusedCatalogs: true`** prunes `pnpm-workspace.yaml` entries with no
-  referent — add the `package.json` dep in the same pass.
-- **Theme is free if you hold discipline** — semantic tokens, one-time
-  token-name mapping for apps with their own design tokens.
-
-## After import
-
-- `pnpm --filter web typecheck` then `pnpm --filter web build`.
-- If schema/RMSS changed, run the RLS review: `/rls-review` (cloud-only DB — no
-  local pgTAP suite; verify against the live project).
-- Update `planning/research/audit/app-import-framework-audit.md` with the new
-  documented app + any deviations.
+- **One manifest drives everything.** Navigation, command search, mount mode, and settings rail entries derive from `AppManifest` — never maintain parallel hardcoded registries.
+- **No host-specific leaks.** Do not hardcode a specific host app's paths, auth layer, or database schema inside an imported app package.
+- **Settings stay owned by the app.** Contribute an `AppSettingsSection` (`id`, `label`, optional lazy `render`); the host prefixes `appId` to avoid collisions.

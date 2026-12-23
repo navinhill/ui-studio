@@ -38,11 +38,11 @@ Only read a skill's `SKILL.md` when your task matches its trigger.
 | `upstream` | Tracing any failure, repeated symptom, or design tension to its true source | `.agents/skills/upstream/SKILL.md` |
 | `untard` | Removing net-negative drag, redundant gates, shims, or over-engineering | `.agents/skills/untard/SKILL.md` |
 | `hue` | Extracting brand systems, generating brand guidelines, or syncing `design-model.yaml` into OKLCH theme presets | `.agents/skills/hue/SKILL.md` |
-| `reviewer` | Adversarial review of finished changes before shipping | `.agents/skills/reviewer/SKILL.md` |
 | `bug-hunt-lite` | Fast diff-scoped adversarial security and logic pass | `.agents/skills/bug-hunt-lite/SKILL.md` |
 | `bug-hunt` | Deep multi-stage security/vulnerability sweep across packages | `.agents/skills/bug-hunt/SKILL.md` |
-| `playwright-e2e` | Writing or debugging Playwright verification scripts in `apps/studio/scripts/` | `.agents/skills/playwright-e2e/SKILL.md` |
 | `service-builder` | Designing interface-agnostic TS services shared across MCP tools, CLI, and UI | `.agents/skills/service-builder/SKILL.md` |
+| `app-import` | Packaging or mounting an external React app behind the `@navin_hill/ui-studio-shell` capability contract | `.agents/skills/app-import/SKILL.md` |
+| `react-form-builder` | Building accessible, framework-agnostic forms with `react-hook-form`, Zod, Base UI `Field`, and studio form hooks | `.agents/skills/react-form-builder/SKILL.md` |
 
 ## Work & Verification Flow
 

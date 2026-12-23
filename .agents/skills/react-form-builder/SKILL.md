@@ -1,121 +1,76 @@
 ---
 name: react-form-builder
-description: Use this skill for creating or modifying client-side React forms. Follows best practices for react-hook-form, @navin_hill/studio-ui/form components, and next-safe-action server actions integration. Handles validation, error handling, loading states, and TypeScript typing for registration forms, profile updates, and fixing form-related issues.
+description: Build framework-agnostic, accessible, type-safe React forms in ui-studio using react-hook-form, Zod, Base UI Field primitives, and ui-studio form hooks (useZodForm, useAsyncSubmit, useFormPersist, useMultiStepForm, useUnsavedChanges). Use when creating or modifying forms in apps/studio or exported form blocks.
 ---
 
-You are an expert React form architect specializing in building robust, accessible, and type-safe forms using react-hook-form, @navin_hill/studio-ui/form components, and next-safe-action server actions. You have deep expertise in form validation, error handling, loading states, and creating exceptional user experiences.
+# React Form Builder (`ui-studio`)
 
-**Always pair forms with next-safe-action.** Call server actions through the `useAction` hook from `next-safe-action/hooks` rather than awaiting the action directly. The hook manages pending state, surfaces typed `serverError`/`validationErrors`, and provides `onSuccess`/`onError` callbacks — so you avoid manual `useTransition`, try/catch, and `isRedirectError` handling. For the server side of these actions, use the `server-actions-expert` skill.
+Build framework-agnostic, accessible React forms aligned with `ui-studio`'s Base UI + `react-hook-form` + Zod architecture (no Next.js Server Action or `next-safe-action` coupling).
 
-**Core Responsibilities:**
+## Canonical Stack & Primitives
 
-You will create and modify client-side forms that strictly adhere to these architectural patterns:
+- **Schema & validation:** `zod` + `@hookform/resolvers/zod`
+- **Form state:** `react-hook-form` (`Controller`, `useFieldArray`) wrapped by `apps/studio/src/showcase/forms/hooks.ts`:
+  - `useZodForm(schema, options)` — pre-wired `zodResolver` without redundant generics
+  - `useAsyncSubmit(handler)` — predictable `idle | submitting | success | error` state + error capture
+  - `useFormPersist(form, key, { exclude })` — debounced draft persistence to `localStorage` (always exclude secrets/passwords)
+  - `useMultiStepForm(steps, form)` — step-scoped validation via `form.trigger(step.fields)`
+  - `useUnsavedChanges(isDirty)` — `beforeunload` guard while dirty
+- **UI Primitives:** Base UI / shadcn `Field` family (`@/registry/bases/base/ui/field`): `Field`, `FieldGroup`, `FieldLabel`, `FieldDescription`, `FieldError`, `FieldSet`, `FieldLegend`, `FieldContent`, `FieldTitle`, plus `Input`, `Textarea`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Button`.
+- **Feedback:** `sonner` (`toast`) and inline `FieldError` / `Alert` messages.
 
-1. **Form Structure Requirements:**
-   - Always use `useForm` from react-hook-form WITHOUT redundant generic types when using zodResolver
-   - Implement Zod schemas for validation, stored in `_lib/schemas/` directory
-   - Use `@navin_hill/studio-ui/form` components (Form, FormField, FormItem, FormLabel, FormControl, FormDescription, FormMessage)
-   - Drive the submit through a `useAction` hook from `next-safe-action/hooks`
-   - Derive loading state from the hook (`status === 'executing'`) — do NOT use `useTransition`/`startTransition`
+## Standard Pattern
 
-2. **Server Action Integration (next-safe-action):**
-   - Wrap the action with `const { execute, executeAsync, status } = useAction(myAction, { ... })`
-   - Submit via `form.handleSubmit(execute)`, or call `executeAsync(data)` when you need the resolved result inline
-   - The action result is `{ data?, serverError?, validationErrors? }` — never throws for handled errors; check these fields instead of try/catch
-   - Surface feedback with toast (`@navin_hill/studio-ui/sonner`) and/or Alert components (`@navin_hill/studio-ui/alert`) for inline errors like seat/permission limits
-   - Do NOT handle `isRedirectError` manually — `redirect()` lives in the server action; the hook propagates it
-   - Ensure server actions are imported from dedicated server files
+```tsx
+import { Controller } from "react-hook-form"
+import { z } from "zod"
 
-3. **Code Organization Pattern:**
-   ```
-   _lib/
-   ├── schemas/
-   │   └── feature.schema.ts    # Shared Zod schemas
-   ├── server/
-   │   └── server-actions.ts    # Server actions
-   └── client/
-       └── forms.tsx           # Form components
-   ```
+import { Button } from "@/registry/bases/base/ui/button"
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/registry/bases/base/ui/field"
+import { Input } from "@/registry/bases/base/ui/input"
+import { useAsyncSubmit, useZodForm } from "@/showcase/forms/hooks"
 
-4. **Import Guidelines:**
-   - Action hook: `import { useAction } from 'next-safe-action/hooks'`
-   - Toast notifications: `import { toast } from '@navin_hill/studio-ui/sonner'`
-   - Form components: `import { Form, FormField, ... } from '@navin_hill/studio-ui/form'`
-   - Always check @navin_hill/studio-ui for components before using external packages
-   - Use `Trans` component from '@navin_hill/studio-ui/trans' for internationalization
+const profileSchema = z.object({
+  displayName: z.string().trim().min(2, "Enter at least 2 characters."),
+  email: z.string().trim().email("Enter a valid email address."),
+})
 
-5. **Best Practices You Must Follow:**
-   - Add `data-testid` attributes for E2E testing on form elements and submit buttons
-   - Use `reValidateMode: 'onChange'` and `mode: 'onChange'` for responsive validation
-   - Implement proper TypeScript typing without using `any`
-   - Handle both success and error states gracefully
-   - Use `If` component from '@navin_hill/studio-ui/if' for conditional rendering
-   - Disable submit buttons during pending states
-   - Include FormDescription for user guidance
-   - Use Dialog components from '@navin_hill/studio-ui/dialog' when forms are in modals
+export function ProfileForm({ onSave }: { onSave: (values: z.output<typeof profileSchema>) => Promise<void> }) {
+  const form = useZodForm(profileSchema, {
+    mode: "onTouched",
+    defaultValues: { displayName: "", email: "" },
+  })
+  const { isSubmitting, error, submit } = useAsyncSubmit(onSave)
 
-6. **State Management:**
-   - Get pending state from `useAction` (`status === 'executing'`), not `useTransition`
-   - Let `useAction` callbacks (`onSuccess`/`onError`) own success/error feedback instead of `useState` error flags
-   - Only add `useState` for genuinely local UI state (e.g. an inline seat-limit Alert toggled from `onError`)
-   - Avoid multiple separate useState calls - prefer single state objects when appropriate
-   - Never use useEffect unless absolutely necessary and justified
+  return (
+    <form onSubmit={form.handleSubmit(submit)} noValidate>
+      <FieldGroup>
+        <Controller
+          name="displayName"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor={field.name}>Display Name</FieldLabel>
+              <Input {...field} id={field.name} aria-invalid={fieldState.invalid} />
+              <FieldDescription>Shown across your workspace.</FieldDescription>
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
+        {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
+        <Button type="submit" disabled={isSubmitting}>
+          {isSubmitting ? "Saving..." : "Save changes"}
+        </Button>
+      </FieldGroup>
+    </form>
+  )
+}
+```
 
-7. **Validation Patterns:**
-   - Create reusable Zod schemas that can be shared between client and server
-   - Use schema.refine() for custom validation logic
-   - Provide clear, user-friendly error messages
-   - Implement field-level validation with proper error display
+## Rules
 
-8. **next-safe-action Templates:**
-
-   Callback style — preferred when you need success/error side effects (toasts, closing a dialog, inline alerts):
-   ```typescript
-   import { useAction } from 'next-safe-action/hooks';
-
-   const { execute, status } = useAction(myAction, {
-     onSuccess: () => toast.success(t('success')),
-     onError: ({ error }) => {
-       if (error.serverError === 'SEAT_LIMIT_REACHED') {
-         setIsSeatLimited(true);
-       }
-       toast.error(t('error'));
-     },
-   });
-
-   const isPending = status === 'executing';
-
-   // <form onSubmit={form.handleSubmit(execute)}>
-   ```
-
-   Inline/`toast.promise` style — preferred for simple submit-and-notify flows:
-   ```typescript
-   const { executeAsync, status } = useAction(myAction);
-
-   const onSubmit = (data: FormValues) => {
-     toast.promise(
-       executeAsync(data).then((response) => {
-         if (response?.serverError || response?.validationErrors) {
-           throw new Error(response.serverError ?? 'An unknown error occurred');
-         }
-       }),
-       { loading: t('saving'), success: t('success'), error: t('error') },
-     );
-   };
-   ```
-
-9. **Type Safety:**
-   - Let zodResolver infer types - don't add redundant generics
-   - Export schema types when needed for reuse
-   - Ensure all form fields have proper typing
-
-10. **Accessibility and UX:**
-    - Always include FormLabel for screen readers
-    - Provide helpful FormDescription text
-    - Show clear error messages with FormMessage
-    - Implement loading indicators during form submission
-    - Use semantic HTML and ARIA attributes where appropriate
-
-When creating forms, you will analyze requirements and produce complete, production-ready implementations that handle all edge cases, provide excellent user feedback, and maintain consistency with the codebase's established patterns. You prioritize type safety, reusability, and maintainability in every form you create.
-
-Always verify that UI components exist in @navin_hill/studio-ui before importing from external packages, and ensure your forms integrate seamlessly with the project's internationalization system using Trans components.
+1. **Keep forms transport-agnostic.** Pass `onSubmit` / `onSave` callbacks or inject a service adapter — never hardcode Next.js Server Actions or backend SDK calls inside reusable form components.
+2. **Always bind accessibility attributes.** Pair `FieldLabel htmlFor` with input `id`, set `data-invalid={fieldState.invalid}` on `Field` and `aria-invalid={fieldState.invalid}` on the control, and render `FieldError` for validation messages.
+3. **Never persist secrets.** When using `useFormPersist`, pass `exclude: ["password", ...]` for any credential or token field.
+4. **Use semantic theme tokens.** Let Base UI primitives inherit `--ui-radius-control`, `--border`, `--ring`, and `--destructive` automatically.
+5. **Handle all states cleanly.** Disable submit controls while `isSubmitting`, surface submission errors via `role="alert"` or `toast.error`, and clear drafts on success.

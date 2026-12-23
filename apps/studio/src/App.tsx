@@ -17,9 +17,18 @@ import {
   detectFontPairing,
   SHADER_BACKGROUND_VARIANTS,
   SHELL_REGIONS,
+  THEME_PRESETS,
   type ThemeParams,
 } from "@navin_hill/ui-studio-theme"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/registry/bases/base/ui/resizable"
+
+import {
+  trackModeToggled,
+  trackPresetApplied,
+  trackStudioPageview,
+  trackStyleApplied,
+  trackThemeSaved,
+} from "./observability"
 
 import { BackgroundsBuilder } from "./builder/BackgroundsBuilder"
 import { BuilderWorkspace } from "./builder/BuilderWorkspace"
@@ -174,7 +183,8 @@ export default function App() {
 
   useEffect(() => {
     document.title = isLandingPage ? "n_h" : `${item?.title ?? "Studio"} · n_h`
-  }, [isLandingPage, item?.title])
+    trackStudioPageview(route.group, route.name)
+  }, [isLandingPage, item?.title, route.group, route.name])
 
   // Auto-expand the owning group and subgroup trail whenever navigation changes.
   useEffect(() => {
@@ -261,6 +271,7 @@ export default function App() {
       themes: [...workspace.themes.filter((item) => item.id !== named.id), named],
     })
     setTheme(cloneTheme(named.theme))
+    trackThemeSaved(name)
   }
 
   const workbench = workbenchOpen ? (
@@ -281,17 +292,30 @@ export default function App() {
       onSave={saveTheme}
       onRevert={() => setTheme(cloneTheme(savedTheme.theme))}
       onPreset={(id) => {
-        if (id) setTheme(applyPreset(id))
-        else setTheme((current) => ({ ...current, library: { ...current.library, preset: null } }))
+        if (id) {
+          setTheme(applyPreset(id))
+          const matched = THEME_PRESETS.find((entry) => entry.id === id)
+          trackPresetApplied(id, matched?.badge)
+        } else {
+          setTheme((current) => ({ ...current, library: { ...current.library, preset: null } }))
+        }
       }}
       onPreviewPreset={(id) => { if (id) setTheme(applyPreset(id)) }}
       onRestoreTheme={(next) => setTheme(cloneTheme(next))}
       onStyle={(id) => {
-        if (id) setTheme((current) => applyStyle(current, id))
-        else setTheme((current) => ({ ...current, library: { ...current.library, style: null } }))
+        if (id) {
+          setTheme((current) => applyStyle(current, id))
+          trackStyleApplied(id)
+        } else {
+          setTheme((current) => ({ ...current, library: { ...current.library, style: null } }))
+        }
       }}
       onSyncModes={setSyncModes}
-      onToggleMode={() => setDark((value) => !value)}
+      onToggleMode={() => setDark((value) => {
+        const next = !value
+        trackModeToggled(next ? "dark" : "light")
+        return next
+      })}
       onClose={() => setWorkbenchOpen(false)}
     />
   ) : null

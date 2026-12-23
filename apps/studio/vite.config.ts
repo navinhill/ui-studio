@@ -1,16 +1,43 @@
 import { resolve } from "node:path"
+import { sentryVitePlugin } from "@sentry/vite-plugin"
 import tailwindcss from "@tailwindcss/vite"
 import react from "@vitejs/plugin-react"
 import { defineConfig } from "vite"
 
 import { studioBridgePlugin } from "./scripts/studio-bridge-plugin.mjs"
 
+const repoRoot = resolve(import.meta.dirname, "../..")
 const vendor = resolve(import.meta.dirname, "../../vendor/shadcn")
 const registry = resolve(vendor, "registry")
 const evilcharts = resolve(import.meta.dirname, "../../vendor/evilcharts")
+const sentryRelease = process.env.SENTRY_RELEASE || "ui-studio@0.1.0"
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), studioBridgePlugin(import.meta.dirname)],
+  envDir: repoRoot,
+  define: {
+    __UI_STUDIO_RELEASE__: JSON.stringify(sentryRelease),
+  },
+  build: {
+    sourcemap: "hidden",
+  },
+  plugins: [
+    react(),
+    tailwindcss(),
+    studioBridgePlugin(import.meta.dirname),
+    ...(process.env.SENTRY_AUTH_TOKEN
+      ? [
+          sentryVitePlugin({
+            org: process.env.SENTRY_ORG || "yrka-io",
+            project: process.env.SENTRY_PROJECT || "ui-studio",
+            authToken: process.env.SENTRY_AUTH_TOKEN,
+            release: { name: sentryRelease },
+            sourcemaps: {
+              filesToDeleteAfterUpload: ["./dist/**/*.map"],
+            },
+          }),
+        ]
+      : []),
+  ],
   server: { port: 4330, strictPort: true, host: "127.0.0.1" },
   resolve: {
     // One React for the app and the vendored library.
@@ -79,6 +106,8 @@ export default defineConfig({
       "sonner",
       "vaul",
       "lucide-react",
+      "@sentry/react",
+      "posthog-js",
       "@phosphor-icons/react/dist/csr/*",
       "@tabler/icons-react/icons/*",
       "iconoir-react/regular",

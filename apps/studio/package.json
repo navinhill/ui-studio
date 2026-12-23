@@ -87,6 +87,7 @@
     "@navin_hill/ui-studio-theme": "workspace:*",
     "@paper-design/shaders-react": "^0.0.84",
     "@phosphor-icons/react": "^2.1.10",
+    "@sentry/react": "^11.29.0",
     "@tabler/icons-react": "^3.60.0",
     "@tanstack/charts": "^1.5.1",
     "@tanstack/react-charts": "^1.5.1",
@@ -114,6 +115,7 @@
     "input-otp": "^1.4.2",
     "lucide-react": "0.474.0",
     "motion": "^12.12.1",
+    "posthog-js": "^1.467.4",
     "radix-ui": "^1.4.3",
     "react": "^19.2.3",
     "react-day-picker": "^9.7.0",
@@ -129,6 +131,7 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@sentry/vite-plugin": "^11.29.0",
     "@tailwindcss/vite": "^4.1.0",
     "@types/d3-array": "^3.2.2",
     "@types/d3-drag": "^3.0.7",
