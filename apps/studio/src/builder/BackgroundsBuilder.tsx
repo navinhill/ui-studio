@@ -1588,7 +1588,7 @@ export function BackgroundsBuilder({
                 </Select.Value>
               </Select.Trigger>
               <Select.Portal>
-                <Select.Positioner side="bottom" align="center" sideOffset={6} className="isolate z-[80]">
+                <Select.Positioner side="bottom" align="center" sideOffset={6} alignItemWithTrigger={false} collisionPadding={8} className="isolate z-[80]">
                   <Select.Popup className="border-border bg-[var(--popover)] text-popover-foreground min-w-[110px] rounded-[var(--ui-radius-panel)] border p-1 shadow-[var(--shadow-md)] outline-none">
                     <Select.List className="grid gap-0.5">
                       {PREVIEW_OVERLAY_OPTIONS.map((opt) => (

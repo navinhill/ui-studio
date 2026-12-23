@@ -247,7 +247,7 @@ export function BackgroundColorMixControls({
                     <Select.Value>{COLOR_SOURCE_LABELS[slot.source]}</Select.Value>
                   </Select.Trigger>
                   <Select.Portal>
-                    <Select.Positioner sideOffset={6} alignItemWithTrigger={false} className="z-[90]">
+                    <Select.Positioner side="bottom" align="end" sideOffset={6} alignItemWithTrigger={false} collisionPadding={8} className="z-[90]">
                       <Select.Popup className="max-h-56 min-w-[110px] overflow-auto rounded-[var(--ui-radius-panel)] border border-border bg-[var(--popover)] p-1 text-popover-foreground shadow-[var(--shadow-md)]">
                         <Select.List className="grid gap-0.5">
                           {BACKGROUND_ADJACENT_SOURCES.map((source) => (

@@ -94,7 +94,7 @@ function SortableGroupRow({ row, onRename, onIconChange, onToggleHidden }: Sorta
           <ChevronDown data-select-chevron="" className="text-muted-foreground size-3 shrink-0" aria-hidden="true" />
         </Select.Trigger>
         <Select.Portal>
-          <Select.Positioner side="bottom" sideOffset={4} align="end" collisionPadding={8} className="z-[85]">
+          <Select.Positioner side="bottom" sideOffset={4} align="end" alignItemWithTrigger={false} collisionPadding={8} className="z-[85]">
             <Select.Popup className="border-border bg-[var(--popover)] text-popover-foreground max-h-60 min-w-44 overflow-y-auto overscroll-contain rounded-[var(--ui-radius-panel)] border p-1 shadow-[var(--shadow-md)]">
               <Select.List>
                 <Select.Item
