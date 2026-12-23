@@ -306,7 +306,7 @@ export default function App() {
   const sidebarHidden = sideNav && sidebarCollapsed && shell.siderailCollapse === "hidden"
   const sidebarExpandedVisible = sideNav && !railCollapsed && !sidebarHidden
   const showInlineSidebarSearch = sidebarExpandedVisible && showSidebarSearch
-  const showGlobalCommandTrigger = !showInlineSidebarSearch
+  const showGlobalCommandTrigger = !sideNav && showSidebarSearch
   const flyoutEntry = railCollapsed && flyoutGroup ? mergedGroups.visible.find((g) => g.id === flyoutGroup) ?? null : null
   const flyout = flyoutEntry?.group ?? null
 
