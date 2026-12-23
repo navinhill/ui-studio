@@ -43,21 +43,23 @@ export function Section({ title, open, onToggle, onReset, actionLabel = "Reset",
         <span className="workbench-label">{title}</span>
       </button>
       {open ? (
-        <div className="grid min-w-0 grid-cols-1 gap-4 px-4 pt-2 pb-4 [&>*]:min-w-0">
+        <>
+          <div className="grid min-w-0 grid-cols-1 gap-4 px-4 py-4 [&>*]:min-w-0">
+            {children}
+          </div>
           {onReset ? (
-            <div className="flex min-h-6 items-center justify-end">
+            <div className="flex min-h-7 items-center justify-end border-t border-border/70 bg-[var(--ui-card-section-subtle-bg)]/50 px-3 py-1">
               <button
                 type="button"
                 onClick={onReset}
                 aria-label={actionLabel + " " + title}
-                className={"rounded-[var(--ui-radius-control)] px-1.5 py-0.5 text-[11px] leading-4 text-muted-foreground transition-colors hover:text-foreground " + focusRing}
+                className={"rounded-[var(--ui-radius-control)] px-2 py-0.5 text-[10.5px] font-medium leading-4 text-muted-foreground transition-colors hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground " + focusRing}
               >
                 {actionLabel}
               </button>
             </div>
           ) : null}
-          {children}
-        </div>
+        </>
       ) : null}
     </section>
   )

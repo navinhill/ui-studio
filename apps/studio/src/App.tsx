@@ -21,6 +21,7 @@ import {
 } from "@navin_hill/ui-studio-theme"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/registry/bases/base/ui/resizable"
 
+import { BackgroundsBuilder } from "./builder/BackgroundsBuilder"
 import { BuilderWorkspace } from "./builder/BuilderWorkspace"
 import { EdgeResize } from "./components/EdgeResize"
 import { NavinHillLogo } from "./components/NavinHillLogo"
@@ -128,7 +129,7 @@ export default function App() {
   const shell = theme.shell
   const anyFloating = SHELL_REGIONS.some((region) => shell.surfaces[region] === "floating")
   const showSidebarTabs = shell.sidebarTabs !== false
-  const showSidebarSearch = shell.sidebarSearch !== false
+  const showSidebarSearch = shell.sidebarSearch === true
 
   // Mirror the layout and surface choices onto <html> as well, so consumers and
   // exported CSS can style shell regions the same way the studio does.
@@ -147,6 +148,16 @@ export default function App() {
     root.setAttribute("data-select-chevrons", shell.selectChevrons ? "true" : "false")
     root.setAttribute("data-sidebar-tabs", showSidebarTabs ? "true" : "false")
     root.setAttribute("data-sidebar-search", showSidebarSearch ? "true" : "false")
+    root.setAttribute("data-header-sticky", shell.header.sticky ? "true" : "false")
+    root.setAttribute("data-header-floating", shell.header.floating ? "true" : "false")
+    root.setAttribute("data-header-surface", shell.header.surface)
+    root.setAttribute("data-header-border", shell.header.border)
+    root.setAttribute("data-footer-visible", shell.footer.visible ? "true" : "false")
+    root.setAttribute("data-footer-sticky", shell.footer.sticky ? "true" : "false")
+    root.setAttribute("data-footer-border", shell.footer.border)
+    root.setAttribute("data-builder-elements-surface", shell.builder.elementsSurface)
+    root.setAttribute("data-builder-inspector-surface", shell.builder.inspectorSurface)
+    root.setAttribute("data-builder-canvas-surface", shell.builder.canvasSurface)
   }, [shell, anyFloating, showSidebarTabs, showSidebarSearch])
 
   // The Shell tab's Utility Dock Width drives the mounted workbench panel live; the drag handle can override it afterwards.
@@ -198,9 +209,10 @@ export default function App() {
   useEffect(() => { setFlyoutGroup(null); setTopMenuGroup(null) }, [shell.navPlacement, shell.siderailCollapse, sidebarCollapsed])
 
   const dirty = useMemo(() => JSON.stringify(theme) !== JSON.stringify(savedTheme.theme), [theme, savedTheme.theme])
-  const updateTheme = (updater: (theme: ThemeParams) => ThemeParams) => setTheme((current) => {
+  const updateTheme = (updater: (theme: ThemeParams) => ThemeParams, options?: { skipAutoEffects?: boolean }) => setTheme((current) => {
     const next = updater(current)
     const result = { ...next, library: { preset: null, style: null } }
+    if (options?.skipAutoEffects) return result
     const coloursChanged = JSON.stringify(next.colors) !== JSON.stringify(current.colors)
     const typographyChanged = JSON.stringify(next.typography) !== JSON.stringify(current.typography)
 
@@ -430,6 +442,16 @@ export default function App() {
       data-shell-floating={anyFloating ? "true" : "false"}
       data-scrollbar={shell.scrollbar.visible ? "visible" : "hidden"}
       data-select-chevrons={shell.selectChevrons ? "true" : "false"}
+      data-header-sticky={shell.header.sticky ? "true" : "false"}
+      data-header-floating={shell.header.floating ? "true" : "false"}
+      data-header-surface={shell.header.surface}
+      data-header-border={shell.header.border}
+      data-footer-visible={shell.footer.visible ? "true" : "false"}
+      data-footer-sticky={shell.footer.sticky ? "true" : "false"}
+      data-footer-border={shell.footer.border}
+      data-builder-elements-surface={shell.builder.elementsSurface}
+      data-builder-inspector-surface={shell.builder.inspectorSurface}
+      data-builder-canvas-surface={shell.builder.canvasSurface}
       data-builder-page={isBuilderPage ? "true" : "false"}
     >
       {shaderActive ? (
@@ -617,26 +639,57 @@ export default function App() {
         <ResizablePanelGroup orientation="horizontal" className="studio-workspace">
           <ResizablePanel id="main" minSize={320} className="studio-workspace-panel studio-workspace-panel-main">
             <main className="studio-main">
-              {sideNav && !isBuilderPage ? (
-                <div className="studio-main-overlay">
-                  {sidebarHidden ? (
-                    <div className="studio-header-brand-rail" data-header-brand="">
-                      {brandLink}
-                      <button
-                        type="button"
-                        onClick={() => { setSidebarCollapsed(false); setFlyoutGroup(null) }}
-                        aria-label="Open sidebar"
-                        title="Open sidebar"
-                        className="studio-icon-button"
-                      >
-                        <PanelLeftOpen className="size-4" />
-                      </button>
-                    </div>
-                  ) : <span aria-hidden="true" />}
+              {sideNav && !isBuilderPage && shell.header.sticky ? (
+                <header className="studio-main-header" data-studio-header="">
+                  <div className="flex min-w-0 items-center gap-2">
+                    {sidebarHidden ? (
+                      <div className="studio-header-brand-rail" data-header-brand="">
+                        {brandLink}
+                        <button
+                          type="button"
+                          onClick={() => { setSidebarCollapsed(false); setFlyoutGroup(null) }}
+                          aria-label="Open sidebar"
+                          title="Open sidebar"
+                          className="studio-icon-button"
+                        >
+                          <PanelLeftOpen className="size-4" />
+                        </button>
+                      </div>
+                    ) : (
+                      <span className="workbench-label text-muted-foreground truncate">
+                        {isLandingPage ? "Overview" : `${group?.title ?? "Studio"}${item ? ` · ${item.title}` : ""}`}
+                      </span>
+                    )}
+                  </div>
                   {headerActions}
-                </div>
+                </header>
               ) : null}
               <div className="studio-workspace-main">
+                {sideNav && !isBuilderPage && !shell.header.sticky ? (
+                  <header className="studio-main-header" data-studio-header="">
+                    <div className="flex min-w-0 items-center gap-2">
+                      {sidebarHidden ? (
+                        <div className="studio-header-brand-rail" data-header-brand="">
+                          {brandLink}
+                          <button
+                            type="button"
+                            onClick={() => { setSidebarCollapsed(false); setFlyoutGroup(null) }}
+                            aria-label="Open sidebar"
+                            title="Open sidebar"
+                            className="studio-icon-button"
+                          >
+                            <PanelLeftOpen className="size-4" />
+                          </button>
+                        </div>
+                      ) : (
+                        <span className="workbench-label text-muted-foreground truncate">
+                          {isLandingPage ? "Overview" : `${group?.title ?? "Studio"}${item ? ` · ${item.title}` : ""}`}
+                        </span>
+                      )}
+                    </div>
+                    {headerActions}
+                  </header>
+                ) : null}
                 <div className="studio-content-surface">
                   {isLandingPage ? (
                     <LandingPage
@@ -649,29 +702,87 @@ export default function App() {
                     />
                   ) : item && group ? (
                     group.kind === "builders" ? (
-                      <BuilderWorkspace
-                        key="unified-studio-builder"
-                        mode={route.name === "bento-builder" ? "bento" : "studio"}
-                        activeTheme={theme}
-                        onUpdateShell={(patch) => updateTheme((current) => ({ ...current, shell: { ...current.shell, ...patch } }))}
-                        onApplyTheme={(nextTheme) => setTheme(cloneTheme(nextTheme))}
-                        dark={dark}
-                        onToggleDark={() => setDark((value) => !value)}
-                        workbenchOpen={workbenchOpen}
-                        onToggleWorkbench={() => setWorkbenchOpen((open) => !open)}
-                        showShellToggles={sideNav && !workbenchOpen}
-                        showCommandTrigger={sideNav && showGlobalCommandTrigger}
-                        onOpenCommand={() => setCommandOpen(true)}
-                        sidebarHidden={sideNav && sidebarHidden}
-                        onOpenSidebar={() => { setSidebarCollapsed(false); setFlyoutGroup(null) }}
-                      />
+                      item.name === "backgrounds" ? (
+                        <BackgroundsBuilder
+                          activeTheme={theme}
+                          dark={dark}
+                          onToggleDark={() => setDark((value) => !value)}
+                          workbenchOpen={workbenchOpen}
+                          onToggleWorkbench={() => setWorkbenchOpen((open) => !open)}
+                          onUpdateShell={(patch) => updateTheme((current) => ({ ...current, shell: { ...current.shell, ...patch } }))}
+                          onApplyToTheme={(bgPatch) => {
+                            const activeMode = dark ? "dark" : "light"
+                            updateTheme((current) => {
+                              const applyMode = (m: "light" | "dark") => ({
+                                ...current.colors[m],
+                                background: {
+                                  ...current.colors[m].background,
+                                  ...(m === activeMode ? bgPatch.baseColor : {}),
+                                  variant: bgPatch.variant,
+                                  adjacentSource: bgPatch.adjacentSource,
+                                  adjacentColor: bgPatch.adjacentColor,
+                                  tertiarySource: bgPatch.tertiarySource,
+                                  tertiaryColor: bgPatch.tertiaryColor,
+                                  shaderShape: bgPatch.shaderShape,
+                                  shaderType: bgPatch.shaderType,
+                                  shaderSize: bgPatch.shaderSize,
+                                  shaderSpeed: bgPatch.shaderSpeed,
+                                  patternOpacity: bgPatch.patternOpacity,
+                                  gridSize: bgPatch.gridSize,
+                                  glowOpacity: bgPatch.glowOpacity,
+                                  image: bgPatch.image,
+                                  imageMode: bgPatch.imageMode,
+                                },
+                              })
+                              return {
+                                ...current,
+                                colors: syncModes
+                                  ? { light: applyMode("light"), dark: applyMode("dark") }
+                                  : { ...current.colors, [activeMode]: applyMode(activeMode) },
+                              }
+                            }, { skipAutoEffects: true })
+                          }}
+                          showShellToggles={sideNav && !workbenchOpen}
+                          sidebarHidden={sideNav && sidebarHidden}
+                          onOpenSidebar={() => { setSidebarCollapsed(false); setFlyoutGroup(null) }}
+                        />
+                      ) : (
+                        <BuilderWorkspace
+                          key="unified-studio-builder"
+                          mode={route.name === "bento-builder" ? "bento" : "studio"}
+                          activeTheme={theme}
+                          onUpdateShell={(patch) => updateTheme((current) => ({ ...current, shell: { ...current.shell, ...patch } }))}
+                          onApplyTheme={(nextTheme) => setTheme(cloneTheme(nextTheme))}
+                          dark={dark}
+                          onToggleDark={() => setDark((value) => !value)}
+                          workbenchOpen={workbenchOpen}
+                          onToggleWorkbench={() => setWorkbenchOpen((open) => !open)}
+                          showShellToggles={sideNav && !workbenchOpen}
+                          showCommandTrigger={sideNav && showGlobalCommandTrigger}
+                          onOpenCommand={() => setCommandOpen(true)}
+                          sidebarHidden={sideNav && sidebarHidden}
+                          onOpenSidebar={() => { setSidebarCollapsed(false); setFlyoutGroup(null) }}
+                        />
+                      )
                     )
                       : group.kind === "shells" ? <ShellPage item={item} breadcrumb={[group.title, ...findSubgroupPath(group, item.name)]} />
                         : group.kind === "icons" ? <IconPage item={item} breadcrumb={[group.title, ...findSubgroupPath(group, item.name)]} />
                           : <ComponentPage item={item} breadcrumb={[group.title, ...findSubgroupPath(group, item.name)]} />
                   ) : null}
                 </div>
+                {shell.footer.visible && !isBuilderPage && !shell.footer.sticky ? (
+                  <footer className="studio-main-footer" data-studio-footer="">
+                    <span className="workbench-label text-muted-foreground">n_h Studio · {savedTheme.name}</span>
+                    <span className="font-mono text-[11px] text-muted-foreground">{dark ? "Dark" : "Light"} · {theme.shell.surfaces.content}</span>
+                  </footer>
+                ) : null}
               </div>
+              {shell.footer.visible && !isBuilderPage && shell.footer.sticky ? (
+                <footer className="studio-main-footer" data-studio-footer="">
+                  <span className="workbench-label text-muted-foreground">n_h Studio · {savedTheme.name}</span>
+                  <span className="font-mono text-[11px] text-muted-foreground">{dark ? "Dark" : "Light"} · {theme.shell.surfaces.content}</span>
+                </footer>
+              ) : null}
             </main>
           </ResizablePanel>
           {workbenchPanel ? (

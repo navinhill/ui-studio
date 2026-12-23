@@ -1,7 +1,20 @@
 import { Dithering, GrainGradient, ImageDithering, MeshGradient } from "@paper-design/shaders-react"
-import { formatTone, wrapHue, type Layer, type ModeColors, type Tone } from "@navin_hill/ui-studio-theme"
+import { formatTone, wrapHue, type BackgroundAdjacentSource, type Layer, type ModeColors, type Tone } from "@navin_hill/ui-studio-theme"
 
 const opaqueHex = (color: Tone | Layer) => formatTone({ ...color, opacity: 1 }, "hex").slice(0, 7)
+
+function resolveToneChoice(
+  source: BackgroundAdjacentSource | undefined,
+  customTone: Tone | undefined,
+  colors: ModeColors,
+  fallback: Tone,
+): Tone {
+  if (source === "accent") return colors.accent
+  if (source === "secondary") return colors.secondary
+  if (source === "tertiary") return colors.graphs[2] ?? { ...colors.accent, hue: wrapHue(colors.accent.hue + 48), lightness: Math.min(0.88, colors.accent.lightness + 0.08) }
+  if (source === "custom" && customTone) return customTone
+  return fallback
+}
 
 interface ShaderBackgroundProps {
   colors: ModeColors
@@ -14,9 +27,11 @@ interface ShaderBackgroundProps {
 export default function ShaderBackground({ colors }: ShaderBackgroundProps) {
   const { background, accent, secondary } = colors
   const back = opaqueHex(background)
-  const front = opaqueHex(accent)
-  const second = opaqueHex(secondary)
-  const tilted = opaqueHex({ ...accent, hue: wrapHue(accent.hue + 48), lightness: Math.min(0.88, accent.lightness + 0.08) })
+  const frontTone = resolveToneChoice(background.adjacentSource, background.adjacentColor, colors, accent)
+  const secondTone = resolveToneChoice(background.tertiarySource, background.tertiaryColor, colors, secondary)
+  const front = opaqueHex(frontTone)
+  const second = opaqueHex(secondTone)
+  const tilted = opaqueHex({ ...frontTone, hue: wrapHue(frontTone.hue + 48), lightness: Math.min(0.88, frontTone.lightness + 0.08) })
   // Pattern Opacity scales the shader so every variant respects the same background control.
   const opacity = Math.max(0, Math.min(1, background.opacity * (0.45 + 0.45 * background.patternOpacity)))
   const frame = {

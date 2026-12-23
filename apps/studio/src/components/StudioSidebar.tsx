@@ -175,15 +175,27 @@ export function SidebarSubgroupTree({
   )
 }
 
-function SmoothTabBar({
+export interface SmoothTabItem {
+  key: string
+  label: string
+  icon: React.ComponentType<{ className?: string }>
+}
+
+export function StudioSmoothTabs({
+  tabs,
   activeTabKey,
   onSelect,
   idFor,
+  ariaLabel = "Sections",
 }: {
+  tabs: readonly SmoothTabItem[]
   activeTabKey: string
   onSelect: (key: string) => void
-  idFor: (part: "tab" | "panel", key: string) => string
+  idFor?: (part: "tab" | "panel", key: string) => string
+  ariaLabel?: string
 }) {
+  const fallbackId = useId()
+  const resolveId = idFor ?? ((part: "tab" | "panel", key: string) => `${fallbackId}-${part}-${key}`)
   const labelNodes = useRef(new Map<string, HTMLSpanElement>())
   const labelObserver = useRef<ResizeObserver | null>(null)
   const [labelWidths, setLabelWidths] = useState<Record<string, number>>({})
@@ -214,8 +226,8 @@ function SmoothTabBar({
     }
   }, [measure])
 
-  const activeIndex = Math.max(0, SIDEBAR_TABS.findIndex((t) => t.key === activeTabKey))
-  const others = SIDEBAR_TABS.length - 1
+  const activeIndex = Math.max(0, tabs.findIndex((t) => t.key === activeTabKey))
+  const others = tabs.length - 1
   const labelWidth = labelWidths[activeTabKey]
   const measured = labelWidth !== undefined
   const openWidth = Math.max(TAB_OPEN_WIDTH, TAB_OPEN_INSET * 2 + TAB_ICON + (labelWidth ?? 0))
@@ -228,9 +240,9 @@ function SmoothTabBar({
   const onKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     const next =
       event.key === "ArrowRight"
-        ? (activeIndex + 1) % SIDEBAR_TABS.length
+        ? (activeIndex + 1) % tabs.length
         : event.key === "ArrowLeft"
-          ? (activeIndex + others) % SIDEBAR_TABS.length
+          ? (activeIndex + others) % tabs.length
           : event.key === "Home"
             ? 0
             : event.key === "End"
@@ -238,7 +250,7 @@ function SmoothTabBar({
               : -1
     if (next < 0) return
     event.preventDefault()
-    onSelect(SIDEBAR_TABS[next]!.key)
+    onSelect(tabs[next]!.key)
     event.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]')[next]?.focus()
   }
 
@@ -262,22 +274,22 @@ function SmoothTabBar({
       ) : null}
       <div
         role="tablist"
-        aria-label="Catalog sections"
+        aria-label={ariaLabel}
         aria-orientation="horizontal"
         onKeyDown={onKeyDown}
         className="relative flex w-full items-center gap-0.5 p-0.5"
       >
-        {SIDEBAR_TABS.map((tab) => {
+        {tabs.map((tab) => {
           const Icon = tab.icon
           const isActive = tab.key === activeTabKey
           return (
             <button
               key={tab.key}
-              id={idFor("tab", tab.key)}
+              id={resolveId("tab", tab.key)}
               role="tab"
               type="button"
               aria-selected={isActive}
-              aria-controls={idFor("panel", tab.key)}
+              aria-controls={resolveId("panel", tab.key)}
               tabIndex={isActive ? 0 : -1}
               title={isActive ? undefined : tab.label}
               onClick={() => onSelect(tab.key)}
@@ -326,6 +338,26 @@ function SmoothTabBar({
         })}
       </div>
     </div>
+  )
+}
+
+function SmoothTabBar({
+  activeTabKey,
+  onSelect,
+  idFor,
+}: {
+  activeTabKey: string
+  onSelect: (key: string) => void
+  idFor: (part: "tab" | "panel", key: string) => string
+}) {
+  return (
+    <StudioSmoothTabs
+      tabs={SIDEBAR_TABS}
+      activeTabKey={activeTabKey}
+      onSelect={onSelect}
+      idFor={idFor}
+      ariaLabel="Catalog sections"
+    />
   )
 }
 

@@ -25,6 +25,8 @@ export const DITHER_TYPES = ["4x4", "8x8", "2x2", "random"] as const
 export type DitherType = (typeof DITHER_TYPES)[number]
 export const IMAGE_COLOR_MODES = ["duotone", "original"] as const
 export type ImageColorMode = (typeof IMAGE_COLOR_MODES)[number]
+export const BACKGROUND_ADJACENT_SOURCES = ["accent", "secondary", "tertiary", "custom"] as const
+export type BackgroundAdjacentSource = (typeof BACKGROUND_ADJACENT_SOURCES)[number]
 export interface BackgroundLayer extends Layer {
   variant: BackgroundVariant
   patternInk: number
@@ -36,6 +38,14 @@ export interface BackgroundLayer extends Layer {
   shaderType: DitherType
   shaderSize: number
   shaderSpeed: number
+  /** Which color pairs adjacent to the base background color (default: accent). */
+  adjacentSource?: BackgroundAdjacentSource
+  /** Custom tone used when adjacentSource is "custom". */
+  adjacentColor?: Tone
+  /** Optional tertiary color override for multi-stop shaders (mesh/grain/image dither). */
+  tertiarySource?: BackgroundAdjacentSource
+  /** Custom tone used when tertiarySource is "custom". */
+  tertiaryColor?: Tone
   /** Compressed data URL for the image-to-dither background flow; null when no image is loaded. */
   image: string | null
   imageMode: ImageColorMode
@@ -141,6 +151,54 @@ export interface AccessibilitySettings {
   autoInk: boolean
 }
 
+export const CHROME_SURFACES = ["panel", "rail", "glass", "transparent"] as const
+export type ChromeSurface = (typeof CHROME_SURFACES)[number]
+export const CHROME_TONES = ["surface", "muted", "accent"] as const
+export type ChromeTone = (typeof CHROME_TONES)[number]
+export const CHROME_BORDERS = ["edge", "all", "none"] as const
+export type ChromeBorder = (typeof CHROME_BORDERS)[number]
+export const CHROME_SHADOWS = ["none", "xs", "sm", "md"] as const
+export type ChromeShadow = (typeof CHROME_SHADOWS)[number]
+export const CHROME_RADII = ["auto", "none", "control", "panel", "shell"] as const
+export type ChromeRadius = (typeof CHROME_RADII)[number]
+
+export interface HeaderSettings {
+  sticky: boolean
+  floating: boolean
+  surface: ChromeSurface
+  tone: ChromeTone
+  opacity: number
+  blur: number
+  border: ChromeBorder
+  shadow: ChromeShadow
+  radius: ChromeRadius
+}
+
+export interface FooterSettings {
+  visible: boolean
+  sticky: boolean
+  surface: ChromeSurface
+  tone: ChromeTone
+  opacity: number
+  height: number
+  border: ChromeBorder
+  shadow: ChromeShadow
+  radius: ChromeRadius
+}
+
+export const BUILDER_SHELL_VARIANTS = ["sidebar", "inset", "dual-rail", "top-nav", "hybrid", "workstation", "minimal"] as const
+export type BuilderShellVariant = (typeof BUILDER_SHELL_VARIANTS)[number]
+
+export interface BuilderLayoutSettings {
+  elementsSurface: ShellSurface
+  inspectorSurface: ShellSurface
+  canvasSurface: ShellSurface
+  shellVariant: BuilderShellVariant
+  showNav: boolean
+  showHeader: boolean
+  defaultView: "page" | "flow"
+}
+
 export interface ShellSettings {
   sidebarWidth: number
   utilityWidth: number
@@ -164,11 +222,17 @@ export interface ShellSettings {
   resizing: ShellResizingSettings
   /** Scrollbar visibility and thickness; gutter space is reserved so content never shifts. */
   scrollbar: ScrollbarSettings
+  /** Header presentation, transparency, border, shadow, and radius options. */
+  header: HeaderSettings
+  /** Footer visibility, presentation, border, shadow, and radius options. */
+  footer: FooterSettings
+  /** Shared layout and shell semantics for all Studio builders. */
+  builder: BuilderLayoutSettings
   /** Whether dropdown/select triggers display a trailing chevron icon (default false). */
   selectChevrons?: boolean
   /** Whether the side rail shows section navigation tabs (default true). */
   sidebarTabs?: boolean
-  /** Whether search is shown inline in the sidebar; when false, the global command search shows in the header (default true). */
+  /** Whether search is shown inline in the sidebar (default false). */
   sidebarSearch?: boolean
 }
 

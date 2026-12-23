@@ -9,7 +9,7 @@ import type { EffectiveStudioGroup, NavPreferences } from "./nav-preferences"
 import { PrefsTab } from "./PrefsTab"
 import { ShellTab } from "./ShellTab"
 import { ThemePicker } from "./ThemePicker"
-import { ThemeTab } from "./ThemeTab"
+import { ThemeTab, type UpdateTheme } from "./ThemeTab"
 import { TypeTab } from "./TypeTab"
 
 export type WorkbenchPlacement = "left" | "right"
@@ -38,7 +38,7 @@ interface WorkbenchProps {
   navPrefs: NavPreferences
   onUpdateNavPrefs: (updater: (current: NavPreferences) => NavPreferences) => void
   onResetNavPrefs: () => void
-  updateTheme: (updater: (theme: ThemeParams) => ThemeParams) => void
+  updateTheme: UpdateTheme
   onSave: (name: string) => void
   onRevert: () => void
   onPreset: (id: string) => void

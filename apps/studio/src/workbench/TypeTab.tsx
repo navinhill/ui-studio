@@ -7,6 +7,7 @@ import {
   type FontProfile, type FontRole, type Mode, type ModeColors, type ThemeParams,
 } from "@navin_hill/ui-studio-theme"
 
+import { ColorPicker } from "./ColorPicker"
 import { MappedRangeField, RangeField, Section, SwitchField, WorkbenchButton } from "./controls"
 import { FontPickerField } from "./FontPicker"
 import type { UpdateTheme } from "./ThemeTab"
@@ -24,11 +25,20 @@ interface TypeTabProps {
 
 export function TypeTab({ theme, savedTheme, mode, syncModes, updateTheme, openSections, toggleSection }: TypeTabProps) {
   const [role, setRole] = useState<FontRole>("ui")
+  const colors = theme.colors[mode]
   const selectedProfile = theme.typography.profiles[role]
   const sizes = resolveFontSizes(theme.typography.size)
   const weights = resolveFontWeights(theme.typography.weight)
   const accessibility = auditMode(theme, mode)
   const accessibilitySummary = auditSummary(accessibility)
+  const updateColors = (updater: (colors: ModeColors, colorsMode: Mode) => ModeColors) => updateTheme((current) => {
+    if (!syncModes) return { ...current, colors: { ...current.colors, [mode]: updater(current.colors[mode], mode) } }
+    return { ...current, colors: { light: updater(current.colors.light, "light"), dark: updater(current.colors.dark, "dark") } }
+  })
+  const resetColors = (updater: (colors: ModeColors, saved: ModeColors, colorsMode: Mode) => ModeColors) => updateTheme((current) => {
+    if (!syncModes) return { ...current, colors: { ...current.colors, [mode]: updater(current.colors[mode], savedTheme.colors[mode], mode) } }
+    return { ...current, colors: { light: updater(current.colors.light, savedTheme.colors.light, "light"), dark: updater(current.colors.dark, savedTheme.colors.dark, "dark") } }
+  }, { skipAutoEffects: true })
   const updateProfile = (field: keyof FontProfile, value: number) => updateTheme((current) => ({
     ...current,
     typography: {
@@ -43,15 +53,20 @@ export function TypeTab({ theme, savedTheme, mode, syncModes, updateTheme, openS
 
   return (
     <>
-      <Section title="Role Profiles" open={openSections.includes("roles")} onToggle={() => toggleSection("roles")} onReset={() => updateTheme((current) => ({
-        ...current,
-        typography: {
-          ...current.typography,
-          [role]: savedTheme.typography[role],
-          autoPairing: savedTheme.typography.autoPairing,
-          profiles: { ...current.typography.profiles, [role]: { ...savedTheme.typography.profiles[role] } },
-        },
-      }))}>
+      <Section
+        title="Role Profiles"
+        open={openSections.includes("roles")}
+        onToggle={() => toggleSection("roles")}
+        actionLabel={`Reset ${roleLabels[role]}`}
+        onReset={() => updateTheme((current) => ({
+          ...current,
+          typography: {
+            ...current.typography,
+            [role]: savedTheme.typography[role],
+            profiles: { ...current.typography.profiles, [role]: { ...savedTheme.typography.profiles[role] } },
+          },
+        }), { skipAutoEffects: true })}
+      >
         <div className="grid grid-cols-2 gap-2">
           {FONT_ROLES.map((fontRole) => <WorkbenchButton key={fontRole} data-active={role === fontRole} onClick={() => setRole(fontRole)}>{roleLabels[fontRole]}</WorkbenchButton>)}
         </div>
@@ -73,9 +88,15 @@ export function TypeTab({ theme, savedTheme, mode, syncModes, updateTheme, openS
         ))}
       </Section>
 
-      <Section title="Global Scale" open={openSections.includes("globals")} onToggle={() => toggleSection("globals")} onReset={() => updateTheme((current) => ({
-        ...current, typography: { ...current.typography, size: savedTheme.typography.size, weight: savedTheme.typography.weight },
-      }))}>
+      <Section
+        title="Global Scale"
+        open={openSections.includes("globals")}
+        onToggle={() => toggleSection("globals")}
+        actionLabel="Reset Scale"
+        onReset={() => updateTheme((current) => ({
+          ...current, typography: { ...current.typography, size: savedTheme.typography.size, weight: savedTheme.typography.weight },
+        }), { skipAutoEffects: true })}
+      >
         <RangeField label="Global Size Scale" value={theme.typography.size} min={CONTROL_RANGES.typography.size.min} max={CONTROL_RANGES.typography.size.max} step={CONTROL_RANGES.typography.size.step} onChange={(value) => updateTheme((current) => ({ ...current, typography: { ...current.typography, size: value } }))} formatValue={() => describeFontSize(theme.typography.size)} />
         <RangeField label="Global Weight Profile" value={theme.typography.weight} min={CONTROL_RANGES.typography.weight.min} max={CONTROL_RANGES.typography.weight.max} step={CONTROL_RANGES.typography.weight.step} onChange={(value) => updateTheme((current) => ({ ...current, typography: { ...current.typography, weight: value } }))} formatValue={() => describeFontWeight(theme.typography.weight)} />
         <div className="grid gap-4 rounded-[var(--ui-radius-panel)] border border-border p-4">
@@ -91,6 +112,22 @@ export function TypeTab({ theme, savedTheme, mode, syncModes, updateTheme, openS
             Data text · medium weight {weights.medium}
           </code>
         </div>
+      </Section>
+
+      <Section
+        title="Text & Fills"
+        open={openSections.includes("text-fills")}
+        onToggle={() => toggleSection("text-fills")}
+        actionLabel="Reset Text & Fills"
+        onReset={() => resetColors((current, saved) => ({
+          ...current, ink: { ...saved.ink }, shade: { ...saved.shade }, fills: { ...saved.fills }, inkMuted: saved.inkMuted,
+        }))}
+      >
+        <ColorPicker label="Ink" value={colors.ink} onChange={(tone) => updateColors((current) => ({ ...current, ink: { ...tone } }))} />
+        <ColorPicker label="Shade" value={colors.shade} onChange={(tone) => updateColors((current) => ({ ...current, shade: { ...tone } }))} />
+        <MappedRangeField label="Muted Fill" value={colors.fills.muted} spec={CONTROL_RANGES.fills.muted} onChange={(value) => updateColors((current) => ({ ...current, fills: { ...current.fills, muted: value } }))} />
+        <MappedRangeField label="Hover Fill" value={colors.fills.hover} spec={CONTROL_RANGES.fills.hover} onChange={(value) => updateColors((current) => ({ ...current, fills: { ...current.fills, hover: value } }))} />
+        <MappedRangeField label="Muted Text Strength" value={colors.inkMuted} spec={CONTROL_RANGES.fills.inkMuted} onChange={(value) => updateColors((current) => ({ ...current, inkMuted: value }))} />
       </Section>
 
       <Section title="Accessibility" open={openSections.includes("accessibility")} onToggle={() => toggleSection("accessibility")}>

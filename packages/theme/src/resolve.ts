@@ -1,7 +1,18 @@
 import { pickInk } from "./accessibility.ts"
 import type { ColorFormat } from "./color.ts"
 import { cssColor, formatCssColors } from "./color.ts"
-import { CSS_BACKGROUND_VARIANTS, type BackgroundLayer, type Layer, type ModeColors, type ThemeParams, type Tone } from "./schema.ts"
+import {
+  CSS_BACKGROUND_VARIANTS,
+  type BackgroundLayer,
+  type ChromeRadius,
+  type ChromeShadow,
+  type ChromeSurface,
+  type ChromeTone,
+  type Layer,
+  type ModeColors,
+  type ThemeParams,
+  type Tone,
+} from "./schema.ts"
 import { FONT_SCALE_STEPS, resolveFontSizes, resolveTypography } from "./typography.ts"
 
 const round = (value: number, digits = 3) => {
@@ -142,6 +153,14 @@ export function resolveMode(colors: ModeColors, graphsFallback: string, options:
     "--ui-card-section-subtle-bg": "color-mix(in oklab, var(--ui-panel) 68%, var(--ui-background) 32%)",
 
     "--ui-border-base": mix("var(--ui-shade)", "58%", "transparent"),
+    "--ui-background-accent":
+      background.adjacentSource === "secondary"
+        ? "var(--secondary)"
+        : background.adjacentSource === "tertiary"
+          ? "var(--chart-3)"
+          : background.adjacentSource === "custom" && background.adjacentColor
+            ? cssColor(background.adjacentColor)
+            : "var(--primary)",
     "--ui-background-ink": mix("var(--ui-ink)", percent(background.patternInk), "var(--ui-border-base)"),
     "--ui-scanline-ink": mix("var(--ui-ink)", percent(background.scanlineOpacity), "transparent"),
     "--ui-background-image": backgroundImage(background),
@@ -159,6 +178,33 @@ export function resolveMode(colors: ModeColors, graphsFallback: string, options:
   return vars
 }
 
+function resolveChromeBg(surface: ChromeSurface, tone: ChromeTone, opacity: number): string {
+  if (surface === "transparent") return "transparent"
+  const base = surface === "rail" ? "var(--ui-rail)" : "var(--ui-panel)"
+  const tinted =
+    tone === "accent"
+      ? mix("var(--primary)", "12%", base)
+      : tone === "muted"
+        ? mix("var(--ui-control-bg)", "45%", base)
+        : base
+  const effectiveOpacity = surface === "glass" ? clamp(opacity * 0.76) : clamp(opacity)
+  if (effectiveOpacity >= 0.999) return tinted
+  return mix(tinted, percent(effectiveOpacity), "transparent")
+}
+
+function resolveChromeShadow(shadow: ChromeShadow): string {
+  if (shadow === "none") return "none"
+  return `var(--shadow-${shadow})`
+}
+
+function resolveChromeRadius(radius: ChromeRadius, fallbackFloating: boolean): string {
+  if (radius === "none") return "0px"
+  if (radius === "control") return "var(--ui-radius-control)"
+  if (radius === "panel") return "var(--ui-radius-panel)"
+  if (radius === "shell") return "var(--ui-radius-shell)"
+  return fallbackFloating ? "var(--ui-radius-shell)" : "0px"
+}
+
 /** Resolves a theme to CSS variables for both modes. */
 export function resolveTheme(theme: ThemeParams): { root: Record<string, string>; dark: Record<string, string> } {
   const chartFallback = (colors: ModeColors) => colors.graphs.length > 1
@@ -169,6 +215,9 @@ export function resolveTheme(theme: ThemeParams): { root: Record<string, string>
     [`--text-${step}`, sizes[step]],
     [`--text-${step}--line-height`, `calc(var(--font-size-${step}) * var(--font-ui-leading))`],
   ]))
+  const header = theme.shell.header
+  const footer = theme.shell.footer
+  const headerFloating = header.floating || (theme.shell.navPlacement === "top" && theme.shell.surfaces.nav === "floating")
   const shared: Record<string, string> = {
     "--ui-radius-shell": `${Math.round(theme.radius.shell)}px`,
     "--ui-radius-panel": `${Math.round(theme.radius.panel)}px`,
@@ -184,6 +233,14 @@ export function resolveTheme(theme: ThemeParams): { root: Record<string, string>
     "--ui-density": String(theme.shell.density),
     "--ui-surface-opacity": String(theme.shell.surfaceOpacity),
     "--ui-scrollbar-size": `${Math.round(theme.shell.scrollbar.size)}px`,
+    "--ui-header-bg": resolveChromeBg(header.surface, header.tone, header.opacity),
+    "--ui-header-blur": header.surface === "glass" ? `${Math.round(header.blur)}px` : "0px",
+    "--ui-header-shadow": resolveChromeShadow(header.shadow),
+    "--ui-header-radius": resolveChromeRadius(header.radius, headerFloating),
+    "--ui-footer-bg": resolveChromeBg(footer.surface, footer.tone, footer.opacity),
+    "--ui-footer-height": `${Math.round(footer.height)}px`,
+    "--ui-footer-shadow": resolveChromeShadow(footer.shadow),
+    "--ui-footer-radius": resolveChromeRadius(footer.radius, theme.shell.surfaces.content === "floating"),
     "--spacing": "calc(0.25rem * var(--ui-density))",
     ...resolveTypography(theme.typography),
     ...textVars,

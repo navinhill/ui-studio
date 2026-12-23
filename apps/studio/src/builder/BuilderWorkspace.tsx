@@ -1,26 +1,37 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { Popover } from "@base-ui/react/popover"
 import {
+  AlignCenterVertical,
+  AlignEndHorizontal,
+  AlignEndVertical,
+  AlignHorizontalDistributeCenter,
+  AlignStartHorizontal,
+  AlignStartVertical,
   Check,
   ChevronDown,
   ChevronRight,
+  Code2,
   Copy,
-  FolderOpen,
+  Download,
+  FileText,
   GitBranch,
   GripVertical,
   Hand,
   Laptop,
   Layers,
+  LayoutGrid,
   Link2,
   Maximize2,
   Minus,
   Moon,
+  MoreHorizontal,
   MousePointer2,
   PanelLeft,
   PanelLeftClose,
   PanelLeftOpen,
   PanelRight,
   PanelRightClose,
-  Play,
+  PanelTop,
   Plus,
   Redo2,
   RotateCcw,
@@ -34,7 +45,9 @@ import {
   Tablet,
   Trash2,
   Undo2,
+  Upload,
   Wand2,
+  X,
 } from "lucide-react"
 
 import {
@@ -101,25 +114,27 @@ import {
 import { CONTROL_RANGES, type ShellSettings, type ThemeParams } from "@navin_hill/ui-studio-theme"
 import { Badge } from "@/registry/bases/base/ui/badge"
 import { Button } from "@/registry/bases/base/ui/button"
-import { Input } from "@/registry/bases/base/ui/input"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/bases/base/ui/select"
 import { Separator } from "@/registry/bases/base/ui/separator"
 import { Switch } from "@/registry/bases/base/ui/switch"
 
 import { EdgeResize } from "../components/EdgeResize"
 import { NavinHillLogo } from "../components/NavinHillLogo"
+import { StudioSmoothTabs } from "../components/StudioSidebar"
 import { fetchAgentBuilds, readBuildQueryParam, subscribeAgentBuilds, type AgentBuildRecord } from "./agent-bridge"
 import { BackdropLayer } from "./backdrops"
+import { collectProjectsBackup, downloadProjectsBackup, parseProjectsUpload, restoreProjectsBackup } from "./backup"
 import { LiveElementPreview } from "./BlockPreviewThumb"
 import { BlockRenderer } from "./BlockRenderer"
 import { PALETTE_ENTRY_MAP, PALETTE_SECTIONS, type PaletteEntry, type PaletteSectionId } from "./catalog-parts"
 import { ExportDialog } from "./ExportDialog"
 import { FlowArrows } from "./FlowArrows"
 import { NodeInspector, type InspectorSelection } from "./NodeInspector"
-import { PreviewModal } from "./PreviewModal"
 import {
+  createProject,
   createProjectSaver,
+  duplicateProject,
   LAST_PROJECT_KEY,
+  listProjects,
   openProjectsBackend,
   receiveProject,
   resolveInitialProject,
@@ -127,7 +142,6 @@ import {
   type ProjectMeta,
   type ProjectSaver,
 } from "./projects"
-import { ProjectsDialog } from "./ProjectsDialog"
 import {
   DEVICE_FRAME_DIMENSIONS,
   NodeView,
@@ -144,18 +158,10 @@ const VIEWPORT_WIDTHS: Record<Breakpoint, string> = {
   sm: "410px",
 }
 
-type ShellLayoutChoice = "none" | ShellVariant
-
-const SHELL_VARIANT_OPTIONS: Array<{ value: ShellLayoutChoice; label: string }> = [
-  { value: "none", label: "Canvas Only" },
-  { value: "sidebar", label: "Sidebar Shell" },
-  { value: "inset", label: "Inset Floating" },
-  { value: "dual-rail", label: "Dual Rail" },
-  { value: "top-nav", label: "Top Navigation" },
-  { value: "hybrid", label: "Hybrid Shell" },
-  { value: "workstation", label: "Workstation Split" },
-  { value: "minimal", label: "Minimal Focus" },
-]
+const BUILDER_SIDEBAR_TABS = [
+  { key: "elements", label: "Elements", icon: LayoutGrid },
+  { key: "layers", label: "Layers", icon: Layers },
+] as const
 
 const MIN_ZOOM = 0.25
 const MAX_ZOOM = 2.2
@@ -1045,9 +1051,11 @@ export function BuilderWorkspace({
 
   const [backend, setBackend] = useState<ProjectBackend | null>(null)
   const [activeProject, setActiveProject] = useState<ProjectMeta | null>(null)
+  const [savedProjects, setSavedProjects] = useState<ProjectMeta[]>([])
   const saverRef = useRef<ProjectSaver | null>(null)
+  const projectFileRef = useRef<HTMLInputElement | null>(null)
 
-  const [viewMode, setViewMode] = useState<"page" | "flow">("page")
+  const [viewMode, setViewMode] = useState<"page" | "flow">(() => activeTheme.shell.builder.defaultView ?? "page")
   const [activeScreenId, setActiveScreenId] = useState<ScreenId>(() => doc.screens[0]!.id)
   const [selection, setSelection] = useState<InspectorSelection>(null)
   const [selectedLinkId, setSelectedLinkId] = useState<string | null>(null)
@@ -1057,8 +1065,10 @@ export function BuilderWorkspace({
   const [leftTab, setLeftTab] = useState<"elements" | "layers">("elements")
   const [inspectorOpen, setInspectorOpen] = useState(true)
   const [exportOpen, setExportOpen] = useState(false)
-  const [previewOpen, setPreviewOpen] = useState(false)
-  const [projectsOpen, setProjectsOpen] = useState(false)
+  const [projectMenuOpen, setProjectMenuOpen] = useState(false)
+  const [tidyMenuOpen, setTidyMenuOpen] = useState(false)
+  const [undoMenuOpen, setUndoMenuOpen] = useState(false)
+  const [exportMenuOpen, setExportMenuOpen] = useState(false)
   const [shareCopied, setShareCopied] = useState(false)
   const [toastMsg, setToastMsg] = useState<string | null>(null)
 
@@ -1303,8 +1313,6 @@ export function BuilderWorkspace({
       } else if (mod && e.key.toLowerCase() === "y") {
         e.preventDefault()
         setHistory((h) => redoHistory(h))
-      } else if (e.key.toLowerCase() === "p" && !mod) {
-        setPreviewOpen((v) => !v)
       } else if (viewMode === "flow" && e.key.toLowerCase() === "v" && !mod) {
         setTool("select")
       } else if (viewMode === "flow" && e.key.toLowerCase() === "h" && !mod) {
@@ -1920,191 +1928,702 @@ export function BuilderWorkspace({
     [doc, activeScreen.rootIds],
   )
 
-  const shellLayoutChoice: ShellLayoutChoice =
-    doc.chrome.shellVariant ?? (doc.chrome.showNav || doc.chrome.showHeader ? "sidebar" : "none")
+  const refreshProjects = useCallback(async () => {
+    if (!backend) return
+    setSavedProjects(await listProjects(backend))
+  }, [backend])
 
-  const handleShellLayoutChange = (next: ShellLayoutChoice) => {
-    if (next === "none") {
-      commit((c) => updateChrome(c, { shellVariant: undefined, showNav: false, showHeader: false }))
-      return
-    }
-    commit((c) =>
-      updateChrome(c, {
-        shellVariant: next,
-        showNav: next !== "minimal" && next !== "top-nav",
-        showHeader: next !== "minimal",
-      }),
-    )
+  useEffect(() => {
+    if (projectMenuOpen) void refreshProjects()
+  }, [projectMenuOpen, refreshProjects])
+
+  const handleOpenSavedProject = async (meta: ProjectMeta) => {
+    if (!backend) return
+    const loadedDoc = await backend.doc(meta.id)
+    if (!loadedDoc) return
+    setActiveProject(meta)
+    setHistory(createHistory({ ...loadedDoc, theme: structuredClone(activeTheme) }))
+    setActiveScreenId(loadedDoc.screens[0]?.id ?? "screen-1")
+    setSelection(null)
+    setProjectMenuOpen(false)
+    try {
+      localStorage.setItem(LAST_PROJECT_KEY, meta.id)
+    } catch {}
+    flashToast(`Opened ${meta.title || loadedDoc.name}`)
   }
 
+  const handleCreateBlankProject = async () => {
+    if (!backend) {
+      handlePresetChange("blank-page")
+      setProjectMenuOpen(false)
+      return
+    }
+    const blank = createPresetDocument("blank-page", activeTheme)
+    const meta = await createProject(backend, blank, { edited: true })
+    setActiveProject(meta)
+    setHistory(createHistory(blank))
+    setActiveScreenId(blank.screens[0]?.id ?? "screen-1")
+    setSelection(null)
+    setProjectMenuOpen(false)
+    await refreshProjects()
+    flashToast("Created new blank project")
+  }
+
+  const handleDuplicateActiveProject = async () => {
+    if (!backend || !activeProject) return
+    const copy = await duplicateProject(backend, activeProject.id)
+    if (copy) {
+      const loadedDoc = await backend.doc(copy.id)
+      if (loadedDoc) {
+        setActiveProject(copy)
+        setHistory(createHistory({ ...loadedDoc, theme: structuredClone(activeTheme) }))
+        setActiveScreenId(loadedDoc.screens[0]?.id ?? "screen-1")
+        setSelection(null)
+      }
+      await refreshProjects()
+      setProjectMenuOpen(false)
+      flashToast(`Duplicated as ${copy.title}`)
+    }
+  }
+
+  const handleDeleteSavedProject = async (id: string) => {
+    if (!backend || savedProjects.length <= 1) return
+    await backend.remove(id)
+    const remaining = await listProjects(backend)
+    setSavedProjects(remaining)
+    if (activeProject?.id === id && remaining[0]) {
+      await handleOpenSavedProject(remaining[0])
+    }
+  }
+
+  const handleExportAllProjects = async () => {
+    if (!backend) return
+    const backup = await collectProjectsBackup(backend)
+    downloadProjectsBackup(backup)
+    setProjectMenuOpen(false)
+    flashToast(`Exported ${backup.projects.length} project${backup.projects.length === 1 ? "" : "s"}`)
+  }
+
+  const handleImportProjectsFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    e.target.value = ""
+    if (!file || !backend) return
+    const parsed = parseProjectsUpload(await file.text())
+    if (!parsed || parsed.entries.length === 0) {
+      flashToast("Invalid backup or project JSON")
+      return
+    }
+    const res = await restoreProjectsBackup(backend, parsed.entries)
+    await refreshProjects()
+    if (res.created[0]) await handleOpenSavedProject(res.created[0])
+    flashToast(`Imported ${res.added} project${res.added === 1 ? "" : "s"}`)
+  }
+
+  const shellEnabled = Boolean(doc.chrome.shellVariant || doc.chrome.showNav || doc.chrome.showHeader)
+  const workbenchBuilderShell: ShellVariant = activeTheme.shell.builder.shellVariant ?? "sidebar"
+  const activeShellVariant: ShellVariant = shellEnabled ? (doc.chrome.shellVariant ?? workbenchBuilderShell) : "sidebar"
+
+  // Live-sync builder shell variant changes from Workbench -> Shell -> Builder when Shell is enabled
+  const prevWorkbenchShellRef = useRef(activeTheme.shell.builder)
+  useEffect(() => {
+    const prev = prevWorkbenchShellRef.current
+    const curr = activeTheme.shell.builder
+    prevWorkbenchShellRef.current = curr
+    if (
+      prev.shellVariant === curr.shellVariant &&
+      prev.showNav === curr.showNav &&
+      prev.showHeader === curr.showHeader
+    ) {
+      return
+    }
+    if (!shellEnabled) return
+    commit((c) =>
+      updateChrome(c, {
+        shellVariant: curr.shellVariant,
+        showNav: curr.showNav && curr.shellVariant !== "minimal" && curr.shellVariant !== "top-nav",
+        showHeader: curr.showHeader && curr.shellVariant !== "minimal",
+      }),
+    )
+  }, [activeTheme.shell.builder, shellEnabled, commit])
+
+  const handleToggleShell = () => {
+    if (shellEnabled) {
+      commit((c) => updateChrome(c, { shellVariant: undefined, showNav: false, showHeader: false }))
+      flashToast("Switched to Canvas Only")
+    } else {
+      const cfg = activeTheme.shell.builder
+      commit((c) =>
+        updateChrome(c, {
+          shellVariant: cfg.shellVariant,
+          showNav: cfg.showNav && cfg.shellVariant !== "minimal" && cfg.shellVariant !== "top-nav",
+          showHeader: cfg.showHeader && cfg.shellVariant !== "minimal",
+        }),
+      )
+      flashToast(`Enabled ${cfg.shellVariant} shell`)
+    }
+  }
+
+  const handleViewportSelect = (bp: Breakpoint) => {
+    setBreakpoint(bp)
+    if (viewMode === "flow") {
+      const device = bp === "lg" ? "desktop" : bp === "md" ? "tablet" : "phone"
+      commit((cur) => updateScreen(cur, activeScreen.id, { device }))
+    }
+  }
+
+  const handleAlign = (direction: "top" | "bottom" | "left" | "right" | "center") => {
+    if (viewMode === "flow") {
+      commit((cur) => {
+        if (cur.screens.length < 2) return cur
+        const positions = defaultScreenPositions(cur)
+        if (direction === "top" || direction === "bottom") {
+          const ys = cur.screens.map((s) => (positions.get(s.id) ?? { x: 0, y: 0 }).y)
+          const targetY = direction === "top" ? Math.min(...ys) : Math.max(...ys)
+          return cur.screens.reduce(
+            (acc, s) => updateScreen(acc, s.id, { canvasPos: { x: (positions.get(s.id) ?? { x: 0, y: 0 }).x, y: targetY } }),
+            cur,
+          )
+        }
+        const xs = cur.screens.map((s) => (positions.get(s.id) ?? { x: 0, y: 0 }).x)
+        const targetX = direction === "left" ? Math.min(...xs) : direction === "right" ? Math.max(...xs) : Math.round((Math.min(...xs) + Math.max(...xs)) / 2)
+        return cur.screens.reduce(
+          (acc, s) => updateScreen(acc, s.id, { canvasPos: { x: targetX, y: (positions.get(s.id) ?? { x: 0, y: 0 }).y } }),
+          cur,
+        )
+      })
+      flashToast(`Aligned screens ${direction}`)
+      return
+    }
+    const targetNode = selectedNodeId ? doc.nodes[selectedNodeId] : null
+    if (targetNode && targetNode.kind === "container") {
+      const alignMap = { top: "start", left: "start", bottom: "end", right: "end", center: "center" } as const
+      commit((cur) =>
+        updateNode<ContainerNode>(cur, targetNode.id, (n) => ({
+          ...n,
+          layout: { ...n.layout, align: alignMap[direction] },
+        })),
+      )
+      flashToast(`Aligned container ${direction}`)
+    } else {
+      const maxWidth = direction === "center" ? "narrow" : direction === "left" || direction === "right" ? "content" : "full"
+      commit((cur) => updateScreen(cur, activeScreen.id, { layout: { ...activeScreen.layout, maxWidth } }))
+      flashToast(`Aligned screen ${direction}`)
+    }
+  }
+
+  const handleArrangeFlowFrames = () => {
+    commit((cur) => {
+      let cursorX = 0
+      let next = cur
+      for (const s of cur.screens) {
+        next = updateScreen(next, s.id, { canvasPos: { x: cursorX, y: 0 } })
+        cursorX += DEVICE_FRAME_DIMENSIONS[s.device ?? "tablet"].width + FRAME_GAP
+      }
+      let cursorY = 0
+      for (const o of cur.overlays) {
+        next = updateOverlay(next, o.id, { canvasPos: { x: cursorX, y: cursorY } })
+        cursorY += 340
+      }
+      return next
+    })
+    flashToast("Arranged flow frames evenly")
+  }
+
+  const handleCompactGrid = () => {
+    if (primaryBentoGrid) {
+      commit((cur) =>
+        updateNode<BentoGridNode>(cur, primaryBentoGrid.id, (g) => ({
+          ...g,
+          dense: true,
+          gap: 12,
+        })),
+      )
+      flashToast("Compacted Bento grid")
+    } else {
+      commit((cur) => tidyScreen(cur, activeScreen.id))
+      flashToast("Compacted layout")
+    }
+  }
+
+  const handleCopyJson = async () => {
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(liveDocForExport, null, 2))
+      flashToast("Copied document JSON")
+    } catch {
+      flashToast("Unable to copy JSON")
+    }
+  }
+
+  const handleCopySummaryMarkdown = async () => {
+    const md = [
+      `# ${doc.name}`,
+      ``,
+      `- Screens: ${doc.screens.map((s) => `${s.title} (${s.route})`).join(", ")}`,
+      `- Overlays: ${doc.overlays.length}`,
+      `- Nodes: ${Object.keys(doc.nodes).length}`,
+      ``,
+      "```json",
+      JSON.stringify(liveDocForExport, null, 2),
+      "```",
+    ].join("\n")
+    try {
+      await navigator.clipboard.writeText(md)
+      flashToast("Copied project Markdown")
+    } catch {
+      flashToast("Unable to copy Markdown")
+    }
+  }
+
+  const activeProjectTitle = activeAgentBuildId
+    ? (agentBuilds.find((b) => b.id === activeAgentBuildId)?.title ?? doc.name)
+    : (activeProject?.title || BUILDER_PRESETS.find((p) => p.id === doc.id)?.title || doc.name)
+
   return (
-    <div className="@container flex h-full min-h-0 flex-col overflow-hidden" data-builder-mode={mode}>
-      {/* Studio-aligned Builder Header: exact --ui-shell-toolbar-height matching catalog & workbench */}
-      <header className="studio-builder-header">
-        <div className="flex min-w-0 items-center gap-1.5">
-          {sidebarHidden ? (
-            <>
-              <a
-                href="#/"
-                aria-label="n_h home"
-                className="inline-flex shrink-0 items-center text-foreground transition-opacity hover:opacity-80"
-              >
-                <NavinHillLogo className="h-[18px] w-[31px]" />
-              </a>
+    <div className="studio-builder-root" data-builder-mode={mode}>
+      {/* Full-Height Left Elements & Layers Sidebar (aligned with App StudioSidebar) */}
+      {leftOpen ? (
+        <aside
+          className="studio-builder-panel studio-builder-panel--left shrink-0"
+          style={{ width: "var(--ui-shell-builder-elements-width, 268px)" }}
+          aria-label="Elements and layers panel"
+        >
+          <div className="flex flex-col gap-2.5 px-2.5 pt-2.5 pb-2">
+            {/* Top Row: Project Selector Popover Pill + Collapse Button (exact StudioSidebar pattern) */}
+            <div className="flex items-center justify-between gap-2 px-0.5">
+              <Popover.Root open={projectMenuOpen} onOpenChange={setProjectMenuOpen}>
+                <Popover.Trigger
+                  type="button"
+                  aria-label="Project and starter menu"
+                  data-builder-project-trigger=""
+                  className="hover:bg-[var(--ui-control-hover-bg)] relative flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-full py-1 pr-2.5 pl-1 text-left transition-colors outline-none"
+                >
+                  <span className="bg-primary/12 text-primary flex size-6.5 shrink-0 items-center justify-center rounded-full">
+                    <LayoutGrid className="size-3.5" />
+                  </span>
+                  <span className="text-foreground truncate text-xs font-medium">{activeProjectTitle}</span>
+                </Popover.Trigger>
+                <Popover.Portal>
+                  <Popover.Positioner side="right" align="start" sideOffset={10} className="isolate z-[80]">
+                    <Popover.Popup
+                      aria-label="Projects and starters menu"
+                      className="border-border bg-[var(--popover)] text-popover-foreground w-68 rounded-[var(--ui-radius-panel)] border p-1.5 shadow-[var(--shadow-md)] outline-none"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => void handleCreateBlankProject()}
+                        className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium transition-colors"
+                      >
+                        <Plus className="text-muted-foreground size-3.5 shrink-0" />
+                        New Blank Project
+                      </button>
+                      {activeProject ? (
+                        <button
+                          type="button"
+                          onClick={() => void handleDuplicateActiveProject()}
+                          className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium transition-colors"
+                        >
+                          <Copy className="text-muted-foreground size-3.5 shrink-0" />
+                          Duplicate Current
+                        </button>
+                      ) : null}
+
+                      {savedProjects.length > 0 ? (
+                        <>
+                          <div className="bg-border my-1.5 h-px" />
+                          <div className="text-muted-foreground px-2.5 py-1 text-[10px] font-medium tracking-wider uppercase">
+                            Projects
+                          </div>
+                          <div className="flex max-h-36 flex-col gap-0.5 overflow-y-auto">
+                            {savedProjects.map((proj) => {
+                              const isCurrent = proj.id === activeProject?.id && !activeAgentBuildId
+                              return (
+                                <div
+                                  key={proj.id}
+                                  className={
+                                    "group flex items-center justify-between gap-1 rounded-[var(--ui-radius-control)] px-2 py-1 text-xs transition-colors " +
+                                    (isCurrent
+                                      ? "bg-[var(--ui-control-active-bg)] text-foreground font-medium"
+                                      : "text-foreground/80 hover:bg-[var(--ui-control-hover-bg)]")
+                                  }
+                                >
+                                  <button
+                                    type="button"
+                                    onClick={() => void handleOpenSavedProject(proj)}
+                                    className="flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 truncate text-left"
+                                  >
+                                    <span className="truncate">{proj.title}</span>
+                                    {isCurrent ? <Check className="text-primary size-3 shrink-0" /> : null}
+                                  </button>
+                                  {savedProjects.length > 1 ? (
+                                    <button
+                                      type="button"
+                                      aria-label={`Delete ${proj.title}`}
+                                      onClick={() => void handleDeleteSavedProject(proj.id)}
+                                      className="text-muted-foreground hover:text-destructive opacity-0 transition-opacity group-hover:opacity-100"
+                                    >
+                                      <Trash2 className="size-3" />
+                                    </button>
+                                  ) : null}
+                                </div>
+                              )
+                            })}
+                          </div>
+                        </>
+                      ) : null}
+
+                      <div className="bg-border my-1.5 h-px" />
+                      <div className="text-muted-foreground px-2.5 py-1 text-[10px] font-medium tracking-wider uppercase">
+                        Starters
+                      </div>
+                      <div className="flex max-h-44 flex-col gap-0.5 overflow-y-auto">
+                        {agentBuilds.map((b) => (
+                          <button
+                            key={`agent:${b.id}`}
+                            type="button"
+                            onClick={() => {
+                              handlePresetChange(`agent:${b.id}`)
+                              setProjectMenuOpen(false)
+                            }}
+                            className="text-foreground/85 hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center justify-between gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs transition-colors"
+                          >
+                            <span className="truncate">{b.title}</span>
+                            <Badge variant="outline" className="text-[9px]">Agent</Badge>
+                          </button>
+                        ))}
+                        {BUILDER_PRESETS.map((p) => {
+                          const isCurrent = doc.id === p.id && !activeAgentBuildId
+                          return (
+                            <button
+                              key={p.id}
+                              type="button"
+                              onClick={() => {
+                                handlePresetChange(p.id)
+                                setProjectMenuOpen(false)
+                              }}
+                              className={
+                                "flex w-full cursor-pointer items-center justify-between gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs transition-colors " +
+                                (isCurrent
+                                  ? "bg-[var(--ui-control-active-bg)] text-foreground font-medium"
+                                  : "text-foreground/80 hover:bg-[var(--ui-control-hover-bg)]")
+                              }
+                            >
+                              <span className="truncate">{p.title}</span>
+                              {isCurrent ? <Check className="text-primary size-3.5 shrink-0" /> : null}
+                            </button>
+                          )
+                        })}
+                      </div>
+
+                      <div className="bg-border my-1.5 h-px" />
+                      <div className="flex items-center gap-1.5 p-0.5">
+                        <button
+                          type="button"
+                          onClick={() => projectFileRef.current?.click()}
+                          className="border-border bg-background hover:bg-[var(--ui-control-hover-bg)] flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[var(--ui-radius-control)] border px-2 py-1.5 text-xs font-medium transition-colors"
+                        >
+                          <Upload className="size-3.5 shrink-0" />
+                          Import
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void handleExportAllProjects()}
+                          className="border-border bg-background hover:bg-[var(--ui-control-hover-bg)] flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[var(--ui-radius-control)] border px-2 py-1.5 text-xs font-medium transition-colors"
+                        >
+                          <Download className="size-3.5 shrink-0" />
+                          Backup
+                        </button>
+                        <input
+                          ref={projectFileRef}
+                          type="file"
+                          accept="application/json,.json"
+                          className="sr-only"
+                          onChange={(e) => void handleImportProjectsFile(e)}
+                        />
+                      </div>
+                    </Popover.Popup>
+                  </Popover.Positioner>
+                </Popover.Portal>
+              </Popover.Root>
+
               <button
                 type="button"
-                onClick={onOpenSidebar}
-                aria-label="Open sidebar"
-                title="Open sidebar"
-                className="studio-icon-button"
+                onClick={() => setLeftOpen(false)}
+                aria-label="Close elements panel"
+                title="Close elements panel"
+                className="studio-icon-button size-7 shrink-0"
               >
-                <PanelLeftOpen className="size-4" />
+                <PanelLeftClose className="size-4" />
               </button>
-              <span className="bg-[var(--ui-divider)] mx-0.5 h-4 w-px shrink-0" aria-hidden="true" />
-            </>
-          ) : null}
-
-          <button
-            type="button"
-            onClick={() => setLeftOpen((v) => !v)}
-            data-active={leftOpen ? "true" : "false"}
-            aria-pressed={leftOpen}
-            aria-label="Toggle elements panel"
-            title="Elements & Layers panel"
-            className="studio-icon-button"
-          >
-            <PanelLeft className="size-4" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setProjectsOpen(true)}
-            aria-label="Manage projects"
-            title="Projects & Backups"
-            className="studio-icon-button"
-          >
-            <FolderOpen className="size-4" />
-          </button>
-
-          <Select
-            value={activeAgentBuildId ? `agent:${activeAgentBuildId}` : doc.id}
-            onValueChange={(v) => v && handlePresetChange(String(v))}
-          >
-            <SelectTrigger className="h-8 min-w-0 w-32 text-xs @[1240px]:w-40" aria-label="Starter preset">
-              <SelectValue>
-                {activeAgentBuildId
-                  ? (agentBuilds.find((b) => b.id === activeAgentBuildId)?.title ?? doc.name)
-                  : (BUILDER_PRESETS.find((p) => p.id === doc.id)?.title ?? doc.name)}
-              </SelectValue>
-            </SelectTrigger>
-            <SelectContent>
-              {agentBuilds.map((b) => (
-                <SelectItem key={`agent:${b.id}`} value={`agent:${b.id}`}>
-                  {b.title}
-                </SelectItem>
-              ))}
-              {BUILDER_PRESETS.map((p) => (
-                <SelectItem key={p.id} value={p.id}>
-                  {p.title}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-
-          {viewMode === "page" ? (
-            <Select
-              value={shellLayoutChoice}
-              onValueChange={(val) => {
-                if (!val) return
-                handleShellLayoutChange(val as ShellLayoutChoice)
-              }}
-            >
-              <SelectTrigger className="hidden h-8 w-28 text-xs @[940px]:inline-flex @[1240px]:w-34" aria-label="App shell layout">
-                <SelectValue>
-                  {SHELL_VARIANT_OPTIONS.find((o) => o.value === shellLayoutChoice)?.label ?? "Canvas Only"}
-                </SelectValue>
-              </SelectTrigger>
-              <SelectContent>
-                {SHELL_VARIANT_OPTIONS.map((opt) => (
-                  <SelectItem key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          ) : null}
-
-          {viewMode === "page" && primaryBentoGrid ? (
-            <div
-              className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] hidden items-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5 @[1160px]:flex"
-              role="group"
-              aria-label="Grid columns"
-            >
-              {BENTO_COLUMN_PRESETS.map((preset) => {
-                const active = activeColPreset === preset.id
-                return (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    aria-pressed={active}
-                    title={`${preset.label} columns`}
-                    onClick={() => commit((c) => setBentoColumns(c, primaryBentoGrid.id, { ...preset.cols }))}
-                    className={
-                      "inline-flex h-6 min-w-6 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] px-1.5 font-mono text-[11px] font-medium transition-colors " +
-                      (active
-                        ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
-                        : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
-                    }
-                  >
-                    {preset.label}
-                  </button>
-                )
-              })}
             </div>
-          ) : null}
-        </div>
 
-        {/* Center Studio Controls: Page/Flow View + Viewport/Tool + Play Prototype */}
-        <div className="flex items-center justify-self-center gap-1.5">
-          <div
-            className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex items-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5"
-            role="group"
-            aria-label="Canvas mode"
-          >
-            <button
-              type="button"
-              aria-pressed={viewMode === "page"}
-              onClick={() => setViewMode("page")}
-              className={
-                "inline-flex h-7 items-center gap-1 rounded-[calc(var(--ui-radius-control)-2px)] px-2.5 text-xs font-medium transition-colors " +
-                (viewMode === "page"
-                  ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
-                  : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
-              }
-            >
-              Page
-            </button>
-            <button
-              type="button"
-              aria-pressed={viewMode === "flow"}
-              onClick={() => setViewMode("flow")}
-              className={
-                "inline-flex h-7 items-center gap-1 rounded-[calc(var(--ui-radius-control)-2px)] px-2.5 text-xs font-medium transition-colors " +
-                (viewMode === "flow"
-                  ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
-                  : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
-              }
-            >
-              <GitBranch className="size-3" />
-              Flow
-            </button>
+            {/* Same Smooth NavTabs as StudioSidebar */}
+            <StudioSmoothTabs
+              tabs={BUILDER_SIDEBAR_TABS}
+              activeTabKey={leftTab}
+              onSelect={(key) => setLeftTab(key as "elements" | "layers")}
+              ariaLabel="Builder sidebar views"
+            />
+
+            {/* Same Search input style as StudioSidebar when on Elements tab */}
+            {leftTab === "elements" ? (
+              <div className="border-border/60 bg-muted/65 focus-within:border-primary/50 focus-within:bg-background focus-within:ring-primary/20 flex h-9 w-full min-w-0 items-center gap-2 rounded-[var(--ui-radius-control)] border px-2.5 transition-all focus-within:ring-2">
+                <Search className="text-muted-foreground size-3.5 shrink-0" aria-hidden="true" />
+                <input
+                  ref={blockSearchRef}
+                  type="search"
+                  value={blockQuery}
+                  onChange={(e) => setBlockQuery(e.target.value)}
+                  placeholder="Filter elements..."
+                  aria-label="Filter elements"
+                  className="text-foreground placeholder:text-muted-foreground min-w-0 flex-1 bg-transparent text-xs font-medium outline-none [&::-webkit-search-cancel-button]:hidden"
+                />
+                {blockQuery ? (
+                  <button
+                    type="button"
+                    aria-label="Clear filter"
+                    onClick={() => setBlockQuery("")}
+                    className="text-muted-foreground hover:text-foreground inline-flex size-5 items-center justify-center rounded-full"
+                  >
+                    <X className="size-3" />
+                  </button>
+                ) : null}
+              </div>
+            ) : null}
           </div>
 
-          {viewMode === "page" ? (
+          <div className="studio-builder-panel-body">
+            {leftTab === "layers" ? (
+              <div className="flex flex-col gap-4 p-3 text-xs">
+                <LayersHierarchyTree
+                  doc={doc}
+                  activeScreenId={activeScreen.id}
+                  selection={selection}
+                  onSelectScreen={(id) => {
+                    setActiveScreenId(id)
+                    setSelection({ kind: "screen", screenId: id })
+                  }}
+                  onSelectOverlay={(id) => {
+                    setSelection({ kind: "overlay", overlayId: id })
+                    setInspectorOpen(true)
+                  }}
+                  onSelectNode={(id) => {
+                    setSelection({ kind: "node", nodeId: id })
+                    setInspectorOpen(true)
+                  }}
+                  onAddScreen={handleAddScreen}
+                  onRemoveScreen={(id) => commit((c) => removeScreen(c, id))}
+                  onAddOverlay={handleAddOverlay}
+                  onRemoveOverlay={(id) => {
+                    if (selection?.kind === "overlay" && selection.overlayId === id) setSelection(null)
+                    commit((c) => removeOverlay(c, id))
+                  }}
+                />
+
+                <Separator />
+
+                <div className="flex flex-col gap-3">
+                  <span className="workbench-label text-muted-foreground">Shell Chrome</span>
+                  <div className="flex items-center justify-between">
+                    <span>App Shell</span>
+                    <Switch checked={shellEnabled} onCheckedChange={() => handleToggleShell()} />
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span>Sidebar Navigation</span>
+                    <Switch
+                      checked={doc.chrome.showNav}
+                      onCheckedChange={(v) => commit((c) => updateChrome(c, { showNav: Boolean(v) }))}
+                    />
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span>Top Header</span>
+                    <Switch
+                      checked={doc.chrome.showHeader}
+                      onCheckedChange={(v) => commit((c) => updateChrome(c, { showHeader: Boolean(v) }))}
+                    />
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-2 px-2.5 pt-1 pb-3">
+                {PALETTE_SECTIONS.map((section) => {
+                  const entries = normalizedQuery
+                    ? section.entries.filter(
+                        (entry) =>
+                          entry.title.toLowerCase().includes(normalizedQuery) ||
+                          (entry.subtitle?.toLowerCase().includes(normalizedQuery) ?? false) ||
+                          section.title.toLowerCase().includes(normalizedQuery),
+                      )
+                    : section.entries
+                  if (!entries.length) return null
+                  const isOpen = normalizedQuery.length > 0 || openSections.has(section.id)
+                  return (
+                    <section
+                      key={section.id}
+                      data-builder-category={section.id}
+                      className="border-[var(--ui-divider)] bg-[var(--ui-card-section-bg)] overflow-hidden rounded-[var(--ui-radius-panel)] border"
+                    >
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() => toggleSection(section.id)}
+                        className="hover:bg-[var(--ui-control-hover-bg)] flex min-h-9 w-full items-center justify-between gap-2 px-3 py-2 text-left transition-colors"
+                      >
+                        <span className="workbench-label text-muted-foreground">{section.title}</span>
+                        <span className="flex items-center gap-1.5">
+                          <span className="text-muted-foreground font-mono text-[10px]">{entries.length}</span>
+                          {isOpen ? (
+                            <ChevronDown className="text-muted-foreground size-3.5 shrink-0" />
+                          ) : (
+                            <ChevronRight className="text-muted-foreground size-3.5 shrink-0" />
+                          )}
+                        </span>
+                      </button>
+
+                      {isOpen ? (
+                        <div
+                          data-builder-section-scroll={section.id}
+                          className="border-[var(--ui-divider)] flex max-h-[324px] flex-col gap-2 overflow-y-auto overscroll-contain border-t p-2"
+                        >
+                          {entries.map((entry) => {
+                            const previewSpan =
+                              primaryBentoGrid && entry.role === "block"
+                                ? `${Math.min(primaryBentoGrid.cols[breakpoint], entry.defaultSpan[breakpoint].colSpan)}×${entry.defaultSpan[breakpoint].rowSpan}`
+                                : null
+                            return (
+                              <DraggablePaletteCard
+                                key={entry.id}
+                                entry={entry}
+                                previewSpan={previewSpan}
+                                onClick={() => handleAddEntry(entry)}
+                                onHover={(id) =>
+                                  setHoveredEntryId((cur) => (id ? id : cur === entry.id ? null : cur))
+                                }
+                                onDragStartEntry={(ent) =>
+                                  setActiveDrag({ source: "palette", entry: ent, role: ent.role })
+                                }
+                                onDragEndEntry={() => setActiveDrag(null)}
+                              />
+                            )
+                          })}
+                        </div>
+                      ) : null}
+                    </section>
+                  )
+                })}
+              </div>
+            )}
+          </div>
+
+          {activeTheme.shell.resizing.panel && onUpdateShell ? (
+            <EdgeResize
+              axis="vertical"
+              edge="right"
+              label="Resize builder elements panel"
+              value={activeTheme.shell.builderElementsWidth}
+              min={CONTROL_RANGES.shell.builderElementsWidth.min}
+              max={CONTROL_RANGES.shell.builderElementsWidth.max}
+              onChange={(builderElementsWidth) => onUpdateShell({ builderElementsWidth })}
+            />
+          ) : null}
+        </aside>
+      ) : null}
+
+      {/* Center Main Column: Header + Reclaimed Canvas */}
+      <div className="studio-builder-main @container">
+        <header className="studio-builder-header">
+          {/* Left Header Controls: Sidebar toggles + Simple Shell Toggle + Bento Columns */}
+          <div className="flex min-w-0 items-center gap-1.5">
+            {sidebarHidden ? (
+              <>
+                <a
+                  href="#/"
+                  aria-label="n_h home"
+                  className="inline-flex shrink-0 items-center text-foreground transition-opacity hover:opacity-80"
+                >
+                  <NavinHillLogo className="h-[18px] w-[31px]" />
+                </a>
+                <button
+                  type="button"
+                  onClick={onOpenSidebar}
+                  aria-label="Open sidebar"
+                  title="Open sidebar"
+                  className="studio-icon-button"
+                >
+                  <PanelLeftOpen className="size-4" />
+                </button>
+                <span className="bg-[var(--ui-divider)] mx-0.5 h-4 w-px shrink-0" aria-hidden="true" />
+              </>
+            ) : null}
+
+            <button
+              type="button"
+              onClick={() => setLeftOpen((v) => !v)}
+              data-active={leftOpen ? "true" : "false"}
+              aria-pressed={leftOpen}
+              aria-label="Toggle elements panel"
+              title="Elements & Layers panel"
+              className="studio-icon-button"
+            >
+              <PanelLeft className="size-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={handleToggleShell}
+              aria-pressed={shellEnabled}
+              data-active={shellEnabled ? "true" : "false"}
+              title={shellEnabled ? `Shell active (${activeShellVariant}) — click to switch to Canvas Only` : `Enable ${workbenchBuilderShell} shell`}
+              className={
+                "border-[var(--ui-divider)] inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-[var(--ui-radius-control)] border px-2.5 text-xs font-medium transition-colors " +
+                (shellEnabled
+                  ? "bg-[var(--ui-control-active-bg)] text-primary border-primary/40"
+                  : "bg-[var(--ui-control-bg)] text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
+              }
+            >
+              <PanelTop className="size-3.5 shrink-0" />
+              <span className="hidden @[740px]:inline">Shell</span>
+            </button>
+
+            {primaryBentoGrid ? (
+              <div
+                className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] hidden items-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5 @[960px]:flex"
+                role="group"
+                aria-label="Grid columns"
+              >
+                {BENTO_COLUMN_PRESETS.map((preset) => {
+                  const active = activeColPreset === preset.id
+                  return (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      aria-pressed={active}
+                      title={`${preset.label} columns`}
+                      onClick={() => commit((c) => setBentoColumns(c, primaryBentoGrid.id, { ...preset.cols }))}
+                      className={
+                        "inline-flex h-6 min-w-6 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] px-1.5 font-mono text-[11px] font-medium transition-colors " +
+                        (active
+                          ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
+                          : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
+                      }
+                    >
+                      {preset.label}
+                    </button>
+                  )
+                })}
+              </div>
+            ) : null}
+          </div>
+
+          {/* Center Controls — ZERO LAYOUT SHIFT between Page and Flow:
+              1) Screen Size (pixel-exact in both modes)
+              2) Page | Flow (pixel-exact width, height & x in both modes)
+              3) Select | Hand Pan (placed AFTER Page|Flow in fixed-width slot so nothing left of it moves!) */}
+          <div className="flex items-center justify-self-center gap-1.5">
             <div
-              className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex items-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5"
+              className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex h-8 shrink-0 items-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5"
               role="group"
               aria-label="Viewport size"
+              data-builder-viewport-group=""
             >
               {(
                 [
@@ -2121,9 +2640,9 @@ export function BuilderWorkspace({
                     title={label}
                     aria-label={label}
                     aria-pressed={active}
-                    onClick={() => setBreakpoint(bp)}
+                    onClick={() => handleViewportSelect(bp)}
                     className={
-                      "inline-flex size-7 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
+                      "inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
                       (active
                         ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
                         : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
@@ -2134,19 +2653,61 @@ export function BuilderWorkspace({
                 )
               })}
             </div>
-          ) : (
+
             <div
-              className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex items-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5"
+              className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex h-8 shrink-0 items-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5"
               role="group"
-              aria-label="Flow canvas tools"
+              aria-label="Canvas mode"
+              data-builder-view-group=""
             >
               <button
                 type="button"
+                aria-pressed={viewMode === "page"}
+                onClick={() => setViewMode("page")}
+                className={
+                  "inline-flex h-7 w-14 shrink-0 items-center justify-center gap-1 rounded-[calc(var(--ui-radius-control)-2px)] text-xs font-medium transition-colors " +
+                  (viewMode === "page"
+                    ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
+                    : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
+                }
+              >
+                Page
+              </button>
+              <button
+                type="button"
+                aria-pressed={viewMode === "flow"}
+                onClick={() => setViewMode("flow")}
+                className={
+                  "inline-flex h-7 w-16 shrink-0 items-center justify-center gap-1 rounded-[calc(var(--ui-radius-control)-2px)] text-xs font-medium transition-colors " +
+                  (viewMode === "flow"
+                    ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
+                    : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
+                }
+              >
+                <GitBranch className="size-3 shrink-0" />
+                Flow
+              </button>
+            </div>
+
+            <div
+              className={
+                "border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex h-8 w-[64px] shrink-0 items-center justify-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5 transition-opacity " +
+                (viewMode === "flow" ? "opacity-100" : "pointer-events-none opacity-0")
+              }
+              role="group"
+              aria-label="Flow canvas tools"
+              aria-hidden={viewMode !== "flow"}
+              data-builder-flow-tools=""
+            >
+              <button
+                type="button"
+                tabIndex={viewMode === "flow" ? 0 : -1}
                 title="Select tool (V)"
+                aria-label="Select tool"
                 aria-pressed={tool === "select"}
                 onClick={() => setTool("select")}
                 className={
-                  "inline-flex size-7 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
+                  "inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
                   (tool === "select"
                     ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
                     : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
@@ -2156,11 +2717,13 @@ export function BuilderWorkspace({
               </button>
               <button
                 type="button"
+                tabIndex={viewMode === "flow" ? 0 : -1}
                 title="Hand pan tool (H or Space)"
+                aria-label="Hand pan tool"
                 aria-pressed={tool === "hand"}
                 onClick={() => setTool("hand")}
                 className={
-                  "inline-flex size-7 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
+                  "inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
                   (tool === "hand"
                     ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
                     : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
@@ -2169,376 +2732,325 @@ export function BuilderWorkspace({
                 <Hand className="size-3.5" />
               </button>
             </div>
-          )}
+          </div>
 
-          <button
-            type="button"
-            onClick={() => setPreviewOpen(true)}
-            aria-label="Play prototype"
-            title="Interactive Prototype Preview (P)"
-            className="bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)] inline-flex h-8 items-center gap-1.5 rounded-[var(--ui-radius-control)] px-2.5 text-xs font-medium transition-opacity hover:opacity-90"
-          >
-            <Play className="size-3 fill-current" />
-            <span className="hidden @[860px]:inline">Play</span>
-          </button>
-        </div>
-
-        {/* Right Studio Actions + Inspector + Search + Dark/Light + Workbench */}
-        <div className="flex shrink-0 items-center justify-self-end gap-0.5 @[960px]:gap-1">
-          <span className="hidden items-center gap-0.5 @[980px]:inline-flex @[980px]:gap-1">
-            <button
-              type="button"
-              onClick={() => {
-                commit((cur) => tidyScreen(cur, activeScreen.id))
-                flashToast("Tidied screen layout")
-              }}
-              aria-label="Tidy layout"
-              title="Tidy layout"
-              className="studio-icon-button"
+          {/* Right Header Controls: Split Button Groups (Tidy, Undo, Export) + Inspector + Shell Toggles */}
+          <div className="flex shrink-0 items-center justify-self-end gap-1.5">
+            {/* Tidy & Alignment Split Button Group */}
+            <div
+              role="group"
+              aria-label="Layout tidy actions"
+              className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] hidden h-8 shrink-0 items-center divide-x divide-[var(--ui-divider)] overflow-hidden rounded-[var(--ui-radius-control)] border @[760px]:inline-flex"
             >
-              <Wand2 className="size-4" />
-            </button>
-            <button
-              type="button"
-              onClick={handleShuffle}
-              aria-label="Shuffle layout"
-              title="Shuffle layout"
-              className="studio-icon-button"
-            >
-              <Shuffle className="size-4" />
-            </button>
-          </span>
-          <button
-            type="button"
-            onClick={() => setHistory((h) => undoHistory(h))}
-            disabled={!canUndo(history)}
-            aria-label="Undo"
-            title="Undo"
-            className="studio-icon-button disabled:pointer-events-none disabled:opacity-35"
-          >
-            <Undo2 className="size-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setHistory((h) => redoHistory(h))}
-            disabled={!canRedo(history)}
-            aria-label="Redo"
-            title="Redo"
-            className="studio-icon-button disabled:pointer-events-none disabled:opacity-35"
-          >
-            <Redo2 className="size-4" />
-          </button>
-          <span className="hidden items-center gap-0.5 @[920px]:inline-flex @[920px]:gap-1">
-            <button
-              type="button"
-              onClick={handleReset}
-              aria-label="Reset starter"
-              title="Reset starter"
-              className="studio-icon-button"
-            >
-              <RotateCcw className="size-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => void handleCopyShareLink()}
-              aria-label="Copy share link"
-              title="Copy portable share link"
-              className="studio-icon-button"
-            >
-              {shareCopied ? <Check className="text-primary size-4" /> : <Link2 className="size-4" />}
-            </button>
-          </span>
-          <button
-            type="button"
-            onClick={() => setExportOpen(true)}
-            aria-label="Export"
-            title="Export code & manifest"
-            className="studio-icon-button"
-          >
-            <Share className="size-4" />
-          </button>
-
-          <span className="bg-[var(--ui-divider)] mx-1 h-4 w-px shrink-0" aria-hidden="true" />
-
-          <button
-            type="button"
-            onClick={() => setInspectorOpen((v) => !v)}
-            data-active={inspectorOpen ? "true" : "false"}
-            aria-pressed={inspectorOpen}
-            aria-label="Toggle inspector panel"
-            title="Inspector panel"
-            className="studio-icon-button"
-          >
-            <PanelRight className="size-4" />
-          </button>
-
-          {showCommandTrigger && onOpenCommand ? (
-            <button
-              type="button"
-              onClick={onOpenCommand}
-              aria-label="Open command search"
-              data-global-command-trigger=""
-              title="Search Studio · ⌘K"
-              className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground inline-flex h-8 cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] border px-2.5 text-xs font-medium transition-colors"
-            >
-              <Search className="size-3.5 shrink-0" />
-              <span className="hidden xl:inline">Search</span>
-              <kbd className="border-[var(--ui-divider)] bg-background/80 rounded border px-1 font-mono text-[10px]">⌘K</kbd>
-            </button>
-          ) : null}
-
-          {showShellToggles ? (
-            <>
-              <span className="bg-[var(--ui-divider)] mx-1 h-4 w-px shrink-0" aria-hidden="true" />
               <button
                 type="button"
-                onClick={onToggleDark}
-                aria-pressed={dark}
-                aria-label={dark ? "Use light mode" : "Use dark mode"}
-                title={dark ? "Switch to light mode" : "Switch to dark mode"}
-                className="studio-icon-button"
+                onClick={() => {
+                  commit((cur) => tidyScreen(cur, activeScreen.id))
+                  flashToast("Tidied screen layout")
+                }}
+                aria-label="Tidy layout"
+                title="Tidy layout"
+                className="text-foreground hover:bg-[var(--ui-control-hover-bg)] inline-flex h-full cursor-pointer items-center gap-1.5 px-2.5 text-xs font-medium transition-colors"
               >
-                {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+                <Wand2 className="size-3.5 shrink-0" />
+                <span className="hidden @[1040px]:inline">Tidy</span>
               </button>
-              <button
-                type="button"
-                onClick={onToggleWorkbench}
-                aria-label="Open workbench"
-                aria-pressed={workbenchOpen}
-                data-active={workbenchOpen ? "true" : "false"}
-                title="Theme workbench"
-                className="studio-icon-button"
-              >
-                <SlidersHorizontal className="size-4" />
-              </button>
-            </>
-          ) : null}
-        </div>
-      </header>
-
-      {/* Main 3-Pane Independently Scrolling Builder Body (100% Studio panel system) */}
-      <div className="relative flex min-h-0 flex-1 overflow-hidden">
-        {/* Left Elements / Layers Panel */}
-        {leftOpen ? (
-          <aside
-            className="studio-builder-panel studio-builder-panel--left shrink-0"
-            style={{ width: "var(--ui-shell-builder-elements-width, 268px)" }}
-            aria-label="Elements and layers panel"
-          >
-            <div className="studio-builder-panel-header">
-              <div className="flex items-center gap-1" role="tablist" aria-label="Left panel views">
-                <button
+              <Popover.Root open={tidyMenuOpen} onOpenChange={setTidyMenuOpen}>
+                <Popover.Trigger
                   type="button"
-                  role="tab"
-                  aria-selected={leftTab === "elements"}
-                  data-active={leftTab === "elements" ? "true" : "false"}
-                  onClick={() => setLeftTab("elements")}
-                  className="workbench-label hover:bg-[var(--ui-control-hover-bg)] data-[active=true]:bg-[var(--ui-control-active-bg)] data-[active=true]:text-primary rounded-[var(--ui-radius-control)] px-2 py-1 transition-colors"
+                  aria-label="More tidy and alignment actions"
+                  className="text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground inline-flex h-full w-6.5 cursor-pointer items-center justify-center transition-colors"
                 >
-                  Elements
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={leftTab === "layers"}
-                  data-active={leftTab === "layers" ? "true" : "false"}
-                  onClick={() => setLeftTab("layers")}
-                  className="workbench-label hover:bg-[var(--ui-control-hover-bg)] data-[active=true]:bg-[var(--ui-control-active-bg)] data-[active=true]:text-primary inline-flex items-center gap-1.5 rounded-[var(--ui-radius-control)] px-2 py-1 transition-colors"
-                >
-                  <Layers className="size-3" />
-                  Layers
-                  <span className="text-muted-foreground font-mono text-[10px]">
-                    {doc.screens.length + doc.overlays.length}
-                  </span>
-                </button>
-              </div>
-              <button
-                type="button"
-                onClick={() => setLeftOpen(false)}
-                aria-label="Close elements panel"
-                title="Close elements panel"
-                className="studio-icon-button size-7"
-              >
-                <PanelLeftClose className="size-3.5" />
-              </button>
-            </div>
-
-            <div className="studio-builder-panel-body">
-              {leftTab === "layers" ? (
-                <div className="flex flex-col gap-4 p-3.5 text-xs">
-                  <LayersHierarchyTree
-                    doc={doc}
-                    activeScreenId={activeScreen.id}
-                    selection={selection}
-                    onSelectScreen={(id) => {
-                      setActiveScreenId(id)
-                      setSelection({ kind: "screen", screenId: id })
-                    }}
-                    onSelectOverlay={(id) => {
-                      setSelection({ kind: "overlay", overlayId: id })
-                      setInspectorOpen(true)
-                    }}
-                    onSelectNode={(id) => {
-                      setSelection({ kind: "node", nodeId: id })
-                      setInspectorOpen(true)
-                    }}
-                    onAddScreen={handleAddScreen}
-                    onRemoveScreen={(id) => commit((c) => removeScreen(c, id))}
-                    onAddOverlay={handleAddOverlay}
-                    onRemoveOverlay={(id) => {
-                      if (selection?.kind === "overlay" && selection.overlayId === id) setSelection(null)
-                      commit((c) => removeOverlay(c, id))
-                    }}
-                  />
-
-                  <Separator />
-
-                  <div className="flex flex-col gap-3">
-                    <span className="workbench-label text-muted-foreground">App Shell Chrome</span>
-                    <div className="flex flex-col gap-1">
-                      <span className="text-muted-foreground text-[11px]">Shell Layout</span>
-                      <Select
-                        value={shellLayoutChoice}
-                        onValueChange={(val) => {
-                          if (!val) return
-                          handleShellLayoutChange(val as ShellLayoutChoice)
+                  <MoreHorizontal className="size-3.5" />
+                </Popover.Trigger>
+                <Popover.Portal>
+                  <Popover.Positioner side="bottom" align="end" sideOffset={6} className="isolate z-[80]">
+                    <Popover.Popup
+                      aria-label="Tidy and alignment menu"
+                      className="border-border bg-[var(--popover)] text-popover-foreground w-52 rounded-[var(--ui-radius-panel)] border p-1 shadow-[var(--shadow-md)] outline-none"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => {
+                          commit((cur) => tidyScreen(cur, activeScreen.id))
+                          flashToast("Tidied screen layout")
+                          setTidyMenuOpen(false)
                         }}
+                        className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium"
                       >
-                        <SelectTrigger className="h-8 !w-full text-xs">
-                          <SelectValue>
-                            {SHELL_VARIANT_OPTIONS.find((o) => o.value === shellLayoutChoice)?.label ?? "Canvas Only"}
-                          </SelectValue>
-                        </SelectTrigger>
-                        <SelectContent>
-                          {SHELL_VARIANT_OPTIONS.map((opt) => (
-                            <SelectItem key={opt.value} value={opt.value}>
-                              {opt.label}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span>Sidebar Navigation</span>
-                      <Switch
-                        checked={doc.chrome.showNav}
-                        onCheckedChange={(v) => commit((c) => updateChrome(c, { showNav: Boolean(v) }))}
-                      />
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span>Top Header</span>
-                      <Switch
-                        checked={doc.chrome.showHeader}
-                        onCheckedChange={(v) => commit((c) => updateChrome(c, { showHeader: Boolean(v) }))}
-                      />
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                <div className="flex flex-col gap-2.5 p-3">
-                  <div className="relative">
-                    <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2" />
-                    <Input
-                      ref={blockSearchRef}
-                      value={blockQuery}
-                      onChange={(e) => setBlockQuery(e.target.value)}
-                      placeholder="Filter elements..."
-                      aria-label="Filter elements"
-                      className="h-8 pl-8 text-xs"
-                    />
-                  </div>
-
-                  <div className="flex flex-col gap-2">
-                    {PALETTE_SECTIONS.map((section) => {
-                      const entries = normalizedQuery
-                        ? section.entries.filter(
-                            (entry) =>
-                              entry.title.toLowerCase().includes(normalizedQuery) ||
-                              (entry.subtitle?.toLowerCase().includes(normalizedQuery) ?? false) ||
-                              section.title.toLowerCase().includes(normalizedQuery),
-                          )
-                        : section.entries
-                      if (!entries.length) return null
-                      const isOpen = normalizedQuery.length > 0 || openSections.has(section.id)
-                      return (
-                        <section
-                          key={section.id}
-                          data-builder-category={section.id}
-                          className="border-[var(--ui-divider)] bg-[var(--ui-card-section-bg)] overflow-hidden rounded-[var(--ui-radius-panel)] border"
-                        >
-                          <button
-                            type="button"
-                            aria-expanded={isOpen}
-                            onClick={() => toggleSection(section.id)}
-                            className="hover:bg-[var(--ui-control-hover-bg)] flex min-h-9 w-full items-center justify-between gap-2 px-3 py-2 text-left transition-colors"
-                          >
-                            <span className="workbench-label text-muted-foreground">{section.title}</span>
-                            <span className="flex items-center gap-1.5">
-                              <span className="text-muted-foreground font-mono text-[10px]">{entries.length}</span>
-                              {isOpen ? (
-                                <ChevronDown className="text-muted-foreground size-3.5 shrink-0" />
-                              ) : (
-                                <ChevronRight className="text-muted-foreground size-3.5 shrink-0" />
-                              )}
-                            </span>
-                          </button>
-
-                          {isOpen ? (
-                            <div
-                              data-builder-section-scroll={section.id}
-                              className="border-[var(--ui-divider)] flex max-h-[324px] flex-col gap-2 overflow-y-auto overscroll-contain border-t p-2"
-                            >
-                              {entries.map((entry) => {
-                                const previewSpan =
-                                  primaryBentoGrid && entry.role === "block"
-                                    ? `${Math.min(primaryBentoGrid.cols[breakpoint], entry.defaultSpan[breakpoint].colSpan)}×${entry.defaultSpan[breakpoint].rowSpan}`
-                                    : null
-                                return (
-                                  <DraggablePaletteCard
-                                    key={entry.id}
-                                    entry={entry}
-                                    previewSpan={previewSpan}
-                                    onClick={() => handleAddEntry(entry)}
-                                    onHover={(id) =>
-                                      setHoveredEntryId((cur) => (id ? id : cur === entry.id ? null : cur))
-                                    }
-                                    onDragStartEntry={(ent) =>
-                                      setActiveDrag({ source: "palette", entry: ent, role: ent.role })
-                                    }
-                                    onDragEndEntry={() => setActiveDrag(null)}
-                                  />
-                                )
-                              })}
-                            </div>
-                          ) : null}
-                        </section>
-                      )
-                    })}
-                  </div>
-                </div>
-              )}
+                        <Wand2 className="text-muted-foreground size-3.5" />
+                        Tidy Layout
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          handleShuffle()
+                          setTidyMenuOpen(false)
+                        }}
+                        className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium"
+                      >
+                        <Shuffle className="text-muted-foreground size-3.5" />
+                        Shuffle Layout
+                      </button>
+                      <div className="bg-border my-1 h-px" />
+                      <button
+                        type="button"
+                        onClick={() => { handleAlign("top"); setTidyMenuOpen(false) }}
+                        className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium"
+                      >
+                        <AlignStartHorizontal className="text-muted-foreground size-3.5" />
+                        Align Top
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => { handleAlign("bottom"); setTidyMenuOpen(false) }}
+                        className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium"
+                      >
+                        <AlignEndHorizontal className="text-muted-foreground size-3.5" />
+                        Align Bottom
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => { handleAlign("left"); setTidyMenuOpen(false) }}
+                        className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium"
+                      >
+                        <AlignStartVertical className="text-muted-foreground size-3.5" />
+                        Align Left
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => { handleAlign("right"); setTidyMenuOpen(false) }}
+                        className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium"
+                      >
+                        <AlignEndVertical className="text-muted-foreground size-3.5" />
+                        Align Right
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => { handleAlign("center"); setTidyMenuOpen(false) }}
+                        className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium"
+                      >
+                        <AlignCenterVertical className="text-muted-foreground size-3.5" />
+                        Center Horizontally
+                      </button>
+                      <div className="bg-border my-1 h-px" />
+                      <button
+                        type="button"
+                        onClick={() => { handleCompactGrid(); setTidyMenuOpen(false) }}
+                        className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium"
+                      >
+                        <LayoutGrid className="text-muted-foreground size-3.5" />
+                        Compact Grid
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => { handleArrangeFlowFrames(); setTidyMenuOpen(false) }}
+                        className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium"
+                      >
+                        <AlignHorizontalDistributeCenter className="text-muted-foreground size-3.5" />
+                        Distribute Flow Frames
+                      </button>
+                    </Popover.Popup>
+                  </Popover.Positioner>
+                </Popover.Portal>
+              </Popover.Root>
             </div>
 
-            {activeTheme.shell.resizing.panel && onUpdateShell ? (
-              <EdgeResize
-                axis="vertical"
-                edge="right"
-                label="Resize builder elements panel"
-                value={activeTheme.shell.builderElementsWidth}
-                min={CONTROL_RANGES.shell.builderElementsWidth.min}
-                max={CONTROL_RANGES.shell.builderElementsWidth.max}
-                onChange={(builderElementsWidth) => onUpdateShell({ builderElementsWidth })}
-              />
+            {/* Undo / History Split Button Group */}
+            <div
+              role="group"
+              aria-label="History actions"
+              className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex h-8 shrink-0 items-center divide-x divide-[var(--ui-divider)] overflow-hidden rounded-[var(--ui-radius-control)] border"
+            >
+              <button
+                type="button"
+                onClick={() => setHistory((h) => undoHistory(h))}
+                disabled={!canUndo(history)}
+                aria-label="Undo"
+                title="Undo"
+                className="text-foreground hover:bg-[var(--ui-control-hover-bg)] inline-flex h-full cursor-pointer items-center justify-center px-2.5 text-xs font-medium transition-colors disabled:pointer-events-none disabled:opacity-35"
+              >
+                <Undo2 className="size-3.5 shrink-0" />
+              </button>
+              <Popover.Root open={undoMenuOpen} onOpenChange={setUndoMenuOpen}>
+                <Popover.Trigger
+                  type="button"
+                  aria-label="More history actions"
+                  className="text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground inline-flex h-full w-6.5 cursor-pointer items-center justify-center transition-colors"
+                >
+                  <MoreHorizontal className="size-3.5" />
+                </Popover.Trigger>
+                <Popover.Portal>
+                  <Popover.Positioner side="bottom" align="end" sideOffset={6} className="isolate z-[80]">
+                    <Popover.Popup
+                      aria-label="History menu"
+                      className="border-border bg-[var(--popover)] text-popover-foreground w-44 rounded-[var(--ui-radius-panel)] border p-1 shadow-[var(--shadow-md)] outline-none"
+                    >
+                      <button
+                        type="button"
+                        disabled={!canUndo(history)}
+                        onClick={() => { setHistory((h) => undoHistory(h)); setUndoMenuOpen(false) }}
+                        className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium disabled:pointer-events-none disabled:opacity-40"
+                      >
+                        <Undo2 className="text-muted-foreground size-3.5" />
+                        Undo
+                      </button>
+                      <button
+                        type="button"
+                        disabled={!canRedo(history)}
+                        onClick={() => { setHistory((h) => redoHistory(h)); setUndoMenuOpen(false) }}
+                        className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium disabled:pointer-events-none disabled:opacity-40"
+                      >
+                        <Redo2 className="text-muted-foreground size-3.5" />
+                        Redo
+                      </button>
+                      <div className="bg-border my-1 h-px" />
+                      <button
+                        type="button"
+                        onClick={() => { handleReset(); setUndoMenuOpen(false) }}
+                        className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium"
+                      >
+                        <RotateCcw className="text-muted-foreground size-3.5" />
+                        Reset Starter
+                      </button>
+                    </Popover.Popup>
+                  </Popover.Positioner>
+                </Popover.Portal>
+              </Popover.Root>
+            </div>
+
+            {/* Export / Share / Copy Split Button Group */}
+            <div
+              role="group"
+              aria-label="Export and share actions"
+              className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex h-8 shrink-0 items-center divide-x divide-[var(--ui-divider)] overflow-hidden rounded-[var(--ui-radius-control)] border"
+            >
+              <button
+                type="button"
+                onClick={() => setExportOpen(true)}
+                aria-label="Export"
+                title="Export code & manifest"
+                className="text-foreground hover:bg-[var(--ui-control-hover-bg)] inline-flex h-full cursor-pointer items-center gap-1.5 px-2.5 text-xs font-medium transition-colors"
+              >
+                <Share className="size-3.5 shrink-0" />
+                <span className="hidden @[960px]:inline">Export</span>
+              </button>
+              <Popover.Root open={exportMenuOpen} onOpenChange={setExportMenuOpen}>
+                <Popover.Trigger
+                  type="button"
+                  aria-label="More export and share actions"
+                  className="text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground inline-flex h-full w-6.5 cursor-pointer items-center justify-center transition-colors"
+                >
+                  <MoreHorizontal className="size-3.5" />
+                </Popover.Trigger>
+                <Popover.Portal>
+                  <Popover.Positioner side="bottom" align="end" sideOffset={6} className="isolate z-[80]">
+                    <Popover.Popup
+                      aria-label="Export and share menu"
+                      className="border-border bg-[var(--popover)] text-popover-foreground w-48 rounded-[var(--ui-radius-panel)] border p-1 shadow-[var(--shadow-md)] outline-none"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => { setExportOpen(true); setExportMenuOpen(false) }}
+                        className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium"
+                      >
+                        <Code2 className="text-muted-foreground size-3.5" />
+                        Export Code & Manifest
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => { void handleCopyShareLink(); setExportMenuOpen(false) }}
+                        className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium"
+                      >
+                        {shareCopied ? <Check className="text-primary size-3.5" /> : <Link2 className="text-muted-foreground size-3.5" />}
+                        Copy Share Link
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => { void handleCopyJson(); setExportMenuOpen(false) }}
+                        className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium"
+                      >
+                        <Copy className="text-muted-foreground size-3.5" />
+                        Copy Document JSON
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => { void handleCopySummaryMarkdown(); setExportMenuOpen(false) }}
+                        className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium"
+                      >
+                        <FileText className="text-muted-foreground size-3.5" />
+                        Copy Markdown
+                      </button>
+                    </Popover.Popup>
+                  </Popover.Positioner>
+                </Popover.Portal>
+              </Popover.Root>
+            </div>
+
+            <span className="bg-[var(--ui-divider)] mx-0.5 h-4 w-px shrink-0" aria-hidden="true" />
+
+            <button
+              type="button"
+              onClick={() => setInspectorOpen((v) => !v)}
+              data-active={inspectorOpen ? "true" : "false"}
+              aria-pressed={inspectorOpen}
+              aria-label="Toggle inspector panel"
+              title="Inspector panel"
+              className="studio-icon-button"
+            >
+              <PanelRight className="size-4" />
+            </button>
+
+            {showCommandTrigger && onOpenCommand ? (
+              <button
+                type="button"
+                onClick={onOpenCommand}
+                aria-label="Open command search"
+                data-global-command-trigger=""
+                title="Search Studio · ⌘K"
+                className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground inline-flex h-8 cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] border px-2.5 text-xs font-medium transition-colors"
+              >
+                <Search className="size-3.5 shrink-0" />
+                <span className="hidden xl:inline">Search</span>
+                <kbd className="border-[var(--ui-divider)] bg-background/80 rounded border px-1 font-mono text-[10px]">⌘K</kbd>
+              </button>
             ) : null}
-          </aside>
-        ) : null}
+
+            {showShellToggles ? (
+              <>
+                <span className="bg-[var(--ui-divider)] mx-0.5 h-4 w-px shrink-0" aria-hidden="true" />
+                <button
+                  type="button"
+                  onClick={onToggleDark}
+                  aria-pressed={dark}
+                  aria-label={dark ? "Use light mode" : "Use dark mode"}
+                  title={dark ? "Switch to light mode" : "Switch to dark mode"}
+                  className="studio-icon-button"
+                >
+                  {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+                </button>
+                <button
+                  type="button"
+                  onClick={onToggleWorkbench}
+                  aria-label="Open workbench"
+                  aria-pressed={workbenchOpen}
+                  data-active={workbenchOpen ? "true" : "false"}
+                  title="Theme workbench"
+                  className="studio-icon-button"
+                >
+                  <SlidersHorizontal className="size-4" />
+                </button>
+              </>
+            ) : null}
+          </div>
+        </header>
 
         {/* CENTER WORKSPACE: Page Mode (Polished Studio Canvas) OR Flow Mode (Multi-Screen Spatial Board) */}
         {viewMode === "page" ? (
           <section
             ref={canvasScrollRef}
             data-builder-canvas=""
-            className="min-w-0 min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-5 pb-10"
+            className="min-w-0 min-h-0 flex-1 overflow-y-auto overscroll-contain p-4"
             onClick={() => setSelection(null)}
             onDragOver={(e) => {
               if (activeDrag && (activeDrag.role === "background" || activeDrag.role === "overlay" || activeDrag.role === "chrome")) {
@@ -2554,8 +3066,8 @@ export function BuilderWorkspace({
             }}
           >
             {(() => {
-              const showAppChrome = shellLayoutChoice !== "none"
-              const shellVariant: ShellVariant = shellLayoutChoice === "none" ? "sidebar" : shellLayoutChoice
+              const showAppChrome = shellEnabled
+              const shellVariant: ShellVariant = activeShellVariant
               const isInset = showAppChrome && shellVariant === "inset"
               const isDualRail = showAppChrome && shellVariant === "dual-rail"
               const isTopNav = showAppChrome && shellVariant === "top-nav"
@@ -3199,13 +3711,15 @@ export function BuilderWorkspace({
           </div>
         )}
 
-        {/* Right Contextual Inspector Panel (100% Studio panel + EdgeResize + Design | Trigger) */}
-        {inspectorOpen ? (
-          <aside
-            className="studio-builder-panel studio-builder-panel--right shrink-0"
-            style={{ width: "var(--ui-shell-builder-inspector-width, 280px)" }}
-            aria-label="Inspector panel"
-          >
+        {/* Full-Height Right Contextual Inspector Panel */}
+      </div>
+
+      {inspectorOpen ? (
+        <aside
+          className="studio-builder-panel studio-builder-panel--right shrink-0"
+          style={{ width: "var(--ui-shell-builder-inspector-width, 280px)" }}
+          aria-label="Inspector panel"
+        >
             {activeTheme.shell.resizing.panel && onUpdateShell ? (
               <EdgeResize
                 axis="vertical"
@@ -3316,38 +3830,10 @@ export function BuilderWorkspace({
         ) : null}
 
         {toastMsg ? (
-          <div className="bg-[var(--ui-panel)] text-foreground border-[var(--ui-divider)] pointer-events-none absolute bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-[var(--ui-radius-control)] border px-3 py-1.5 text-xs font-medium shadow-[var(--shadow-md)]">
+          <div className="bg-[var(--ui-panel)] text-foreground border-[var(--ui-divider)] pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-[var(--ui-radius-control)] border px-3 py-1.5 text-xs font-medium shadow-[var(--shadow-md)]">
             {toastMsg}
           </div>
         ) : null}
-      </div>
-
-      {/* Interactive Playable Prototype Modal */}
-      <PreviewModal
-        open={previewOpen}
-        onClose={() => setPreviewOpen(false)}
-        doc={doc}
-        initialScreenId={activeScreen.id}
-      />
-
-      {/* IndexedDB Multi-Project Manager + Single-File Export All Backup */}
-      <ProjectsDialog
-        open={projectsOpen}
-        onOpenChange={setProjectsOpen}
-        backend={backend}
-        activeProjectId={activeProject?.id ?? null}
-        activeTheme={activeTheme}
-        onSelectProject={(meta, loadedDoc) => {
-          setActiveProject(meta)
-          setHistory(createHistory({ ...loadedDoc, theme: structuredClone(activeTheme) }))
-          setActiveScreenId(loadedDoc.screens[0]?.id ?? "screen-1")
-          setSelection(null)
-          try {
-            localStorage.setItem(LAST_PROJECT_KEY, meta.id)
-          } catch {}
-          flashToast(`Opened ${meta.title || loadedDoc.name}`)
-        }}
-      />
 
       {/* Multi-Target Code & Manifest Exporter */}
       <ExportDialog

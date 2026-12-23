@@ -1,5 +1,7 @@
 import {
-  createDefaultTheme, deriveControls, NAV_PLACEMENTS, OVERLAY_MODES, SHEET_LAYOUTS, SHELL_REGIONS, SIDERAIL_COLLAPSE_MODES,
+  BACKGROUND_ADJACENT_SOURCES, BUILDER_SHELL_VARIANTS, CHROME_BORDERS, CHROME_RADII, CHROME_SHADOWS,
+  CHROME_SURFACES, CHROME_TONES, createDefaultTheme, deriveControls, NAV_PLACEMENTS, OVERLAY_MODES,
+  SHEET_LAYOUTS, SHELL_REGIONS, SHELL_SURFACES, SIDERAIL_COLLAPSE_MODES,
   type Controls, type DeepPartial, type Mode, type ModeColors, type ThemeParams,
 } from "@navin_hill/ui-studio-theme"
 
@@ -7,12 +9,12 @@ const pickOption = <T extends string>(options: readonly T[], value: T | undefine
   value && (options as readonly string[]).includes(value) ? value : fallback
 
 export const THEME_WORKSPACE_KEY = "ui-studio-theme-workspace-v1"
-export const WORKSPACE_REVISION = 3
+export const WORKSPACE_REVISION = 4
 export const MODE_SYNC_KEY = "ui-studio-mode-sync"
 export interface NamedTheme { id: string; name: string; theme: ThemeParams }
 export interface ThemeWorkspace { revision: number; activeId: string; themes: NamedTheme[] }
 const clone = (theme: ThemeParams) => structuredClone(theme)
-const defaultNamedTheme = (): NamedTheme => ({ id: "default", name: "Default", theme: createDefaultTheme() })
+const defaultNamedTheme = (): NamedTheme => ({ id: "default", name: "Ivory & Sage", theme: createDefaultTheme() })
 export function defaultWorkspace(): ThemeWorkspace {
   const theme = defaultNamedTheme()
   return { revision: WORKSPACE_REVISION, activeId: theme.id, themes: [theme] }
@@ -38,6 +40,9 @@ function hydrateMode(mode: Mode, fallback: ModeColors, input: DeepPartial<ModeCo
   if (typeof background.image !== "string" || !background.image.startsWith("data:image/")) background.image = null
   if (!Number.isFinite(background.shaderSize)) background.shaderSize = fallback.background.shaderSize
   if (!Number.isFinite(background.shaderSpeed)) background.shaderSpeed = fallback.background.shaderSpeed
+  background.shaderSpeed = Math.min(1, Math.max(0, background.shaderSpeed))
+  background.adjacentSource = pickOption(BACKGROUND_ADJACENT_SOURCES, background.adjacentSource, fallback.background.adjacentSource ?? "accent")
+  background.tertiarySource = pickOption(BACKGROUND_ADJACENT_SOURCES, background.tertiarySource, fallback.background.tertiarySource ?? "secondary")
   const base = {
     ...fallback, ...input,
     ink: { ...fallback.ink, ...input.ink },
@@ -127,9 +132,48 @@ export function hydrateTheme(value: DeepPartial<ThemeParams>, legacyWorkspace = 
           ? Math.min(24, Math.max(4, value.shell.scrollbar.size))
           : fallback.shell.scrollbar.size,
       },
+      header: {
+        sticky: typeof value.shell?.header?.sticky === "boolean" ? value.shell.header.sticky : fallback.shell.header.sticky,
+        floating: typeof value.shell?.header?.floating === "boolean" ? value.shell.header.floating : fallback.shell.header.floating,
+        surface: pickOption(CHROME_SURFACES, value.shell?.header?.surface, fallback.shell.header.surface),
+        tone: pickOption(CHROME_TONES, value.shell?.header?.tone, fallback.shell.header.tone),
+        opacity: typeof value.shell?.header?.opacity === "number" && Number.isFinite(value.shell.header.opacity)
+          ? Math.min(1, Math.max(0, value.shell.header.opacity))
+          : fallback.shell.header.opacity,
+        blur: typeof value.shell?.header?.blur === "number" && Number.isFinite(value.shell.header.blur)
+          ? Math.min(24, Math.max(0, value.shell.header.blur))
+          : fallback.shell.header.blur,
+        border: pickOption(CHROME_BORDERS, value.shell?.header?.border, fallback.shell.header.border),
+        shadow: pickOption(CHROME_SHADOWS, value.shell?.header?.shadow, fallback.shell.header.shadow),
+        radius: pickOption(CHROME_RADII, value.shell?.header?.radius, fallback.shell.header.radius),
+      },
+      footer: {
+        visible: typeof value.shell?.footer?.visible === "boolean" ? value.shell.footer.visible : fallback.shell.footer.visible,
+        sticky: typeof value.shell?.footer?.sticky === "boolean" ? value.shell.footer.sticky : fallback.shell.footer.sticky,
+        surface: pickOption(CHROME_SURFACES, value.shell?.footer?.surface, fallback.shell.footer.surface),
+        tone: pickOption(CHROME_TONES, value.shell?.footer?.tone, fallback.shell.footer.tone),
+        opacity: typeof value.shell?.footer?.opacity === "number" && Number.isFinite(value.shell.footer.opacity)
+          ? Math.min(1, Math.max(0, value.shell.footer.opacity))
+          : fallback.shell.footer.opacity,
+        height: typeof value.shell?.footer?.height === "number" && Number.isFinite(value.shell.footer.height)
+          ? Math.min(64, Math.max(28, value.shell.footer.height))
+          : fallback.shell.footer.height,
+        border: pickOption(CHROME_BORDERS, value.shell?.footer?.border, fallback.shell.footer.border),
+        shadow: pickOption(CHROME_SHADOWS, value.shell?.footer?.shadow, fallback.shell.footer.shadow),
+        radius: pickOption(CHROME_RADII, value.shell?.footer?.radius, fallback.shell.footer.radius),
+      },
+      builder: {
+        elementsSurface: pickOption(SHELL_SURFACES, value.shell?.builder?.elementsSurface, fallback.shell.builder.elementsSurface),
+        inspectorSurface: pickOption(SHELL_SURFACES, value.shell?.builder?.inspectorSurface, fallback.shell.builder.inspectorSurface),
+        canvasSurface: pickOption(SHELL_SURFACES, value.shell?.builder?.canvasSurface, fallback.shell.builder.canvasSurface),
+        shellVariant: pickOption(BUILDER_SHELL_VARIANTS, value.shell?.builder?.shellVariant, fallback.shell.builder.shellVariant),
+        showNav: typeof value.shell?.builder?.showNav === "boolean" ? value.shell.builder.showNav : fallback.shell.builder.showNav,
+        showHeader: typeof value.shell?.builder?.showHeader === "boolean" ? value.shell.builder.showHeader : fallback.shell.builder.showHeader,
+        defaultView: value.shell?.builder?.defaultView === "flow" ? "flow" : "page",
+      },
       selectChevrons: value.shell?.selectChevrons === true,
       sidebarTabs: value.shell?.sidebarTabs !== false,
-      sidebarSearch: value.shell?.sidebarSearch !== false,
+      sidebarSearch: legacyWorkspace ? fallback.shell.sidebarSearch : value.shell?.sidebarSearch === true,
     },
     accessibility: { autoInk: value.accessibility?.autoInk !== false },
     library: { preset: value.library?.preset ?? null, style: value.library?.style ?? null },

@@ -25,7 +25,15 @@ export const CONTROL_RANGES = {
     glowOpacity: range(0, 1, 0.01, "%", 0),
     scanlineOpacity: range(0, 1, 0.01, "%", 0),
     shaderSize: range(0.5, 16, 0.1, "px", 1),
-    shaderSpeed: range(0, 2, 0.05, undefined, 2),
+    shaderSpeed: range(0, 1, 0.01, undefined, 2),
+  },
+  header: {
+    opacity: range(0, 1, 0.05, "%", 0),
+    blur: range(0, 24, 1, "px", 0),
+  },
+  footer: {
+    opacity: range(0, 1, 0.05, "%", 0),
+    height: range(28, 64, 2, "px", 0),
   },
   shell: {
     sidebarWidth: range(160, 420, 4, "px", 0),

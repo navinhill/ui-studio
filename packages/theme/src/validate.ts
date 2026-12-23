@@ -45,6 +45,10 @@ export function validateThemeRanges(theme: ThemeParams): string[] {
     check("shell." + key, theme.shell[key], CONTROL_RANGES.shell[key])
   }
   check("shell.scrollbar.size", theme.shell.scrollbar.size, CONTROL_RANGES.scrollbar.size)
+  check("shell.header.opacity", theme.shell.header.opacity, CONTROL_RANGES.header.opacity)
+  check("shell.header.blur", theme.shell.header.blur, CONTROL_RANGES.header.blur)
+  check("shell.footer.opacity", theme.shell.footer.opacity, CONTROL_RANGES.footer.opacity)
+  check("shell.footer.height", theme.shell.footer.height, CONTROL_RANGES.footer.height)
   for (const key of Object.keys(CONTROL_RANGES.radius) as (keyof typeof CONTROL_RANGES.radius)[]) {
     check("radius." + key, theme.radius[key], CONTROL_RANGES.radius[key])
   }

@@ -1,76 +1,43 @@
-import { useEffect, useState } from "react"
-
 import type { CatalogItem } from "../catalog/types"
-import { DemoBlock, formatVariantLabel } from "./DemoBlock"
+import { DemoBlock } from "./DemoBlock"
+
+const FULL_WIDTH_ITEMS = new Set([
+  "sidebar",
+  "table",
+  "chart",
+  "carousel",
+  "calendar",
+  "date-picker",
+  "code-block",
+  "command",
+  "resizable",
+  "menubar",
+  "message",
+  "message-scroller",
+  "questionnaire",
+  "trace",
+  "typography",
+  "scroll-area",
+])
+
+function shouldUseColumns(item: CatalogItem, demoCount: number): boolean {
+  if (demoCount <= 1) return false
+  if (item.layout === "grid") return true
+  if (FULL_WIDTH_ITEMS.has(item.name)) return false
+  // Compact component demos (buttons, badges, inputs, toggles, alerts, dialogs, etc.)
+  // display cleanly side-by-side in their own dedicated sections rather than behind tabs.
+  return item.demos.every(
+    (demo) =>
+      !demo.file.startsWith("showcase/") &&
+      !demo.file.startsWith("primitives/") &&
+      !demo.id.startsWith("sidebar") &&
+      !demo.id.startsWith("chart"),
+  )
+}
 
 export function ComponentPage({ item, breadcrumb }: { item: CatalogItem; breadcrumb?: string[] }) {
   const demos = item.demos.filter((demo) => !demo.rtl && demo.mountable)
-  const inColumns = item.layout === "grid"
-  const [selectedIndex, setSelectedIndex] = useState(0)
-  const [showAll, setShowAll] = useState(false)
-
-  useEffect(() => {
-    setSelectedIndex(0)
-    setShowAll(false)
-  }, [item.name])
-
-  const activeDemo = demos[Math.min(selectedIndex, Math.max(0, demos.length - 1))]
-  const useSingleStage = !inColumns && !showAll && demos.length > 1
-
-  const variationBar =
-    useSingleStage ? (
-      demos.length <= 6 ? (
-        <div className="flex flex-wrap items-center gap-2">
-          <div
-            role="group"
-            aria-label="Variations"
-            className="border-border bg-background inline-flex max-w-full items-center divide-x divide-border overflow-hidden rounded-[var(--ui-radius-control)] border shadow-[var(--shadow-xs)]"
-          >
-            {demos.map((demo, idx) => {
-              const active = idx === selectedIndex
-              return (
-                <button
-                  key={demo.id}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setSelectedIndex(idx)}
-                  className={
-                    "h-8 cursor-pointer px-3 text-xs font-medium whitespace-nowrap transition-colors " +
-                    (active
-                      ? "bg-[var(--ui-control-active-bg)] text-foreground"
-                      : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
-                  }
-                >
-                  {formatVariantLabel(demo.id, item.title)}
-                </button>
-              )
-            })}
-          </div>
-        </div>
-      ) : (
-        <div role="group" aria-label="Variations" className="flex flex-wrap items-center gap-1.5">
-          {demos.map((demo, idx) => {
-            const active = idx === selectedIndex
-            return (
-              <button
-                key={demo.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setSelectedIndex(idx)}
-                className={
-                  "h-7 cursor-pointer rounded-[var(--ui-radius-control)] border px-2.5 text-xs font-medium whitespace-nowrap transition-colors " +
-                  (active
-                    ? "border-primary/40 bg-[var(--ui-control-active-bg)] text-foreground shadow-[var(--shadow-xs)]"
-                    : "border-border bg-background text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
-                }
-              >
-                {formatVariantLabel(demo.id, item.title)}
-              </button>
-            )
-          })}
-        </div>
-      )
-    ) : null
+  const inColumns = shouldUseColumns(item, demos.length)
 
   return (
     <article className="studio-content mx-auto flex flex-col gap-6 px-6 py-8 sm:px-8 sm:py-10">
@@ -84,32 +51,18 @@ export function ComponentPage({ item, breadcrumb }: { item: CatalogItem; breadcr
         ) : null}
       </header>
 
-      {useSingleStage && activeDemo ? (
-        <DemoBlock
-          demo={activeDemo}
-          itemTitle={item.title}
-          itemDescription={item.description}
-          hideTitle
-          variationBar={variationBar}
-          allVariationsOpen={showAll}
-          onToggleAllVariations={() => setShowAll((v) => !v)}
-        />
-      ) : (
-        <div className={inColumns ? "grid grid-cols-1 gap-x-6 gap-y-8 xl:grid-cols-2" : "flex flex-col gap-8"}>
-          {demos.map((demo) => (
-            <DemoBlock
-              key={demo.id}
-              demo={demo}
-              inColumns={inColumns}
-              itemTitle={item.title}
-              itemDescription={item.description}
-              hideTitle={!inColumns && demos.length === 1}
-              allVariationsOpen={showAll}
-              onToggleAllVariations={!inColumns && demos.length > 1 ? () => setShowAll((v) => !v) : undefined}
-            />
-          ))}
-        </div>
-      )}
+      <div className={inColumns ? "grid grid-cols-1 gap-x-6 gap-y-8 xl:grid-cols-2" : "flex flex-col gap-8"}>
+        {demos.map((demo) => (
+          <DemoBlock
+            key={demo.id}
+            demo={demo}
+            inColumns={inColumns}
+            itemTitle={item.title}
+            itemDescription={item.description}
+            hideTitle={demos.length === 1}
+          />
+        ))}
+      </div>
     </article>
   )
 }

@@ -38,21 +38,22 @@ export function formatDemoLabel(demoId: string, itemTitle?: string): string {
   return formatted
 }
 
-/** Strips redundant item title prefixes for concise variation switcher labels. */
+/** Strips redundant item title prefixes for concise section headings. */
 export function formatVariantLabel(demoId: string, itemTitle?: string): string {
   const full = formatDemoLabel(demoId, itemTitle)
   if (!itemTitle) return full
   const titleNorm = itemTitle.trim().toLowerCase()
   const fullNorm = full.toLowerCase()
-  if (fullNorm === titleNorm || fullNorm === `${titleNorm} overview`) return "Default"
+  if (demoId.endsWith("-demo") && (fullNorm === titleNorm || fullNorm === `${titleNorm} overview`)) return "Overview"
+  if (fullNorm === titleNorm || fullNorm === `${titleNorm} overview`) return "Overview"
   if (fullNorm.startsWith(`${titleNorm} `)) {
     const rest = full.slice(itemTitle.length).trim()
-    return rest || "Default"
+    return rest || "Overview"
   }
   const firstWord = titleNorm.split(/\s+/)[0]
   if (firstWord && firstWord.length > 2 && fullNorm.startsWith(`${firstWord} `)) {
     const rest = full.slice(firstWord.length).trim()
-    return rest || "Default"
+    return rest || "Overview"
   }
   return full
 }
@@ -220,7 +221,7 @@ export function DemoBlock({
   const pendingCode = view === "code" && !code && !error
   const state = pendingCode ? "code" : error ? "error" : view === "code" ? "code" : Demo ? "ready" : "loading"
   const locked = inColumns && view === "code" && lockedHeight != null
-  const label = formatDemoLabel(demo.id, itemTitle)
+  const label = inColumns ? formatVariantLabel(demo.id, itemTitle) : formatDemoLabel(demo.id, itemTitle)
 
   return (
     <section
@@ -358,7 +359,13 @@ export function DemoBlock({
           <div
             className={
               "border-border bg-background relative rounded-[var(--ui-radius-panel)] border " +
-              (viewportFrame ? "" : wide ? "p-6 sm:p-8" : "flex min-h-60 flex-wrap items-center justify-center gap-4 p-8 sm:p-10")
+              (viewportFrame
+                ? ""
+                : wide
+                  ? "p-6 sm:p-8"
+                  : inColumns
+                    ? "flex min-h-40 flex-wrap items-center justify-center gap-4 p-6"
+                    : "flex min-h-52 flex-wrap items-center justify-center gap-4 p-8 sm:p-10")
             }
             data-preview=""
             data-preview-frame={viewportFrame ? "viewport" : undefined}

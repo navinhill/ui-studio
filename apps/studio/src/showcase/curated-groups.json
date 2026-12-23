@@ -440,6 +440,16 @@
           "demos": [
             { "id": "builder-studio", "file": "builder#studio", "rtl": false, "mountable": true, "blockedBy": [] }
           ]
+        },
+        {
+          "name": "backgrounds",
+          "title": "Backgrounds",
+          "description": "Compose layered WebGL shader, pattern, aurora, volumetric beam, vignette, and atmospheric backgrounds with Studio templates and one-click theme sync.",
+          "source": "src/builder/BackgroundsBuilder.tsx",
+          "docs": false,
+          "demos": [
+            { "id": "builder-backgrounds", "file": "builder#backgrounds", "rtl": false, "mountable": true, "blockedBy": [] }
+          ]
         }
       ]
     },

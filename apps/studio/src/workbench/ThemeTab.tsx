@@ -2,16 +2,16 @@ import { useState } from "react"
 import { ImagePlus, X } from "lucide-react"
 
 import {
-  BACKGROUND_VARIANTS, CONTROL_RANGES, cssColor, deriveControls, deriveGraphs, DITHER_TYPES, IMAGE_COLOR_MODES,
+  BACKGROUND_ADJACENT_SOURCES, BACKGROUND_VARIANTS, CONTROL_RANGES, cssColor, deriveControls, deriveGraphs, DITHER_TYPES, IMAGE_COLOR_MODES,
   SHADER_BACKGROUND_VARIANTS, SHADER_SHAPES,
-  type BackgroundLayer, type BackgroundVariant, type Controls, type DitherType, type ImageColorMode, type Layer, type Mode,
+  type BackgroundAdjacentSource, type BackgroundLayer, type BackgroundVariant, type Controls, type DitherType, type ImageColorMode, type Layer, type Mode,
   type ModeColors, type ShaderBackgroundVariant, type ShaderShape, type SurfaceScale, type ThemeParams, type Tone,
 } from "@navin_hill/ui-studio-theme"
 
 import { ColorPicker } from "./ColorPicker"
 import { MappedRangeField, primaryButtonClass, Section, SelectField, WorkbenchButton } from "./controls"
 
-export type UpdateTheme = (updater: (theme: ThemeParams) => ThemeParams) => void
+export type UpdateTheme = (updater: (theme: ThemeParams) => ThemeParams, options?: { skipAutoEffects?: boolean }) => void
 interface ThemeTabProps {
   theme: ThemeParams
   savedTheme: ThemeParams
@@ -25,6 +25,9 @@ interface ThemeTabProps {
 const backgroundLabels: Record<BackgroundVariant, string> = {
   plain: "Plain", "dot-grid": "Dot Grid", "cross-grid": "Cross Grid", scanlines: "Scanlines",
   dithering: "Dither Shader", "image-dithering": "Image Dither", "mesh-gradient": "Mesh Gradient", "grain-gradient": "Grain Gradient",
+}
+const adjacentSourceLabels: Record<BackgroundAdjacentSource, string> = {
+  accent: "Accent", secondary: "Secondary", tertiary: "Tertiary", custom: "Custom",
 }
 const shaderShapeLabels: Record<ShaderShape, string> = {
   sphere: "Sphere", dots: "Dots", wave: "Wave", ripple: "Ripple", swirl: "Swirl", warp: "Warp", simplex: "Simplex",
@@ -101,11 +104,11 @@ export function ThemeTab({ theme, savedTheme, mode, syncModes, updateTheme, open
     if (!syncModes) return { ...current, colors: { ...current.colors, [mode]: updater(current.colors[mode], mode) } }
     return { ...current, colors: { light: updater(current.colors.light, "light"), dark: updater(current.colors.dark, "dark") } }
   })
-  // Resets restore each mode from its own saved copy so syncing never copies one mode's draft into the other.
+  // Resets restore each mode from its own saved copy without triggering auto-pairing/auto-ink side effects.
   const resetColors = (updater: (colors: ModeColors, saved: ModeColors, colorsMode: Mode) => ModeColors) => updateTheme((current) => {
     if (!syncModes) return { ...current, colors: { ...current.colors, [mode]: updater(current.colors[mode], savedTheme.colors[mode], mode) } }
     return { ...current, colors: { light: updater(current.colors.light, savedTheme.colors.light, "light"), dark: updater(current.colors.dark, savedTheme.colors.dark, "dark") } }
-  })
+  }, { skipAutoEffects: true })
 
   const updateAccent = (tone: Tone) => updateColors((current, colorsMode) => {
     const next = { ...current, accent: { ...tone } }
@@ -141,15 +144,15 @@ export function ThemeTab({ theme, savedTheme, mode, syncModes, updateTheme, open
 
   return (
     <>
-      <Section title="Accent" open={openSections.includes("accent")} onToggle={() => toggleSection("accent")} onReset={() => resetColors((current, saved) => ({ ...current, accent: { ...saved.accent } }))}>
+      <Section title="Accent" open={openSections.includes("accent")} onToggle={() => toggleSection("accent")} actionLabel="Reset Accent" onReset={() => resetColors((current, saved) => ({ ...current, accent: { ...saved.accent } }))}>
         <ColorPicker label="Accent" value={colors.accent} onChange={updateAccent} />
       </Section>
 
-      <Section title="Secondary" open={openSections.includes("secondary")} onToggle={() => toggleSection("secondary")} onReset={() => resetColors((current, saved) => ({ ...current, secondary: { ...saved.secondary } }))}>
+      <Section title="Secondary" open={openSections.includes("secondary")} onToggle={() => toggleSection("secondary")} actionLabel="Reset Secondary" onReset={() => resetColors((current, saved) => ({ ...current, secondary: { ...saved.secondary } }))}>
         <ColorPicker label="Secondary" value={colors.secondary} onChange={updateSecondary} />
       </Section>
 
-      <Section title="Status Colors" open={openSections.includes("status")} onToggle={() => toggleSection("status")} onReset={() => resetColors((current, saved) => ({ ...current, status: structuredClone(saved.status) }))}>
+      <Section title="Status Colors" open={openSections.includes("status")} onToggle={() => toggleSection("status")} actionLabel={`Reset ${statusLabels[statusKey]}`} onReset={() => resetColors((current, saved) => ({ ...current, status: { ...current.status, [statusKey]: { ...saved.status[statusKey] } } }))}>
         <div className="grid grid-cols-2 gap-2">
           {(Object.keys(statusLabels) as StatusKey[]).map((key) => (
             <WorkbenchButton key={key} data-active={statusKey === key} onClick={() => setStatusKey(key)} className="justify-between">
@@ -160,7 +163,10 @@ export function ThemeTab({ theme, savedTheme, mode, syncModes, updateTheme, open
         <ColorPicker label={statusLabels[statusKey]} value={colors.status[statusKey]} onChange={updateStatus} />
       </Section>
 
-      <Section title="Graphs" open={openSections.includes("graphs")} onToggle={() => toggleSection("graphs")} onReset={() => resetColors((current, saved) => ({ ...current, graphs: saved.graphs.map((graph) => ({ ...graph })) }))}>
+      <Section title="Graphs" open={openSections.includes("graphs")} onToggle={() => toggleSection("graphs")} actionLabel={`Reset Graph ${activeGraphIndex + 1}`} onReset={() => resetColors((current, saved) => ({
+        ...current,
+        graphs: current.graphs.map((graph, index) => index === activeGraphIndex ? { ...(saved.graphs[index] ?? graph) } : graph),
+      }))}>
         <div className="grid grid-cols-2 gap-2">
           {colors.graphs.map((graph, index) => (
             <WorkbenchButton key={index} data-active={activeGraphIndex === index} onClick={() => setActiveGraphIndex(index)} className="justify-between">
@@ -172,7 +178,7 @@ export function ThemeTab({ theme, savedTheme, mode, syncModes, updateTheme, open
         <ColorPicker label={"Graph " + (activeGraphIndex + 1)} value={selectedGraph} onChange={updateGraph} />
       </Section>
 
-      <Section title="Background" open={openSections.includes("background")} onToggle={() => toggleSection("background")} onReset={() => resetColors((current, saved) => ({ ...current, background: { ...saved.background } }))}>
+      <Section title="Background" open={openSections.includes("background")} onToggle={() => toggleSection("background")} actionLabel="Reset Background" onReset={() => resetColors((current, saved) => ({ ...current, background: { ...saved.background } }))}>
         <ColorPicker label="Background" value={colors.background} onChange={(tone) => updateColors((current) => ({ ...current, background: { ...current.background, ...tone } }))} />
         <SelectField
           label="Background Pattern"
@@ -183,6 +189,48 @@ export function ThemeTab({ theme, savedTheme, mode, syncModes, updateTheme, open
           }}
           options={BACKGROUND_VARIANTS.map((variant) => ({ value: variant, label: backgroundLabels[variant] }))}
         />
+        <SelectField
+          label="Adjacent Color"
+          value={colors.background.adjacentSource ?? "accent"}
+          onValueChange={(next) => {
+            const adjacentSource = next as BackgroundAdjacentSource
+            updateBackgroundOptions({
+              adjacentSource,
+              ...(adjacentSource === "custom" && !colors.background.adjacentColor ? { adjacentColor: { ...colors.secondary } } : {}),
+            })
+          }}
+          options={BACKGROUND_ADJACENT_SOURCES.map((source) => ({ value: source, label: adjacentSourceLabels[source] }))}
+        />
+        {(colors.background.adjacentSource ?? "accent") === "custom" ? (
+          <ColorPicker
+            label="Custom Adjacent"
+            value={colors.background.adjacentColor ?? colors.secondary}
+            onChange={(tone) => updateBackgroundOptions({ adjacentColor: { ...tone } })}
+          />
+        ) : null}
+        {shaderVariant === "mesh-gradient" || shaderVariant === "grain-gradient" || shaderVariant === "image-dithering" ? (
+          <>
+            <SelectField
+              label="Tertiary Color"
+              value={colors.background.tertiarySource ?? "secondary"}
+              onValueChange={(next) => {
+                const tertiarySource = next as BackgroundAdjacentSource
+                updateBackgroundOptions({
+                  tertiarySource,
+                  ...(tertiarySource === "custom" && !colors.background.tertiaryColor ? { tertiaryColor: { ...(colors.graphs[2] ?? colors.secondary) } } : {}),
+                })
+              }}
+              options={BACKGROUND_ADJACENT_SOURCES.map((source) => ({ value: source, label: adjacentSourceLabels[source] }))}
+            />
+            {(colors.background.tertiarySource ?? "secondary") === "custom" ? (
+              <ColorPicker
+                label="Custom Tertiary"
+                value={colors.background.tertiaryColor ?? colors.graphs[2] ?? colors.secondary}
+                onChange={(tone) => updateBackgroundOptions({ tertiaryColor: { ...tone } })}
+              />
+            ) : null}
+          </>
+        ) : null}
         {shaderVariant === "image-dithering" ? (
           <div className="grid gap-3 rounded-[var(--ui-radius-panel)] border border-border p-3">
             <span className="workbench-label">Background Image</span>
@@ -251,7 +299,10 @@ export function ThemeTab({ theme, savedTheme, mode, syncModes, updateTheme, open
         )}
       </Section>
 
-      <Section title="Surfaces" open={openSections.includes("surfaces")} onToggle={() => toggleSection("surfaces")} onReset={() => resetColors((current, saved) => ({ ...current, surfaces: structuredClone(saved.surfaces) }))}>
+      <Section title="Surfaces" open={openSections.includes("surfaces")} onToggle={() => toggleSection("surfaces")} actionLabel={`Reset ${surfaceLabels[surfaceKey]}`} onReset={() => resetColors((current, saved) => ({
+        ...current,
+        surfaces: { ...current.surfaces, [surfaceKey]: { ...saved.surfaces[surfaceKey] } },
+      }))}>
         <div className="grid grid-cols-2 gap-2">
           {(Object.keys(surfaceLabels) as SurfaceKey[]).map((key) => (
             <WorkbenchButton key={key} data-active={surfaceKey === key} onClick={() => setSurfaceKey(key)} className="justify-between">
@@ -273,7 +324,10 @@ export function ThemeTab({ theme, savedTheme, mode, syncModes, updateTheme, open
         <ColorPicker label={surfaceLabels[surfaceKey]} value={selectedSurface} onChange={updateSurface} />
       </Section>
 
-      <Section title="Controls" open={openSections.includes("controls")} onToggle={() => toggleSection("controls")} onReset={() => resetColors((current, saved) => ({ ...current, controls: structuredClone(saved.controls) }))}>
+      <Section title="Controls" open={openSections.includes("controls")} onToggle={() => toggleSection("controls")} actionLabel={`Reset ${controlLabels[controlKey]}`} onReset={() => resetColors((current, saved) => ({
+        ...current,
+        controls: { ...current.controls, [controlKey]: { ...saved.controls[controlKey] } },
+      }))}>
         <div className="grid gap-3 rounded-[var(--ui-radius-panel)] border border-border bg-[var(--ui-card-section-bg)] p-3">
           <div className="workbench-label">Control Swatches</div>
           <div className="flex flex-wrap items-center gap-2">
@@ -296,16 +350,6 @@ export function ThemeTab({ theme, savedTheme, mode, syncModes, updateTheme, open
         </div>
         <WorkbenchButton variant="primary" onClick={() => updateColors((current, colorsMode) => ({ ...current, controls: deriveControls(current, colorsMode) }))}>Derive From Accent</WorkbenchButton>
         <ColorPicker label={controlLabels[controlKey]} value={selectedControl} onChange={updateControl} />
-      </Section>
-
-      <Section title="Text & Fills" open={openSections.includes("text-fills")} onToggle={() => toggleSection("text-fills")} onReset={() => resetColors((current, saved) => ({
-        ...current, ink: { ...saved.ink }, shade: { ...saved.shade }, fills: { ...saved.fills }, inkMuted: saved.inkMuted,
-      }))}>
-        <ColorPicker label="Ink" value={colors.ink} onChange={(tone) => updateColors((current) => ({ ...current, ink: { ...tone } }))} />
-        <ColorPicker label="Shade" value={colors.shade} onChange={(tone) => updateColors((current) => ({ ...current, shade: { ...tone } }))} />
-        <MappedRangeField label="Muted Fill" value={colors.fills.muted} spec={CONTROL_RANGES.fills.muted} onChange={(value) => updateColors((current) => ({ ...current, fills: { ...current.fills, muted: value } }))} />
-        <MappedRangeField label="Hover Fill" value={colors.fills.hover} spec={CONTROL_RANGES.fills.hover} onChange={(value) => updateColors((current) => ({ ...current, fills: { ...current.fills, hover: value } }))} />
-        <MappedRangeField label="Muted Text Strength" value={colors.inkMuted} spec={CONTROL_RANGES.fills.inkMuted} onChange={(value) => updateColors((current) => ({ ...current, inkMuted: value }))} />
       </Section>
     </>
   )

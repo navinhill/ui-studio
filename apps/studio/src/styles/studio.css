@@ -66,7 +66,7 @@ code, pre, .font-mono {
   z-index: -1;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 0%, color-mix(in oklab, var(--primary) 28%, transparent), transparent 68%);
+  background: radial-gradient(ellipse at 50% 0%, color-mix(in oklab, var(--ui-background-accent, var(--primary)) 28%, transparent), transparent 68%);
   opacity: var(--ui-background-glow);
 }
 .studio-catalog {
@@ -135,6 +135,73 @@ code, pre, .font-mono {
   flex-direction: column;
   overflow: hidden;
 }
+.studio-main-header {
+  position: relative;
+  z-index: 15;
+  display: flex;
+  height: var(--ui-shell-toolbar-height);
+  min-height: var(--ui-shell-toolbar-height);
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 3);
+  padding-inline: calc(var(--spacing) * 4);
+  background: var(--ui-header-bg, var(--ui-panel));
+  backdrop-filter: blur(var(--ui-header-blur, 0px));
+  -webkit-backdrop-filter: blur(var(--ui-header-blur, 0px));
+  border-radius: var(--ui-header-radius, 0px);
+  box-shadow: var(--ui-header-shadow, none);
+}
+.studio-shell[data-header-border="edge"] .studio-main-header {
+  border-bottom: var(--ui-divider-width) solid var(--ui-divider);
+}
+.studio-shell[data-header-border="all"] .studio-main-header {
+  border: var(--ui-divider-width) solid var(--ui-divider);
+}
+.studio-shell[data-header-border="none"] .studio-main-header {
+  border: 0;
+}
+.studio-shell[data-header-floating="true"] .studio-main-header {
+  margin: var(--ui-shell-gutter) var(--ui-shell-gutter) 0;
+  border-radius: var(--ui-header-radius, var(--ui-radius-shell));
+}
+.studio-shell[data-surface-content="floating"]:not([data-header-floating="true"]) .studio-main-header {
+  margin: var(--ui-shell-gutter) var(--ui-shell-gutter) 0;
+  border-radius: var(--ui-radius-shell);
+}
+.studio-shell[data-surface-content="floating"][data-header-border="edge"]:not([data-header-floating="true"]) .studio-main-header {
+  border: var(--ui-divider-width) solid var(--ui-divider);
+}
+.studio-main-footer {
+  position: relative;
+  z-index: 12;
+  display: flex;
+  height: var(--ui-footer-height, 40px);
+  min-height: var(--ui-footer-height, 40px);
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 3);
+  padding-inline: calc(var(--spacing) * 4);
+  background: var(--ui-footer-bg, var(--ui-panel));
+  border-radius: var(--ui-footer-radius, 0px);
+  box-shadow: var(--ui-footer-shadow, none);
+}
+.studio-shell[data-footer-border="edge"] .studio-main-footer {
+  border-top: var(--ui-divider-width) solid var(--ui-divider);
+}
+.studio-shell[data-footer-border="all"] .studio-main-footer {
+  border: var(--ui-divider-width) solid var(--ui-divider);
+}
+.studio-shell[data-footer-border="none"] .studio-main-footer {
+  border: 0;
+}
+.studio-shell[data-surface-content="floating"] .studio-main-footer {
+  margin: 0 var(--ui-shell-gutter) var(--ui-shell-gutter);
+}
+.studio-shell[data-surface-content="floating"][data-footer-border="edge"] .studio-main-footer {
+  border: var(--ui-divider-width) solid var(--ui-divider);
+}
 .studio-main-overlay {
   position: absolute;
   z-index: 15;
@@ -191,9 +258,17 @@ code, pre, .font-mono {
   align-items: center;
   gap: calc(var(--spacing) * 4);
   border-bottom: var(--ui-divider-width) solid var(--ui-divider);
-  background: var(--ui-rail);
+  background: var(--ui-header-bg, var(--ui-rail));
+  backdrop-filter: blur(var(--ui-header-blur, 0px));
+  -webkit-backdrop-filter: blur(var(--ui-header-blur, 0px));
   padding-inline: calc(var(--spacing) * 4);
-  box-shadow: var(--ui-divider-glow-bottom);
+  box-shadow: var(--ui-header-shadow, var(--ui-divider-glow-bottom));
+}
+.studio-shell[data-header-border="none"] .studio-toprail { border: 0; }
+.studio-shell[data-header-border="all"] .studio-toprail { border: var(--ui-divider-width) solid var(--ui-divider); }
+.studio-shell[data-header-floating="true"] .studio-toprail {
+  margin: var(--ui-shell-gutter) var(--ui-shell-gutter) 0;
+  border-radius: var(--ui-header-radius, var(--ui-radius-shell));
 }
 .studio-toprail::before {
   content: "";
@@ -765,8 +840,9 @@ html[data-scrollbar="hidden"] ::-webkit-scrollbar { display: none !important; wi
 [data-slot="questionnaire"],
 [data-slot="tooltip-content"] { border-radius: var(--ui-radius-panel); }
 
-/* Builder pages lock the outer workspace scroll so the Elements panel, main canvas,
-   and Inspector panel each scroll independently while aligning headers to Studio's toolbar height. */
+/* Builder pages lock the outer workspace scroll so the Elements sidebar, main canvas,
+   and Inspector panel each scroll independently while honoring Workbench -> Shell -> Builder
+   surface treatments (floating vs seamed) and header/sidebar alignment. */
 .studio-shell[data-builder-page="true"] .studio-workspace-main {
   display: flex;
   flex-direction: column;
@@ -775,7 +851,39 @@ html[data-scrollbar="hidden"] ::-webkit-scrollbar { display: none !important; wi
 .studio-shell[data-builder-page="true"] .studio-content-surface {
   height: 100%;
   min-height: 0;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
   overflow: hidden;
+}
+.studio-shell[data-builder-page="true"] .studio-content-surface::before {
+  display: none !important;
+}
+.studio-builder-root {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+.studio-builder-main {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  overflow: hidden;
+  background: transparent;
+}
+.studio-shell[data-builder-canvas-surface="floating"] .studio-builder-main {
+  margin: var(--ui-shell-gutter);
+  border: var(--ui-divider-width) solid var(--ui-divider);
+  border-radius: var(--ui-radius-shell);
+  background: var(--ui-panel);
+  box-shadow: var(--shadow-md);
 }
 .studio-builder-header {
   display: grid;
@@ -786,9 +894,14 @@ html[data-scrollbar="hidden"] ::-webkit-scrollbar { display: none !important; wi
   align-items: center;
   gap: calc(var(--spacing) * 3);
   border-bottom: var(--ui-divider-width) solid var(--ui-divider);
-  background: var(--ui-panel);
-  padding-inline: calc(var(--spacing) * 4);
-  box-shadow: var(--ui-divider-glow-bottom);
+  background: var(--ui-header-bg, var(--ui-panel));
+  backdrop-filter: blur(var(--ui-header-blur, 0px));
+  -webkit-backdrop-filter: blur(var(--ui-header-blur, 0px));
+  padding-inline: calc(var(--spacing) * 3.5);
+  box-shadow: var(--ui-header-shadow, var(--ui-divider-glow-bottom));
+}
+.studio-shell[data-header-border="none"] .studio-builder-header {
+  border-bottom: 0;
 }
 .studio-builder-panel {
   position: relative;
@@ -803,10 +916,26 @@ html[data-scrollbar="hidden"] ::-webkit-scrollbar { display: none !important; wi
 .studio-builder-panel--right {
   border-left: var(--ui-divider-width) solid var(--ui-divider);
 }
+.studio-shell[data-builder-elements-surface="floating"] .studio-builder-panel--left {
+  margin: var(--ui-shell-gutter);
+  margin-right: 0;
+  border: var(--ui-divider-width) solid var(--ui-divider);
+  border-radius: var(--ui-radius-shell);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+.studio-shell[data-builder-inspector-surface="floating"] .studio-builder-panel--right {
+  margin: var(--ui-shell-gutter);
+  margin-left: 0;
+  border: var(--ui-divider-width) solid var(--ui-divider);
+  border-radius: var(--ui-radius-shell);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
 .studio-builder-panel-header {
   display: flex;
-  height: 2.75rem;
-  min-height: 2.75rem;
+  height: var(--ui-shell-toolbar-height);
+  min-height: var(--ui-shell-toolbar-height);
   flex-shrink: 0;
   align-items: center;
   justify-content: space-between;
