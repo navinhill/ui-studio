@@ -359,7 +359,6 @@ export const BUILDER_PRESETS: BuilderPresetMeta[] = [
           capabilities: ["data"],
         },
         chrome: {
-          shellVariant: "minimal",
           brandTitle: "Workspace Flow",
           showHeader: false,
           headerMode: "hidden",

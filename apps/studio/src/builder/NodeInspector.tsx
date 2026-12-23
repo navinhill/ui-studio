@@ -253,7 +253,7 @@ function TriggerSlotEditor({
       </div>
 
       <Select value={kind} onValueChange={(v) => setKind(String(v))}>
-        <SelectTrigger className="h-8 w-full text-xs">
+        <SelectTrigger className="h-8 !w-full text-xs">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -277,7 +277,7 @@ function TriggerSlotEditor({
               value={action.screenId}
               onValueChange={(v) => onChange({ ...action, screenId: String(v) })}
             >
-              <SelectTrigger className="h-8 w-full text-xs">
+              <SelectTrigger className="h-8 !w-full text-xs">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -343,7 +343,7 @@ function TriggerSlotEditor({
               value={action.overlayId}
               onValueChange={(v) => onChange({ ...action, overlayId: String(v) })}
             >
-              <SelectTrigger className="h-8 w-full text-xs">
+              <SelectTrigger className="h-8 !w-full text-xs">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -415,6 +415,7 @@ export function NodeInspector({
   doc,
   selection,
   breakpoint,
+  parentGrid = null,
   onUpdateScreen,
   onDeleteScreen,
   onUpdateOverlay,
@@ -436,6 +437,7 @@ export function NodeInspector({
   doc: StudioDocument
   selection: InspectorSelection
   breakpoint: Breakpoint
+  parentGrid?: BentoGridNode | null
   onUpdateScreen: (screenId: ScreenId, patch: Partial<StudioDocument["screens"][number]>) => void
   onDeleteScreen: (screenId: ScreenId) => void
   onUpdateOverlay: (overlayId: OverlayId, patch: Partial<OverlayNode>) => void
@@ -456,20 +458,66 @@ export function NodeInspector({
 }) {
   const [tab, setTab] = useState<"design" | "trigger">("design")
 
-  // 1. Nothing selected -> Project Overview
+  // 1. Nothing selected -> Canvas, Grid & Project Overview
   if (!selection) {
     return (
       <div className="flex flex-col gap-5 p-4 text-xs">
         <div>
-          <h3 className="font-heading text-sm font-semibold">{doc.name}</h3>
+          <h3 className="font-heading text-sm font-semibold">Canvas &amp; Project</h3>
           <p className="text-muted-foreground mt-1 text-xs leading-relaxed">
-            Click any screen, rail, button, container, or flow curve on the canvas to edit its Design or Trigger.
+            Select any tile, section, control, rail, or flow curve on the canvas to configure its Design and Trigger.
           </p>
         </div>
 
+        {parentGrid ? (
+          <>
+            <Separator />
+            <div className="flex flex-col gap-3">
+              <span className="workbench-label text-muted-foreground">Grid Layout</span>
+              <div className="flex items-center justify-between gap-2">
+                <Label className="text-xs font-normal">Dense auto-pack</Label>
+                <Switch
+                  checked={parentGrid.dense}
+                  onCheckedChange={(checked) => onUpdateGrid(parentGrid.id, { dense: Boolean(checked) })}
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-2.5">
+                <div className="flex flex-col gap-1">
+                  <Label className="text-[11px] text-muted-foreground">Gap px</Label>
+                  <Input
+                    type="number"
+                    min={0}
+                    max={48}
+                    step={4}
+                    value={parentGrid.gap}
+                    onChange={(e) =>
+                      onUpdateGrid(parentGrid.id, { gap: Math.max(0, Math.min(48, Number(e.target.value) || 0)) })
+                    }
+                    className="h-8 text-xs"
+                  />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <Label className="text-[11px] text-muted-foreground">Row height px</Label>
+                  <Input
+                    type="number"
+                    min={80}
+                    max={360}
+                    step={12}
+                    value={parentGrid.rowHeight}
+                    onChange={(e) =>
+                      onUpdateGrid(parentGrid.id, { rowHeight: Math.max(80, Math.min(360, Number(e.target.value) || 148)) })
+                    }
+                    className="h-8 text-xs"
+                  />
+                </div>
+              </div>
+            </div>
+          </>
+        ) : null}
+
         <Separator />
         <div className="flex flex-col gap-3">
-          <span className="workbench-label text-muted-foreground">Project</span>
+          <span className="workbench-label text-muted-foreground">Project Settings</span>
           <div className="flex flex-col gap-1">
             <Label className="text-[11px] text-muted-foreground">Project Name</Label>
             <Input
@@ -749,17 +797,17 @@ export function NodeInspector({
         </div>
       </div>
 
-      {/* Design | Trigger segmented tabs (just like m3e-canvas screenshot!) */}
+      {/* Design | Trigger segmented tabs (Studio tokens) */}
       {isWidgetOrMarketing ? (
-        <div className="border-border grid grid-cols-2 border-b">
+        <div className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] grid grid-cols-2 gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5">
           <button
             type="button"
             onClick={() => setTab("design")}
             className={
-              "flex items-center justify-center gap-1.5 border-b-2 pb-2 text-xs font-medium transition-colors " +
+              "flex h-7 items-center justify-center gap-1.5 rounded-[calc(var(--ui-radius-control)-2px)] text-xs font-medium transition-colors " +
               (tab === "design"
-                ? "border-primary text-primary"
-                : "text-muted-foreground border-transparent hover:text-foreground")
+                ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
+                : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
             }
           >
             <Palette className="size-3.5" />
@@ -769,16 +817,16 @@ export function NodeInspector({
             type="button"
             onClick={() => setTab("trigger")}
             className={
-              "flex items-center justify-center gap-1.5 border-b-2 pb-2 text-xs font-medium transition-colors " +
+              "flex h-7 items-center justify-center gap-1.5 rounded-[calc(var(--ui-radius-control)-2px)] text-xs font-medium transition-colors " +
               (tab === "trigger"
-                ? "border-primary text-primary"
-                : "text-muted-foreground border-transparent hover:text-foreground")
+                ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
+                : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
             }
           >
             <Zap className="size-3.5" />
             Trigger
             {triggerCount > 0 ? (
-              <span className="bg-primary text-primary-foreground inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px]">
+              <span className="bg-primary/20 text-primary inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 font-mono text-[10px]">
                 {triggerCount}
               </span>
             ) : null}
@@ -916,7 +964,7 @@ export function NodeInspector({
                         )
                       }
                     >
-                      <SelectTrigger className="h-8 w-full text-xs">
+                      <SelectTrigger className="h-8 !w-full text-xs">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>

@@ -220,7 +220,7 @@ export function FlowArrows({
             top: selectedArrow.my,
             transform: "translate(-50%, -50%)",
           }}
-          className="bg-popover text-popover-foreground border-border absolute z-40 flex items-center gap-1 rounded-full border px-2 py-1 shadow-[var(--shadow-md)]"
+          className="bg-[var(--ui-panel)] text-foreground border-[var(--ui-divider)] absolute z-40 flex items-center gap-1 rounded-[var(--ui-radius-control)] border p-1 shadow-[var(--shadow-md)]"
         >
           {SCREEN_TRANSITIONS.map((tr) => (
             <button
@@ -228,16 +228,16 @@ export function FlowArrows({
               type="button"
               onClick={() => onChangeTransition(selectedArrow.nodeId, selectedArrow.slot, tr)}
               className={
-                "rounded-full px-2 py-0.5 text-[11px] font-medium transition-colors " +
+                "rounded-[calc(var(--ui-radius-control)-2px)] px-2 py-0.5 text-[11px] font-medium transition-colors " +
                 (selectedArrow.transition === tr
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground")
+                  ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
+                  : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
               }
             >
               {TRANSITION_LABELS[tr]}
             </button>
           ))}
-          <span className="bg-border mx-0.5 h-3.5 w-px" />
+          <span className="bg-[var(--ui-divider)] mx-0.5 h-3.5 w-px" />
           <button
             type="button"
             title="Remove trigger link"
@@ -245,7 +245,7 @@ export function FlowArrows({
               onRemoveLink(selectedArrow.nodeId, selectedArrow.slot)
               onSelectLink(null)
             }}
-            className="text-muted-foreground hover:bg-destructive/15 hover:text-destructive inline-flex size-6 items-center justify-center rounded-full"
+            className="text-muted-foreground hover:bg-destructive/15 hover:text-destructive inline-flex size-6 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)]"
           >
             <Unlink className="size-3.5" />
           </button>

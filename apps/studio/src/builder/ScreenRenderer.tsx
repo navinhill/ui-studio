@@ -51,7 +51,7 @@ const PAD_CLS: Record<PaddingScale, string> = {
   lg: "p-6",
 }
 
-function splitScreenRoots(doc: StudioDocument, rootIds: NodeId[]) {
+export function splitScreenRoots(doc: StudioDocument, rootIds: NodeId[]) {
   const navRails: WidgetNode[] = []
   const topBars: WidgetNode[] = []
   const bottomNavs: WidgetNode[] = []
@@ -121,7 +121,7 @@ function NodeMiniBar({
       onClick={(e) => e.stopPropagation()}
       onPointerDown={(e) => e.stopPropagation()}
       className={
-        "bg-popover text-popover-foreground border-border absolute -top-3.5 right-1.5 z-30 flex h-7 items-center gap-0.5 rounded-[var(--ui-radius-control)] border px-1 shadow-[var(--shadow-md)] transition-opacity " +
+        "bg-[var(--ui-panel)] text-foreground border-[var(--ui-divider)] absolute -top-3.5 right-1.5 z-30 flex h-7 items-center gap-0.5 rounded-[var(--ui-radius-control)] border px-1 shadow-[var(--shadow-md)] transition-opacity " +
         (visible ? "opacity-100" : "pointer-events-none opacity-0 group-hover/node:pointer-events-auto group-hover/node:opacity-100")
       }
     >
@@ -209,7 +209,7 @@ function computeDropPlacement(
   return ry < 0.5 ? "top" : "bottom"
 }
 
-function NodeView({
+export function NodeView({
   nodeId,
   ctx,
   connectedPos,
