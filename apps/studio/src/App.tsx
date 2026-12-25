@@ -1,9 +1,10 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react"
 import { Popover } from "@base-ui/react/popover"
 import {
+  ChevronRight,
   Moon,
+  Palette,
   PanelLeftOpen,
-  PanelRightOpen,
   Sun,
 } from "lucide-react"
 import type { PanelImperativeHandle } from "react-resizable-panels"
@@ -76,6 +77,7 @@ export default function App() {
   const [workspace, setWorkspace] = useState(loadWorkspace)
   const savedTheme = workspace.themes.find((item) => item.id === workspace.activeId) ?? workspace.themes[0]!
   const [theme, setTheme] = useState<ThemeParams>(() => cloneTheme(savedTheme.theme))
+  const [lastSourcePresetId, setLastSourcePresetId] = useState<string>(() => savedTheme.theme.library.preset ?? "default")
   const [workbenchOpen, setWorkbenchOpen] = useState(false)
   const [workbenchFocusTarget, setWorkbenchFocusTarget] = useState<WorkbenchFocusTarget | null>(null)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() => localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === "on")
@@ -84,6 +86,10 @@ export default function App() {
   const railButtonHovered = useRef(false)
   const [expandedGroups, setExpandedGroups] = useState<Set<string>>(() => new Set())
   const [flyoutGroup, setFlyoutGroup] = useState<string | null>(null)
+  const [hiddenNavOpen, setHiddenNavOpen] = useState(false)
+  const [hiddenActiveGroupId, setHiddenActiveGroupId] = useState<string | null>(null)
+  const railHoverCloseTimer = useRef<number | null>(null)
+  const hiddenNavCloseTimer = useRef<number | null>(null)
   const [topMenuGroup, setTopMenuGroup] = useState<string | null>(null)
   const [navPrefs, setNavPrefs] = useState<NavPreferences>(readNavPreferences)
   const [commandOpen, setCommandOpen] = useState(false)
@@ -115,7 +121,40 @@ export default function App() {
 
   useEffect(() => () => {
     if (railExpandTimer.current) window.clearTimeout(railExpandTimer.current)
+    if (railHoverCloseTimer.current) window.clearTimeout(railHoverCloseTimer.current)
+    if (hiddenNavCloseTimer.current) window.clearTimeout(hiddenNavCloseTimer.current)
   }, [])
+
+  const openRailPopover = (groupId: string) => {
+    if (railHoverCloseTimer.current) {
+      window.clearTimeout(railHoverCloseTimer.current)
+      railHoverCloseTimer.current = null
+    }
+    setFlyoutGroup(groupId)
+  }
+
+  const scheduleRailPopoverClose = () => {
+    if (railHoverCloseTimer.current) window.clearTimeout(railHoverCloseTimer.current)
+    railHoverCloseTimer.current = window.setTimeout(() => {
+      setFlyoutGroup(null)
+    }, 150)
+  }
+
+  const openHiddenNav = () => {
+    if (hiddenNavCloseTimer.current) {
+      window.clearTimeout(hiddenNavCloseTimer.current)
+      hiddenNavCloseTimer.current = null
+    }
+    setHiddenNavOpen(true)
+    setHiddenActiveGroupId((cur) => cur ?? group?.id ?? mergedGroups.visible[0]?.id ?? null)
+  }
+
+  const scheduleHiddenNavClose = () => {
+    if (hiddenNavCloseTimer.current) window.clearTimeout(hiddenNavCloseTimer.current)
+    hiddenNavCloseTimer.current = window.setTimeout(() => {
+      setHiddenNavOpen(false)
+    }, 160)
+  }
 
   const clearRailExpandTimer = () => {
     if (railExpandTimer.current) {
@@ -248,7 +287,7 @@ export default function App() {
   }, [item])
 
   // Collapse the flyout / top-nav menus whenever the rail changes shape.
-  useEffect(() => { setFlyoutGroup(null); setTopMenuGroup(null) }, [shell.navPlacement, shell.siderailCollapse, sidebarCollapsed])
+  useEffect(() => { setFlyoutGroup(null); setTopMenuGroup(null); setHiddenNavOpen(false) }, [shell.navPlacement, shell.siderailCollapse, sidebarCollapsed])
 
   const dirty = useMemo(() => JSON.stringify(theme) !== JSON.stringify(savedTheme.theme), [theme, savedTheme.theme])
   const updateTheme = (updater: (theme: ThemeParams) => ThemeParams, options?: { skipAutoEffects?: boolean }) => setTheme((current) => {
@@ -311,6 +350,7 @@ export default function App() {
       theme={theme}
       savedTheme={savedTheme.theme}
       activeName={savedTheme.name}
+      activeSourcePresetId={theme.library.preset ?? lastSourcePresetId}
       mode={dark ? "dark" : "light"}
       syncModes={syncModes}
       placement="right"
@@ -325,6 +365,7 @@ export default function App() {
       onRevert={() => setTheme(cloneTheme(savedTheme.theme))}
       onPreset={(id) => {
         if (id) {
+          setLastSourcePresetId(id)
           setTheme(applyPreset(id))
           const matched = THEME_PRESETS.find((entry) => entry.id === id)
           trackPresetApplied(id, matched?.badge)
@@ -375,8 +416,6 @@ export default function App() {
   const sidebarExpandedVisible = sideNav && !railCollapsed && !sidebarHidden
   const showInlineSidebarSearch = sidebarExpandedVisible && showSidebarSearch
   const showGlobalCommandTrigger = !sideNav && showSidebarSearch
-  const flyoutEntry = railCollapsed && flyoutGroup ? mergedGroups.visible.find((g) => g.id === flyoutGroup) ?? null : null
-  const flyout = flyoutEntry?.group ?? null
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -472,7 +511,7 @@ export default function App() {
             title="Open workbench"
             className="studio-icon-button"
           >
-            <PanelRightOpen className="size-4" />
+            <Palette className="size-4" />
           </button>
         </>
       )}
@@ -649,19 +688,80 @@ export default function App() {
                     </span>
                   )
                 }
+                const directItems = directItemsOf(g)
+                const isOpen = flyoutGroup === g.id
                 return (
-                  <a
+                  <Popover.Root
                     key={g.id}
-                    href={"#/" + g.id + "/" + (g.items[0]?.name ?? "")}
-                    title={entry.title}
-                    aria-label={entry.title}
-                    aria-current={g === group ? "page" : undefined}
-                    aria-expanded={flyoutGroup === g.id}
-                    onClick={() => setFlyoutGroup((current) => current === g.id ? null : g.id)}
-                    className="studio-rail-link"
+                    open={isOpen}
+                    onOpenChange={(next) => setFlyoutGroup(next ? g.id : null)}
                   >
-                    <Icon className="size-4" />
-                  </a>
+                    <Popover.Trigger
+                      type="button"
+                      aria-label={entry.title}
+                      aria-current={g === group ? "page" : undefined}
+                      aria-expanded={isOpen}
+                      data-rail-group={g.id}
+                      onMouseEnter={() => openRailPopover(g.id)}
+                      onMouseLeave={scheduleRailPopoverClose}
+                      onClick={() => setFlyoutGroup((current) => current === g.id ? null : g.id)}
+                      className="studio-rail-link cursor-pointer"
+                    >
+                      <Icon className="size-4" />
+                    </Popover.Trigger>
+                    <Popover.Portal>
+                      <Popover.Positioner side="right" align="start" sideOffset={10} collisionPadding={12} className="isolate z-[75]">
+                        <Popover.Popup
+                          aria-label={entry.title + " items"}
+                          data-rail-popover={g.id}
+                          onMouseEnter={() => openRailPopover(g.id)}
+                          onMouseLeave={scheduleRailPopoverClose}
+                          className="border-border bg-[var(--popover)] text-popover-foreground flex max-h-[min(32rem,var(--available-height))] w-64 flex-col overflow-hidden rounded-[var(--ui-radius-panel)] border shadow-[var(--shadow-md)] backdrop-blur-xl outline-none"
+                        >
+                          <div className="border-border/70 flex items-center justify-between gap-2 border-b px-3 py-2">
+                            <span className="flex min-w-0 items-center gap-2">
+                              <Icon className="text-primary size-3.5 shrink-0" />
+                              <span className="text-foreground truncate text-xs font-medium">{entry.title}</span>
+                            </span>
+                            <span className="text-muted-foreground font-mono text-[10px]">{g.items.length}</span>
+                          </div>
+                          <nav className="studio-scroll-fade grid gap-0.5 overflow-y-auto overscroll-contain p-1.5" aria-label={entry.title + " items"}>
+                            {directItems.map((itemEntry) => {
+                              const active = itemEntry === item
+                              return (
+                                <a
+                                  key={itemEntry.name}
+                                  href={"#/" + g.id + "/" + itemEntry.name}
+                                  aria-current={active ? "page" : undefined}
+                                  onClick={() => setFlyoutGroup(null)}
+                                  className={
+                                    "block rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-[13px] transition-colors " +
+                                    (active
+                                      ? "bg-[var(--ui-control-active-bg)] text-primary font-medium"
+                                      : "text-foreground/80 hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
+                                  }
+                                >
+                                  <span className="block truncate">{itemEntry.title}</span>
+                                </a>
+                              )
+                            })}
+                            {g.subgroups?.length ? (
+                              <SidebarSubgroupTree
+                                groupId={g.id}
+                                subgroups={g.subgroups}
+                                depth={0}
+                                activeItem={item}
+                                expandedKeys={expandedGroups}
+                                onToggle={toggleSidebarGroup}
+                                onNavigate={() => setFlyoutGroup(null)}
+                                compact
+                              />
+                            ) : null}
+                          </nav>
+                        </Popover.Popup>
+                      </Popover.Positioner>
+                    </Popover.Portal>
+                  </Popover.Root>
                 )
               })}
             </nav>
@@ -690,39 +790,6 @@ export default function App() {
             resizeHandle={sidebarResize}
           />
         ) : null}
-        {flyout && flyoutEntry ? (
-          <>
-            <button type="button" className="studio-catalog-flyout-backdrop" aria-label="Close catalog menu" onClick={() => setFlyoutGroup(null)} />
-            <div className="studio-catalog-flyout" role="dialog" aria-label={flyoutEntry.title + " items"}>
-              <div className="workbench-label px-3 pb-2 text-muted-foreground">{flyoutEntry.title}</div>
-              <nav className="grid gap-0.5" aria-label={flyoutEntry.title + " items"}>
-                {directItemsOf(flyout).map((itemEntry) => (
-                  <a
-                    key={itemEntry.name}
-                    href={"#/" + flyout.id + "/" + itemEntry.name}
-                    aria-current={itemEntry === item ? "page" : undefined}
-                    onClick={() => setFlyoutGroup(null)}
-                    className={"block rounded-[var(--ui-radius-control)] px-3 py-1.5 text-sm " + (itemEntry === item ? "bg-[var(--ui-control-active-bg)] font-medium text-primary" : "text-foreground/80 hover:bg-[var(--ui-control-hover-bg)]")}
-                  >
-                    {itemEntry.title}
-                  </a>
-                ))}
-                {flyout.subgroups?.length ? (
-                  <SidebarSubgroupTree
-                    groupId={flyout.id}
-                    subgroups={flyout.subgroups}
-                    depth={0}
-                    activeItem={item}
-                    expandedKeys={expandedGroups}
-                    onToggle={toggleSidebarGroup}
-                    onNavigate={() => setFlyoutGroup(null)}
-                    compact
-                  />
-                ) : null}
-              </nav>
-            </div>
-          </>
-        ) : null}
         <ResizablePanelGroup orientation="horizontal" className="studio-workspace">
           <ResizablePanel id="main" minSize={320} className="studio-workspace-panel studio-workspace-panel-main">
             <main className="studio-main">
@@ -730,18 +797,112 @@ export default function App() {
                 <div className="studio-main-overlay" data-studio-overlay="">
                   <div className="flex items-center gap-1.5">
                     {sidebarHidden ? (
-                      <>
-                        {brandLink}
-                        <button
-                          type="button"
-                          onClick={() => { setSidebarCollapsed(false); setFlyoutGroup(null) }}
-                          aria-label="Open sidebar"
-                          title="Open sidebar"
-                          className="studio-icon-button"
+                      <Popover.Root open={hiddenNavOpen} onOpenChange={setHiddenNavOpen}>
+                        <div
+                          className="pointer-events-auto flex items-center gap-1.5"
+                          onMouseEnter={openHiddenNav}
+                          onMouseLeave={scheduleHiddenNavClose}
                         >
-                          <PanelLeftOpen className="size-4" />
-                        </button>
-                      </>
+                          <Popover.Trigger
+                            type="button"
+                            aria-label="Browse navigation"
+                            title="Browse navigation"
+                            data-hidden-nav-trigger=""
+                            className="hover:bg-[var(--ui-control-hover-bg)] inline-flex cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2 py-1 text-foreground transition-colors outline-none"
+                          >
+                            <NavinHillLogo className="h-[18px] w-[31px]" />
+                          </Popover.Trigger>
+                          <button
+                            type="button"
+                            onClick={() => { setSidebarCollapsed(false); setFlyoutGroup(null); setHiddenNavOpen(false) }}
+                            aria-label="Open sidebar"
+                            title="Open sidebar"
+                            className="studio-icon-button"
+                          >
+                            <PanelLeftOpen className="size-4" />
+                          </button>
+                        </div>
+                        <Popover.Portal>
+                          <Popover.Positioner side="bottom" align="start" sideOffset={8} collisionPadding={12} className="isolate z-[75]">
+                            <Popover.Popup
+                              aria-label="Quick navigation"
+                              data-hidden-nav-popover=""
+                              onMouseEnter={openHiddenNav}
+                              onMouseLeave={scheduleHiddenNavClose}
+                              className="border-border bg-[var(--popover)] text-popover-foreground flex max-h-[min(32rem,var(--available-height))] w-[min(32rem,calc(100vw-2rem))] overflow-hidden rounded-[var(--ui-radius-panel)] border shadow-[var(--shadow-md)] backdrop-blur-xl outline-none"
+                            >
+                              <div className="border-border/70 flex w-44 shrink-0 flex-col gap-0.5 border-r p-1.5">
+                                {mergedGroups.visible.map((entry) => {
+                                  const Icon = entry.icon
+                                  const isSelected = (hiddenActiveGroupId ?? group?.id ?? mergedGroups.visible[0]?.id) === entry.id
+                                  return (
+                                    <button
+                                      key={entry.id}
+                                      type="button"
+                                      onMouseEnter={() => setHiddenActiveGroupId(entry.id)}
+                                      onClick={() => setHiddenActiveGroupId(entry.id)}
+                                      className={
+                                        "flex w-full cursor-pointer items-center justify-between gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs transition-colors " +
+                                        (isSelected
+                                          ? "bg-[var(--ui-control-active-bg)] text-primary font-medium"
+                                          : "text-foreground/80 hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
+                                      }
+                                    >
+                                      <span className="flex min-w-0 items-center gap-2">
+                                        <Icon className="size-3.5 shrink-0" />
+                                        <span className="truncate">{entry.title}</span>
+                                      </span>
+                                      <ChevronRight className="size-3 shrink-0 opacity-60" />
+                                    </button>
+                                  )
+                                })}
+                              </div>
+                              <div className="studio-scroll-fade min-w-0 flex-1 overflow-y-auto overscroll-contain p-1.5">
+                                {(() => {
+                                  const activeEntry = mergedGroups.visible.find((e) => e.id === (hiddenActiveGroupId ?? group?.id)) ?? mergedGroups.visible[0]
+                                  if (!activeEntry) return null
+                                  const directItems = directItemsOf(activeEntry.group)
+                                  return (
+                                    <nav className="grid gap-0.5" aria-label={activeEntry.title + " items"}>
+                                      {directItems.map((itemEntry) => {
+                                        const active = itemEntry === item
+                                        return (
+                                          <a
+                                            key={itemEntry.name}
+                                            href={"#/" + activeEntry.id + "/" + itemEntry.name}
+                                            aria-current={active ? "page" : undefined}
+                                            onClick={() => setHiddenNavOpen(false)}
+                                            className={
+                                              "block rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-[13px] transition-colors " +
+                                              (active
+                                                ? "bg-[var(--ui-control-active-bg)] text-primary font-medium"
+                                                : "text-foreground/80 hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
+                                            }
+                                          >
+                                            <span className="block truncate">{itemEntry.title}</span>
+                                          </a>
+                                        )
+                                      })}
+                                      {activeEntry.group.subgroups?.length ? (
+                                        <SidebarSubgroupTree
+                                          groupId={activeEntry.id}
+                                          subgroups={activeEntry.group.subgroups}
+                                          depth={0}
+                                          activeItem={item}
+                                          expandedKeys={expandedGroups}
+                                          onToggle={toggleSidebarGroup}
+                                          onNavigate={() => setHiddenNavOpen(false)}
+                                          compact
+                                        />
+                                      ) : null}
+                                    </nav>
+                                  )
+                                })()}
+                              </div>
+                            </Popover.Popup>
+                          </Popover.Positioner>
+                        </Popover.Portal>
+                      </Popover.Root>
                     ) : null}
                   </div>
                   {headerActions}

@@ -173,6 +173,8 @@ function roleVars(role: FontRole, profile: FontProfile, weights: FontWeightScale
 export function resolveTypography(settings: Typography): Record<string, string> {
   const sizes = resolveFontSizes(settings.size)
   const weights = resolveFontWeights(settings.weight)
+  const sizeScale = Number(interpolate(settings.size, 0.9375, 1, 1.0625).toFixed(4))
+  const weightOffset = Math.round(clamp(settings.weight, -1, 1) * 40)
   const vars: Record<string, string> = {
     "--font-sans": getFontOption(settings.ui).cssValue,
     "--font-display": getFontOption(settings.display).cssValue,
@@ -180,6 +182,8 @@ export function resolveTypography(settings: Typography): Record<string, string> 
     "--font-serif": getFontOption(settings.display).cssValue,
     "--font-label": getFontOption(settings.label).cssValue,
     "--font-mono": getFontOption(settings.mono).cssValue,
+    "--ui-type-size-scale": String(sizeScale),
+    "--ui-type-weight-offset": String(weightOffset),
     ...Object.fromEntries(FONT_SCALE_STEPS.map((step) => [`--font-size-${step}`, sizes[step]])),
     ...Object.fromEntries(Object.entries(weights).map(([key, value]) => [`--font-weight-${key}`, String(value)])),
   }

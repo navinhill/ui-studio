@@ -418,16 +418,16 @@ export const BUILDER_PRESETS: BuilderPresetMeta[] = [
   {
     id: "bento-blank",
     title: "Blank Page",
-    description: "Empty 8-column canvas with ghost slots ready for your first elements.",
+    description: "Empty 12-column canvas with ghost slots ready for your first elements.",
     mode: "bento",
     create: (theme) =>
       makeBentoDocument({
         id: "bento-blank",
         name: "Blank Page",
-        description: "Clean 8-column bento canvas ready to compose from scratch.",
+        description: "Clean 12-column bento canvas ready to compose from scratch.",
         mode: "bento",
         slug: "blank-page",
-        cols: { sm: 1, md: 4, lg: 8 },
+        cols: { sm: 1, md: 6, lg: 12 },
         tiles: [],
         theme,
       }),
@@ -514,7 +514,7 @@ export const BUILDER_PRESETS: BuilderPresetMeta[] = [
         description: "Clean canvas ready to compose screens and live blocks.",
         mode: "app",
         slug: "blank-app",
-        cols: { sm: 1, md: 4, lg: 8 },
+        cols: { sm: 1, md: 6, lg: 12 },
         tiles: [],
         theme,
       }),

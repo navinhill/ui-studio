@@ -43,9 +43,9 @@ packages/builder ──►  StudioDocument v1, Zod/graph validators, layout/Bent
 | Concern | Owner | Generated / consumed |
 | --- | --- | --- |
 | Editable theme model | `packages/theme/src/schema.ts` | imported by studio, builder, MCP, and theme engine |
-| Defaults + control derivation | `packages/theme/src/defaults.ts` | `createDefaultTheme()` (Ivory & Sage), `deriveControls()`, `deriveGraphs()` |
+| Defaults + control derivation | `packages/theme/src/defaults.ts` (+ `src/default-overrides.json`) | `createDefaultTheme()` (Ivory & Sage + dev source overrides), `deriveControls()`, `deriveGraphs()` |
 | Slider bounds, steps, units | `packages/theme/src/control-map.ts` | workbench sliders + `validateThemeRanges()` |
-| Presets (108 across 5 groups) | `packages/theme/scripts/build-preset-data.mjs` (`sources/hue-presets.json` + Atelier/TweakCN/DaisyUI) → `src/preset-data.json` | `THEME_PRESETS`, `THEME_PRESET_GROUPS`; Hue models sync via `.agents/skills/hue/scripts/hue-to-preset.mjs --sync` |
+| Presets (108 across 5 groups) | `packages/theme/scripts/build-preset-data.mjs` (`sources/hue-presets.json` + Atelier/TweakCN/DaisyUI + `sources/preset-overrides.json`) → `src/preset-data.json` | `THEME_PRESETS`, `THEME_PRESET_GROUPS`; Hue models sync via `.agents/skills/hue/scripts/hue-to-preset.mjs --sync`; live dev edits write back via `studio-bridge-plugin.mjs` |
 | Style profiles (8) | `packages/theme/src/styles.ts` | `THEME_STYLES`, `applyStyle()` |
 | Font registry (261 families) | `packages/theme/src/typography.ts` + `self-hosted-fonts.json` | `FONT_OPTIONS` (47 bundled + 457 self-hosted assets); `build-catalog.mjs` generates `apps/studio/src/styles/fonts.css` |
 | CSS resolution | `packages/theme/src/resolve.ts` | `resolveTheme()`, `themeCss()`, `applyTheme()`, and standalone `dist/{default-theme,tokens,shell}.css` |
@@ -54,14 +54,14 @@ packages/builder ──►  StudioDocument v1, Zod/graph validators, layout/Bent
 | Background engines & color mix | `apps/studio/src/styles/ShaderBackground.tsx` + `workbench/BackgroundColorMix.tsx` | 4 CSS patterns + 6 WebGL shaders (`dithering`, `image-dithering`, `mesh-gradient`, `grain-gradient`, `warp`, `god-rays`) with 1/2/3-color mix, angle, X/Y offset, and scale |
 | Workbench editors | `apps/studio/src/workbench/` | `Workbench` (header, 70/30 Themes/Styles row, tabs), `ThemePicker` (grouped, live preview), `ThemeTab`, `TypeTab`, `ShellTab`, `PrefsTab` + `ExportTab`, `ColorPicker`, `BackgroundColorMix`, `controls` |
 | Palette font pairing | `packages/theme/src/font-pairing.ts` | `detectFontPairing()` used by `App.updateTheme` when colours change with auto pairing on |
-| Visual Builder & Backgrounds Studio | `packages/builder/src/` + `apps/studio/src/builder/` | `StudioDocument` v1, 31 blocks, 8 presets, 7 shell variants, Bezier flows, share links, 5 exporters, `BuilderWorkspace.tsx`, `BackgroundsBuilder.tsx` |
+| Visual Builder & Backgrounds Studio | `packages/builder/src/` + `apps/studio/src/builder/` (`grid-dnd.ts`, `BuilderWorkspace.tsx`, `BackgroundsBuilder.tsx`) | `StudioDocument` v1 (free 1–24 cols, explicit `colStart`/`rowStart`), `@dnd-kit/core` 2D cell projection, 3-edge tile resize, 100% tile container fill, 31 blocks, 8 presets, 7 shell variants, Bezier flows, share links, 5 exporters (see [builder-dnd-architecture.md](./builder-dnd-architecture.md)) |
 | MCP server & icon index | `packages/mcp/src/` | 12 MCP tools, 34,201-icon search across 13 libraries, live Studio build sync (`store.ts`) |
 | Open-Code Registry (144 items) | `scripts/build-registry.mjs` | `apps/studio/public/r/{index,<name>}.json` across 14 categories |
 | Observability | `apps/studio/src/observability/` + `packages/mcp/src/observability.ts` | Cross-linked Sentry + PostHog configured from workspace-root `.env` (`docs/observability.md`) |
 | Shell showcase config | `apps/studio/src/showcase/shells/shell-config.tsx` | `SHELL_DEFINITIONS`, `ShellConfigContext`, per-app persistence (`ui-studio-shell-config-v1`) |
 | Catalog | `apps/studio/scripts/build-catalog.mjs` | `src/catalog/generated.json`, `src/showcase/generated-modules.ts`, `src/styles/fonts.css` |
 | Curated showcase groups | `apps/studio/src/showcase/curated-groups.json` + `src/showcase/{forms,blocks,app-shells,apps,shells,icons}/` | merged after upstream catalog groups in `showcase/modules.ts` |
-| Shell layout & chrome options | `ShellSettings` in `schema.ts` + `App.tsx` + `studio.css` | data attributes and CSS vars on `.studio-shell` and `<html>`, exported in standalone `shell.css` |
+| Shell layout & chrome options | `ShellSettings` in `schema.ts` + `App.tsx` + `studio.css` (canon matrix: [styling-states.md](./styling-states.md)) | data attributes and CSS vars on `.studio-shell` and `<html>`, zero-shift scrollbars, uniform `1×` gutters, cohesive Builder framing, exported in standalone `shell.css` |
 | Vendor import walking | `apps/studio/scripts/vendor-imports.mjs` | used by catalog builder, manifest builder, and `validate-library` |
 
 ### The theme flow

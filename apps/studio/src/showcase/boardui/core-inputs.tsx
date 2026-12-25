@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerE
 import { Popover } from "@base-ui/react/popover"
 import {
   AtSign,
+  ChevronDown,
+  ChevronUp,
   Clock,
   Code2,
   DollarSign,
@@ -21,6 +23,7 @@ import {
   X,
 } from "lucide-react"
 
+import { CopyIconButton } from "../../components/CopyIconButton"
 import { OptionGroup } from "./OptionGroup"
 
 /* ============================================================================
@@ -94,29 +97,73 @@ const PRESET_SWATCHES = [
 const CHECKERBOARD =
   "bg-[repeating-conic-gradient(#e4e4e7_0%_25%,#ffffff_0%_50%)] bg-[length:8px_8px] dark:bg-[repeating-conic-gradient(#3f3f46_0%_25%,#27272a_0%_50%)]"
 
+const READOUT_FORMATS = ["HEX", "RGBA", "HSLA", "HSV", "CMYK"] as const
+type ReadoutFormat = (typeof READOUT_FORMATS)[number]
+
+function hsbToFormats(color: HsbColor): Record<ReadoutFormat, string> {
+  const [r, g, b] = hsbToRgb(color.h, color.s, color.b)
+  const hex = rgbToHex(r, g, b)
+  const alphaHex = color.a < 1 ? Math.round(clamp(color.a, 0, 1) * 255).toString(16).padStart(2, "0").toUpperCase() : ""
+  const rn = r / 255
+  const gn = g / 255
+  const bn = b / 255
+  const max = Math.max(rn, gn, bn)
+  const min = Math.min(rn, gn, bn)
+  const l = (max + min) / 2
+  const d = max - min
+  const hslS = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1))
+  const k = 1 - max
+  const cmyk =
+    k >= 1
+      ? [0, 0, 0, 100]
+      : [
+          Math.round(((1 - rn - k) / (1 - k)) * 100),
+          Math.round(((1 - gn - k) / (1 - k)) * 100),
+          Math.round(((1 - bn - k) / (1 - k)) * 100),
+          Math.round(k * 100),
+        ]
+  return {
+    HEX: hex + alphaHex,
+    RGBA: `${r}, ${g}, ${b}, ${Number(clamp(color.a, 0, 1).toFixed(2))}`,
+    HSLA: `${color.h}, ${Math.round(hslS * 100)}%, ${Math.round(l * 100)}%, ${Number(clamp(color.a, 0, 1).toFixed(2))}`,
+    HSV: `${color.h}, ${color.s}%, ${color.b}%`,
+    CMYK: cmyk.map((p) => `${p}%`).join(", "),
+  }
+}
+
 function ColorPickerEditor({
   color,
   onChange,
   showAlpha = false,
+  showReadout = false,
+  orientation = "vertical",
   swatches = PRESET_SWATCHES,
   className = "",
 }: {
   color: HsbColor
   onChange: (next: HsbColor) => void
   showAlpha?: boolean
+  showReadout?: boolean
+  orientation?: "vertical" | "horizontal"
   swatches?: string[]
   className?: string
 }) {
   const [r, g, b] = hsbToRgb(color.h, color.s, color.b)
   const hex = rgbToHex(r, g, b)
+  const formats = useMemo(() => hsbToFormats(color), [color.h, color.s, color.b, color.a])
+  const [formatIndex, setFormatIndex] = useState(0)
   const [hexDraft, setHexDraft] = useState(hex)
   const areaRef = useRef<HTMLDivElement>(null)
   const hueRef = useRef<HTMLDivElement>(null)
   const alphaRef = useRef<HTMLDivElement>(null)
 
+  const formatName = READOUT_FORMATS[formatIndex] ?? "HEX"
+  const formatValue = formats[formatName]
+  const hexDisplay = showReadout ? formats.HEX.replace("#", "") : hex
+
   useEffect(() => {
-    setHexDraft(hex)
-  }, [hex])
+    setHexDraft(hexDisplay)
+  }, [hexDisplay])
 
   const updateArea = (clientX: number, clientY: number) => {
     const rect = areaRef.current?.getBoundingClientRect()
@@ -151,155 +198,249 @@ function ColorPickerEditor({
   }
 
   const commitHex = () => {
+    const cleaned = hexDraft.trim().replace(/^#/, "")
+    if (/^[0-9a-fA-F]{8}$/.test(cleaned)) {
+      const parsed = hexToHsb(cleaned.slice(0, 6))
+      const alpha = Math.round((parseInt(cleaned.slice(6, 8), 16) / 255) * 100) / 100
+      if (parsed) {
+        onChange({ ...parsed, a: showAlpha ? alpha : color.a })
+        return
+      }
+    }
     const parsed = hexToHsb(hexDraft)
     if (parsed) onChange({ ...parsed, a: color.a })
-    else setHexDraft(hex)
+    else setHexDraft(hexDisplay)
+  }
+
+  const stepFormat = (delta: number) => {
+    setFormatIndex((cur) => (cur + delta + READOUT_FORMATS.length) % READOUT_FORMATS.length)
   }
 
   const rgbaCss = `rgba(${r}, ${g}, ${b}, ${color.a})`
+  const isHorizontal = orientation === "horizontal"
 
-  return (
-    <div className={"flex w-[240px] max-w-full flex-col gap-3 select-none " + className}>
-      <div
-        ref={areaRef}
-        role="slider"
-        tabIndex={0}
-        aria-label="Saturation and brightness"
-        aria-valuetext={`${color.s}% saturation, ${color.b}% brightness`}
-        onPointerDown={startDrag(updateArea)}
-        onPointerMove={moveDrag(updateArea)}
-        onKeyDown={(e) => {
-          const step = e.shiftKey ? 10 : 2
-          if (e.key === "ArrowRight") { e.preventDefault(); onChange({ ...color, s: clamp(color.s + step, 0, 100) }) }
-          if (e.key === "ArrowLeft") { e.preventDefault(); onChange({ ...color, s: clamp(color.s - step, 0, 100) }) }
-          if (e.key === "ArrowUp") { e.preventDefault(); onChange({ ...color, b: clamp(color.b + step, 0, 100) }) }
-          if (e.key === "ArrowDown") { e.preventDefault(); onChange({ ...color, b: clamp(color.b - step, 0, 100) }) }
-        }}
-        className="relative aspect-[3/2] w-full cursor-crosshair overflow-hidden rounded-[var(--ui-radius-panel)] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)]"
-        style={{
-          backgroundColor: `hsl(${color.h}, 100%, 50%)`,
-          backgroundImage:
-            "linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent)",
-        }}
-      >
-        <span
-          className="pointer-events-none absolute size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-[0_2px_6px_rgb(0_0_0/0.3)]"
-          style={{ left: `${color.s}%`, top: `${100 - color.b}%`, backgroundColor: hex }}
-        />
-      </div>
+  const padEl = (
+    <div
+      ref={areaRef}
+      role="slider"
+      tabIndex={0}
+      aria-label="Saturation and brightness"
+      aria-valuetext={`${color.s}% saturation, ${color.b}% brightness`}
+      onPointerDown={startDrag(updateArea)}
+      onPointerMove={moveDrag(updateArea)}
+      onKeyDown={(e) => {
+        const step = e.shiftKey ? 10 : 2
+        if (e.key === "ArrowRight") { e.preventDefault(); onChange({ ...color, s: clamp(color.s + step, 0, 100) }) }
+        if (e.key === "ArrowLeft") { e.preventDefault(); onChange({ ...color, s: clamp(color.s - step, 0, 100) }) }
+        if (e.key === "ArrowUp") { e.preventDefault(); onChange({ ...color, b: clamp(color.b + step, 0, 100) }) }
+        if (e.key === "ArrowDown") { e.preventDefault(); onChange({ ...color, b: clamp(color.b - step, 0, 100) }) }
+      }}
+      className={
+        "relative cursor-crosshair overflow-hidden rounded-[var(--ui-radius-panel)] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)] " +
+        (isHorizontal ? "aspect-[3/2] w-full shrink-0 sm:aspect-auto sm:min-h-[136px] sm:w-[188px]" : "aspect-[3/2] w-full")
+      }
+      style={{
+        backgroundColor: `hsl(${color.h}, 100%, 50%)`,
+        backgroundImage:
+          "linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent)",
+      }}
+    >
+      <span
+        className="pointer-events-none absolute size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-[0_2px_6px_rgb(0_0_0/0.3)]"
+        style={{ left: `${color.s}%`, top: `${100 - color.b}%`, backgroundColor: hex }}
+      />
+    </div>
+  )
 
-      <div
-        ref={hueRef}
-        role="slider"
-        tabIndex={0}
-        aria-label="Hue"
-        aria-valuemin={0}
-        aria-valuemax={359}
-        aria-valuenow={color.h}
-        onPointerDown={startDrag((x) => updateHue(x))}
-        onPointerMove={moveDrag((x) => updateHue(x))}
-        onKeyDown={(e) => {
-          const step = e.shiftKey ? 15 : 3
-          if (e.key === "ArrowRight") { e.preventDefault(); onChange({ ...color, h: (color.h + step) % 360 }) }
-          if (e.key === "ArrowLeft") { e.preventDefault(); onChange({ ...color, h: (color.h - step + 360) % 360 }) }
-        }}
-        className="relative h-3 w-full cursor-pointer rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)]"
-        style={{
-          background:
-            "linear-gradient(to right, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%)",
-        }}
-      >
-        <span
-          className="pointer-events-none absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-[0_2px_4px_rgb(0_0_0/0.25)]"
-          style={{ left: `${(color.h / 360) * 100}%`, backgroundColor: `hsl(${color.h}, 100%, 50%)` }}
-        />
-      </div>
-
-      {showAlpha ? (
+  const slidersAndReadout = (
+    <div className={"flex min-w-0 flex-1 flex-col gap-2.5 " + (isHorizontal ? "justify-between" : "")}>
+      <div className="flex flex-col gap-2.5">
         <div
-          ref={alphaRef}
+          ref={hueRef}
           role="slider"
           tabIndex={0}
-          aria-label="Opacity"
+          aria-label="Hue"
           aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={Math.round(color.a * 100)}
-          onPointerDown={startDrag((x) => updateAlpha(x))}
-          onPointerMove={moveDrag((x) => updateAlpha(x))}
+          aria-valuemax={359}
+          aria-valuenow={color.h}
+          onPointerDown={startDrag((x) => updateHue(x))}
+          onPointerMove={moveDrag((x) => updateHue(x))}
           onKeyDown={(e) => {
-            const step = e.shiftKey ? 0.1 : 0.02
-            if (e.key === "ArrowRight") { e.preventDefault(); onChange({ ...color, a: clamp(Math.round((color.a + step) * 100) / 100, 0, 1) }) }
-            if (e.key === "ArrowLeft") { e.preventDefault(); onChange({ ...color, a: clamp(Math.round((color.a - step) * 100) / 100, 0, 1) }) }
+            const step = e.shiftKey ? 15 : 3
+            if (e.key === "ArrowRight") { e.preventDefault(); onChange({ ...color, h: (color.h + step) % 360 }) }
+            if (e.key === "ArrowLeft") { e.preventDefault(); onChange({ ...color, h: (color.h - step + 360) % 360 }) }
           }}
-          className={"relative h-3 w-full cursor-pointer rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)] " + CHECKERBOARD}
+          className="relative h-3 w-full cursor-pointer rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)]"
+          style={{
+            background:
+              "linear-gradient(to right, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%)",
+          }}
         >
-          <div
-            className="absolute inset-0 rounded-full"
-            style={{ background: `linear-gradient(to right, rgba(${r},${g},${b},0), rgba(${r},${g},${b},1))` }}
-          />
           <span
             className="pointer-events-none absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-[0_2px_4px_rgb(0_0_0/0.25)]"
-            style={{ left: `${color.a * 100}%`, backgroundColor: rgbaCss }}
+            style={{ left: `${(color.h / 360) * 100}%`, backgroundColor: `hsl(${color.h}, 100%, 50%)` }}
           />
         </div>
-      ) : null}
 
-      <div className="flex items-center gap-2">
-        <span
-          className={"relative size-8 shrink-0 overflow-hidden rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)] " + CHECKERBOARD}
-        >
-          <span className="absolute inset-0" style={{ backgroundColor: rgbaCss }} />
-        </span>
-        <input
-          type="text"
-          aria-label="Hex color"
-          value={hexDraft}
-          spellCheck={false}
-          onChange={(e) => setHexDraft(e.target.value)}
-          onBlur={commitHex}
-          onKeyDown={(e) => { if (e.key === "Enter") commitHex() }}
-          className="bg-muted/70 text-foreground focus:bg-background focus:ring-primary/50 h-8 min-w-0 flex-1 rounded-[var(--ui-radius-control)] px-2.5 font-mono text-xs uppercase transition-all outline-none focus:ring-2"
-        />
         {showAlpha ? (
-          <span className="bg-muted/70 text-muted-foreground flex h-8 items-center rounded-[var(--ui-radius-control)] px-2 font-mono text-xs tabular-nums">
-            {Math.round(color.a * 100)}%
-          </span>
+          <div
+            ref={alphaRef}
+            role="slider"
+            tabIndex={0}
+            aria-label="Opacity"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(color.a * 100)}
+            onPointerDown={startDrag((x) => updateAlpha(x))}
+            onPointerMove={moveDrag((x) => updateAlpha(x))}
+            onKeyDown={(e) => {
+              const step = e.shiftKey ? 0.1 : 0.02
+              if (e.key === "ArrowRight") { e.preventDefault(); onChange({ ...color, a: clamp(Math.round((color.a + step) * 100) / 100, 0, 1) }) }
+              if (e.key === "ArrowLeft") { e.preventDefault(); onChange({ ...color, a: clamp(Math.round((color.a - step) * 100) / 100, 0, 1) }) }
+            }}
+            className={"relative h-3 w-full cursor-pointer rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)] " + CHECKERBOARD}
+          >
+            <div
+              className="absolute inset-0 rounded-full"
+              style={{ background: `linear-gradient(to right, rgba(${r},${g},${b},0), rgba(${r},${g},${b},1))` }}
+            />
+            <span
+              className="pointer-events-none absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-[0_2px_4px_rgb(0_0_0/0.25)]"
+              style={{ left: `${color.a * 100}%`, backgroundColor: rgbaCss }}
+            />
+          </div>
         ) : null}
       </div>
 
-      {swatches.length ? (
-        <div className="grid grid-cols-7 gap-1.5 pt-0.5" role="group" aria-label="Preset swatches">
-          {swatches.map((swatch) => {
-            const active = swatch.toUpperCase() === hex
-            return (
+      {showReadout ? (
+        <div className="flex min-w-0 items-center gap-2">
+          <span
+            className={"relative size-8 shrink-0 overflow-hidden rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)] " + CHECKERBOARD}
+          >
+            <span className="absolute inset-0" style={{ backgroundColor: rgbaCss }} />
+          </span>
+          <div className="border-border bg-[var(--ui-control-bg)] flex h-9 min-w-0 flex-1 items-stretch overflow-hidden rounded-[var(--ui-radius-control)] border text-xs">
+            <div className="border-border flex w-10 shrink-0 flex-col items-center justify-center border-r">
               <button
-                key={swatch}
                 type="button"
-                aria-label={swatch}
-                aria-pressed={active}
-                onClick={() => {
-                  const parsed = hexToHsb(swatch)
-                  if (parsed) onChange({ ...parsed, a: color.a })
-                }}
-                className="relative aspect-square w-full cursor-pointer rounded-full transition-transform duration-150 hover:scale-110"
-                style={{
-                  backgroundColor: swatch,
-                  boxShadow: active
-                    ? "inset 0 0 0 2px #fff, inset 0 0 0 3.5px rgba(0,0,0,0.35)"
-                    : "inset 0 0 0 1px rgba(0,0,0,0.1)",
-                }}
+                aria-label="Previous color format"
+                title="Previous format"
+                onClick={() => stepFormat(-1)}
+                className="text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground inline-flex h-3 w-full cursor-pointer items-center justify-center transition-colors"
+              >
+                <ChevronUp className="size-2.5" />
+              </button>
+              <span className="workbench-label text-muted-foreground text-[8px] leading-2.5">{formatName}</span>
+              <button
+                type="button"
+                aria-label="Next color format"
+                title="Next format"
+                onClick={() => stepFormat(1)}
+                className="text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground inline-flex h-3 w-full cursor-pointer items-center justify-center transition-colors"
+              >
+                <ChevronDown className="size-2.5" />
+              </button>
+            </div>
+            {formatName === "HEX" ? (
+              <input
+                type="text"
+                aria-label="Hex color"
+                value={hexDraft}
+                spellCheck={false}
+                onChange={(e) => setHexDraft(e.target.value)}
+                onBlur={commitHex}
+                onKeyDown={(e) => { if (e.key === "Enter") commitHex() }}
+                className="text-foreground min-w-0 flex-1 bg-transparent px-2 font-mono text-[11px] uppercase outline-none"
               />
-            )
-          })}
+            ) : (
+              <span className="text-foreground flex min-w-0 flex-1 items-center truncate px-2 font-mono text-[10px]" title={formatValue}>
+                {formatValue}
+              </span>
+            )}
+            {showAlpha ? (
+              <span className="border-border/70 text-muted-foreground flex shrink-0 items-center border-l px-1.5 font-mono text-[10px] tabular-nums">
+                {Math.round(color.a * 100)}%
+              </span>
+            ) : null}
+            <span className="border-border flex shrink-0 items-center border-l">
+              <CopyIconButton label={`Copy ${formatName}`} value={formatValue} className="size-8 rounded-none" />
+            </span>
+          </div>
         </div>
-      ) : null}
+      ) : (
+        <>
+          <div className="flex items-center gap-2">
+            <span
+              className={"relative size-8 shrink-0 overflow-hidden rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)] " + CHECKERBOARD}
+            >
+              <span className="absolute inset-0" style={{ backgroundColor: rgbaCss }} />
+            </span>
+            <input
+              type="text"
+              aria-label="Hex color"
+              value={hexDraft}
+              spellCheck={false}
+              onChange={(e) => setHexDraft(e.target.value)}
+              onBlur={commitHex}
+              onKeyDown={(e) => { if (e.key === "Enter") commitHex() }}
+              className="bg-muted/70 text-foreground focus:bg-background focus:ring-primary/50 h-8 min-w-0 flex-1 rounded-[var(--ui-radius-control)] px-2.5 font-mono text-xs uppercase transition-all outline-none focus:ring-2"
+            />
+            {showAlpha ? (
+              <span className="bg-muted/70 text-muted-foreground flex h-8 items-center rounded-[var(--ui-radius-control)] px-2 font-mono text-xs tabular-nums">
+                {Math.round(color.a * 100)}%
+              </span>
+            ) : null}
+          </div>
+
+          {swatches.length ? (
+            <div className="grid grid-cols-7 gap-1.5 pt-0.5" role="group" aria-label="Preset swatches">
+              {swatches.map((swatch) => {
+                const active = swatch.toUpperCase() === hex
+                return (
+                  <button
+                    key={swatch}
+                    type="button"
+                    aria-label={swatch}
+                    aria-pressed={active}
+                    onClick={() => {
+                      const parsed = hexToHsb(swatch)
+                      if (parsed) onChange({ ...parsed, a: color.a })
+                    }}
+                    className="relative aspect-square w-full cursor-pointer rounded-full transition-transform duration-150 hover:scale-110"
+                    style={{
+                      backgroundColor: swatch,
+                      boxShadow: active
+                        ? "inset 0 0 0 2px #fff, inset 0 0 0 3.5px rgba(0,0,0,0.35)"
+                        : "inset 0 0 0 1px rgba(0,0,0,0.1)",
+                    }}
+                  />
+                )
+              })}
+            </div>
+          ) : null}
+        </>
+      )}
+    </div>
+  )
+
+  return (
+    <div
+      data-color-picker-orientation={orientation}
+      className={
+        (isHorizontal
+          ? "flex w-[440px] max-w-full flex-col gap-3.5 select-none sm:flex-row sm:items-stretch "
+          : "flex w-[248px] max-w-full flex-col gap-3 select-none ") + className
+      }
+    >
+      {padEl}
+      {slidersAndReadout}
     </div>
   )
 }
 
-export function BoardColorPickerDemo() {
-  const [mode, setMode] = useState<"full" | "opacity" | "well">("full")
-  const [color, setColor] = useState<HsbColor>({ h: 239, s: 60, b: 95, a: 0.72 })
+function ColorPickerShowcase({ orientation }: { orientation: "vertical" | "horizontal" }) {
+  const [mode, setMode] = useState<"full" | "opacity" | "readout" | "well">("readout")
+  const [color, setColor] = useState<HsbColor>({ h: 205, s: 60, b: 95, a: 0.72 })
   const [wellOpen, setWellOpen] = useState(false)
   const [r, g, b] = hsbToRgb(color.h, color.s, color.b)
   const hex = rgbToHex(r, g, b)
@@ -313,6 +454,7 @@ export function BoardColorPickerDemo() {
         options={[
           { value: "full", label: "Inline Picker" },
           { value: "opacity", label: "With Opacity" },
+          { value: "readout", label: "Opacity & Readout" },
           { value: "well", label: "Color Well" },
         ]}
       />
@@ -333,7 +475,7 @@ export function BoardColorPickerDemo() {
             <Popover.Portal>
               <Popover.Positioner side="bottom" align="end" sideOffset={8} className="isolate z-[80]">
                 <Popover.Popup className="border-border bg-[var(--popover)] rounded-[var(--ui-radius-panel)] border p-3 shadow-[var(--shadow-md)] outline-none">
-                  <ColorPickerEditor color={color} onChange={setColor} showAlpha />
+                  <ColorPickerEditor color={color} onChange={setColor} showAlpha showReadout orientation={orientation} />
                 </Popover.Popup>
               </Popover.Positioner>
             </Popover.Portal>
@@ -341,11 +483,25 @@ export function BoardColorPickerDemo() {
         </div>
       ) : (
         <div className="border-border bg-card rounded-[var(--ui-radius-panel)] border p-4 shadow-[var(--shadow-xs)]">
-          <ColorPickerEditor color={color} onChange={setColor} showAlpha={mode === "opacity"} />
+          <ColorPickerEditor
+            color={color}
+            onChange={setColor}
+            showAlpha={mode === "opacity" || mode === "readout"}
+            showReadout={mode === "readout"}
+            orientation={orientation}
+          />
         </div>
       )}
     </div>
   )
+}
+
+export function BoardColorPickerDemo() {
+  return <ColorPickerShowcase orientation="vertical" />
+}
+
+export function BoardColorPickerHorizontalDemo() {
+  return <ColorPickerShowcase orientation="horizontal" />
 }
 
 /* ============================================================================

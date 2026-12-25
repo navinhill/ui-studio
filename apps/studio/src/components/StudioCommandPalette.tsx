@@ -3,9 +3,9 @@ import {
   Home,
   LayoutList,
   Moon,
+  Palette,
   PanelLeftClose,
   PanelLeftOpen,
-  PanelRightOpen,
   Search,
   SlidersHorizontal,
   Sun,
@@ -175,7 +175,7 @@ export function StudioCommandPalette({
               value="Theme Workbench Customize Colors Typography Shell"
               onSelect={() => runAndClose(onToggleWorkbench)}
             >
-              <PanelRightOpen className="size-4 shrink-0" />
+              <Palette className="size-4 shrink-0" />
               <span>Toggle Theme Workbench</span>
               <CommandShortcut>⌘.</CommandShortcut>
             </CommandItem>

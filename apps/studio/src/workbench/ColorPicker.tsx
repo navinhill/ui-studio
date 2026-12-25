@@ -7,31 +7,51 @@ import { CopyIconButton } from "../components/CopyIconButton"
 const focusRing = "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
 const round = (value: number, digits = 3) => Number(value.toFixed(digits))
-const padSize = { width: 72, height: 48 }
+const padSize = { width: 96, height: 64 }
 
-interface VerticalSliderProps {
+interface HorizontalSliderProps {
   label: string
   value: number
   min: number
   max: number
   step: number
   trackStyle: CSSProperties
+  thumbColor: string
   valueText: string
+  checkerboard?: boolean
+  disabled?: boolean
   onChange: (value: number) => void
 }
 
-function VerticalSlider({ label, value, min, max, step, trackStyle, valueText, onChange }: VerticalSliderProps) {
-  const commit = (raw: number) => onChange(clamp(round(Math.round(raw / step) * step, 4), min, max))
+function HorizontalSlider({
+  label,
+  value,
+  min,
+  max,
+  step,
+  trackStyle,
+  thumbColor,
+  valueText,
+  checkerboard = false,
+  disabled = false,
+  onChange,
+}: HorizontalSliderProps) {
+  const commit = (raw: number) => {
+    if (disabled) return
+    onChange(clamp(round(Math.round(raw / step) * step, 4), min, max))
+  }
   const updateFromPointer = (event: PointerEvent<HTMLDivElement>) => {
+    if (disabled) return
     const rect = event.currentTarget.getBoundingClientRect()
-    const ratio = clamp((event.clientY - rect.top) / rect.height, 0, 1)
+    const ratio = clamp((event.clientX - rect.left) / rect.width, 0, 1)
     commit(min + ratio * (max - min))
   }
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (disabled) return
     const big = (max - min) / 12
     let next = value
-    if (event.key === "ArrowUp" || event.key === "ArrowRight") next = value + step
-    else if (event.key === "ArrowDown" || event.key === "ArrowLeft") next = value - step
+    if (event.key === "ArrowRight" || event.key === "ArrowUp") next = value + step
+    else if (event.key === "ArrowLeft" || event.key === "ArrowDown") next = value - step
     else if (event.key === "PageUp") next = value + big
     else if (event.key === "PageDown") next = value - big
     else if (event.key === "Home") next = min
@@ -41,26 +61,42 @@ function VerticalSlider({ label, value, min, max, step, trackStyle, valueText, o
     commit(next)
   }
   const percent = clamp((value - min) / (max - min), 0, 1) * 100
+
   return (
     <div
       role="slider"
-      tabIndex={0}
+      tabIndex={disabled ? -1 : 0}
       aria-label={label}
-      aria-orientation="vertical"
+      aria-orientation="horizontal"
+      aria-disabled={disabled || undefined}
       aria-valuemin={min}
       aria-valuemax={max}
       aria-valuenow={round(value)}
       aria-valuetext={valueText}
-      onPointerDown={(event) => { event.currentTarget.setPointerCapture(event.pointerId); updateFromPointer(event) }}
-      onPointerMove={(event) => { if (event.currentTarget.hasPointerCapture(event.pointerId)) updateFromPointer(event) }}
+      onPointerDown={(event) => {
+        if (disabled) return
+        event.currentTarget.setPointerCapture(event.pointerId)
+        updateFromPointer(event)
+      }}
+      onPointerMove={(event) => {
+        if (!disabled && event.currentTarget.hasPointerCapture(event.pointerId)) updateFromPointer(event)
+      }}
       onKeyDown={onKeyDown}
-      className={"relative h-36 w-5 shrink-0 cursor-pointer touch-none overflow-hidden rounded-[var(--ui-radius-control)] border border-border " + focusRing}
-      style={trackStyle}
+      className={
+        "relative h-3 w-full touch-none rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.1)] " +
+        (checkerboard ? "color-alpha-grid " : "") +
+        (disabled ? "cursor-default opacity-60 " : "cursor-pointer ") +
+        focusRing
+      }
+      style={checkerboard ? undefined : trackStyle}
     >
+      {checkerboard ? (
+        <div className="pointer-events-none absolute inset-0 rounded-full" style={trackStyle} />
+      ) : null}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 h-2.5 w-full -translate-y-1/2 border-y border-white/90 bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.35)]"
-        style={{ top: percent + "%" }}
+        className="pointer-events-none absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-[0_2px_4px_rgb(0_0_0/0.3)]"
+        style={{ left: `${percent}%`, backgroundColor: thumbColor }}
       />
     </div>
   )
@@ -70,26 +106,49 @@ interface ColorPickerProps<T extends Tone | Layer> {
   label: string
   value: T
   onChange: (value: T) => void
+  /** Optional external opacity binding for Tone sources that store opacity on a sibling field (e.g. Shadow). */
+  opacityValue?: number
+  onOpacityChange?: (opacity: number) => void
 }
 
 const FORMAT_NAMES = ["HEX", "RGBA", "HSLA", "HSV", "CMYK"] as const
 
 /**
- * In-style OKLCH color picker: 2D lightness/chroma field, hue and opacity bars,
- * swatch and one color readout. Up/down chevrons above and below the format
- * label cycle HEX → RGBA → HSLA → HSV → CMYK; the copy icon copies the shown value.
+ * Vertical-stack OKLCH color picker with opacity rail and slimmer format-cycling readout:
+ * 2D lightness/chroma field -> horizontal hue rail -> horizontal opacity rail ->
+ * circular swatch + slimmer bordered format-cycling readout (HEX/RGBA/HSLA/HSV/CMYK) + copy.
  */
-export function ColorPicker<T extends Tone | Layer>({ label, value, onChange }: ColorPickerProps<T>) {
+export function ColorPicker<T extends Tone | Layer>({
+  label,
+  value,
+  onChange,
+  opacityValue,
+  onOpacityChange,
+}: ColorPickerProps<T>) {
   const [formatIndex, setFormatIndex] = useState(0)
   const [hexDraft, setHexDraft] = useState<string | null>(null)
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
-  const padRef = useRef<HTMLDivElement | null>(null)
-  const hasOpacity = "opacity" in value
-  const opacity = hasOpacity ? (value as Layer).opacity : 1
-  const formats = useMemo(() => toneFormats(value), [value.hue, value.lightness, value.chroma, opacity])
+  const hasLayerOpacity = "opacity" in value
+  const hasExternalOpacity = typeof opacityValue === "number" && typeof onOpacityChange === "function"
+  const supportsOpacity = hasLayerOpacity || hasExternalOpacity
+  const opacity = hasLayerOpacity ? (value as Layer).opacity : (opacityValue ?? 1)
+  const effectiveValue = useMemo(
+    () => (supportsOpacity ? { ...value, opacity } : value),
+    [value, supportsOpacity, opacity],
+  )
+  const formats = useMemo(
+    () => toneFormats(effectiveValue),
+    [value.hue, value.lightness, value.chroma, opacity],
+  )
   const hexDigits = formats.hex.replace("#", "")
 
   const emit = (patch: Partial<Tone & { opacity: number }>) => {
+    if (patch.opacity != null && hasExternalOpacity && !hasLayerOpacity) {
+      onOpacityChange?.(patch.opacity)
+      const { opacity: _drop, ...tonePatch } = patch
+      if (Object.keys(tonePatch).length > 0) onChange({ ...value, ...tonePatch } as T)
+      return
+    }
     onChange({ ...value, ...patch } as T)
   }
   const setTone = (patch: Partial<Tone>) => emit({
@@ -148,18 +207,20 @@ export function ColorPicker<T extends Tone | Layer>({ label, value, onChange }: 
     if (!/^[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/.test(cleaned)) return false
     const parsed = parseColor("#" + cleaned)
     if (!parsed) return false
-    if (hasOpacity && cleaned.length === 8) emit({ hue: parsed.hue, lightness: parsed.lightness, chroma: parsed.chroma, opacity: parsed.opacity })
-    else setTone({ hue: parsed.hue, lightness: parsed.lightness, chroma: parsed.chroma })
+    if (supportsOpacity && cleaned.length === 8) {
+      emit({ hue: parsed.hue, lightness: parsed.lightness, chroma: parsed.chroma, opacity: parsed.opacity })
+    } else {
+      setTone({ hue: parsed.hue, lightness: parsed.lightness, chroma: parsed.chroma })
+    }
     return true
   }
 
   const hueTrack: CSSProperties = {
-    background: "linear-gradient(to bottom, hsl(0 85% 55%), hsl(60 85% 55%), hsl(120 85% 45%), hsl(180 85% 45%), hsl(240 85% 55%), hsl(300 85% 55%), hsl(360 85% 55%))",
+    background:
+      "linear-gradient(to right, oklch(0.65 0.22 0), oklch(0.65 0.22 60), oklch(0.65 0.22 120), oklch(0.65 0.22 180), oklch(0.65 0.22 240), oklch(0.65 0.22 300), oklch(0.65 0.22 360))",
   }
   const opacityTrack: CSSProperties = {
-    backgroundImage: "linear-gradient(to bottom, " + cssColor({ ...value, opacity: 0 }) + ", " + cssColor({ ...value, opacity: 1 }) + "), " +
-      "conic-gradient(#d4d4d4 25%, transparent 0 50%, #d4d4d4 0 75%, transparent 0)",
-    backgroundSize: "100% 100%, 10px 10px",
+    background: `linear-gradient(to right, ${cssColor({ ...value, opacity: 0 })}, ${cssColor({ ...value, opacity: 1 })})`,
   }
 
   const formatValues: Record<(typeof FORMAT_NAMES)[number], string> = {
@@ -173,79 +234,82 @@ export function ColorPicker<T extends Tone | Layer>({ label, value, onChange }: 
 
   const markerLeft = (value.chroma / TONE_RANGE.chroma.max) * 100
   const markerTop = (1 - value.lightness) * 100
+  const liveColor = cssColor(effectiveValue)
+  const hueColor = `oklch(0.65 0.22 ${round(value.hue, 1)})`
 
   return (
-    <div className="grid min-w-0 grid-cols-1 gap-2" data-color-picker={label}>
-      <div className="flex items-stretch gap-2">
-        <div
-          ref={padRef}
-          role="slider"
-          tabIndex={0}
-          aria-label={label + " lightness and chroma"}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={Math.round(value.lightness * 100)}
-          aria-valuetext={"Lightness " + formatRange(value.lightness, TONE_RANGE.lightness) + ", chroma " + formatRange(value.chroma, TONE_RANGE.chroma)}
-          onPointerDown={(event) => { event.currentTarget.setPointerCapture(event.pointerId); updatePadFromPointer(event) }}
-          onPointerMove={(event) => { if (event.currentTarget.hasPointerCapture(event.pointerId)) updatePadFromPointer(event) }}
-          onKeyDown={onPadKeyDown}
-          className={"relative h-36 min-w-0 flex-1 cursor-crosshair touch-none overflow-hidden rounded-[var(--ui-radius-control)] border border-border " + focusRing}
-        >
-          <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-[var(--ui-radius-pill)] border-2 border-white shadow-[0_0_0_1px_rgba(0,0,0,0.45)]"
-            style={{ left: markerLeft + "%", top: markerTop + "%" }}
-          />
-        </div>
-        <VerticalSlider
-          label={label + " hue"}
-          value={value.hue}
-          min={TONE_RANGE.hue.min}
-          max={TONE_RANGE.hue.max}
-          step={TONE_RANGE.hue.step}
-          trackStyle={hueTrack}
-          valueText={formatRange(value.hue, TONE_RANGE.hue)}
-          onChange={(hue) => setTone({ hue })}
+    <div className="flex min-w-0 flex-col gap-2.5 select-none" data-color-picker={label} data-color-picker-variant="vertical-opacity-readout">
+      <div
+        role="slider"
+        tabIndex={0}
+        aria-label={label + " lightness and chroma"}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(value.lightness * 100)}
+        aria-valuetext={"Lightness " + formatRange(value.lightness, TONE_RANGE.lightness) + ", chroma " + formatRange(value.chroma, TONE_RANGE.chroma)}
+        onPointerDown={(event) => { event.currentTarget.setPointerCapture(event.pointerId); updatePadFromPointer(event) }}
+        onPointerMove={(event) => { if (event.currentTarget.hasPointerCapture(event.pointerId)) updatePadFromPointer(event) }}
+        onKeyDown={onPadKeyDown}
+        className={"relative aspect-[3/2] w-full cursor-crosshair touch-none overflow-hidden rounded-[var(--ui-radius-panel)] border border-border " + focusRing}
+      >
+        <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-[0_2px_6px_rgba(0,0,0,0.35)]"
+          style={{ left: markerLeft + "%", top: markerTop + "%", backgroundColor: cssColor({ ...value, opacity: 1 }) }}
         />
-        {hasOpacity ? (
-          <VerticalSlider
-            label={label + " opacity"}
-            value={opacity}
-            min={TONE_RANGE.opacity.min}
-            max={TONE_RANGE.opacity.max}
-            step={TONE_RANGE.opacity.step}
-            trackStyle={opacityTrack}
-            valueText={formatRange(opacity, TONE_RANGE.opacity)}
-            onChange={(next) => emit({ opacity: clamp(round(next, 2), 0, 1) })}
-          />
-        ) : null}
       </div>
 
-      <div className="flex min-h-14 min-w-0 items-stretch gap-2">
-        <div className="color-alpha-grid relative w-16 shrink-0 overflow-hidden rounded-[var(--ui-radius-control)] border border-border">
-          <div className="absolute inset-0" style={{ background: cssColor(value) }} />
+      <HorizontalSlider
+        label={label + " hue"}
+        value={value.hue}
+        min={TONE_RANGE.hue.min}
+        max={TONE_RANGE.hue.max}
+        step={TONE_RANGE.hue.step}
+        trackStyle={hueTrack}
+        thumbColor={hueColor}
+        valueText={formatRange(value.hue, TONE_RANGE.hue)}
+        onChange={(hue) => setTone({ hue })}
+      />
+
+      <HorizontalSlider
+        label={label + " opacity"}
+        value={opacity}
+        min={TONE_RANGE.opacity.min}
+        max={TONE_RANGE.opacity.max}
+        step={TONE_RANGE.opacity.step}
+        trackStyle={opacityTrack}
+        thumbColor={liveColor}
+        valueText={formatRange(opacity, TONE_RANGE.opacity)}
+        checkerboard
+        disabled={!supportsOpacity}
+        onChange={(next) => emit({ opacity: clamp(round(next, 2), 0, 1) })}
+      />
+
+      <div className="flex min-w-0 items-center gap-2">
+        <div className="color-alpha-grid relative size-8 shrink-0 overflow-hidden rounded-full border border-border">
+          <div className="absolute inset-0" style={{ background: liveColor }} />
         </div>
-        <div className="flex min-h-14 min-w-0 flex-1 items-stretch overflow-hidden rounded-[var(--ui-radius-control)] border border-border bg-[var(--ui-control-bg)] text-xs">
-          <div className="flex w-10 shrink-0 flex-col items-center justify-center border-r border-border py-0.5">
+        <div className="flex h-9 min-w-0 flex-1 items-stretch overflow-hidden rounded-[var(--ui-radius-control)] border border-border bg-[var(--ui-control-bg)] text-xs">
+          <div className="flex w-10 shrink-0 flex-col items-center justify-center border-r border-border">
             <button
               type="button"
               aria-label={label + " previous color format"}
               title="Previous format"
               onClick={() => stepFormat(-1)}
-              className={"inline-flex size-4 items-center justify-center rounded-[var(--ui-radius-control)] text-muted-foreground transition-colors hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground " + focusRing}
+              className={"inline-flex h-3 w-full cursor-pointer items-center justify-center text-muted-foreground transition-colors hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground " + focusRing}
             >
-              <ChevronUp className="size-3" />
+              <ChevronUp className="size-2.5" />
             </button>
-            <span className="workbench-label text-[9px] leading-4 text-muted-foreground">{formatName}</span>
+            <span className="workbench-label text-[8px] leading-2.5 text-muted-foreground">{formatName}</span>
             <button
               type="button"
               aria-label={label + " next color format"}
               title="Next format"
               onClick={() => stepFormat(1)}
-              className={"inline-flex size-4 items-center justify-center rounded-[var(--ui-radius-control)] text-muted-foreground transition-colors hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground " + focusRing}
+              className={"inline-flex h-3 w-full cursor-pointer items-center justify-center text-muted-foreground transition-colors hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground " + focusRing}
             >
-              <ChevronDown className="size-3" />
+              <ChevronDown className="size-2.5" />
             </button>
           </div>
           {formatName === "HEX" ? (
@@ -259,19 +323,22 @@ export function ColorPicker<T extends Tone | Layer>({ label, value, onChange }: 
                 setHexDraft(raw)
                 applyHex(raw)
               }}
-              onFocus={(event) => setHexDraft(hexDigits)}
+              onFocus={() => setHexDraft(hexDigits)}
               onBlur={() => setHexDraft(null)}
               onKeyDown={(event) => {
                 if (event.key === "Enter") { applyHex(event.currentTarget.value); setHexDraft(null); event.currentTarget.blur() }
                 if (event.key === "Escape") { setHexDraft(null); event.currentTarget.blur() }
               }}
-              className="min-h-14 min-w-0 flex-1 bg-transparent px-2.5 py-2 font-mono text-xs uppercase outline-none"
+              className="min-w-0 flex-1 bg-transparent px-2 font-mono text-[11px] uppercase outline-none"
             />
           ) : (
-            <span className="flex min-h-14 min-w-0 flex-1 items-center truncate px-2.5 py-2 font-mono text-[10px]" title={formatValue}>{formatValue}</span>
+            <span className="flex min-w-0 flex-1 items-center truncate px-2 font-mono text-[10px]" title={formatValue}>{formatValue}</span>
           )}
-          <span className="flex items-center border-l border-border">
-            <CopyIconButton label={"Copy " + label + " " + formatName} value={formatValue} className="size-8" />
+          <span className="flex shrink-0 items-center border-l border-border/70 px-1.5 font-mono text-[10px] tabular-nums text-muted-foreground">
+            {Math.round(opacity * 100)}%
+          </span>
+          <span className="flex shrink-0 items-center border-l border-border">
+            <CopyIconButton label={"Copy " + label + " " + formatName} value={formatValue} className="size-8 rounded-none" />
           </span>
         </div>
       </div>

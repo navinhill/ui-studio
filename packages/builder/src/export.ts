@@ -69,8 +69,13 @@ function tileSpanClasses(tile: BentoTileNode): string {
     `md:col-span-${tile.span.md.colSpan}`,
     `lg:col-span-${tile.span.lg.colSpan}`,
   ]
+  if (tile.span.sm.colStart) parts.push(`col-start-${tile.span.sm.colStart}`)
+  if (tile.span.md.colStart) parts.push(`md:col-start-${tile.span.md.colStart}`)
+  if (tile.span.lg.colStart) parts.push(`lg:col-start-${tile.span.lg.colStart}`)
   if (tile.span.md.rowSpan > 1) parts.push(`md:row-span-${tile.span.md.rowSpan}`)
   if (tile.span.lg.rowSpan > 1) parts.push(`lg:row-span-${tile.span.lg.rowSpan}`)
+  if (tile.span.md.rowStart) parts.push(`md:row-start-${tile.span.md.rowStart}`)
+  if (tile.span.lg.rowStart) parts.push(`lg:row-start-${tile.span.lg.rowStart}`)
   return parts.join(" ")
 }
 

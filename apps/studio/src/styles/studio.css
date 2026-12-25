@@ -29,11 +29,27 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 [data-slot="command-input"]:focus-visible {
   outline: none;
 }
-h1, h2, .font-heading {
+h1, .font-heading {
   font-family: var(--font-display);
   font-weight: var(--font-display-weight);
   letter-spacing: var(--font-display-tracking);
   line-height: var(--font-display-leading);
+}
+/* Studio chrome panels stay strictly on UI Sans & Label roles so display serifs/scripts
+   never leak into Inspector, Workbench, Sidebar, or Builder shell chrome. */
+.studio-catalog,
+.studio-workbench,
+.studio-builder-panel,
+.studio-builder-header {
+  font-family: var(--font-sans);
+  letter-spacing: var(--font-ui-tracking);
+}
+/* Builder inception scoping: authored stage content resets to crisp application body scale. */
+[data-builder-stage] {
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-size-sm) * var(--font-ui-scale, 1));
+  line-height: var(--font-ui-leading, 1.5);
+  letter-spacing: var(--font-ui-tracking, 0em);
 }
 code, pre, .font-mono {
   font-family: var(--font-mono);
@@ -360,22 +376,10 @@ code, pre, .font-mono {
   background: var(--ui-control-active-bg);
   color: var(--primary);
 }
-.studio-catalog-flyout-backdrop { position: fixed; z-index: 24; inset: 0; cursor: default; background: transparent; }
-.studio-catalog-flyout {
-  position: fixed;
-  z-index: 25;
-  top: 0;
-  bottom: 0;
-  left: 58px;
-  width: 240px;
-  overflow-y: auto;
-  border-right: var(--ui-divider-width) solid var(--ui-divider);
-  background: var(--ui-panel);
-  padding: calc(var(--spacing) * 3);
-  box-shadow: var(--shadow-md);
-}
 
-/* Per-region surface treatment: seamed regions share hairlines, floating regions lift into inset cards. */
+/* Per-region surface treatment: seamed regions share hairlines, floating regions lift into inset cards.
+   Outer margins are normalized so adjacent floating regions always share exactly ONE --ui-shell-gutter
+   (matching the outer window gutters uniformly with zero double-gaps). */
 .studio-shell[data-surface-nav="floating"] .studio-catalog {
   top: var(--ui-shell-gutter);
   height: calc(100svh - var(--ui-shell-gutter) * 2);
@@ -388,19 +392,13 @@ code, pre, .font-mono {
 .studio-shell[data-surface-nav="floating"] .studio-catalog::after { display: none; }
 .studio-shell[data-surface-nav="floating"] .studio-toprail {
   margin: var(--ui-shell-gutter);
+  margin-bottom: 0;
   border: 0;
   border-radius: var(--ui-radius-shell);
   background: var(--ui-panel);
   box-shadow: var(--shadow-md);
 }
 .studio-shell[data-surface-nav="floating"] .studio-toprail::before { display: block; }
-.studio-shell[data-surface-nav="floating"] .studio-catalog-flyout {
-  top: var(--ui-shell-gutter);
-  bottom: var(--ui-shell-gutter);
-  left: calc(var(--ui-shell-gutter) + 58px);
-  border: var(--ui-divider-width) solid var(--ui-divider);
-  border-radius: var(--ui-radius-panel);
-}
 .studio-shell[data-surface-utility="floating"] .studio-workbench {
   width: auto;
   margin: var(--ui-shell-gutter);
@@ -410,13 +408,19 @@ code, pre, .font-mono {
 }
 .studio-shell[data-surface-utility="floating"] .studio-workbench::before { display: block; }
 .studio-shell[data-surface-utility="floating"] .studio-workbench[data-placement="right"]::after { display: none; }
-/* Floating content is an inset card with the natural shell gutter on all four sides and
-   full Shell radius on every corner. Adjacent floating sections keep the same gutters. */
+/* Floating content is an inset card with the natural shell gutter on outer edges and
+   exactly 1× --ui-shell-gutter between adjacent floating Sidebar / Workbench regions. */
 .studio-shell[data-surface-content="floating"] .studio-content-surface {
   margin: var(--ui-shell-gutter);
   border-radius: var(--ui-radius-shell);
   background: var(--ui-panel);
   box-shadow: var(--shadow-md);
+}
+.studio-shell[data-surface-content="floating"][data-nav-placement="side"][data-surface-nav="floating"][data-sidebar-hidden="false"] .studio-content-surface {
+  margin-left: 0;
+}
+.studio-shell[data-surface-content="floating"][data-surface-utility="floating"][data-workbench-open="true"][data-overlay-mode="sheet"][data-sheet-layout="push"] .studio-content-surface {
+  margin-right: 0;
 }
 .studio-shell[data-surface-content="floating"] .studio-content-surface::before { display: block; }
 
@@ -644,29 +648,52 @@ code, pre, .font-mono {
 .workbench-range::-moz-range-track { height: 0.25rem; border-radius: var(--ui-radius-pill); background: var(--ui-surface); }
 .workbench-range::-moz-range-thumb { width: 1rem; height: 1rem; border: var(--ui-divider-width) solid var(--ui-divider); border-radius: var(--ui-radius-pill); background: var(--primary); }
 
-/* Scrollbars (native, no reserved gutters):
-   - SHOWN: native scrollbar styled from --ui-scrollbar-size; it takes its normal
-     space and content makes way for it.
-   - HIDDEN (default): the native scrollbar is removed completely (display none /
-     width 0 / scrollbar-width none), so it takes ZERO layout space and leaves no
-     strip anywhere. Scrolling still works. No scrollbar-gutter is ever reserved. */
+/* Scrollbars (zero layout shift everywhere, hidden by default):
+   - Every scroll container permanently reserves a stable gutter so toggling scrollbars
+     ON/OFF or crossing the overflow threshold causes 0px shift on every item across all pages.
+   - Centered rails and the main page scroller use `stable both-edges` to remain dead-center.
+   - `data-scrollbar="hidden"` paints the thumb transparent without collapsing gutter width. */
+.studio-workspace-main,
+.studio-catalog-rail {
+  scrollbar-gutter: stable both-edges;
+}
+.studio-catalog-nav,
+.studio-workbench-body,
+.studio-builder-panel-body,
+[data-builder-canvas],
+[data-builder-section-scroll],
+[data-studio-scroll],
+[class*="overflow-y-auto"],
+[class*="overflow-auto"],
+[class*="overflow-y-scroll"],
+[class*="overflow-scroll"] {
+  scrollbar-gutter: stable;
+}
 ::-webkit-scrollbar { width: var(--ui-scrollbar-size, 10px); height: var(--ui-scrollbar-size, 10px); }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  border: calc(var(--ui-scrollbar-size, 10px) * 0.3) solid transparent;
+  border: calc(var(--ui-scrollbar-size, 10px) * 0.28) solid transparent;
   border-radius: var(--ui-radius-pill);
   background: var(--ui-scrollbar-thumb);
   background-clip: padding-box;
+  transition: background-color 150ms ease;
 }
 ::-webkit-scrollbar-thumb:hover { background: color-mix(in oklab, var(--ui-ink) 42%, transparent); background-clip: padding-box; }
 ::-webkit-scrollbar-corner { background: transparent; }
-html[data-scrollbar="hidden"] ::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+html[data-scrollbar="hidden"] ::-webkit-scrollbar-thumb,
+html[data-scrollbar="hidden"] ::-webkit-scrollbar-thumb:hover {
+  background: transparent !important;
+  background-clip: padding-box;
+}
 @supports (-moz-appearance: none) {
   * { scrollbar-width: thin; scrollbar-color: var(--ui-scrollbar-thumb) transparent; }
-  html[data-scrollbar="hidden"], html[data-scrollbar="hidden"] * { scrollbar-width: none !important; }
+  html[data-scrollbar="hidden"], html[data-scrollbar="hidden"] * {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent !important;
+  }
 }
 
-.font-heading, h1, h2 { font-weight: var(--font-display-weight); letter-spacing: var(--font-display-tracking); line-height: var(--font-display-leading); }
+.font-heading, h1 { font-weight: var(--font-display-weight); letter-spacing: var(--font-display-tracking); line-height: var(--font-display-leading); }
 .font-mono, pre, code { font-weight: var(--font-mono-weight); line-height: var(--font-mono-leading); }
 .font-heading.text-lg { font-size: calc(var(--font-size-lg) * var(--font-display-scale)); }
 .font-heading.text-xl { font-size: calc(var(--font-size-xl) * var(--font-display-scale)); }
@@ -851,12 +878,18 @@ html[data-scrollbar="hidden"] ::-webkit-scrollbar { display: none !important; wi
 [data-slot="tooltip-content"] { border-radius: var(--ui-radius-panel); }
 
 /* Builder pages lock the outer workspace scroll so the Elements sidebar, main canvas,
-   and Inspector panel each scroll independently while honoring Workbench -> Shell -> Builder
-   surface treatments (floating vs seamed) and header/sidebar alignment. */
+   and Inspector panel each scroll independently as ONE cohesive zero-gap instrument.
+   - When all three panels float: Elements | Canvas | Inspector float TOGETHER as a single
+     unified card (outer --ui-radius-shell, shared shadow & border, crisp internal hairlines,
+     0px gap between panels, 1× --ui-shell-gutter to adjacent floating Sidebar/Workbench).
+   - When any panel is set to Seamed: it seams cleanly directly to the Builder with 0px gap
+     while exposed outer edges still respect --ui-radius-shell rather than slamming sharp
+     square corners against rounded floating neighbors. */
 .studio-shell[data-builder-page="true"] .studio-workspace-main {
   display: flex;
   flex-direction: column;
   overflow: hidden !important;
+  scrollbar-gutter: auto;
 }
 .studio-shell[data-builder-page="true"] .studio-content-surface {
   height: 100%;
@@ -871,13 +904,42 @@ html[data-scrollbar="hidden"] ::-webkit-scrollbar { display: none !important; wi
   display: none !important;
 }
 .studio-builder-root {
+  position: relative;
   display: flex;
   height: 100%;
   min-height: 0;
   width: 100%;
   flex: 1 1 auto;
+  gap: 0;
   overflow: hidden;
 }
+/* Outer horizontal spacing on the unified Builder container:
+   keep 1× --ui-shell-gutter on outer sides when floating, dropping the facing margin
+   whenever an adjacent floating Sidebar or docked floating Workbench already owns that gutter. */
+.studio-shell[data-builder-elements-surface="floating"][data-builder-canvas-surface="floating"][data-builder-inspector-surface="floating"] .studio-builder-root {
+  width: auto;
+  height: calc(100% - var(--ui-shell-gutter) * 2);
+  margin: var(--ui-shell-gutter);
+  border-radius: var(--ui-radius-shell);
+  background: var(--ui-panel);
+  box-shadow: var(--shadow-md);
+}
+.studio-shell[data-builder-elements-surface="floating"][data-builder-canvas-surface="floating"][data-builder-inspector-surface="floating"] .studio-builder-root::before {
+  content: "";
+  position: absolute;
+  z-index: 12;
+  inset: 0;
+  border: var(--ui-divider-width) solid var(--ui-divider);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.studio-shell[data-builder-elements-surface="floating"][data-builder-canvas-surface="floating"][data-builder-inspector-surface="floating"][data-nav-placement="side"][data-surface-nav="floating"][data-sidebar-hidden="false"] .studio-builder-root {
+  margin-left: 0;
+}
+.studio-shell[data-builder-elements-surface="floating"][data-builder-canvas-surface="floating"][data-builder-inspector-surface="floating"][data-surface-utility="floating"][data-workbench-open="true"][data-overlay-mode="sheet"][data-sheet-layout="push"] .studio-builder-root {
+  margin-right: 0;
+}
+
 .studio-builder-main {
   position: relative;
   display: flex;
@@ -886,14 +948,124 @@ html[data-scrollbar="hidden"] ::-webkit-scrollbar { display: none !important; wi
   flex: 1 1 auto;
   flex-direction: column;
   overflow: hidden;
-  background: transparent;
-}
-.studio-shell[data-builder-canvas-surface="floating"] .studio-builder-main {
-  margin: var(--ui-shell-gutter);
-  border: var(--ui-divider-width) solid var(--ui-divider);
-  border-radius: var(--ui-radius-shell);
   background: var(--ui-panel);
+}
+.studio-builder-panel {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  background: var(--ui-panel);
+}
+.studio-builder-panel--left {
+  border-right: var(--ui-divider-width) solid var(--ui-divider);
+}
+.studio-builder-panel--right {
+  border-left: var(--ui-divider-width) solid var(--ui-divider);
+}
+
+/* Mixed floating/seamed states: zero gap between Elements | Canvas | Inspector;
+   seamed panels attach flush directly onto the Builder while respecting --ui-radius-shell
+   on outer corners rather than dropping straight to hard 0px edges. */
+.studio-shell[data-builder-page="true"]:not([data-builder-elements-surface="floating"][data-builder-canvas-surface="floating"][data-builder-inspector-surface="floating"]) .studio-builder-root {
+  width: auto;
+  margin-inline: var(--ui-shell-gutter);
+}
+.studio-shell[data-builder-page="true"]:not([data-builder-elements-surface="floating"][data-builder-canvas-surface="floating"][data-builder-inspector-surface="floating"])[data-nav-placement="side"][data-surface-nav="floating"][data-sidebar-hidden="false"] .studio-builder-root {
+  margin-left: 0;
+}
+.studio-shell[data-builder-page="true"]:not([data-builder-elements-surface="floating"][data-builder-canvas-surface="floating"][data-builder-inspector-surface="floating"])[data-surface-utility="floating"][data-workbench-open="true"][data-overlay-mode="sheet"][data-sheet-layout="push"] .studio-builder-root {
+  margin-right: 0;
+}
+.studio-shell[data-builder-elements-surface="seamed"][data-builder-canvas-surface="seamed"][data-builder-inspector-surface="seamed"] .studio-builder-root {
+  margin-inline: 0;
+}
+/* Mixed mode: floating panels float inset vertically with --ui-radius-shell on their outer edges
+   while keeping 0px horizontal gap to adjacent Builder panels. */
+.studio-shell[data-builder-page="true"]:not([data-builder-elements-surface="floating"][data-builder-canvas-surface="floating"][data-builder-inspector-surface="floating"])[data-builder-elements-surface="floating"] .studio-builder-panel--left {
+  margin-block: var(--ui-shell-gutter);
+  border-block: var(--ui-divider-width) solid var(--ui-divider);
+  border-left: var(--ui-divider-width) solid var(--ui-divider);
+  border-radius: var(--ui-radius-shell) 0 0 var(--ui-radius-shell);
   box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+.studio-shell[data-builder-page="true"]:not([data-builder-elements-surface="floating"][data-builder-canvas-surface="floating"][data-builder-inspector-surface="floating"])[data-builder-canvas-surface="floating"] .studio-builder-main {
+  margin-block: var(--ui-shell-gutter);
+  border-block: var(--ui-divider-width) solid var(--ui-divider);
+  border-radius: var(--ui-radius-shell);
+  box-shadow: var(--shadow-md);
+}
+.studio-shell[data-builder-page="true"]:not([data-builder-elements-surface="floating"][data-builder-canvas-surface="floating"][data-builder-inspector-surface="floating"])[data-builder-canvas-surface="floating"][data-builder-elements-surface="floating"] .studio-builder-main {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.studio-shell[data-builder-page="true"]:not([data-builder-elements-surface="floating"][data-builder-canvas-surface="floating"][data-builder-inspector-surface="floating"])[data-builder-canvas-surface="floating"][data-builder-inspector-surface="floating"] .studio-builder-main {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.studio-shell[data-builder-page="true"]:not([data-builder-elements-surface="floating"][data-builder-canvas-surface="floating"][data-builder-inspector-surface="floating"])[data-builder-inspector-surface="floating"] .studio-builder-panel--right {
+  margin-block: var(--ui-shell-gutter);
+  border-block: var(--ui-divider-width) solid var(--ui-divider);
+  border-right: var(--ui-divider-width) solid var(--ui-divider);
+  border-radius: 0 var(--ui-radius-shell) var(--ui-radius-shell) 0;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+/* Seamed wing attached to a floating Builder respects --ui-radius-shell on its outer corners
+   and seams cleanly onto the Builder with zero gap. */
+.studio-shell[data-builder-page="true"]:not([data-builder-elements-surface="seamed"][data-builder-canvas-surface="seamed"][data-builder-inspector-surface="seamed"])[data-builder-elements-surface="seamed"] .studio-builder-panel--left {
+  margin-block: var(--ui-shell-gutter);
+  background: var(--ui-rail);
+  border-block: var(--ui-divider-width) solid var(--ui-divider);
+  border-left: var(--ui-divider-width) solid var(--ui-divider);
+  border-radius: var(--ui-radius-shell) 0 0 var(--ui-radius-shell);
+  overflow: hidden;
+}
+.studio-shell[data-builder-page="true"]:not([data-builder-elements-surface="seamed"][data-builder-canvas-surface="seamed"][data-builder-inspector-surface="seamed"])[data-builder-inspector-surface="seamed"] .studio-builder-panel--right {
+  margin-block: var(--ui-shell-gutter);
+  background: var(--ui-rail);
+  border-block: var(--ui-divider-width) solid var(--ui-divider);
+  border-right: var(--ui-divider-width) solid var(--ui-divider);
+  border-radius: 0 var(--ui-radius-shell) var(--ui-radius-shell) 0;
+  overflow: hidden;
+}
+.studio-shell[data-builder-page="true"]:not([data-builder-elements-surface="seamed"][data-builder-canvas-surface="seamed"][data-builder-inspector-surface="seamed"])[data-builder-canvas-surface="seamed"] .studio-builder-main {
+  margin-block: var(--ui-shell-gutter);
+  background: transparent;
+  border-block: var(--ui-divider-width) solid var(--ui-divider);
+}
+/* Full-bleed seamed Builder next to floating outer Sidebar or Workbench still respects radius on facing outer edges. */
+.studio-shell[data-builder-elements-surface="seamed"][data-builder-canvas-surface="seamed"][data-builder-inspector-surface="seamed"][data-surface-nav="floating"][data-nav-placement="side"][data-sidebar-hidden="false"] .studio-builder-panel--left {
+  border-left: var(--ui-divider-width) solid var(--ui-divider);
+  border-top-left-radius: var(--ui-radius-shell);
+  border-bottom-left-radius: var(--ui-radius-shell);
+}
+.studio-shell[data-builder-elements-surface="seamed"][data-builder-canvas-surface="seamed"][data-builder-inspector-surface="seamed"][data-surface-utility="floating"][data-workbench-open="true"][data-overlay-mode="sheet"][data-sheet-layout="push"] .studio-builder-panel--right {
+  border-right: var(--ui-divider-width) solid var(--ui-divider);
+  border-top-right-radius: var(--ui-radius-shell);
+  border-bottom-right-radius: var(--ui-radius-shell);
+}
+
+/* Builder tile container fill: every card, chart, and catalog demo placed inside a tile
+   expands naturally to 100% of its tile width and height with zero dead bottom void. */
+[data-builder-tile] [data-slot="card"],
+[data-builder-node] [data-slot="card"] {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+[data-builder-tile] [data-slot="card-content"] {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+[data-builder-tile] [data-slot="chart"] {
+  flex: 1 1 auto;
+  min-height: 140px;
+  height: 100%;
+  width: 100%;
 }
 .studio-builder-header {
   display: grid;
@@ -923,35 +1095,6 @@ html[data-scrollbar="hidden"] ::-webkit-scrollbar { display: none !important; wi
 }
 .studio-shell[data-header-border="none"] .studio-builder-header {
   border-bottom: 0;
-}
-.studio-builder-panel {
-  position: relative;
-  display: flex;
-  min-height: 0;
-  flex-direction: column;
-  background: var(--ui-panel);
-}
-.studio-builder-panel--left {
-  border-right: var(--ui-divider-width) solid var(--ui-divider);
-}
-.studio-builder-panel--right {
-  border-left: var(--ui-divider-width) solid var(--ui-divider);
-}
-.studio-shell[data-builder-elements-surface="floating"] .studio-builder-panel--left {
-  margin: var(--ui-shell-gutter);
-  margin-right: 0;
-  border: var(--ui-divider-width) solid var(--ui-divider);
-  border-radius: var(--ui-radius-shell);
-  box-shadow: var(--shadow-md);
-  overflow: hidden;
-}
-.studio-shell[data-builder-inspector-surface="floating"] .studio-builder-panel--right {
-  margin: var(--ui-shell-gutter);
-  margin-left: 0;
-  border: var(--ui-divider-width) solid var(--ui-divider);
-  border-radius: var(--ui-radius-shell);
-  box-shadow: var(--shadow-md);
-  overflow: hidden;
 }
 .studio-builder-panel-header {
   display: flex;

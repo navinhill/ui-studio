@@ -29,10 +29,10 @@ const responsiveOf = <T extends z.ZodTypeAny>(inner: T) =>
   z.union([inner, z.object({ sm: inner.optional(), md: inner.optional(), lg: inner.optional() })])
 
 const bentoPlacementSchema = z.object({
-  colSpan: z.number().int().min(1).max(12),
-  rowSpan: z.number().int().min(1).max(8),
-  colStart: z.number().int().min(1).max(12).optional(),
-  rowStart: z.number().int().min(1).max(24).optional(),
+  colSpan: z.number().int().min(1).max(24),
+  rowSpan: z.number().int().min(1).max(12),
+  colStart: z.number().int().min(1).max(24).optional(),
+  rowStart: z.number().int().min(1).max(48).optional(),
 })
 
 const backdropSchema = z.object({
@@ -107,7 +107,7 @@ const containerLayoutSchema = z.discriminatedUnion("type", [
   }),
   z.object({
     type: z.literal("grid"),
-    cols: responsiveOf(z.number().int().min(1).max(12)),
+    cols: responsiveOf(z.number().int().min(1).max(24)),
     gap: z.number().min(0).max(96),
     padding: z.enum(PADDING_SCALES).optional(),
   }),
@@ -134,7 +134,7 @@ export const builderNodeSchema = z.discriminatedUnion("kind", [
   z.object({
     ...baseNodeFields,
     kind: z.literal("bento-grid"),
-    cols: z.object({ sm: z.number().int().min(1).max(12), md: z.number().int().min(1).max(12), lg: z.number().int().min(1).max(12) }),
+    cols: z.object({ sm: z.number().int().min(1).max(24), md: z.number().int().min(1).max(24), lg: z.number().int().min(1).max(24) }),
     rowHeight: z.number().int().min(48).max(600),
     gap: z.number().int().min(0).max(64),
     dense: z.boolean(),

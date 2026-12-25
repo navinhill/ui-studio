@@ -1,4 +1,17 @@
-import { GRAPH_HUE_OFFSETS, type Controls, type Layer, type Mode, type ModeColors, type SurfaceScale, type ThemeParams, type Tone, type Typography } from "./schema.ts"
+import defaultOverrides from "./default-overrides.json" with { type: "json" }
+import { GRAPH_HUE_OFFSETS, type Controls, type DeepPartial, type Layer, type Mode, type ModeColors, type SurfaceScale, type ThemeParams, type Tone, type Typography } from "./schema.ts"
+
+function deepMerge(target: Record<string, unknown>, patch: Record<string, unknown>) {
+  for (const [key, value] of Object.entries(patch)) {
+    if (value && typeof value === "object" && !Array.isArray(value)) {
+      const child = target[key]
+      if (!child || typeof child !== "object" || Array.isArray(child)) target[key] = {}
+      deepMerge(target[key] as Record<string, unknown>, value as Record<string, unknown>)
+    } else if (value !== undefined) {
+      target[key] = structuredClone(value)
+    }
+  }
+}
 
 const tone = (hue: number, lightness: number, chroma: number): Tone => ({ hue, lightness, chroma })
 const opaque = (t: Tone): Layer => ({ ...t, opacity: 1 })
@@ -137,7 +150,7 @@ export function createDefaultTheme(): ThemeParams {
   }
   const light: ModeColors = { ...lightBase, controls: deriveControls(lightBase, "light") }
   const dark: ModeColors = { ...darkBase, controls: deriveControls(darkBase, "dark") }
-  return {
+  const baseTheme: ThemeParams = {
     version: 1,
     colors: { light, dark },
     radius: { shell: 14, panel: 8, control: 8, pill: 999 },
@@ -168,4 +181,9 @@ export function createDefaultTheme(): ThemeParams {
     accessibility: { autoInk: true },
     library: { preset: "ivory-sage", style: null },
   }
+  const overrides = defaultOverrides as DeepPartial<ThemeParams>
+  if (overrides && typeof overrides === "object" && Object.keys(overrides).length > 0) {
+    deepMerge(baseTheme as unknown as Record<string, unknown>, overrides as Record<string, unknown>)
+  }
+  return baseTheme
 }

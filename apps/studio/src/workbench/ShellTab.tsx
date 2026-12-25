@@ -363,7 +363,13 @@ export function ShellTab({
           <div className="workbench-label">Shadow Preview</div>
           <div className="mt-4 h-16 rounded-[var(--ui-radius-panel)] bg-[var(--ui-surface)]" style={{ boxShadow: "var(--shadow-md)" }} />
         </div>
-        <ColorPicker label="Shadow" value={colors.shadow.tone} onChange={(tone) => updateShadow("tone", tone)} />
+        <ColorPicker
+          label="Shadow"
+          value={colors.shadow.tone}
+          opacityValue={colors.shadow.opacity}
+          onOpacityChange={(opacity) => updateShadow("opacity", opacity)}
+          onChange={(tone) => updateShadow("tone", tone)}
+        />
         {shadowFields.map(([field, label]) => (
           <MappedRangeField key={field} label={label} value={colors.shadow[field]} spec={CONTROL_RANGES.shadow[field]} onChange={(value) => updateShadow(field, value)} />
         ))}

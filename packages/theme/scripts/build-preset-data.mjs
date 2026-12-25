@@ -346,6 +346,40 @@ const huePresetsPath = path.join(sourcesDir, "hue-presets.json")
 const huePresets = fs.existsSync(huePresetsPath) ? JSON.parse(fs.readFileSync(huePresetsPath, "utf8")) : []
 
 const data = [...huePresets, ...atelierPresets, ...tweakcnPresets, ...daisyPresets]
+
+// --- Authoritative Developer Overrides (saved from Studio Workbench in dev mode) ----------------
+function deepMergeOverride(target, patch) {
+  for (const [key, value] of Object.entries(patch)) {
+    if (value && typeof value === "object" && !Array.isArray(value)) {
+      if (!target[key] || typeof target[key] !== "object" || Array.isArray(target[key])) target[key] = {}
+      deepMergeOverride(target[key], value)
+    } else if (value !== undefined) {
+      target[key] = structuredClone(value)
+    }
+  }
+}
+
+const overridesPath = path.join(sourcesDir, "preset-overrides.json")
+if (fs.existsSync(overridesPath)) {
+  const overrides = JSON.parse(fs.readFileSync(overridesPath, "utf8"))
+  for (const [id, entry] of Object.entries(overrides)) {
+    if (!entry || typeof entry !== "object" || !entry.patch) continue
+    const existing = data.find((preset) => preset.id === id)
+    if (existing) {
+      if (entry.title) existing.title = entry.title
+      if (entry.badge) existing.badge = entry.badge
+      deepMergeOverride(existing.patch, entry.patch)
+    } else {
+      data.unshift({
+        id,
+        title: entry.title ?? titleCase(id),
+        badge: entry.badge ?? "navin_hill",
+        patch: structuredClone(entry.patch),
+      })
+    }
+  }
+}
+
 const ids = new Set(data.map((preset) => preset.id))
 if (ids.size !== data.length) throw new Error("Duplicate preset ids")
 if (data.length < 100) throw new Error("Expected at least 100 presets, got " + data.length)

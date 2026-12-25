@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import { Moon, PanelRightClose, Sun } from "lucide-react"
+import { Moon, Palette, Sun } from "lucide-react"
 
 import { auditMode, auditSummary, CONTROL_RANGES, THEME_PRESET_GROUPS, THEME_PRESETS, THEME_STYLES, type Mode, type ThemeParams } from "@navin_hill/ui-studio-theme"
 
@@ -29,6 +29,7 @@ interface WorkbenchProps {
   theme: ThemeParams
   savedTheme: ThemeParams
   activeName: string
+  activeSourcePresetId: string
   mode: Mode
   syncModes: boolean
   placement: WorkbenchPlacement
@@ -65,6 +66,7 @@ export function Workbench({
   theme,
   savedTheme,
   activeName,
+  activeSourcePresetId,
   mode,
   syncModes,
   placement,
@@ -135,7 +137,7 @@ export function Workbench({
         />
       ) : null}
       <header className="studio-workbench-header">
-        <span className="truncate font-heading text-sm font-semibold">Workbench</span>
+        <span className="truncate text-[13px] font-medium tracking-normal">Workbench</span>
         <div className="flex shrink-0 items-center gap-1.5">
           <button
             type="button"
@@ -151,10 +153,12 @@ export function Workbench({
             type="button"
             onClick={onClose}
             aria-label="Close workbench"
+            aria-pressed={true}
+            data-active="true"
             title="Close workbench"
             className="studio-icon-button"
           >
-            <PanelRightClose className="size-4" />
+            <Palette className="size-4" />
           </button>
         </div>
       </header>
@@ -217,7 +221,7 @@ export function Workbench({
           {activeTab === "prefs" ? (
             <PrefsTab
               theme={theme} mode={mode} dirty={dirty} syncModes={syncModes} accessibility={accessibility}
-              name={name} onNameChange={setName}
+              name={name} activeSourcePresetId={activeSourcePresetId} onNameChange={setName}
               onSave={onSave} onRevert={onRevert} onSyncModes={onSyncModes}
               openSections={openSections.prefs} toggleSection={(id) => toggleSection("prefs", id)}
             />

@@ -1339,9 +1339,19 @@ export function BackgroundsBuilder({
           style={{ width: "var(--ui-shell-builder-elements-width, 268px)" }}
           aria-label="Background templates and layers"
         >
-          {/* Sidebar header aligned to --ui-shell-toolbar-height across all Studio panels */}
+          {/* Sidebar header aligned to --ui-shell-toolbar-height: [toggle] [avatar + template selector] */}
           <div className="studio-builder-panel-header">
-            <div className="flex min-w-0 flex-1 items-center justify-between gap-2 px-0.5">
+            <div className="flex min-w-0 flex-1 items-center gap-1.5 px-0.5">
+              <button
+                type="button"
+                onClick={() => setLeftOpen(false)}
+                aria-label="Close templates panel"
+                title="Close templates panel"
+                className="studio-icon-button size-7 shrink-0"
+              >
+                <PanelLeftClose className="size-4" />
+              </button>
+
               <Popover.Root open={templateMenuOpen} onOpenChange={setTemplateMenuOpen}>
                 <Popover.Trigger
                   type="button"
@@ -1413,16 +1423,6 @@ export function BackgroundsBuilder({
                   </Popover.Positioner>
                 </Popover.Portal>
               </Popover.Root>
-
-              <button
-                type="button"
-                onClick={() => setLeftOpen(false)}
-                aria-label="Close templates panel"
-                title="Close templates panel"
-                className="studio-icon-button size-7 shrink-0"
-              >
-                <PanelLeftClose className="size-4" />
-              </button>
             </div>
           </div>
 
@@ -1845,7 +1845,7 @@ export function BackgroundsBuilder({
                     title="Open workbench"
                     className="studio-icon-button"
                   >
-                    <PanelRightOpen className="size-4" />
+                    <Palette className="size-4" />
                   </button>
                 </>
               ) : null}

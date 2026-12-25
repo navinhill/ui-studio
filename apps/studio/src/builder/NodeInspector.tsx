@@ -17,7 +17,6 @@ import {
 } from "lucide-react"
 
 import {
-  BENTO_COLUMN_PRESETS,
   BENTO_TILE_VARIANTS,
   getBlockDefinition,
   getTriggerSlots,
@@ -444,7 +443,7 @@ export function NodeInspector({
   onUpdateContainer: (nodeId: NodeId, updater: (node: ContainerNode) => ContainerNode) => void
   onUpdateGrid: (gridId: NodeId, patch: Partial<Pick<BentoGridNode, "dense" | "gap" | "rowHeight">>) => void
   onSetGridColumns: (gridId: NodeId, cols: Record<Breakpoint, number>) => void
-  onResizeTile: (tileId: NodeId, patch: { colSpan?: number; rowSpan?: number }) => void
+  onResizeTile: (tileId: NodeId, patch: { colSpan?: number; rowSpan?: number; colStart?: number; rowStart?: number }) => void
   onChangeTileVariant: (tileId: NodeId, variant: BentoTileNode["variant"]) => void
   onUpdateProps: (nodeId: NodeId, patch: Record<string, unknown>, groupKey?: string) => void
   onSetAction: (nodeId: NodeId, slot: string, action: ActionBinding | undefined) => void
@@ -462,8 +461,8 @@ export function NodeInspector({
     return (
       <div className="flex flex-col gap-5 p-4 text-xs">
         <div>
-          <h3 className="font-heading text-sm font-semibold">Canvas &amp; Project</h3>
-          <p className="text-muted-foreground mt-1 text-xs leading-relaxed">
+          <h3 className="text-body-2-semibold text-foreground">Canvas &amp; Project</h3>
+          <p className="text-muted-foreground mt-1 text-caption-1-regular">
             Select any tile, section, control, rail, or flow curve on the canvas to configure its Design and Trigger.
           </p>
         </div>
@@ -480,7 +479,26 @@ export function NodeInspector({
                   onCheckedChange={(checked) => onUpdateGrid(parentGrid.id, { dense: Boolean(checked) })}
                 />
               </div>
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-3 gap-2">
+                <div className="flex flex-col gap-1">
+                  <Label className="text-[11px] text-muted-foreground">Columns</Label>
+                  <Input
+                    type="number"
+                    min={1}
+                    max={24}
+                    step={1}
+                    value={parentGrid.cols.lg}
+                    onChange={(e) => {
+                      const lg = Math.max(1, Math.min(24, Number(e.target.value) || 12))
+                      onSetGridColumns(parentGrid.id, {
+                        sm: parentGrid.cols.sm,
+                        md: Math.max(1, Math.min(lg, Math.round(lg / 2))),
+                        lg,
+                      })
+                    }}
+                    className="h-8 font-mono text-xs"
+                  />
+                </div>
                 <div className="flex flex-col gap-1">
                   <Label className="text-[11px] text-muted-foreground">Gap px</Label>
                   <Input
@@ -496,7 +514,7 @@ export function NodeInspector({
                   />
                 </div>
                 <div className="flex flex-col gap-1">
-                  <Label className="text-[11px] text-muted-foreground">Row height px</Label>
+                  <Label className="text-[11px] text-muted-foreground">Row height</Label>
                   <Input
                     type="number"
                     min={80}
@@ -562,7 +580,7 @@ export function NodeInspector({
       <div className="flex flex-col gap-4 p-4 text-xs">
         <div className="flex items-start justify-between gap-2">
           <div>
-            <h3 className="font-heading text-sm font-semibold">{screen.title}</h3>
+            <h3 className="text-body-2-semibold text-foreground">{screen.title}</h3>
             <p className="text-muted-foreground font-mono text-[11px]">{screen.route}</p>
           </div>
           {doc.screens.length > 1 ? (
@@ -666,7 +684,7 @@ export function NodeInspector({
       <div className="flex flex-col gap-4 p-4 text-xs">
         <div className="flex items-start justify-between gap-2">
           <div>
-            <h3 className="font-heading text-sm font-semibold">{overlay.title}</h3>
+            <h3 className="text-body-2-semibold text-foreground">{overlay.title}</h3>
             <p className="text-muted-foreground text-[11px] capitalize">{overlay.kind} overlay</p>
           </div>
           <Button
@@ -765,7 +783,7 @@ export function NodeInspector({
       {/* Header */}
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <h3 className="font-heading truncate text-sm font-semibold">
+          <h3 className="text-body-2-semibold text-foreground truncate">
             {selected.label ?? blockDef?.title ?? selected.kind}
           </h3>
           <p className="text-muted-foreground mt-0.5 text-[11px] leading-snug">
@@ -1009,24 +1027,55 @@ export function NodeInspector({
           {selected.kind === "bento-grid" ? (
             <div className="flex flex-col gap-3">
               <span className="workbench-label text-muted-foreground">Bento Grid</span>
-              <div className="flex flex-col gap-1">
-                <Label className="text-[11px] text-muted-foreground">Columns</Label>
-                <div className="grid grid-cols-4 gap-1">
-                  {BENTO_COLUMN_PRESETS.map((preset) => (
-                    <button
-                      key={preset.id}
-                      type="button"
-                      onClick={() => onSetGridColumns(selected.id, { ...preset.cols })}
-                      className={
-                        "rounded-[var(--ui-radius-control)] border py-1 text-xs font-mono font-medium " +
-                        (selected.cols.lg === preset.cols.lg
-                          ? "border-primary bg-primary text-primary-foreground"
-                          : "border-border bg-card text-muted-foreground hover:text-foreground")
-                      }
-                    >
-                      {preset.label}
-                    </button>
-                  ))}
+              <div className="grid grid-cols-3 gap-2">
+                <div className="flex flex-col gap-1">
+                  <Label className="text-[11px] text-muted-foreground">Desktop cols</Label>
+                  <Input
+                    type="number"
+                    min={1}
+                    max={24}
+                    step={1}
+                    value={selected.cols.lg}
+                    onChange={(e) => {
+                      const lg = Math.max(1, Math.min(24, Number(e.target.value) || 12))
+                      onSetGridColumns(selected.id, {
+                        sm: selected.cols.sm,
+                        md: Math.max(1, Math.min(lg, Math.round(lg / 2))),
+                        lg,
+                      })
+                    }}
+                    className="h-8 font-mono text-xs"
+                  />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <Label className="text-[11px] text-muted-foreground">Tablet cols</Label>
+                  <Input
+                    type="number"
+                    min={1}
+                    max={24}
+                    step={1}
+                    value={selected.cols.md}
+                    onChange={(e) => {
+                      const md = Math.max(1, Math.min(24, Number(e.target.value) || 6))
+                      onSetGridColumns(selected.id, { ...selected.cols, md })
+                    }}
+                    className="h-8 font-mono text-xs"
+                  />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <Label className="text-[11px] text-muted-foreground">Mobile cols</Label>
+                  <Input
+                    type="number"
+                    min={1}
+                    max={12}
+                    step={1}
+                    value={selected.cols.sm}
+                    onChange={(e) => {
+                      const sm = Math.max(1, Math.min(12, Number(e.target.value) || 1))
+                      onSetGridColumns(selected.id, { ...selected.cols, sm })
+                    }}
+                    className="h-8 font-mono text-xs"
+                  />
                 </div>
               </div>
               <div className="flex items-center justify-between">
@@ -1068,10 +1117,21 @@ export function NodeInspector({
           {/* Bento Tile Controls */}
           {tile ? (
             <div className="flex flex-col gap-3">
-              <span className="workbench-label text-muted-foreground">Tile Span</span>
+              <div className="flex items-center justify-between gap-2">
+                <span className="workbench-label text-muted-foreground">Tile Placement &amp; Size</span>
+                {tile.span[breakpoint].colStart != null || tile.span[breakpoint].rowStart != null ? (
+                  <button
+                    type="button"
+                    onClick={() => onResizeTile(tile.id, { colStart: undefined, rowStart: undefined })}
+                    className="text-muted-foreground hover:text-foreground text-[11px] underline-offset-2 hover:underline"
+                  >
+                    Auto-flow
+                  </button>
+                ) : null}
+              </div>
               <div className="grid grid-cols-2 gap-2">
                 <div className="flex flex-col gap-1">
-                  <Label className="text-[11px] text-muted-foreground">Columns</Label>
+                  <Label className="text-[11px] text-muted-foreground">Col Span</Label>
                   <div className="flex items-center gap-1">
                     <Button
                       type="button"
@@ -1089,6 +1149,7 @@ export function NodeInspector({
                       size="icon"
                       variant="outline"
                       className="size-7"
+                      disabled={parentGrid ? tile.span[breakpoint].colSpan >= parentGrid.cols[breakpoint] : false}
                       onClick={() => onResizeTile(tile.id, { colSpan: tile.span[breakpoint].colSpan + 1 })}
                     >
                       <Plus className="size-3" />
@@ -1096,7 +1157,7 @@ export function NodeInspector({
                   </div>
                 </div>
                 <div className="flex flex-col gap-1">
-                  <Label className="text-[11px] text-muted-foreground">Rows</Label>
+                  <Label className="text-[11px] text-muted-foreground">Row Span</Label>
                   <div className="flex items-center gap-1">
                     <Button
                       type="button"
@@ -1114,11 +1175,44 @@ export function NodeInspector({
                       size="icon"
                       variant="outline"
                       className="size-7"
+                      disabled={tile.span[breakpoint].rowSpan >= 12}
                       onClick={() => onResizeTile(tile.id, { rowSpan: tile.span[breakpoint].rowSpan + 1 })}
                     >
                       <Plus className="size-3" />
                     </Button>
                   </div>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <Label className="text-[11px] text-muted-foreground">Col Start</Label>
+                  <Input
+                    type="number"
+                    min={1}
+                    max={parentGrid ? parentGrid.cols[breakpoint] : 24}
+                    placeholder="Auto"
+                    value={tile.span[breakpoint].colStart ?? ""}
+                    onChange={(e) =>
+                      onResizeTile(tile.id, {
+                        colStart: e.target.value === "" ? undefined : Number(e.target.value),
+                      })
+                    }
+                    className="h-7 font-mono text-xs"
+                  />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <Label className="text-[11px] text-muted-foreground">Row Start</Label>
+                  <Input
+                    type="number"
+                    min={1}
+                    max={48}
+                    placeholder="Auto"
+                    value={tile.span[breakpoint].rowStart ?? ""}
+                    onChange={(e) =>
+                      onResizeTile(tile.id, {
+                        rowStart: e.target.value === "" ? undefined : Number(e.target.value),
+                      })
+                    }
+                    className="h-7 font-mono text-xs"
+                  />
                 </div>
               </div>
               <div className="flex flex-col gap-1">

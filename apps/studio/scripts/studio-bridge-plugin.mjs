@@ -2,6 +2,7 @@
  * Vite dev middleware bridging Agent MCP builds (.studio-builds/*.json) to the
  * live App Builder and Bento Builder UI via REST + Server-Sent Events (SSE).
  */
+import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
 
@@ -40,9 +41,50 @@ function readBody(req) {
 }
 
 export function studioBridgePlugin(appDir) {
+  const repoRoot = path.resolve(appDir, "../..")
+  const themePkgDir = path.join(repoRoot, "packages/theme")
+  const presetOverridesPath = path.join(themePkgDir, "scripts/sources/preset-overrides.json")
+  const defaultOverridesPath = path.join(themePkgDir, "src/default-overrides.json")
+  const buildPresetsScript = path.join(themePkgDir, "scripts/build-preset-data.mjs")
   const buildsDir = process.env.UI_STUDIO_BUILDS_DIR
     ? path.resolve(process.env.UI_STUDIO_BUILDS_DIR)
     : path.join(appDir, ".studio-builds")
+
+  const readJsonFile = (filePath, fallback) => {
+    try {
+      if (!fs.existsSync(filePath)) return fallback
+      return JSON.parse(fs.readFileSync(filePath, "utf8"))
+    } catch {
+      return fallback
+    }
+  }
+
+  const writeJsonAtomic = (filePath, data) => {
+    fs.mkdirSync(path.dirname(filePath), { recursive: true })
+    const tmp = `${filePath}.tmp`
+    fs.writeFileSync(tmp, JSON.stringify(data, null, 2) + "\n", "utf8")
+    fs.renameSync(tmp, filePath)
+  }
+
+  const rebuildPresetData = () => {
+    execFileSync(process.execPath, ["--experimental-strip-types", buildPresetsScript], {
+      cwd: repoRoot,
+      stdio: "pipe",
+    })
+  }
+
+  const extractThemePatch = (theme, includeShell) => {
+    const patch = {
+      colors: theme.colors,
+      typography: theme.typography,
+      radius: theme.radius,
+    }
+    if (includeShell) {
+      patch.shell = theme.shell
+      patch.accessibility = theme.accessibility
+    }
+    return patch
+  }
 
   return {
     name: "ui-studio-agent-bridge",
@@ -96,6 +138,77 @@ export function studioBridgePlugin(appDir) {
           clients.add(res)
           req.on("close", () => clients.delete(res))
           return
+        }
+
+        if (url.pathname === "/__studio_api/theme-presets/status" && req.method === "GET") {
+          const overrides = readJsonFile(presetOverridesPath, {})
+          const defaultOvr = readJsonFile(defaultOverridesPath, {})
+          sendJson(res, 200, {
+            devWritable: true,
+            overrideIds: Object.keys(overrides),
+            hasDefaultOverride: Object.keys(defaultOvr).length > 0,
+          })
+          return
+        }
+
+        const presetMatch = url.pathname.match(/^\/__studio_api\/theme-presets\/([a-z0-9][a-z0-9-]*)$/)
+        if (presetMatch) {
+          const id = presetMatch[1]
+
+          if (req.method === "PUT" || req.method === "POST") {
+            try {
+              const body = JSON.parse(await readBody(req))
+              const theme = body?.theme
+              if (!theme || theme.version !== 1 || !theme.colors?.light || !theme.colors?.dark) {
+                sendJson(res, 400, { error: "Invalid ThemeParams payload" })
+                return
+              }
+              if (id === "default") {
+                writeJsonAtomic(defaultOverridesPath, extractThemePatch(theme, true))
+                sendJson(res, 200, {
+                  ok: true,
+                  id,
+                  file: "packages/theme/src/default-overrides.json",
+                })
+                return
+              }
+              const overrides = readJsonFile(presetOverridesPath, {})
+              overrides[id] = {
+                ...(body.title ? { title: String(body.title).trim() } : {}),
+                ...(body.badge ? { badge: String(body.badge).trim() } : {}),
+                patch: extractThemePatch(theme, Boolean(body.includeShell)),
+              }
+              writeJsonAtomic(presetOverridesPath, overrides)
+              rebuildPresetData()
+              sendJson(res, 200, {
+                ok: true,
+                id,
+                overrideIds: Object.keys(overrides),
+                file: "packages/theme/scripts/sources/preset-overrides.json",
+              })
+            } catch (err) {
+              sendJson(res, 500, { error: String(err?.message ?? err) })
+            }
+            return
+          }
+
+          if (req.method === "DELETE") {
+            try {
+              if (id === "default") {
+                writeJsonAtomic(defaultOverridesPath, {})
+                sendJson(res, 200, { ok: true, id, reverted: true })
+                return
+              }
+              const overrides = readJsonFile(presetOverridesPath, {})
+              delete overrides[id]
+              writeJsonAtomic(presetOverridesPath, overrides)
+              rebuildPresetData()
+              sendJson(res, 200, { ok: true, id, reverted: true, overrideIds: Object.keys(overrides) })
+            } catch (err) {
+              sendJson(res, 500, { error: String(err?.message ?? err) })
+            }
+            return
+          }
         }
 
         if (url.pathname === "/__studio_api/builds" && req.method === "GET") {

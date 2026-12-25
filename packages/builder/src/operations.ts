@@ -471,15 +471,26 @@ export function resizeBentoTile(
     parentTarget?.kind === "node" && doc.nodes[parentTarget.nodeId]?.kind === "bento-grid"
       ? (doc.nodes[parentTarget.nodeId] as BentoGridNode)
       : null
-  const maxCols = parentGrid ? parentGrid.cols[breakpoint] : 12
+  const maxCols = parentGrid ? parentGrid.cols[breakpoint] : 24
   const current = tile.span[breakpoint]
   const colSpan = Math.max(1, Math.min(maxCols, Math.round(patch.colSpan ?? current.colSpan)))
-  const rowSpan = Math.max(1, Math.min(8, Math.round(patch.rowSpan ?? current.rowSpan)))
+  const rowSpan = Math.max(1, Math.min(12, Math.round(patch.rowSpan ?? current.rowSpan)))
+  const nextPlacement: BentoTilePlacement = { ...current, ...patch, colSpan, rowSpan }
+  if ("colStart" in patch) {
+    if (patch.colStart == null) delete nextPlacement.colStart
+    else nextPlacement.colStart = Math.max(1, Math.min(maxCols - colSpan + 1, Math.round(patch.colStart)))
+  } else if (nextPlacement.colStart != null) {
+    nextPlacement.colStart = Math.max(1, Math.min(maxCols - colSpan + 1, nextPlacement.colStart))
+  }
+  if ("rowStart" in patch) {
+    if (patch.rowStart == null) delete nextPlacement.rowStart
+    else nextPlacement.rowStart = Math.max(1, Math.min(48, Math.round(patch.rowStart)))
+  }
   const nextTile: BentoTileNode = {
     ...tile,
     span: {
       ...tile.span,
-      [breakpoint]: { ...current, ...patch, colSpan, rowSpan },
+      [breakpoint]: nextPlacement,
     },
   }
   return stamp({ ...doc, nodes: { ...doc.nodes, [tileId]: nextTile } })
@@ -492,25 +503,35 @@ export function setBentoColumns(
 ): StudioDocument {
   const grid = doc.nodes[gridId]
   if (!grid || grid.kind !== "bento-grid") return doc
+  const clampedCols: Record<Breakpoint, number> = {
+    sm: Math.max(1, Math.min(24, Math.round(cols.sm))),
+    md: Math.max(1, Math.min(24, Math.round(cols.md))),
+    lg: Math.max(1, Math.min(24, Math.round(cols.lg))),
+  }
   const nextNodes: Record<NodeId, BuilderNode> = {
     ...doc.nodes,
-    [gridId]: { ...grid, cols },
+    [gridId]: { ...grid, cols: clampedCols },
   }
   for (const childId of grid.children) {
     const child = nextNodes[childId]
     if (!child || child.kind !== "bento-tile") continue
     const prevSpan = child.span
-    const scale = (bp: Breakpoint) => {
+    const adapt = (bp: Breakpoint): BentoTilePlacement => {
       const ratio = prevSpan[bp].colSpan / Math.max(1, grid.cols[bp])
-      return Math.max(1, Math.min(cols[bp], Math.round(ratio * cols[bp])))
+      const colSpan =
+        bp === "sm"
+          ? Math.min(clampedCols.sm, Math.max(1, prevSpan.sm.colSpan))
+          : Math.max(1, Math.min(clampedCols[bp], Math.round(ratio * clampedCols[bp])))
+      const next: BentoTilePlacement = { colSpan, rowSpan: prevSpan[bp].rowSpan }
+      if (prevSpan[bp].colStart != null) {
+        next.colStart = Math.max(1, Math.min(clampedCols[bp] - colSpan + 1, prevSpan[bp].colStart!))
+      }
+      if (prevSpan[bp].rowStart != null) next.rowStart = prevSpan[bp].rowStart
+      return next
     }
     nextNodes[childId] = {
       ...child,
-      span: {
-        sm: { ...prevSpan.sm, colSpan: Math.min(cols.sm, Math.max(1, prevSpan.sm.colSpan)) },
-        md: { ...prevSpan.md, colSpan: scale("md") },
-        lg: { ...prevSpan.lg, colSpan: scale("lg") },
-      },
+      span: { sm: adapt("sm"), md: adapt("md"), lg: adapt("lg") },
     }
   }
   return stamp({ ...doc, nodes: nextNodes })
@@ -713,7 +734,7 @@ export function tidyScreen(doc: StudioDocument, screenId: ScreenId): StudioDocum
         const cleanedKids = unwrapList(n.children)
         nextNodes[id] = { ...n, children: cleanedKids }
       } else if (n.kind === "bento-grid") {
-        // Pack dense and balance final row orphan tile on lg if it leaves a small hole
+        // Clear explicit manual pin positions on Tidy so dense auto-pack balances rows cleanly
         const tiles = n.children.filter((cid) => nextNodes[cid]?.kind === "bento-tile")
         const maxCols = n.cols.lg
         let rowUsed = 0
@@ -723,12 +744,17 @@ export function tidyScreen(doc: StudioDocument, screenId: ScreenId): StudioDocum
           if (rowUsed + span > maxCols) rowUsed = 0
           rowUsed += span
           const isLast = i === tiles.length - 1
-          if (isLast && rowUsed > 0 && rowUsed < maxCols && maxCols - rowUsed <= 4) {
-            const expanded = Math.min(maxCols, span + (maxCols - rowUsed))
-            nextNodes[tile.id] = {
-              ...tile,
-              span: { ...tile.span, lg: { ...tile.span.lg, colSpan: expanded } },
-            }
+          const expanded =
+            isLast && rowUsed > 0 && rowUsed < maxCols && maxCols - rowUsed <= 4
+              ? Math.min(maxCols, span + (maxCols - rowUsed))
+              : span
+          nextNodes[tile.id] = {
+            ...tile,
+            span: {
+              sm: { colSpan: tile.span.sm.colSpan, rowSpan: tile.span.sm.rowSpan },
+              md: { colSpan: tile.span.md.colSpan, rowSpan: tile.span.md.rowSpan },
+              lg: { colSpan: expanded, rowSpan: tile.span.lg.rowSpan },
+            },
           }
         }
         nextNodes[id] = { ...n, dense: true, gap: Math.max(8, Math.round(n.gap / 4) * 4) }

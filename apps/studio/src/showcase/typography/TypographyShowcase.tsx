@@ -112,10 +112,10 @@ export function TypographyScaleDemo() {
                 className="text-foreground overflow-hidden text-ellipsis whitespace-nowrap"
                 style={{
                   fontFamily: step.role === "display" ? "var(--font-display)" : "var(--font-sans)",
-                  fontSize: `${step.sizePx}px`,
-                  lineHeight: `${step.linePx}px`,
-                  letterSpacing: step.tracking,
-                  fontWeight: WEIGHT_NUMS[weight],
+                  fontSize: `calc(${step.sizePx}px * var(--ui-type-size-scale, 1) * var(--font-${step.role === "display" ? "display" : "ui"}-scale, 1))`,
+                  lineHeight: `calc(${step.linePx}px * var(--ui-type-size-scale, 1) * var(--font-${step.role === "display" ? "display" : "ui"}-scale, 1))`,
+                  letterSpacing: step.tracking ?? (step.role === "display" ? "var(--font-display-tracking)" : "var(--font-ui-tracking)"),
+                  fontWeight: `clamp(100, calc(${WEIGHT_NUMS[weight]} + var(--ui-type-weight-offset, 0)), 900)`,
                 }}
               >
                 {sample || "The five boxing wizards jump quickly."}

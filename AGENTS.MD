@@ -68,4 +68,9 @@ Only read a skill's `SKILL.md` when your task matches its trigger.
    - Studio & catalog: `pnpm --filter @navin_hill/studio test:library` → `pnpm typecheck` → `pnpm --filter @navin_hill/studio build`
    - Browser verification (with `pnpm dev` on `:4330`): `pnpm --filter @navin_hill/studio test:e2e`
    - Registry (when registry sources change): `pnpm build:registry`
-4. Keep the repo clean (never commit build caches, `.env`, or transient files), preserve unrelated workspace changes, and **commit and push work to `origin` after every session**.
+4. Keep the repo clean (never commit build caches, `.env`, or transient files) and preserve unrelated workspace changes.
+5. **Session-End Workflow (Required Every Session):**
+   - Run full verification from live traces (confirming everything implemented is wired properly, including visual screenshot proof when visual changes were made).
+   - Document all changes **after** verification succeeds.
+   - Commit and push to `origin/main`, poll GitHub Actions CI until green — if anything fails, fix, reverify, update docs, and repeat until CI is green.
+   - Write a handoff file to `.history/.handoffs/mm-dd-yy-main-topic.md` capturing commit hashes/summaries, verified changes, and user intent/notes from the conversation so any human or agent can drop into `.history` and immediately get up to speed.

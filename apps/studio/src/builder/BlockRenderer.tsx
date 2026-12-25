@@ -132,8 +132,8 @@ function CatalogPartRenderer({
         isSidebarPart
           ? "h-full w-full"
           : partId.startsWith("charts/")
-            ? "h-full w-full [&>*]:w-full"
-            : "flex min-h-full w-full items-center justify-center p-2"
+            ? "flex h-full w-full flex-col [&>*]:h-full [&>*]:w-full [&>*]:flex-1"
+            : "flex h-full min-h-full w-full flex-col items-stretch justify-center p-2 [&>[data-slot=card]]:h-full [&>[data-slot=card]]:w-full"
       }
     >
       <Loaded />
@@ -253,7 +253,7 @@ export function BlockRenderer({
                 <BuilderIcon name={leading} className="size-4" />
               </button>
             ) : null}
-            <span className="font-heading truncate text-sm font-semibold">{str(props.title, "Home")}</span>
+            <span className="truncate text-body-semibold">{str(props.title, "Home")}</span>
           </div>
           {trailing ? (
             <button

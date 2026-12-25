@@ -38,7 +38,12 @@ export default defineConfig({
         ]
       : []),
   ],
-  server: { port: 4330, strictPort: true, host: "127.0.0.1" },
+  server: {
+    port: 4330,
+    strictPort: true,
+    host: "127.0.0.1",
+    headers: { "Document-Policy": "js-profiling" },
+  },
   resolve: {
     // One React for the app and the vendored library.
     dedupe: ["react", "react-dom"],

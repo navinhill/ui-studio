@@ -187,7 +187,7 @@ export function ProjectsDialog({
                   className="border-border bg-card hover:border-primary flex flex-col gap-1.5 rounded-[var(--ui-radius-panel)] border p-3.5 text-left transition-colors"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-heading text-sm font-semibold">{preset.title}</span>
+                    <span className="text-body-semibold">{preset.title}</span>
                     <Badge variant="secondary" className="text-[10px] uppercase">{preset.mode}</Badge>
                   </div>
                   <p className="text-muted-foreground text-xs leading-relaxed">{preset.description}</p>
@@ -237,7 +237,7 @@ export function ProjectsDialog({
                               setRenameDraft(proj.title)
                             }}
                             onClick={() => void handleOpen(proj)}
-                            className="font-heading truncate text-left text-sm font-semibold hover:underline"
+                            className="text-body-semibold truncate text-left hover:underline"
                           >
                             {proj.title || "Untitled Project"}
                           </button>

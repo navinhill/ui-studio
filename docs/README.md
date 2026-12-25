@@ -7,7 +7,9 @@ Documentation for **ui-studio**: the OKLCH parametric theme engine, 4-layer UI c
 | Doc | What it covers |
 | --- | --- |
 | [architecture.md](./architecture.md) | Layers, single sources of truth, vendor boundary, theme/builder/MCP flow, and how to extend. |
-| [configuration.md](./configuration.md) | Every option exposed in the Theme Workbench (Theme / Type / Shell / Prefs), OKLCH color picker, 1/2/3-color shader mix, WCAG AA accessibility, auto font pairing, chrome settings, and per-app configurators. |
+| [styling-states.md](./styling-states.md) | Canonical state matrix across interactive, color/surface, shell/chrome, typography/radius, accessibility, and builder domains (enabled vs available). |
+| [builder-dnd-architecture.md](./builder-dnd-architecture.md) | Visual Builder DnD root-cause audit and durable `@dnd-kit/core` 2D grid placement, multi-edge resize, and container-fill architecture. |
+| [configuration.md](./configuration.md) | Every option exposed in the Theme Workbench (Theme / Type / Shell / Prefs), vertical OKLCH color picker with opacity & readout, dev source persistence, 1/2/3-color shader mix, WCAG AA accessibility, auto font pairing, chrome settings, and per-app configurators. |
 | [radius-system.md](./radius-system.md) | Confirmed 4-tier semantic radius mapping (Shell / Panel / Control / 999px Pill) and the verbatim-vendor bridge. |
 | [catalog.md](./catalog.md) | Full 4-layer showcase coverage: components, Studio primitives, charts (shadcn, EvilCharts, TanStack Charts), forms & hooks, blocks, shells, apps, builders, icons (4 Studio galleries + 34,201 MCP icons), and pipeline integrity. |
 | [publishing.md](./publishing.md) | Framework-agnostic distribution: standalone CSS, compiled theme & builder packages, 144-item open-code registry (`/r/*.json`), MCP server, and preserving `packages/ui` & `packages/shell` for `studio-admin`. |
@@ -18,7 +20,7 @@ Documentation for **ui-studio**: the OKLCH parametric theme engine, 4-layer UI c
 | [../packages/mcp/README.md](../packages/mcp/README.md) | Connecting AI coding agents to the 12-tool MCP server and 34,201-icon search. |
 | [../apps/studio/README.md](../apps/studio/README.md) | How to run, navigate, and verify the Studio app. |
 
-## Status (2026-12-23)
+## Status (2026-12-24)
 
 - `apps/studio`, `packages/theme`, `packages/builder`, `packages/mcp`, and `vendor/` live on `main` as local workspace packages.
 - `packages/ui` (`@navin_hill/ui-studio@0.1.6`) and `packages/shell` (`@navin_hill/ui-studio-shell@0.1.6`) remain published and untouched for existing consumers (`studio-admin`).

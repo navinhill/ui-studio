@@ -271,6 +271,7 @@ const curatedComponents: Record<string, Loader> = {
 
   // BoardUI-inspired Suites
   "showcase/boardui#color-picker": pickExport(loadBoardInputs, "BoardColorPickerDemo"),
+  "showcase/boardui#color-picker-horizontal": pickExport(loadBoardInputs, "BoardColorPickerHorizontalDemo"),
   "showcase/boardui#tag-group": pickExport(loadBoardInputs, "BoardTagGroupDemo"),
   "showcase/boardui#time-field": pickExport(loadBoardInputs, "BoardTimeFieldDemo"),
   "showcase/boardui#token-input": pickExport(loadBoardInputs, "BoardTokenInputDemo"),
@@ -392,6 +393,7 @@ const curatedSources: Record<string, Loader> = {
   "showcase/blocks#gallery-coverflow": rawGallery,
   ...mapPrefix("showcase/app-shells#", rawStructuralShells),
   "showcase/boardui#color-picker": rawBoardInputs,
+  "showcase/boardui#color-picker-horizontal": rawBoardInputs,
   "showcase/boardui#tag-group": rawBoardInputs,
   "showcase/boardui#time-field": rawBoardInputs,
   "showcase/boardui#token-input": rawBoardInputs,
@@ -523,8 +525,9 @@ function buildComponentsGroup(upstream: CatalogGroup): { componentsGroup: Studio
       ]),
     ],
     inputs: [
-      mkItem("color-picker", "Color Picker", "Choose a brand, label, or chart color visually with a saturation-brightness field, hue and opacity rails, hex input, presets, and popover color well.", "src/showcase/boardui/core-inputs.tsx", [
-        mkDemo("bui-color-picker", "showcase/boardui#color-picker"),
+      mkItem("color-picker", "Color Picker", "Choose a brand, label, or chart color visually in vertical or horizontal stacks with a saturation-brightness field, hue and opacity rails, slimmer format-cycling readout, presets, and popover color well.", "src/showcase/boardui/core-inputs.tsx", [
+        mkDemo("bui-color-picker-vertical", "showcase/boardui#color-picker"),
+        mkDemo("bui-color-picker-horizontal", "showcase/boardui#color-picker-horizontal"),
       ]),
       mkItem("number-field", "Number Field", "Locale-formatted numeric input with increment and decrement steppers, keyboard arrows, and currency or percentage formatting.", "src/showcase/boardui/core-inputs.tsx", [
         mkDemo("bui-number-field", "showcase/boardui#number-field"),

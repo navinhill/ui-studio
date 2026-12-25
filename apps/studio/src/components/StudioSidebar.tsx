@@ -19,8 +19,8 @@ import {
   Home,
   LayoutList,
   Moon,
+  Palette,
   PanelLeftClose,
-  PanelRightOpen,
   Search,
   Sun,
   X,
@@ -145,7 +145,7 @@ export function SidebarSubgroupTree({
                         className={
                           "block rounded-[var(--ui-radius-control)] py-1.5 pr-2.5 text-[13px] transition-colors " +
                           (active
-                            ? "bg-primary text-primary-foreground font-medium shadow-[var(--shadow-xs)]"
+                            ? "bg-[var(--ui-control-active-bg)] text-primary font-medium"
                             : "text-foreground/80 hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
                         }
                       >
@@ -550,7 +550,7 @@ export function StudioSidebar({
                           className={
                             "block rounded-[var(--ui-radius-control)] py-1.5 pr-2.5 pl-7 text-[13px] transition-colors " +
                             (active
-                              ? "bg-primary text-primary-foreground font-medium shadow-[var(--shadow-xs)]"
+                              ? "bg-[var(--ui-control-active-bg)] text-primary font-medium"
                               : "text-foreground/80 hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
                           }
                         >
@@ -686,7 +686,7 @@ export function StudioSidebar({
                       }}
                       className="border-border bg-background hover:bg-[var(--ui-control-hover-bg)] flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[var(--ui-radius-control)] border px-2 py-1.5 text-xs font-medium transition-colors"
                     >
-                      <PanelRightOpen className="size-3.5 shrink-0" />
+                      <Palette className="size-3.5 shrink-0" />
                       Customize
                     </button>
                   </div>
@@ -791,7 +791,7 @@ export function StudioSidebar({
                     className={
                       "flex flex-col rounded-[var(--ui-radius-control)] px-2.5 py-1.5 transition-colors " +
                       (active
-                        ? "bg-primary text-primary-foreground shadow-[var(--shadow-xs)]"
+                        ? "bg-[var(--ui-control-active-bg)] text-primary"
                         : "text-foreground/85 hover:bg-[var(--ui-control-hover-bg)]")
                     }
                   >
@@ -799,7 +799,7 @@ export function StudioSidebar({
                     <span
                       className={
                         "truncate text-[10px] " +
-                        (active ? "text-primary-foreground/80" : "text-muted-foreground")
+                        (active ? "text-primary/75" : "text-muted-foreground")
                       }
                     >
                       {hit.subgroupPath}

@@ -1,4 +1,21 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
+import {
+  DndContext,
+  DragOverlay,
+  KeyboardSensor,
+  PointerSensor,
+  pointerWithin,
+  rectIntersection,
+  useDraggable,
+  useDroppable,
+  useSensor,
+  useSensors,
+  type CollisionDetection,
+  type DragEndEvent,
+  type DragMoveEvent,
+  type DragOverEvent,
+  type DragStartEvent,
+} from "@dnd-kit/core"
 import { Popover } from "@base-ui/react/popover"
 import {
   AlignCenterVertical,
@@ -28,6 +45,7 @@ import {
   Moon,
   MoreHorizontal,
   MousePointer2,
+  Palette,
   PanelLeftClose,
   PanelLeftOpen,
   PanelRightClose,
@@ -53,7 +71,6 @@ import {
   addNode,
   addOverlay,
   addScreen,
-  BENTO_COLUMN_PRESETS,
   BUILDER_PRESETS,
   canRedo,
   canUndo,
@@ -141,7 +158,9 @@ import {
   type ProjectMeta,
   type ProjectSaver,
 } from "./projects"
+import { projectPointerToGridCell, type GridCellProjection } from "./grid-dnd"
 import {
+  computeDropPlacementFromPoint,
   DEVICE_FRAME_DIMENSIONS,
   NodeView,
   OverlaySurface,
@@ -210,7 +229,7 @@ function createNodesFromEntry(entry: PaletteEntry): { root: BuilderNode; extra: 
         id: createNodeId("bento"),
         kind: "bento-grid",
         label: "Bento Grid",
-        cols: { sm: 1, md: 4, lg: 8 },
+        cols: { sm: 1, md: 6, lg: 12 },
         rowHeight: 148,
         gap: 16,
         dense: true,
@@ -253,18 +272,24 @@ function wrapInBentoTile(
   inner: BuilderNode,
   grid: BentoGridNode,
   breakpoint?: Breakpoint,
-  spanOverride?: { colSpan: number; rowSpan: number },
+  spanOverride?: { colSpan: number; rowSpan: number; colStart?: number; rowStart?: number },
 ): { tile: BentoTileNode; extra: Record<NodeId, BuilderNode> } {
   const tileId = createNodeId("t")
-  const span = {
+  const span: BentoTileNode["span"] = {
     sm: { colSpan: Math.min(grid.cols.sm, entry.defaultSpan.sm.colSpan), rowSpan: entry.defaultSpan.sm.rowSpan },
     md: { colSpan: Math.min(grid.cols.md, entry.defaultSpan.md.colSpan), rowSpan: entry.defaultSpan.md.rowSpan },
     lg: { colSpan: Math.min(grid.cols.lg, entry.defaultSpan.lg.colSpan), rowSpan: entry.defaultSpan.lg.rowSpan },
   }
   if (breakpoint && spanOverride) {
+    const colSpan = Math.max(1, Math.min(grid.cols[breakpoint], spanOverride.colSpan))
+    const rowSpan = Math.max(1, Math.min(12, spanOverride.rowSpan))
     span[breakpoint] = {
-      colSpan: Math.max(1, Math.min(grid.cols[breakpoint], spanOverride.colSpan)),
-      rowSpan: Math.max(1, Math.min(4, spanOverride.rowSpan)),
+      colSpan,
+      rowSpan,
+      ...(spanOverride.colStart != null
+        ? { colStart: Math.max(1, Math.min(grid.cols[breakpoint] - colSpan + 1, spanOverride.colStart)) }
+        : {}),
+      ...(spanOverride.rowStart != null ? { rowStart: Math.max(1, spanOverride.rowStart) } : {}),
     }
   }
   const tile: BentoTileNode = {
@@ -330,6 +355,8 @@ function getBlankBlueprintSlots(cols: number): Array<{ colSpan: number; rowSpan:
 function ItemActionBar({
   visible,
   draggable,
+  dragListeners,
+  dragAttributes,
   span,
   maxCols,
   onResize,
@@ -338,6 +365,8 @@ function ItemActionBar({
 }: {
   visible: boolean
   draggable?: boolean
+  dragListeners?: Record<string, unknown>
+  dragAttributes?: Record<string, unknown>
   span?: { colSpan: number; rowSpan: number }
   maxCols?: number
   onResize?: (patch: { colSpan?: number; rowSpan?: number }) => void
@@ -348,6 +377,7 @@ function ItemActionBar({
     <div
       data-builder-action-bar=""
       onClick={(e) => e.stopPropagation()}
+      onPointerDown={(e) => e.stopPropagation()}
       className={
         "bg-[var(--ui-panel)] text-foreground border-[var(--ui-divider)] absolute -top-4 right-2 z-20 flex h-8 w-fit items-center gap-0.5 rounded-[var(--ui-radius-control)] border px-1.5 shadow-[var(--shadow-md)] transition-opacity " +
         (visible ? "opacity-100" : "pointer-events-none opacity-0 group-hover:pointer-events-auto group-hover:opacity-100")
@@ -355,7 +385,9 @@ function ItemActionBar({
     >
       {draggable ? (
         <span
-          title="Drag to reorder"
+          {...dragListeners}
+          {...dragAttributes}
+          title="Drag to move"
           className="text-muted-foreground hover:text-foreground inline-flex size-7 cursor-grab items-center justify-center rounded-[var(--ui-radius-control)] active:cursor-grabbing"
         >
           <GripVertical className="size-3.5" />
@@ -419,17 +451,16 @@ function DraggablePaletteCard({
   previewSpan,
   onClick,
   onHover,
-  onDragStartEntry,
-  onDragEndEntry,
 }: {
   entry: PaletteEntry
   previewSpan: string | null
   onClick: () => void
   onHover: (id: string | null) => void
-  onDragStartEntry: (entry: PaletteEntry) => void
-  onDragEndEntry: () => void
 }) {
-  const [dragging, setDragging] = useState(false)
+  const { attributes, listeners, setNodeRef, isDragging } = useDraggable({
+    id: `palette:${entry.id}`,
+    data: { source: "palette", entry, role: entry.role } satisfies DragPayload,
+  })
   const roleTag =
     entry.role === "background"
       ? "Layer"
@@ -443,10 +474,11 @@ function DraggablePaletteCard({
 
   return (
     <div
-      role="button"
-      tabIndex={0}
-      draggable
+      ref={setNodeRef}
       data-builder-block={entry.id}
+      data-dragging={isDragging ? "true" : "false"}
+      {...attributes}
+      {...listeners}
       onClick={onClick}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -458,19 +490,9 @@ function DraggablePaletteCard({
       onMouseLeave={() => onHover(null)}
       onFocus={() => onHover(entry.id)}
       onBlur={() => onHover(null)}
-      onDragStart={(e) => {
-        e.dataTransfer.setData("text/plain", entry.id)
-        e.dataTransfer.effectAllowed = "copy"
-        setDragging(true)
-        onDragStartEntry(entry)
-      }}
-      onDragEnd={() => {
-        setDragging(false)
-        onDragEndEntry()
-      }}
       className={
-        "group/item border-[var(--ui-divider)] bg-card/60 hover:border-primary/60 hover:bg-[var(--ui-control-hover-bg)] flex shrink-0 cursor-grab flex-col gap-1.5 rounded-[var(--ui-radius-control)] border p-1.5 text-left transition-all active:cursor-grabbing " +
-        (dragging ? "opacity-45" : "")
+        "group/item border-[var(--ui-divider)] bg-card/60 hover:border-primary/60 hover:bg-[var(--ui-control-hover-bg)] flex shrink-0 cursor-grab touch-none flex-col gap-1.5 rounded-[var(--ui-radius-control)] border p-1.5 text-left transition-all active:cursor-grabbing " +
+        (isDragging ? "opacity-40 ring-1 ring-primary" : "")
       }
     >
       <LiveElementPreview entry={entry} />
@@ -488,49 +510,41 @@ function DraggablePaletteCard({
 }
 
 function DroppableNextGhost({
+  dropId,
+  gridId,
   colSpan,
   rowSpan,
   isEmpty,
   previewEntry,
   activeDrag,
   onClick,
-  onDropPayload,
   labelFallback,
 }: {
+  dropId: string
+  gridId?: NodeId
   colSpan?: number
   rowSpan?: number
   isEmpty: boolean
   previewEntry?: PaletteEntry
   activeDrag: DragPayload | null
   onClick: () => void
-  onDropPayload: (payload: DragPayload) => void
   labelFallback: string
 }) {
-  const [isOver, setIsOver] = useState(false)
+  const { setNodeRef, isOver } = useDroppable({
+    id: dropId,
+    data: { targetKind: "ghost", gridId },
+  })
   const isPaletteDragging = activeDrag?.source === "palette"
   const active = isOver || Boolean(previewEntry)
   return (
     <button
+      ref={setNodeRef}
       type="button"
       data-builder-ghost="next"
       data-drop-over={isOver ? "true" : "false"}
       onClick={(e) => {
         e.stopPropagation()
         onClick()
-      }}
-      onDragOver={(e) => {
-        if (!activeDrag) return
-        e.preventDefault()
-        e.stopPropagation()
-        setIsOver(true)
-      }}
-      onDragLeave={() => setIsOver(false)}
-      onDrop={(e) => {
-        if (!activeDrag) return
-        e.preventDefault()
-        e.stopPropagation()
-        setIsOver(false)
-        onDropPayload(activeDrag)
       }}
       style={
         colSpan && rowSpan
@@ -578,37 +592,27 @@ function DroppableNextGhost({
 }
 
 function DroppableBlueprintSlot({
+  dropId,
+  gridId,
   colSpan,
   rowSpan,
   activeEntry,
-  activeDrag,
-  onDropPayload,
 }: {
+  dropId: string
+  gridId: NodeId
   colSpan: number
   rowSpan: number
   activeEntry?: PaletteEntry
-  activeDrag: DragPayload | null
-  onDropPayload: (payload: DragPayload) => void
 }) {
-  const [isOver, setIsOver] = useState(false)
+  const { setNodeRef, isOver } = useDroppable({
+    id: dropId,
+    data: { targetKind: "blueprint", gridId, colSpan, rowSpan },
+  })
   return (
     <div
+      ref={setNodeRef}
       data-builder-ghost="blueprint"
       data-drop-over={isOver ? "true" : "false"}
-      onDragOver={(e) => {
-        if (!activeDrag) return
-        e.preventDefault()
-        e.stopPropagation()
-        setIsOver(true)
-      }}
-      onDragLeave={() => setIsOver(false)}
-      onDrop={(e) => {
-        if (!activeDrag) return
-        e.preventDefault()
-        e.stopPropagation()
-        setIsOver(false)
-        onDropPayload(activeDrag)
-      }}
       style={{
         gridColumn: `span ${colSpan} / span ${colSpan}`,
         gridRow: `span ${rowSpan} / span ${rowSpan}`,
@@ -644,63 +648,205 @@ function DroppableBlueprintSlot({
   )
 }
 
+function DroppableBentoGridSurface({
+  grid,
+  cols,
+  isDragging,
+  projection,
+  dragLabel,
+  registerGridDom,
+  children,
+}: {
+  grid: BentoGridNode
+  cols: number
+  isDragging: boolean
+  projection: GridCellProjection | null
+  dragLabel?: string
+  registerGridDom: (gridId: NodeId, el: HTMLDivElement | null) => void
+  children: ReactNode
+}) {
+  const { setNodeRef } = useDroppable({
+    id: `drop:grid:${grid.id}`,
+    data: { targetKind: "bento-grid", targetId: grid.id },
+  })
+  const showProjection = Boolean(projection && projection.gridId === grid.id)
+  const guideCols = Array.from({ length: cols }, (_, i) => i)
+
+  return (
+    <div
+      ref={(node) => {
+        setNodeRef(node)
+        registerGridDom(grid.id, node)
+      }}
+      data-builder-bento={grid.id}
+      style={{
+        display: "grid",
+        gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
+        gap: `${grid.gap}px`,
+        gridAutoRows: `minmax(${grid.rowHeight}px, auto)`,
+        gridAutoFlow: grid.dense ? "dense" : "row",
+      }}
+      className="relative min-h-[200px]"
+    >
+      {/* Subtle 12-col track helper guides shown ONLY while actively dragging */}
+      {isDragging ? (
+        <div
+          aria-hidden="true"
+          style={{
+            display: "grid",
+            gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
+            gap: `${grid.gap}px`,
+          }}
+          className="pointer-events-none absolute inset-0 z-0"
+        >
+          {guideCols.map((c) => (
+            <div
+              key={c}
+              className="border-primary/12 bg-primary/[0.015] h-full rounded-[var(--ui-radius-control)] border border-dashed"
+            />
+          ))}
+        </div>
+      ) : null}
+
+      {children}
+
+      {/* Live 2D cell projection ghost showing exact landing coordinates */}
+      {showProjection && projection ? (
+        <div
+          aria-hidden="true"
+          data-builder-drop-preview=""
+          style={{
+            gridColumn: `${projection.colStart} / span ${projection.colSpan}`,
+            gridRow: `${projection.rowStart} / span ${projection.rowSpan}`,
+          }}
+          className="border-primary bg-primary/12 text-primary pointer-events-none z-20 flex min-h-[96px] flex-col items-center justify-center gap-1 rounded-[var(--ui-radius-panel)] border-2 border-dashed px-3 text-center shadow-sm"
+        >
+          <span className="text-xs font-semibold">
+            {projection.overlappingTileId
+              ? projection.insertAfter
+                ? `Insert after · ${dragLabel ?? "Item"}`
+                : `Insert before · ${dragLabel ?? "Item"}`
+              : `Place ${dragLabel ?? "Item"}`}
+          </span>
+          <span className="font-mono text-[10px] opacity-80">
+            C{projection.colStart} · R{projection.rowStart} · {projection.colSpan}×{projection.rowSpan}
+          </span>
+        </div>
+      ) : null}
+    </div>
+  )
+}
+
+function DroppablePageCanvas({
+  screenId,
+  scrollRef,
+  onClearSelection,
+  children,
+}: {
+  screenId: ScreenId
+  scrollRef: React.RefObject<HTMLElement | null>
+  onClearSelection: () => void
+  children: ReactNode
+}) {
+  const { setNodeRef } = useDroppable({
+    id: `drop:screen:${screenId}`,
+    data: { targetKind: "screen", targetId: screenId },
+  })
+  return (
+    <section
+      ref={(node) => {
+        setNodeRef(node)
+        scrollRef.current = node
+      }}
+      data-builder-canvas=""
+      className="min-w-0 min-h-0 flex-1 overflow-y-auto overscroll-contain p-4"
+      onClick={onClearSelection}
+    >
+      {children}
+    </section>
+  )
+}
+
 function InteractiveBentoTile({
   tile,
   gridId,
-  index,
   doc,
   breakpoint,
   maxCols,
-  gridRef,
+  getGridEl,
   rowHeight,
   gap,
   selectedId,
   activeDrag,
+  activeDropIntent,
   onSelect,
   onResize,
   onResizeEnd,
   onDuplicate,
   onRemove,
-  onStartDrag,
-  onEndDrag,
-  onDropOnTile,
-  onSmartDrop,
 }: {
   tile: BentoTileNode
   gridId: NodeId
-  index: number
   doc: StudioDocument
   breakpoint: Breakpoint
   maxCols: number
-  gridRef: React.RefObject<HTMLDivElement | null>
+  getGridEl: (id: NodeId) => HTMLDivElement | null
   rowHeight: number
   gap: number
   selectedId: NodeId | null
   activeDrag: DragPayload | null
+  activeDropIntent: DropIntent | null
   onSelect: (id: NodeId) => void
-  onResize: (patch: { colSpan?: number; rowSpan?: number }, dragging?: boolean) => void
+  onResize: (patch: { colSpan?: number; rowSpan?: number; colStart?: number; rowStart?: number }, dragging?: boolean) => void
   onResizeEnd: () => void
   onDuplicate: () => void
   onRemove: () => void
-  onStartDrag: (nodeId: NodeId, role: PlacementRole) => void
-  onEndDrag: () => void
-  onDropOnTile: (payload: DragPayload, targetIndex: number, intoTile: boolean) => void
-  onSmartDrop: (intent: DropIntent, payload: DragPayload) => void
 }) {
-  const [isOver, setIsOver] = useState(false)
-  const [dropMode, setDropMode] = useState<"insert" | "inside" | "backdrop">("insert")
+  const tileElRef = useRef<HTMLDivElement | null>(null)
   const span = tile.span[breakpoint]
   const selected = selectedId === tile.id
   const primaryChild = tile.children.length === 1 ? doc.nodes[tile.children[0]!] : null
   const isComposedMulti = tile.children.length > 1 || (primaryChild && primaryChild.kind === "container")
 
-  const startCornerResize = (event: React.PointerEvent) => {
+  const {
+    attributes,
+    listeners,
+    setNodeRef: setDragRef,
+    isDragging,
+  } = useDraggable({
+    id: `node:${tile.id}`,
+    data: { source: "node", nodeId: tile.id, role: "container", parentGridId: gridId } satisfies DragPayload,
+  })
+
+  const { setNodeRef: setDropRef } = useDroppable({
+    id: `drop:node:${tile.id}`,
+    data: {
+      targetKind: "node",
+      targetId: tile.id,
+      parentGridId: gridId,
+      canAcceptInside: true,
+      allowHorizontal: false,
+    },
+  })
+
+  const isOver =
+    activeDropIntent?.targetKind === "node" && activeDropIntent.targetId === tile.id
+  const dropMode: "backdrop" | "inside" | "insert" =
+    activeDrag?.role === "background"
+      ? "backdrop"
+      : activeDrag?.role === "element"
+        ? "inside"
+        : "insert"
+
+  const startResize = (axis: "right" | "bottom" | "corner") => (event: React.PointerEvent) => {
     event.preventDefault()
     event.stopPropagation()
-    const gridEl = gridRef.current
+    const gridEl = getGridEl(gridId)
     if (!gridEl) return
     const rect = gridEl.getBoundingClientRect()
-    const colWidth = (rect.width - gap * (maxCols - 1)) / Math.max(1, maxCols)
+    const tileRect = tileElRef.current?.getBoundingClientRect()
+    const colStep = (rect.width + gap) / Math.max(1, maxCols)
+    const measuredRowUnit = tileRect ? Math.max(rowHeight, (tileRect.height + gap) / Math.max(1, span.rowSpan)) : rowHeight + gap
     const startX = event.clientX
     const startY = event.clientY
     const startCols = span.colSpan
@@ -711,8 +857,14 @@ function InteractiveBentoTile({
     const onMove = (moveEvent: PointerEvent) => {
       const dx = moveEvent.clientX - startX
       const dy = moveEvent.clientY - startY
-      const nextCols = Math.max(1, Math.min(maxCols, startCols + Math.round(dx / Math.max(40, colWidth + gap))))
-      const nextRows = Math.max(1, Math.min(4, startRows + Math.round(dy / Math.max(60, rowHeight + gap))))
+      const nextCols =
+        axis === "bottom"
+          ? startCols
+          : Math.max(1, Math.min(maxCols, startCols + Math.round(dx / Math.max(32, colStep))))
+      const nextRows =
+        axis === "right"
+          ? startRows
+          : Math.max(1, Math.min(12, startRows + Math.round(dy / Math.max(56, measuredRowUnit))))
       if (nextCols !== lastCols || nextRows !== lastRows) {
         lastCols = nextCols
         lastRows = nextRows
@@ -735,56 +887,35 @@ function InteractiveBentoTile({
         ? "ring-1 ring-primary/50"
         : ""
 
+  const colSpan = Math.min(maxCols, span.colSpan)
+  const gridColumn = span.colStart
+    ? `${Math.max(1, Math.min(maxCols - colSpan + 1, span.colStart))} / span ${colSpan}`
+    : `span ${colSpan} / span ${colSpan}`
+  const gridRow = span.rowStart
+    ? `${Math.max(1, span.rowStart)} / span ${span.rowSpan}`
+    : `span ${span.rowSpan} / span ${span.rowSpan}`
+
   return (
     <div
-      draggable
+      ref={(node) => {
+        tileElRef.current = node
+        setDragRef(node)
+        setDropRef(node)
+      }}
       data-builder-tile={tile.id}
       data-drop-over={isOver ? "true" : "false"}
+      data-dragging={isDragging ? "true" : "false"}
       onClick={(e) => {
         e.stopPropagation()
         onSelect(tile.id)
       }}
-      onDragStart={(e) => {
-        e.stopPropagation()
-        e.dataTransfer.setData("text/plain", tile.id)
-        e.dataTransfer.effectAllowed = "move"
-        onStartDrag(tile.id, "container")
-      }}
-      onDragEnd={onEndDrag}
-      onDragOver={(e) => {
-        if (!activeDrag) return
-        if (activeDrag.source === "node" && activeDrag.nodeId === tile.id) return
-        e.preventDefault()
-        e.stopPropagation()
-        setIsOver(true)
-        if (activeDrag.role === "background") {
-          setDropMode("backdrop")
-        } else if (activeDrag.role === "element") {
-          setDropMode("inside")
-        } else {
-          setDropMode("insert")
-        }
-      }}
-      onDragLeave={() => setIsOver(false)}
-      onDrop={(e) => {
-        if (!activeDrag) return
-        if (activeDrag.source === "node" && activeDrag.nodeId === tile.id) return
-        e.preventDefault()
-        e.stopPropagation()
-        setIsOver(false)
-        if (activeDrag.role === "background") {
-          onSmartDrop({ targetKind: "node", targetId: tile.id, placement: "inside" }, activeDrag)
-        } else {
-          onDropOnTile(activeDrag, index, dropMode === "inside")
-        }
-      }}
-      style={{
-        gridColumn: `span ${Math.min(maxCols, span.colSpan)} / span ${Math.min(maxCols, span.colSpan)}`,
-        gridRow: `span ${span.rowSpan} / span ${span.rowSpan}`,
-      }}
+      {...listeners}
+      {...attributes}
+      style={{ gridColumn, gridRow }}
       className={
-        "group relative min-w-0 rounded-[var(--ui-radius-panel)] transition-shadow " +
+        "group relative z-10 flex h-full min-w-0 touch-none flex-col rounded-[var(--ui-radius-panel)] transition-shadow " +
         variantRing +
+        (isDragging ? " opacity-35" : "") +
         (isOver
           ? " ring-2 ring-primary ring-offset-2 ring-offset-background"
           : selected
@@ -801,6 +932,8 @@ function InteractiveBentoTile({
       <ItemActionBar
         visible={selected}
         draggable
+        dragListeners={listeners as unknown as Record<string, unknown>}
+        dragAttributes={attributes as unknown as Record<string, unknown>}
         span={span}
         maxCols={maxCols}
         onResize={(patch) => onResize(patch, false)}
@@ -808,11 +941,11 @@ function InteractiveBentoTile({
         onRemove={onRemove}
       />
 
-      <div className="relative h-full w-full overflow-hidden rounded-[inherit]">
+      <div className="relative flex h-full min-h-0 w-full flex-1 flex-col overflow-hidden rounded-[inherit]">
         <BackdropLayer backdrop={tile.backdrop} />
-        <div className="relative z-10 h-full w-full">
+        <div className="relative z-10 flex h-full min-h-0 w-full flex-1 flex-col">
           {isComposedMulti ? (
-            <div className="border-[var(--ui-divider)] bg-card/85 flex h-full flex-col gap-2.5 rounded-[var(--ui-radius-panel)] border p-3.5">
+            <div className="border-[var(--ui-divider)] bg-card/85 flex h-full flex-1 flex-col gap-2.5 rounded-[var(--ui-radius-panel)] border p-3.5">
               {tile.children.map((cid) => (
                 <NodeView
                   key={cid}
@@ -822,40 +955,59 @@ function InteractiveBentoTile({
                     breakpoint,
                     selectedNodeId: selectedId,
                     activeDrag,
+                    activeDropIntent,
                     onSelectNode: onSelect,
-                    onStartNodeDrag: onStartDrag,
-                    onEndDrag,
-                    onSmartDrop,
-                    onDuplicateNode: (id) => {
-                      void id
-                      onDuplicate()
-                    },
-                    onDeleteNode: (id) => {
-                      void id
-                      onRemove()
-                    },
+                    onDuplicateNode: () => onDuplicate(),
+                    onDeleteNode: () => onRemove(),
                   }}
                 />
               ))}
             </div>
           ) : primaryChild && (primaryChild.kind === "widget" || primaryChild.kind === "marketing") ? (
-            <BlockRenderer blockType={primaryChild.blockType} props={primaryChild.props} nodeId={primaryChild.id} />
+            <div className="flex h-full min-h-0 w-full flex-1 flex-col">
+              <BlockRenderer blockType={primaryChild.blockType} props={primaryChild.props} nodeId={primaryChild.id} />
+            </div>
           ) : (
-            <div className="border-[var(--ui-divider)] bg-card flex h-full items-center justify-center rounded-[var(--ui-radius-panel)] border p-4 text-xs text-muted-foreground">
+            <div className="border-[var(--ui-divider)] bg-card flex h-full flex-1 items-center justify-center rounded-[var(--ui-radius-panel)] border p-4 text-xs text-muted-foreground">
               Empty tile · Drop controls or blocks
             </div>
           )}
         </div>
       </div>
 
+      {/* Right-edge width resize handle */}
       <button
         type="button"
-        aria-label="Drag to resize tile"
-        title="Drag corner to resize"
-        onPointerDown={startCornerResize}
+        aria-label="Drag right edge to resize width"
+        title="Drag right edge to resize width"
+        onPointerDown={startResize("right")}
         className={
-          "border-primary/70 absolute right-1.5 bottom-1.5 z-20 size-3.5 cursor-nwse-resize rounded-br-[3px] border-r-2 border-b-2 transition-opacity " +
-          (selected ? "opacity-90" : "opacity-0 group-hover:opacity-75")
+          "hover:bg-primary/60 absolute top-3 right-0 bottom-5 z-20 w-1.5 cursor-ew-resize rounded-full transition-opacity " +
+          (selected ? "bg-primary/35 opacity-100" : "opacity-0 group-hover:opacity-100")
+        }
+      />
+
+      {/* Bottom-edge height resize handle */}
+      <button
+        type="button"
+        aria-label="Drag bottom edge to resize height"
+        title="Drag bottom edge to resize height"
+        onPointerDown={startResize("bottom")}
+        className={
+          "hover:bg-primary/60 absolute right-5 bottom-0 left-3 z-20 h-1.5 cursor-ns-resize rounded-full transition-opacity " +
+          (selected ? "bg-primary/35 opacity-100" : "opacity-0 group-hover:opacity-100")
+        }
+      />
+
+      {/* Bottom-right corner resize handle (width + height) */}
+      <button
+        type="button"
+        aria-label="Drag corner to resize tile"
+        title="Drag corner to resize width & height"
+        onPointerDown={startResize("corner")}
+        className={
+          "border-primary/80 absolute right-1.5 bottom-1.5 z-20 size-3.5 cursor-nwse-resize rounded-br-[3px] border-r-2 border-b-2 transition-opacity " +
+          (selected ? "opacity-100" : "opacity-0 group-hover:opacity-80")
         }
       />
     </div>
@@ -1072,6 +1224,8 @@ export function BuilderWorkspace({
 
   const [hoveredEntryId, setHoveredEntryId] = useState<string | null>(null)
   const [activeDrag, setActiveDrag] = useState<DragPayload | null>(null)
+  const [gridProjection, setGridProjection] = useState<GridCellProjection | null>(null)
+  const [activeDropIntent, setActiveDropIntent] = useState<DropIntent | null>(null)
   const [blockQuery, setBlockQuery] = useState("")
   const [agentBuilds, setAgentBuilds] = useState<AgentBuildRecord[]>([])
   const [activeAgentBuildId, setActiveAgentBuildId] = useState<string | null>(() => readBuildQueryParam())
@@ -1086,12 +1240,51 @@ export function BuilderWorkspace({
   const [showFlows, setShowFlows] = useState(true)
   const [view, setView] = useState({ x: 64, y: 56, z: 0.8 })
 
-  const gridRef = useRef<HTMLDivElement | null>(null)
+  const gridDomMapRef = useRef<Map<NodeId, HTMLDivElement>>(new Map())
+  const pointerRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 })
   const canvasScrollRef = useRef<HTMLElement | null>(null)
   const blockSearchRef = useRef<HTMLInputElement | null>(null)
   const flowViewportRef = useRef<HTMLDivElement | null>(null)
   const flowStageRef = useRef<HTMLDivElement | null>(null)
   const pendingScrollIdRef = useRef<NodeId | null>(null)
+
+  const registerGridDom = useCallback((gridId: NodeId, el: HTMLDivElement | null) => {
+    if (el) gridDomMapRef.current.set(gridId, el)
+    else gridDomMapRef.current.delete(gridId)
+  }, [])
+  const getGridEl = useCallback((gridId: NodeId) => gridDomMapRef.current.get(gridId) ?? null, [])
+
+  // Track exact live pointer coordinates while dragging so 2D grid cells & directional drop bars project accurately.
+  useEffect(() => {
+    if (!activeDrag) return
+    const onPointerMove = (e: PointerEvent) => {
+      pointerRef.current = { x: e.clientX, y: e.clientY }
+    }
+    window.addEventListener("pointermove", onPointerMove, { passive: true })
+    return () => window.removeEventListener("pointermove", onPointerMove)
+  }, [activeDrag])
+
+  const dndSensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
+    useSensor(KeyboardSensor),
+  )
+
+  const collisionDetection = useCallback<CollisionDetection>((args) => {
+    const pointerHits = pointerWithin(args)
+    if (pointerHits.length > 0) {
+      // Prefer innermost specific droppable (blueprint / ghost / node) before falling back to bento-grid / screen
+      const priority = (id: string) => {
+        if (id.startsWith("drop:blueprint:")) return 0
+        if (id.startsWith("drop:ghost:")) return 1
+        if (id.startsWith("drop:node:")) return 2
+        if (id.startsWith("drop:grid:")) return 3
+        if (id.startsWith("drop:overlay:")) return 4
+        return 5
+      }
+      return [...pointerHits].sort((a, b) => priority(String(a.id)) - priority(String(b.id)))
+    }
+    return rectIntersection(args)
+  }, [])
 
   const flashToast = useCallback((msg: string) => {
     setToastMsg(msg)
@@ -1364,7 +1557,7 @@ export function BuilderWorkspace({
     (
       intent: DropIntent,
       payload: DragPayload,
-      bentoPlacement?: { index?: number; spanOverride?: { colSpan: number; rowSpan: number } },
+      bentoPlacement?: { index?: number; spanOverride?: { colSpan: number; rowSpan: number; colStart?: number; rowStart?: number } },
     ) => {
       // 1. Surface Backdrop -> bind directly onto Screen, Overlay, or Container/Tile without consuming layout space!
       if (payload.role === "background" && payload.entry?.backdrop) {
@@ -1547,9 +1740,9 @@ export function BuilderWorkspace({
     [doc, activeScreen, breakpoint, commit, flashToast],
   )
 
-  const handleAddEntry = (
+  const handleAddEntry = useCallback((
     entry: PaletteEntry,
-    placement?: { gridId?: NodeId; index?: number; spanOverride?: { colSpan: number; rowSpan: number } },
+    placement?: { gridId?: NodeId; index?: number; spanOverride?: { colSpan: number; rowSpan: number; colStart?: number; rowStart?: number } },
   ) => {
     if (entry.role === "overlay") {
       handleSmartDrop({ targetKind: "screen", targetId: activeScreen.id, placement: "inside" }, { source: "palette", entry, role: entry.role })
@@ -1577,19 +1770,89 @@ export function BuilderWorkspace({
       )
       return
     }
+    // Strictly respect whichever overlay, grid, container, tile, or section the user has highlighted!
     if (selection?.kind === "overlay") {
       handleSmartDrop({ targetKind: "overlay", targetId: selection.overlayId, placement: "inside" }, { source: "palette", entry, role: entry.role })
       return
     }
     if (selection?.kind === "node") {
       const sel = doc.nodes[selection.nodeId]
-      if (sel && (sel.kind === "container" || sel.kind === "bento-tile")) {
-        handleSmartDrop({ targetKind: "node", targetId: sel.id, placement: "inside" }, { source: "palette", entry, role: entry.role })
+      if (sel?.kind === "bento-grid") {
+        handleSmartDrop(
+          { targetKind: "node", targetId: sel.id, placement: "inside" },
+          { source: "palette", entry, role: entry.role },
+          placement,
+        )
         return
       }
-      if (sel && sel.kind === "widget" && getBlockRole(sel.blockType) === "element" && entry.role === "element") {
-        handleSmartDrop({ targetKind: "node", targetId: sel.id, placement: "bottom" }, { source: "palette", entry, role: entry.role })
+      if (sel?.kind === "container") {
+        handleSmartDrop(
+          { targetKind: "node", targetId: sel.id, placement: "inside" },
+          { source: "palette", entry, role: entry.role },
+        )
         return
+      }
+      if (sel?.kind === "bento-tile") {
+        if (entry.role === "element") {
+          handleSmartDrop({ targetKind: "node", targetId: sel.id, placement: "inside" }, { source: "palette", entry, role: entry.role })
+          return
+        }
+        // Adding a block/chart/container while a tile is highlighted places a new sibling tile right after it in THAT grid!
+        const tileParent = findParentTarget(doc, sel.id)
+        if (tileParent?.kind === "node" && doc.nodes[tileParent.nodeId]?.kind === "bento-grid") {
+          const owningGrid = doc.nodes[tileParent.nodeId] as BentoGridNode
+          const afterIdx = owningGrid.children.indexOf(sel.id) + 1
+          handleSmartDrop(
+            { targetKind: "node", targetId: owningGrid.id, placement: "inside" },
+            { source: "palette", entry, role: entry.role },
+            { index: afterIdx > 0 ? afterIdx : undefined },
+          )
+          return
+        }
+      }
+      if (sel && (sel.kind === "widget" || sel.kind === "marketing")) {
+        const parent = findParentTarget(doc, sel.id)
+        if (parent?.kind === "node") {
+          const parentNode = doc.nodes[parent.nodeId]
+          if (parentNode?.kind === "container") {
+            const afterIdx = parentNode.children.indexOf(sel.id) + 1
+            handleSmartDrop(
+              { targetKind: "node", targetId: parentNode.id, placement: "inside" },
+              { source: "palette", entry, role: entry.role },
+              { index: afterIdx > 0 ? afterIdx : undefined },
+            )
+            return
+          }
+          if (parentNode?.kind === "bento-tile") {
+            if (entry.role === "element") {
+              handleSmartDrop({ targetKind: "node", targetId: parentNode.id, placement: "inside" }, { source: "palette", entry, role: entry.role })
+              return
+            }
+            const grandParent = findParentTarget(doc, parentNode.id)
+            if (grandParent?.kind === "node" && doc.nodes[grandParent.nodeId]?.kind === "bento-grid") {
+              const owningGrid = doc.nodes[grandParent.nodeId] as BentoGridNode
+              const afterIdx = owningGrid.children.indexOf(parentNode.id) + 1
+              handleSmartDrop(
+                { targetKind: "node", targetId: owningGrid.id, placement: "inside" },
+                { source: "palette", entry, role: entry.role },
+                { index: afterIdx > 0 ? afterIdx : undefined },
+              )
+              return
+            }
+          }
+        } else if (parent?.kind === "screen") {
+          const scr = doc.screens.find((s) => s.id === parent.screenId)
+          const afterIdx = scr ? scr.rootIds.indexOf(sel.id) + 1 : undefined
+          handleSmartDrop(
+            { targetKind: "screen", targetId: parent.screenId, placement: "inside" },
+            { source: "palette", entry, role: entry.role },
+            { index: afterIdx && afterIdx > 0 ? afterIdx : undefined },
+          )
+          return
+        } else if (parent?.kind === "overlay") {
+          handleSmartDrop({ targetKind: "overlay", targetId: parent.overlayId, placement: "inside" }, { source: "palette", entry, role: entry.role })
+          return
+        }
       }
     }
     if (primaryBentoGrid && entry.role !== "container") {
@@ -1601,7 +1864,308 @@ export function BuilderWorkspace({
       return
     }
     handleSmartDrop({ targetKind: "screen", targetId: activeScreen.id, placement: "inside" }, { source: "palette", entry, role: entry.role }, placement)
-  }
+  }, [activeScreen.id, doc, handleSmartDrop, primaryBentoGrid, selection])
+
+  // Compute live 2D grid cell projection & directional drop intent from @dnd-kit pointer state
+  const updateDragFeedback = useCallback(
+    (payload: DragPayload | null, over: DragOverEvent["over"] | DragMoveEvent["over"]) => {
+      if (!payload || !over) {
+        setGridProjection(null)
+        setActiveDropIntent(null)
+        return
+      }
+      const data = over.data.current as
+        | {
+            targetKind?: string
+            targetId?: string
+            parentGridId?: NodeId
+            canAcceptInside?: boolean
+            allowHorizontal?: boolean
+          }
+        | undefined
+      if (!data?.targetKind) {
+        setGridProjection(null)
+        setActiveDropIntent(null)
+        return
+      }
+
+      const pt = pointerRef.current
+
+      // Determine whether this hover should project onto a 2D BentoGrid cell
+      const targetGridId: NodeId | null =
+        data.targetKind === "bento-grid" && data.targetId
+          ? data.targetId
+          : data.targetKind === "node" &&
+              data.parentGridId &&
+              payload.role !== "background" &&
+              payload.role !== "element" &&
+              payload.role !== "chrome" &&
+              payload.role !== "overlay"
+            ? data.parentGridId
+            : null
+
+      if (targetGridId) {
+        const grid = doc.nodes[targetGridId]
+        const gridEl = gridDomMapRef.current.get(targetGridId)
+        if (grid?.kind === "bento-grid" && gridEl) {
+          const movingTile =
+            payload.source === "node" && payload.nodeId && doc.nodes[payload.nodeId]?.kind === "bento-tile"
+              ? (doc.nodes[payload.nodeId] as BentoTileNode)
+              : null
+          const colSpan = movingTile
+            ? Math.min(grid.cols[breakpoint], movingTile.span[breakpoint].colSpan)
+            : payload.entry
+              ? Math.min(grid.cols[breakpoint], payload.entry.defaultSpan[breakpoint].colSpan)
+              : Math.min(grid.cols[breakpoint], 4)
+          const rowSpan = movingTile
+            ? movingTile.span[breakpoint].rowSpan
+            : payload.entry
+              ? payload.entry.defaultSpan[breakpoint].rowSpan
+              : 1
+
+          const proj = projectPointerToGridCell({
+            grid,
+            gridEl,
+            doc,
+            breakpoint,
+            clientX: pt.x,
+            clientY: pt.y,
+            colSpan,
+            rowSpan,
+            excludeTileId: movingTile?.id,
+          })
+          setGridProjection(proj)
+          setActiveDropIntent(null)
+          return
+        }
+      }
+
+      setGridProjection(null)
+
+      if (data.targetKind === "node" && data.targetId) {
+        if (payload.source === "node" && payload.nodeId === data.targetId) {
+          setActiveDropIntent(null)
+          return
+        }
+        if (payload.role === "chrome" || payload.role === "overlay") {
+          setActiveDropIntent({ targetKind: "screen", targetId: activeScreen.id, placement: "inside" })
+          return
+        }
+        const placement = computeDropPlacementFromPoint(
+          over.rect,
+          pt.x,
+          pt.y,
+          Boolean(data.canAcceptInside),
+          payload.role,
+          Boolean(data.allowHorizontal),
+        )
+        setActiveDropIntent({ targetKind: "node", targetId: data.targetId, placement })
+        return
+      }
+
+      if (data.targetKind === "screen" && data.targetId) {
+        setActiveDropIntent({ targetKind: "screen", targetId: data.targetId, placement: "inside" })
+        return
+      }
+      if (data.targetKind === "overlay" && data.targetId) {
+        setActiveDropIntent({ targetKind: "overlay", targetId: data.targetId, placement: "inside" })
+        return
+      }
+      setActiveDropIntent(null)
+    },
+    [activeScreen.id, breakpoint, doc],
+  )
+
+  const handleDndStart = useCallback((event: DragStartEvent) => {
+    const payload = event.active.data.current as DragPayload | undefined
+    if (!payload) return
+    const activator = event.activatorEvent as PointerEvent | MouseEvent | undefined
+    if (activator && "clientX" in activator) {
+      pointerRef.current = { x: activator.clientX, y: activator.clientY }
+    }
+    setActiveDrag(payload)
+  }, [])
+
+  const handleDndMove = useCallback(
+    (event: DragMoveEvent) => {
+      const payload = event.active.data.current as DragPayload | undefined
+      updateDragFeedback(payload ?? null, event.over)
+    },
+    [updateDragFeedback],
+  )
+
+  const handleDndOver = useCallback(
+    (event: DragOverEvent) => {
+      const payload = event.active.data.current as DragPayload | undefined
+      updateDragFeedback(payload ?? null, event.over)
+    },
+    [updateDragFeedback],
+  )
+
+  const handleDndCancel = useCallback(() => {
+    setActiveDrag(null)
+    setGridProjection(null)
+    setActiveDropIntent(null)
+  }, [])
+
+  const handleDndEnd = useCallback(
+    (event: DragEndEvent) => {
+      const payload = event.active.data.current as DragPayload | undefined
+      const over = event.over
+      const currentProjection = gridProjection
+      const currentIntent = activeDropIntent
+
+      setActiveDrag(null)
+      setGridProjection(null)
+      setActiveDropIntent(null)
+
+      if (!payload || !over) return
+      const data = over.data.current as
+        | {
+            targetKind?: string
+            targetId?: string
+            gridId?: NodeId
+            colSpan?: number
+            rowSpan?: number
+          }
+        | undefined
+      if (!data?.targetKind) return
+
+      // 1. Blueprint slot drop (Blank Page)
+      if (data.targetKind === "blueprint" && data.gridId && payload.source === "palette" && payload.entry) {
+        handleAddEntry(payload.entry, {
+          gridId: data.gridId,
+          spanOverride: { colSpan: data.colSpan ?? 4, rowSpan: data.rowSpan ?? 1 },
+        })
+        return
+      }
+
+      // 2. Next Ghost slot drop
+      if (data.targetKind === "ghost") {
+        if (payload.source === "palette" && payload.entry) {
+          if (data.gridId) handleAddEntry(payload.entry, { gridId: data.gridId })
+          else handleSmartDrop({ targetKind: "screen", targetId: activeScreen.id, placement: "inside" }, payload)
+        } else if (payload.source === "node" && payload.nodeId) {
+          if (data.gridId) {
+            const targetGrid = doc.nodes[data.gridId]
+            if (targetGrid?.kind === "bento-grid") {
+              commit((cur) => {
+                const moved = moveNode(cur, payload.nodeId!, { kind: "node", nodeId: targetGrid.id })
+                return resizeBentoTile(moved, payload.nodeId!, breakpoint, { colStart: undefined, rowStart: undefined })
+              })
+            }
+          } else {
+            commit((cur) => moveNode(cur, payload.nodeId!, { kind: "screen", screenId: activeScreen.id }))
+          }
+        }
+        return
+      }
+
+      // 3. Live 2D Bento Grid placement / cross-grid move / collision-free reorder
+      if (currentProjection) {
+        const targetGrid = doc.nodes[currentProjection.gridId]
+        if (targetGrid?.kind === "bento-grid") {
+          if (payload.source === "palette" && payload.entry) {
+            if (currentProjection.overlappingTileId) {
+              const targetIdx = targetGrid.children.indexOf(currentProjection.overlappingTileId)
+              const insertAt = currentProjection.insertAfter ? targetIdx + 1 : targetIdx
+              handleAddEntry(payload.entry, {
+                gridId: targetGrid.id,
+                index: Math.max(0, insertAt),
+              })
+            } else {
+              handleAddEntry(payload.entry, {
+                gridId: targetGrid.id,
+                spanOverride: {
+                  colSpan: currentProjection.colSpan,
+                  rowSpan: currentProjection.rowSpan,
+                  colStart: currentProjection.colStart,
+                  rowStart: currentProjection.rowStart,
+                },
+              })
+            }
+            return
+          }
+
+          if (payload.source === "node" && payload.nodeId) {
+            const movingId = payload.nodeId
+            const movingNode = doc.nodes[movingId]
+            if (!movingNode) return
+
+            // Moving an existing BentoTile (same grid OR across different grids!)
+            if (movingNode.kind === "bento-tile") {
+              if (currentProjection.overlappingTileId) {
+                const hitId = currentProjection.overlappingTileId
+                const fromIdx = targetGrid.children.indexOf(movingId)
+                const targetIdx = targetGrid.children.indexOf(hitId)
+                const insertAt = currentProjection.insertAfter
+                  ? fromIdx !== -1 && fromIdx < targetIdx
+                    ? targetIdx
+                    : targetIdx + 1
+                  : fromIdx !== -1 && fromIdx < targetIdx
+                    ? Math.max(0, targetIdx - 1)
+                    : targetIdx
+                commit((cur) => {
+                  const moved = moveNode(cur, movingId, { kind: "node", nodeId: targetGrid.id }, insertAt)
+                  return resizeBentoTile(moved, movingId, breakpoint, { colStart: undefined, rowStart: undefined })
+                })
+              } else {
+                commit((cur) => {
+                  const moved = moveNode(cur, movingId, { kind: "node", nodeId: targetGrid.id })
+                  return resizeBentoTile(moved, movingId, breakpoint, {
+                    colStart: currentProjection.colStart,
+                    rowStart: currentProjection.rowStart,
+                    colSpan: currentProjection.colSpan,
+                    rowSpan: currentProjection.rowSpan,
+                  })
+                })
+              }
+              setSelection({ kind: "node", nodeId: movingId })
+              return
+            }
+
+            // Dragging a non-tile node from another section into a BentoGrid -> wrap it in a tile at that exact spot!
+            const tileId = createNodeId("t")
+            const newTile: BentoTileNode = {
+              id: tileId,
+              kind: "bento-tile",
+              label: movingNode.label ?? "Tile",
+              span: {
+                sm: { colSpan: 1, rowSpan: 1 },
+                md: { colSpan: Math.min(targetGrid.cols.md, currentProjection.colSpan), rowSpan: currentProjection.rowSpan },
+                lg: {
+                  colSpan: Math.min(targetGrid.cols.lg, currentProjection.colSpan),
+                  rowSpan: currentProjection.rowSpan,
+                  ...(!currentProjection.overlappingTileId
+                    ? { colStart: currentProjection.colStart, rowStart: currentProjection.rowStart }
+                    : {}),
+                },
+              },
+              variant: "card",
+              padding: "none",
+              children: [],
+            }
+            commit((cur) => {
+              const withTile = addNode(cur, { kind: "node", nodeId: targetGrid.id }, newTile)
+              return moveNode(withTile, movingId, { kind: "node", nodeId: tileId })
+            })
+            setSelection({ kind: "node", nodeId: tileId })
+            return
+          }
+        }
+      }
+
+      // 4. Directional / inside drop on Container, Tile, Widget, Screen, or Overlay
+      if (currentIntent) {
+        handleSmartDrop(currentIntent, payload)
+      } else if (data.targetKind === "screen" && data.targetId) {
+        handleSmartDrop({ targetKind: "screen", targetId: data.targetId, placement: "inside" }, payload)
+      } else if (data.targetKind === "overlay" && data.targetId) {
+        handleSmartDrop({ targetKind: "overlay", targetId: data.targetId, placement: "inside" }, payload)
+      }
+    },
+    [activeDropIntent, activeScreen.id, breakpoint, commit, doc, gridProjection, handleAddEntry, handleSmartDrop],
+  )
 
   const focusElementsPanel = () => {
     setLeftOpen(true)
@@ -1779,9 +2343,12 @@ export function BuilderWorkspace({
     (activeDrag?.source === "palette" ? activeDrag.entry : undefined) ??
     (hoveredEntryId ? PALETTE_ENTRY_MAP.get(hoveredEntryId) : undefined)
 
-  const activeColPreset = primaryBentoGrid
-    ? BENTO_COLUMN_PRESETS.find((p) => p.cols.lg === primaryBentoGrid.cols.lg)?.id ?? null
-    : null
+  const activeDragLabel =
+    activeDrag?.source === "palette"
+      ? activeDrag.entry?.title
+      : activeDrag?.nodeId
+        ? (doc.nodes[activeDrag.nodeId]?.label ?? "Element")
+        : undefined
 
   const normalizedQuery = blockQuery.trim().toLowerCase()
   const effectivePan = tool === "hand" || spacePanning
@@ -1797,18 +2364,15 @@ export function BuilderWorkspace({
     const ghostRowSpan = hoveredEntry ? hoveredEntry.defaultSpan[breakpoint].rowSpan : defaultGhostRows
 
     return (
-      <div
-        ref={gridRef}
-        data-builder-bento={grid.id}
-        style={{
-          display: "grid",
-          gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
-          gap: `${grid.gap}px`,
-          gridAutoRows: `minmax(${grid.rowHeight}px, auto)`,
-          gridAutoFlow: grid.dense ? "dense" : "row",
-        }}
+      <DroppableBentoGridSurface
+        grid={grid}
+        cols={cols}
+        isDragging={Boolean(activeDrag)}
+        projection={gridProjection}
+        dragLabel={activeDragLabel}
+        registerGridDom={registerGridDom}
       >
-        {grid.children.map((childId, idx) => {
+        {grid.children.map((childId) => {
           const tile = doc.nodes[childId]
           if (!tile || tile.kind !== "bento-tile") return null
           return (
@@ -1816,15 +2380,15 @@ export function BuilderWorkspace({
               key={tile.id}
               tile={tile}
               gridId={grid.id}
-              index={idx}
               doc={doc}
               breakpoint={breakpoint}
               maxCols={cols}
-              gridRef={gridRef}
+              getGridEl={getGridEl}
               rowHeight={grid.rowHeight}
               gap={grid.gap}
               selectedId={selectedNodeId}
               activeDrag={activeDrag}
+              activeDropIntent={activeDropIntent}
               onSelect={(id) => setSelection({ kind: "node", nodeId: id })}
               onResize={(patch, dragging) =>
                 commit(
@@ -1847,77 +2411,39 @@ export function BuilderWorkspace({
                 commit((c) => removeNode(c, tile.id))
                 if (selectedNodeId === tile.id) setSelection(null)
               }}
-              onStartDrag={(nodeId, role) => setActiveDrag({ source: "node", nodeId, role })}
-              onEndDrag={() => setActiveDrag(null)}
-              onDropOnTile={(payload, targetIndex, intoTile) => {
-                if (payload.source === "node" && payload.nodeId) {
-                  const fromIdx = grid.children.indexOf(payload.nodeId)
-                  if (fromIdx !== -1 && fromIdx !== targetIndex) {
-                    commit((c) => reorderChildren(c, { kind: "node", nodeId: grid.id }, fromIdx, targetIndex))
-                  } else if (intoTile) {
-                    handleSmartDrop({ targetKind: "node", targetId: tile.id, placement: "inside" }, payload)
-                  }
-                } else if (payload.source === "palette" && payload.entry) {
-                  if (intoTile) {
-                    handleSmartDrop({ targetKind: "node", targetId: tile.id, placement: "inside" }, payload)
-                  } else {
-                    handleAddEntry(payload.entry, { gridId: grid.id, index: targetIndex })
-                  }
-                }
-                setActiveDrag(null)
-              }}
-              onSmartDrop={(intent, payload) => {
-                handleSmartDrop(intent, payload)
-                setActiveDrag(null)
-              }}
             />
           )
         })}
 
-        {/* Active Empty Space Ghost droppable slot */}
-        <DroppableNextGhost
-          colSpan={ghostColSpan}
-          rowSpan={ghostRowSpan}
-          isEmpty={isEmpty}
-          previewEntry={hoveredEntry}
-          activeDrag={activeDrag}
-          onClick={focusElementsPanel}
-          onDropPayload={(payload) => {
-            if (payload.source === "palette" && payload.entry) {
-              handleAddEntry(payload.entry, { gridId: grid.id })
-            } else if (payload.source === "node" && payload.nodeId) {
-              const fromIdx = grid.children.indexOf(payload.nodeId)
-              if (fromIdx !== -1) {
-                commit((c) => reorderChildren(c, { kind: "node", nodeId: grid.id }, fromIdx, grid.children.length - 1))
-              }
-            }
-            setActiveDrag(null)
-          }}
-          labelFallback="Next element places here"
-        />
+        {/* Active Empty Space Ghost droppable slot (hidden while live 2D projection ghost is active on this grid) */}
+        {gridProjection?.gridId !== grid.id ? (
+          <DroppableNextGhost
+            dropId={`drop:ghost:${grid.id}`}
+            gridId={grid.id}
+            colSpan={ghostColSpan}
+            rowSpan={ghostRowSpan}
+            isEmpty={isEmpty}
+            previewEntry={hoveredEntry}
+            activeDrag={activeDrag}
+            onClick={focusElementsPanel}
+            labelFallback="Next element places here"
+          />
+        ) : null}
 
         {/* Individual droppable blueprint slots when starting on a Blank Page */}
-        {isEmpty
+        {isEmpty && gridProjection?.gridId !== grid.id
           ? getBlankBlueprintSlots(cols).map((slot, idx) => (
               <DroppableBlueprintSlot
                 key={idx}
+                dropId={`drop:blueprint:${grid.id}:${idx}`}
+                gridId={grid.id}
                 colSpan={Math.min(cols, slot.colSpan)}
                 rowSpan={slot.rowSpan}
                 activeEntry={activeDrag?.source === "palette" ? activeDrag.entry : undefined}
-                activeDrag={activeDrag}
-                onDropPayload={(payload) => {
-                  if (payload.source === "palette" && payload.entry) {
-                    handleAddEntry(payload.entry, {
-                      gridId: grid.id,
-                      spanOverride: { colSpan: Math.min(cols, slot.colSpan), rowSpan: slot.rowSpan },
-                    })
-                  }
-                  setActiveDrag(null)
-                }}
               />
             ))
           : null}
-      </div>
+      </DroppableBentoGridSurface>
     )
   }
 
@@ -2177,6 +2703,15 @@ export function BuilderWorkspace({
     : (activeProject?.title || BUILDER_PRESETS.find((p) => p.id === doc.id)?.title || doc.name)
 
   return (
+    <DndContext
+      sensors={dndSensors}
+      collisionDetection={collisionDetection}
+      onDragStart={handleDndStart}
+      onDragMove={handleDndMove}
+      onDragOver={handleDndOver}
+      onDragEnd={handleDndEnd}
+      onDragCancel={handleDndCancel}
+    >
     <div className="studio-builder-root" data-builder-mode={mode}>
       {/* Full-Height Left Elements & Layers Sidebar (aligned with App StudioSidebar) */}
       {leftOpen ? (
@@ -2185,9 +2720,19 @@ export function BuilderWorkspace({
           style={{ width: "var(--ui-shell-builder-elements-width, 268px)" }}
           aria-label="Elements and layers panel"
         >
-          {/* Sidebar header aligned to --ui-shell-toolbar-height across all Studio panels */}
+          {/* Sidebar header aligned to --ui-shell-toolbar-height: [toggle] [avatar + project selector] */}
           <div className="studio-builder-panel-header">
-            <div className="flex min-w-0 flex-1 items-center justify-between gap-2 px-0.5">
+            <div className="flex min-w-0 flex-1 items-center gap-1.5 px-0.5">
+              <button
+                type="button"
+                onClick={() => setLeftOpen(false)}
+                aria-label="Close elements panel"
+                title="Close elements panel"
+                className="studio-icon-button size-7 shrink-0"
+              >
+                <PanelLeftClose className="size-4" />
+              </button>
+
               <Popover.Root open={projectMenuOpen} onOpenChange={setProjectMenuOpen}>
                 <Popover.Trigger
                   type="button"
@@ -2344,16 +2889,6 @@ export function BuilderWorkspace({
                   </Popover.Positioner>
                 </Popover.Portal>
               </Popover.Root>
-
-              <button
-                type="button"
-                onClick={() => setLeftOpen(false)}
-                aria-label="Close elements panel"
-                title="Close elements panel"
-                className="studio-icon-button size-7 shrink-0"
-              >
-                <PanelLeftClose className="size-4" />
-              </button>
             </div>
           </div>
 
@@ -2501,10 +3036,6 @@ export function BuilderWorkspace({
                                 onHover={(id) =>
                                   setHoveredEntryId((cur) => (id ? id : cur === entry.id ? null : cur))
                                 }
-                                onDragStartEntry={(ent) =>
-                                  setActiveDrag({ source: "palette", entry: ent, role: ent.role })
-                                }
-                                onDragEndEntry={() => setActiveDrag(null)}
                               />
                             )
                           })}
@@ -2571,36 +3102,6 @@ export function BuilderWorkspace({
                 </button>
               ) : null}
             </div>
-
-            {primaryBentoGrid ? (
-              <div
-                className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex h-8 shrink-0 items-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5"
-                role="group"
-                aria-label="Grid columns"
-                data-builder-grid-group=""
-              >
-                {BENTO_COLUMN_PRESETS.map((preset) => {
-                  const active = activeColPreset === preset.id
-                  return (
-                    <button
-                      key={preset.id}
-                      type="button"
-                      aria-pressed={active}
-                      title={`${preset.label} columns`}
-                      onClick={() => commit((c) => setBentoColumns(c, primaryBentoGrid.id, { ...preset.cols }))}
-                      className={
-                        "inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] font-mono text-[11px] font-medium transition-colors " +
-                        (active
-                          ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
-                          : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
-                      }
-                    >
-                      {preset.label}
-                    </button>
-                  )
-                })}
-              </div>
-            ) : null}
           </div>
 
           {/* Center Track: Independently Centered Screen Size Group ONLY */}
@@ -3020,7 +3521,7 @@ export function BuilderWorkspace({
                     title="Open workbench"
                     className="studio-icon-button"
                   >
-                    <PanelRightOpen className="size-4" />
+                    <Palette className="size-4" />
                   </button>
                 </>
               ) : null}
@@ -3030,23 +3531,10 @@ export function BuilderWorkspace({
 
         {/* CENTER WORKSPACE: Page Mode (Polished Studio Canvas) OR Flow Mode (Multi-Screen Spatial Board) */}
         {viewMode === "page" ? (
-          <section
-            ref={canvasScrollRef}
-            data-builder-canvas=""
-            className="min-w-0 min-h-0 flex-1 overflow-y-auto overscroll-contain p-4"
-            onClick={() => setSelection(null)}
-            onDragOver={(e) => {
-              if (activeDrag && (activeDrag.role === "background" || activeDrag.role === "overlay" || activeDrag.role === "chrome")) {
-                e.preventDefault()
-              }
-            }}
-            onDrop={(e) => {
-              if (activeDrag && (activeDrag.role === "background" || activeDrag.role === "overlay" || activeDrag.role === "chrome")) {
-                e.preventDefault()
-                handleSmartDrop({ targetKind: "screen", targetId: activeScreen.id, placement: "inside" }, activeDrag)
-                setActiveDrag(null)
-              }
-            }}
+          <DroppablePageCanvas
+            screenId={activeScreen.id}
+            scrollRef={canvasScrollRef}
+            onClearSelection={() => setSelection(null)}
           >
             {(() => {
               const showAppChrome = shellEnabled
@@ -3061,6 +3549,7 @@ export function BuilderWorkspace({
 
               return (
                 <div
+                  data-builder-stage=""
                   data-app-shell-variant={showAppChrome ? shellVariant : "none"}
                   style={{ width: VIEWPORT_WIDTHS[breakpoint], maxWidth: "100%" }}
                   className={
@@ -3074,7 +3563,7 @@ export function BuilderWorkspace({
                   {showAppChrome && (doc.chrome.showHeader || isTopNav || isHybrid || isWorkstation) ? (
                     <div className="border-[var(--ui-divider)] bg-card/80 relative z-10 flex items-center justify-between gap-3 border-b px-4 py-2.5">
                       <div className="flex items-center gap-3">
-                        <span className="font-heading text-sm font-semibold">{doc.chrome.brandTitle || doc.name}</span>
+                        <span className="text-body-semibold">{doc.chrome.brandTitle || doc.name}</span>
                         {isTopNav || isHybrid ? (
                           <nav className="hidden items-center gap-1 sm:flex" aria-label="Top app navigation">
                             {doc.screens.map((s) => (
@@ -3243,13 +3732,8 @@ export function BuilderWorkspace({
                                       breakpoint,
                                       selectedNodeId,
                                       activeDrag,
+                                      activeDropIntent,
                                       onSelectNode: (id) => setSelection({ kind: "node", nodeId: id }),
-                                      onStartNodeDrag: (id, role) => setActiveDrag({ source: "node", nodeId: id, role }),
-                                      onEndDrag: () => setActiveDrag(null),
-                                      onSmartDrop: (intent, payload) => {
-                                        handleSmartDrop(intent, payload)
-                                        setActiveDrag(null)
-                                      },
                                       onDuplicateNode: (id) => {
                                         commit((c) => {
                                           const res = duplicateNode(c, id)
@@ -3270,17 +3754,11 @@ export function BuilderWorkspace({
 
                               {!primaryBentoGrid ? (
                                 <DroppableNextGhost
+                                  dropId={`drop:ghost:screen:${activeScreen.id}`}
                                   isEmpty={bodyIds.length === 0}
                                   previewEntry={hoveredEntry}
                                   activeDrag={activeDrag}
                                   onClick={focusElementsPanel}
-                                  onDropPayload={(payload) => {
-                                    handleSmartDrop(
-                                      { targetKind: "screen", targetId: activeScreen.id, placement: "inside" },
-                                      payload,
-                                    )
-                                    setActiveDrag(null)
-                                  }}
                                   labelFallback="Next section or control places here"
                                 />
                               ) : null}
@@ -3352,7 +3830,7 @@ export function BuilderWorkspace({
                 </div>
               )
             })()}
-          </section>
+          </DroppablePageCanvas>
         ) : (
           /* FLOW VIEW: Spatial Multi-Screen Canvas + Companion Overlays + Cubic Bezier Flow Curves */
           <div
@@ -3367,16 +3845,6 @@ export function BuilderWorkspace({
               if (e.target === e.currentTarget || (e.target as HTMLElement).dataset.canvasBg === "true") {
                 setSelection(null)
                 setSelectedLinkId(null)
-              }
-            }}
-            onDragOver={(e) => {
-              if (activeDrag?.role === "overlay") e.preventDefault()
-            }}
-            onDrop={(e) => {
-              if (activeDrag?.role === "overlay") {
-                e.preventDefault()
-                handleSmartDrop({ targetKind: "screen", targetId: activeScreen.id, placement: "inside" }, activeDrag)
-                setActiveDrag(null)
               }
             }}
             className={
@@ -3489,17 +3957,12 @@ export function BuilderWorkspace({
                           breakpoint: dims.breakpoint,
                           selectedNodeId,
                           activeDrag,
+                          activeDropIntent,
                           onSelectNode: (nodeId) => {
                             setActiveScreenId(screen.id)
                             setSelection({ kind: "node", nodeId })
                             setSelectedLinkId(null)
                             setInspectorOpen(true)
-                          },
-                          onStartNodeDrag: (nodeId, role) => setActiveDrag({ source: "node", nodeId, role }),
-                          onEndDrag: () => setActiveDrag(null),
-                          onSmartDrop: (intent, payload) => {
-                            handleSmartDrop(intent, payload)
-                            setActiveDrag(null)
                           },
                           onDuplicateNode: (nodeId) => {
                             commit((cur) => {
@@ -3577,16 +4040,11 @@ export function BuilderWorkspace({
                           breakpoint: "sm",
                           selectedNodeId,
                           activeDrag,
+                          activeDropIntent,
                           onSelectNode: (nodeId) => {
                             setSelection({ kind: "node", nodeId })
                             setSelectedLinkId(null)
                             setInspectorOpen(true)
-                          },
-                          onStartNodeDrag: (nodeId, role) => setActiveDrag({ source: "node", nodeId, role }),
-                          onEndDrag: () => setActiveDrag(null),
-                          onSmartDrop: (intent, payload) => {
-                            handleSmartDrop(intent, payload)
-                            setActiveDrag(null)
                           },
                           onDuplicateNode: (nodeId) => {
                             commit((cur) => {
@@ -3833,5 +4291,19 @@ export function BuilderWorkspace({
         }}
       />
     </div>
+    <DragOverlay dropAnimation={null}>
+      {activeDrag ? (
+        <div className="border-primary/60 bg-[var(--ui-panel)]/95 text-foreground pointer-events-none flex items-center gap-2 rounded-[var(--ui-radius-control)] border px-3 py-2 text-xs font-medium shadow-[var(--shadow-lg)] backdrop-blur-sm">
+          <GripVertical className="text-primary size-3.5 shrink-0" />
+          <span className="truncate">{activeDragLabel ?? "Element"}</span>
+          {gridProjection ? (
+            <span className="bg-primary/12 text-primary rounded px-1.5 py-0.5 font-mono text-[10px]">
+              C{gridProjection.colStart}·R{gridProjection.rowStart} ({gridProjection.colSpan}×{gridProjection.rowSpan})
+            </span>
+          ) : null}
+        </div>
+      ) : null}
+    </DragOverlay>
+    </DndContext>
   )
 }

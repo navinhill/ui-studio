@@ -141,18 +141,30 @@ const shellCss = `/* @navin_hill/ui-studio-theme — framework-agnostic shell la
 }
 
 [data-ui-shell][data-scrollbar="hidden"] [data-ui-nav],
-[data-ui-shell][data-scrollbar="hidden"] [data-ui-main] {
-  scrollbar-width: none;
+[data-ui-shell][data-scrollbar="hidden"] [data-ui-main],
+[data-ui-shell][data-scrollbar="hidden"] [data-ui-utility],
+[data-ui-shell][data-scrollbar="hidden"] [data-ui-scroll] {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+[data-ui-shell] [data-ui-utility],
+[data-ui-shell] [data-ui-scroll] {
+  scrollbar-gutter: stable;
 }
 
 [data-ui-shell][data-scrollbar="hidden"] [data-ui-nav]::-webkit-scrollbar,
-[data-ui-shell][data-scrollbar="hidden"] [data-ui-main]::-webkit-scrollbar {
-  width: var(--ui-scrollbar-size, 8px);
-  height: var(--ui-scrollbar-size, 8px);
+[data-ui-shell][data-scrollbar="hidden"] [data-ui-main]::-webkit-scrollbar,
+[data-ui-shell][data-scrollbar="hidden"] [data-ui-utility]::-webkit-scrollbar,
+[data-ui-shell][data-scrollbar="hidden"] [data-ui-scroll]::-webkit-scrollbar {
+  width: var(--ui-scrollbar-size, 10px);
+  height: var(--ui-scrollbar-size, 10px);
 }
 
 [data-ui-shell][data-scrollbar="hidden"] [data-ui-nav]::-webkit-scrollbar-thumb,
-[data-ui-shell][data-scrollbar="hidden"] [data-ui-main]::-webkit-scrollbar-thumb {
+[data-ui-shell][data-scrollbar="hidden"] [data-ui-main]::-webkit-scrollbar-thumb,
+[data-ui-shell][data-scrollbar="hidden"] [data-ui-utility]::-webkit-scrollbar-thumb,
+[data-ui-shell][data-scrollbar="hidden"] [data-ui-scroll]::-webkit-scrollbar-thumb {
   background: transparent;
 }
 

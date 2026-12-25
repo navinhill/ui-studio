@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useDraggable, useDroppable } from "@dnd-kit/core"
 import { Copy, GripVertical, Minus, Plus, Trash2 } from "lucide-react"
 
 import {
@@ -7,7 +7,6 @@ import {
   type BentoGridNode,
   type BentoTileNode,
   type Breakpoint,
-  type BuilderNode,
   type ContainerNode,
   type NodeId,
   type OverlayNode,
@@ -42,6 +41,7 @@ export interface DragPayload {
   entry?: PaletteEntry
   nodeId?: NodeId
   role: PlacementRole
+  parentGridId?: NodeId
 }
 
 const PAD_CLS: Record<PaddingScale, string> = {
@@ -105,6 +105,8 @@ function NodeMiniBar({
   visible,
   span,
   maxCols,
+  dragListeners,
+  dragAttributes,
   onResize,
   onDuplicate,
   onDelete,
@@ -112,6 +114,8 @@ function NodeMiniBar({
   visible: boolean
   span?: { colSpan: number; rowSpan: number }
   maxCols?: number
+  dragListeners?: Record<string, unknown>
+  dragAttributes?: Record<string, unknown>
   onResize?: (patch: { colSpan?: number; rowSpan?: number }) => void
   onDuplicate: () => void
   onDelete: () => void
@@ -125,7 +129,11 @@ function NodeMiniBar({
         (visible ? "opacity-100" : "pointer-events-none opacity-0 group-hover/node:pointer-events-auto group-hover/node:opacity-100")
       }
     >
-      <span className="text-muted-foreground inline-flex size-5 cursor-grab items-center justify-center">
+      <span
+        {...dragListeners}
+        {...dragAttributes}
+        className="text-muted-foreground inline-flex size-5 cursor-grab items-center justify-center active:cursor-grabbing"
+      >
         <GripVertical className="size-3" />
       </span>
       {span && maxCols && onResize ? (
@@ -177,29 +185,28 @@ export interface ScreenRenderProps {
   isPreview?: boolean
   selectedNodeId?: NodeId | null
   activeDrag?: DragPayload | null
+  activeDropIntent?: DropIntent | null
   toggleState?: Record<string, boolean>
   onSelectNode?: (nodeId: NodeId) => void
-  onStartNodeDrag?: (nodeId: NodeId, role: PlacementRole) => void
-  onEndDrag?: () => void
-  onSmartDrop?: (intent: DropIntent, payload: DragPayload) => void
   onDuplicateNode?: (nodeId: NodeId) => void
   onDeleteNode?: (nodeId: NodeId) => void
-  onResizeTile?: (tileId: NodeId, patch: { colSpan?: number; rowSpan?: number }) => void
+  onResizeTile?: (tileId: NodeId, patch: { colSpan?: number; rowSpan?: number; colStart?: number; rowStart?: number }) => void
   onTrigger?: (action: ActionBinding, nodeId: string, slot: string) => void
 }
 
-function computeDropPlacement(
-  e: React.DragEvent<HTMLElement>,
+export function computeDropPlacementFromPoint(
+  rect: { left: number; top: number; width: number; height: number },
+  clientX: number,
+  clientY: number,
   canAcceptInside: boolean,
   role: PlacementRole,
   allowHorizontal: boolean,
 ): DropPlacement {
   if (role === "background") return "inside"
-  const rect = e.currentTarget.getBoundingClientRect()
-  const rx = (e.clientX - rect.left) / Math.max(1, rect.width)
-  const ry = (e.clientY - rect.top) / Math.max(1, rect.height)
+  const rx = (clientX - rect.left) / Math.max(1, rect.width)
+  const ry = (clientY - rect.top) / Math.max(1, rect.height)
 
-  if (canAcceptInside && rx > 0.2 && rx < 0.8 && ry > 0.22 && ry < 0.78) {
+  if (canAcceptInside && rx > 0.18 && rx < 0.82 && ry > 0.2 && ry < 0.8) {
     return "inside"
   }
   if (allowHorizontal) {
@@ -223,65 +230,53 @@ export function NodeView({
   parentMaxCols?: number
 }) {
   const node = ctx.doc.nodes[nodeId]
-  const [hoverPlacement, setHoverPlacement] = useState<DropPlacement | null>(null)
+  const canAcceptInside = Boolean(
+    node && (node.kind === "container" || node.kind === "bento-grid" || node.kind === "bento-tile"),
+  )
+  const nodeRole: PlacementRole = !node
+    ? "element"
+    : node.kind === "container" || node.kind === "bento-grid" || node.kind === "bento-tile"
+      ? "container"
+      : node.kind === "widget" || node.kind === "marketing"
+        ? getBlockRole(node.blockType)
+        : "element"
+  const allowHorizontal = Boolean(node && nodeRole !== "chrome" && node.kind !== "bento-grid" && node.kind !== "bento-tile")
+
+  const {
+    attributes,
+    listeners,
+    setNodeRef: setDragRef,
+    isDragging,
+  } = useDraggable({
+    id: `node:${nodeId}`,
+    disabled: Boolean(ctx.isPreview),
+    data: { source: "node", nodeId, role: nodeRole } satisfies DragPayload,
+  })
+
+  const { setNodeRef: setDropRef } = useDroppable({
+    id: `drop:node:${nodeId}`,
+    disabled: Boolean(ctx.isPreview),
+    data: {
+      targetKind: "node",
+      targetId: nodeId,
+      canAcceptInside,
+      allowHorizontal,
+    },
+  })
+
+  const setRef = (el: HTMLElement | null) => {
+    setDragRef(el)
+    setDropRef(el)
+  }
 
   if (!node) return null
 
   const isSelected = !ctx.isPreview && ctx.selectedNodeId === nodeId
   const drag = ctx.activeDrag
-  const canAcceptInside = node.kind === "container" || node.kind === "bento-grid" || node.kind === "bento-tile"
-  const nodeRole: PlacementRole =
-    node.kind === "container" || node.kind === "bento-grid" || node.kind === "bento-tile"
-      ? "container"
-      : node.kind === "widget" || node.kind === "marketing"
-        ? getBlockRole(node.blockType)
-        : "element"
-
-  const allowHorizontal = nodeRole !== "chrome" && node.kind !== "bento-grid" && node.kind !== "bento-tile"
-
-  const dndHandlers = ctx.isPreview
-    ? {}
-    : {
-        draggable: true,
-        onDragStart: (e: React.DragEvent) => {
-          e.stopPropagation()
-          e.dataTransfer.setData("text/plain", nodeId)
-          e.dataTransfer.effectAllowed = "move"
-          ctx.onStartNodeDrag?.(nodeId, nodeRole)
-        },
-        onDragEnd: (e: React.DragEvent) => {
-          e.stopPropagation()
-          setHoverPlacement(null)
-          ctx.onEndDrag?.()
-        },
-        onDragOver: (e: React.DragEvent<HTMLElement>) => {
-          if (!drag) return
-          if (drag.source === "node" && drag.nodeId === nodeId) return
-          if (drag.role === "chrome" || drag.role === "overlay") return
-          if (drag.role === "background" && !canAcceptInside) return
-          e.preventDefault()
-          e.stopPropagation()
-          const placement = computeDropPlacement(e, canAcceptInside, drag.role, allowHorizontal)
-          setHoverPlacement(placement)
-        },
-        onDragLeave: (e: React.DragEvent) => {
-          e.stopPropagation()
-          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-            setHoverPlacement(null)
-          }
-        },
-        onDrop: (e: React.DragEvent<HTMLElement>) => {
-          if (!drag) return
-          if (drag.source === "node" && drag.nodeId === nodeId) return
-          if (drag.role === "chrome" || drag.role === "overlay") return
-          if (drag.role === "background" && !canAcceptInside) return
-          e.preventDefault()
-          e.stopPropagation()
-          const placement = computeDropPlacement(e, canAcceptInside, drag.role, allowHorizontal)
-          setHoverPlacement(null)
-          ctx.onSmartDrop?.({ targetKind: "node", targetId: nodeId, placement }, drag)
-        },
-      }
+  const hoverPlacement: DropPlacement | null =
+    ctx.activeDropIntent?.targetKind === "node" && ctx.activeDropIntent.targetId === nodeId
+      ? ctx.activeDropIntent.placement
+      : null
 
   const selectHandlers = ctx.isPreview
     ? {}
@@ -362,16 +357,20 @@ export function NodeView({
 
     return (
       <div
+        ref={setRef}
         data-builder-node={nodeId}
         {...selectHandlers}
-        {...dndHandlers}
+        {...(!ctx.isPreview ? listeners : {})}
+        {...(!ctx.isPreview ? attributes : {})}
         style={layoutStyle}
-        className={`group/node relative transition-shadow ${surfaceCls} ${pad} ${ringCls} ${isRow && c.surface === "transparent" ? "w-fit max-w-full" : "w-full"}`}
+        className={`group/node relative transition-shadow ${surfaceCls} ${pad} ${ringCls} ${isDragging ? "opacity-40" : ""} ${isRow && c.surface === "transparent" ? "w-fit max-w-full" : "w-full"}`}
       >
         <BackdropLayer backdrop={c.backdrop} />
         {!ctx.isPreview ? (
           <NodeMiniBar
             visible={isSelected}
+            dragListeners={listeners as unknown as Record<string, unknown>}
+            dragAttributes={attributes as unknown as Record<string, unknown>}
             onDuplicate={() => ctx.onDuplicateNode?.(nodeId)}
             onDelete={() => ctx.onDeleteNode?.(nodeId)}
           />
@@ -412,9 +411,9 @@ export function NodeView({
     const cols = grid.cols[ctx.breakpoint]
     return (
       <div
+        ref={setRef}
         data-builder-node={nodeId}
         {...selectHandlers}
-        {...dndHandlers}
         style={{
           display: "grid",
           gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
@@ -427,6 +426,8 @@ export function NodeView({
         {!ctx.isPreview ? (
           <NodeMiniBar
             visible={isSelected}
+            dragListeners={listeners as unknown as Record<string, unknown>}
+            dragAttributes={attributes as unknown as Record<string, unknown>}
             onDuplicate={() => ctx.onDuplicateNode?.(nodeId)}
             onDelete={() => ctx.onDeleteNode?.(nodeId)}
           />
@@ -447,7 +448,7 @@ export function NodeView({
     )
   }
 
-  // 3. BentoTileNode (supports multiple composed children!)
+  // 3. BentoTileNode (supports explicit 2D colStart/rowStart + multi-child fill!)
   if (node.kind === "bento-tile") {
     const tile = node as BentoTileNode
     const maxCols = parentMaxCols ?? 12
@@ -460,16 +461,23 @@ export function NodeView({
         : tile.variant === "accent"
           ? "ring-1 ring-primary/50"
           : ""
+    const gridColumn = sp.colStart
+      ? `${Math.max(1, Math.min(maxCols - colSpan + 1, sp.colStart))} / span ${colSpan}`
+      : `span ${colSpan} / span ${colSpan}`
+    const gridRow = sp.rowStart
+      ? `${Math.max(1, sp.rowStart)} / span ${sp.rowSpan}`
+      : `span ${sp.rowSpan} / span ${sp.rowSpan}`
+
     return (
       <div
+        ref={setRef}
         data-builder-node={nodeId}
+        data-builder-tile={nodeId}
         {...selectHandlers}
-        {...dndHandlers}
-        style={{
-          gridColumn: `span ${colSpan} / span ${colSpan}`,
-          gridRow: `span ${sp.rowSpan} / span ${sp.rowSpan}`,
-        }}
-        className={`group/node relative min-w-0 rounded-[var(--ui-radius-panel)] transition-shadow ${variantCls} ${ringCls}`}
+        {...(!ctx.isPreview ? listeners : {})}
+        {...(!ctx.isPreview ? attributes : {})}
+        style={{ gridColumn, gridRow }}
+        className={`group/node relative flex h-full min-w-0 flex-col rounded-[var(--ui-radius-panel)] transition-shadow ${variantCls} ${ringCls} ${isDragging ? "opacity-40" : ""}`}
       >
         <BackdropLayer backdrop={tile.backdrop} />
         {!ctx.isPreview ? (
@@ -477,6 +485,8 @@ export function NodeView({
             visible={isSelected}
             span={sp}
             maxCols={maxCols}
+            dragListeners={listeners as unknown as Record<string, unknown>}
+            dragAttributes={attributes as unknown as Record<string, unknown>}
             onResize={(patch) => ctx.onResizeTile?.(tile.id, patch)}
             onDuplicate={() => ctx.onDuplicateNode?.(nodeId)}
             onDelete={() => ctx.onDeleteNode?.(nodeId)}
@@ -484,7 +494,7 @@ export function NodeView({
         ) : null}
         <div
           className={
-            "relative z-10 flex h-full w-full flex-col " +
+            "relative z-10 flex h-full min-h-0 w-full flex-1 flex-col " +
             (isMulti ? "border-border bg-card gap-2.5 rounded-[var(--ui-radius-panel)] border p-4" : "")
           }
         >
@@ -499,22 +509,31 @@ export function NodeView({
 
   // 4. WidgetNode or MarketingNode
   if (node.kind === "widget" || node.kind === "marketing") {
-    const inlineControl = nodeRole === "element" && (node.blockType === "ui-button" || node.blockType === "ui-icon-button" || node.blockType === "ui-badge" || node.blockType === "ui-tabs")
+    const inlineControl =
+      nodeRole === "element" &&
+      (node.blockType === "ui-button" ||
+        node.blockType === "ui-icon-button" ||
+        node.blockType === "ui-badge" ||
+        node.blockType === "ui-tabs")
     const isFullButton = node.blockType === "ui-button" && Boolean(node.props.fullWidth)
     return (
       <div
+        ref={setRef}
         data-builder-node={nodeId}
         {...selectHandlers}
-        {...dndHandlers}
+        {...(!ctx.isPreview ? listeners : {})}
+        {...(!ctx.isPreview ? attributes : {})}
         className={
-          `group/node relative z-10 rounded-[var(--ui-radius-control)] transition-shadow ${ringCls} ` +
+          `group/node relative z-10 rounded-[var(--ui-radius-control)] transition-shadow ${ringCls} ${isDragging ? "opacity-40" : ""} ` +
           (inlineControl && !isFullButton ? "w-fit max-w-full" : "w-full") +
-          (nodeRole === "block" ? " h-full" : "")
+          (nodeRole === "block" ? " flex h-full flex-1 flex-col" : "")
         }
       >
         {!ctx.isPreview && nodeRole !== "chrome" ? (
           <NodeMiniBar
             visible={isSelected}
+            dragListeners={listeners as unknown as Record<string, unknown>}
+            dragAttributes={attributes as unknown as Record<string, unknown>}
             onDuplicate={() => ctx.onDuplicateNode?.(nodeId)}
             onDelete={() => ctx.onDeleteNode?.(nodeId)}
           />
@@ -549,35 +568,23 @@ export function ScreenSurface({
   screen: ScreenNode
   ctx: ScreenRenderProps
 }) {
-  const [bodyDropOver, setBodyDropOver] = useState(false)
+  const { setNodeRef } = useDroppable({
+    id: `drop:screen:${screen.id}`,
+    disabled: Boolean(ctx.isPreview),
+    data: { targetKind: "screen", targetId: screen.id },
+  })
   const { navRails, topBars, bottomNavs, floatingToolbars, bodyIds } = splitScreenRoots(ctx.doc, screen.rootIds)
   const bodyPad = PAD_CLS[screen.layout?.padding ?? "md"]
   const drag = ctx.activeDrag
-
-  const handleScreenDragOver = (e: React.DragEvent) => {
-    if (ctx.isPreview || !drag) return
-    if (drag.role === "overlay") return
-    e.preventDefault()
-    e.stopPropagation()
-    setBodyDropOver(true)
-  }
-
-  const handleScreenDrop = (e: React.DragEvent) => {
-    if (ctx.isPreview || !drag) return
-    if (drag.role === "overlay") return
-    e.preventDefault()
-    e.stopPropagation()
-    setBodyDropOver(false)
-    ctx.onSmartDrop?.({ targetKind: "screen", targetId: screen.id, placement: "inside" }, drag)
-  }
+  const bodyDropOver =
+    !ctx.isPreview &&
+    ctx.activeDropIntent?.targetKind === "screen" &&
+    ctx.activeDropIntent.targetId === screen.id
 
   return (
     <div
-      onDragOver={handleScreenDragOver}
-      onDragLeave={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setBodyDropOver(false)
-      }}
-      onDrop={handleScreenDrop}
+      ref={setNodeRef}
+      data-builder-stage=""
       className="bg-background text-foreground relative flex h-full w-full flex-1 overflow-hidden"
     >
       <BackdropLayer backdrop={screen.backdrop} />
@@ -740,27 +747,20 @@ export function OverlaySurface({
   overlay: OverlayNode
   ctx: ScreenRenderProps
 }) {
-  const [dropOver, setDropOver] = useState(false)
+  const { setNodeRef } = useDroppable({
+    id: `drop:overlay:${overlay.id}`,
+    disabled: Boolean(ctx.isPreview),
+    data: { targetKind: "overlay", targetId: overlay.id },
+  })
   const drag = ctx.activeDrag
+  const dropOver =
+    !ctx.isPreview &&
+    ctx.activeDropIntent?.targetKind === "overlay" &&
+    ctx.activeDropIntent.targetId === overlay.id
 
   return (
     <div
-      onDragOver={(e) => {
-        if (ctx.isPreview || !drag || drag.role === "chrome" || drag.role === "overlay") return
-        e.preventDefault()
-        e.stopPropagation()
-        setDropOver(true)
-      }}
-      onDragLeave={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDropOver(false)
-      }}
-      onDrop={(e) => {
-        if (ctx.isPreview || !drag || drag.role === "chrome" || drag.role === "overlay") return
-        e.preventDefault()
-        e.stopPropagation()
-        setDropOver(false)
-        ctx.onSmartDrop?.({ targetKind: "overlay", targetId: overlay.id, placement: "inside" }, drag)
-      }}
+      ref={setNodeRef}
       className="bg-card text-card-foreground border-border relative flex h-full w-full flex-col gap-3 overflow-hidden rounded-[var(--ui-radius-panel)] border p-4 shadow-[var(--shadow-lg)]"
     >
       <BackdropLayer backdrop={overlay.backdrop} />
@@ -768,8 +768,8 @@ export function OverlaySurface({
         <div className="bg-muted-foreground/30 relative z-10 mx-auto h-1 w-10 rounded-full" />
       ) : null}
       <div className="relative z-10">
-        <div className="font-heading text-sm font-semibold">{overlay.title}</div>
-        {overlay.description ? <div className="text-muted-foreground text-xs">{overlay.description}</div> : null}
+        <div className="text-body-semibold text-foreground">{overlay.title}</div>
+        {overlay.description ? <div className="text-muted-foreground text-caption-1-regular">{overlay.description}</div> : null}
       </div>
       <div className="relative z-10 flex flex-1 flex-col gap-3">
         {overlay.rootIds.length === 0 && !ctx.isPreview ? (
