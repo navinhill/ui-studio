@@ -20,7 +20,6 @@ import {
 } from "lucide-react"
 
 import { applyPreset, FONT_OPTIONS, THEME_PRESETS, THEME_STYLES, type ThemeParams } from "@navin_hill/ui-studio-theme"
-import { Button } from "@/registry/bases/base/ui/button"
 
 import { NavinHillLogo } from "../components/NavinHillLogo"
 import type { StudioGroup } from "./modules"
@@ -110,19 +109,15 @@ export function LandingPage({
           </div>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
-            <Button nativeButton={false} render={<a href="#/builders/studio" />} className="gap-2">
+            <a href="#/builders/studio" aria-label="Visual Builder" title="Visual Builder" className="studio-icon-button">
               <LayoutGrid className="size-4" />
-              Visual Builder
-              <ArrowRight className="size-3.5" />
-            </Button>
-            <Button variant="secondary" onClick={onOpenWorkbench} className="gap-2">
+            </a>
+            <button type="button" onClick={onOpenWorkbench} aria-label="Workbench" title="Workbench" className="studio-icon-button">
               <Palette className="size-4" />
-              Workbench
-            </Button>
-            <Button variant="ghost" onClick={onToggleDark} className="gap-2 text-muted-foreground">
+            </button>
+            <button type="button" onClick={onToggleDark} aria-label={dark ? "Use light mode" : "Use dark mode"} title={dark ? "Light mode" : "Dark mode"} className="studio-icon-button">
               {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
-              {dark ? "Light" : "Dark"}
-            </Button>
+            </button>
           </div>
 
           {/* Key numbers */}
@@ -151,8 +146,8 @@ export function LandingPage({
       <section className="space-y-4">
         <div className="flex items-end justify-between gap-4">
           <h2 className="font-heading text-xl font-semibold tracking-tight md:text-2xl">Builders</h2>
-          <a href="#/builders/studio" className="text-primary inline-flex items-center gap-1 text-xs font-medium hover:underline">
-            Open <ArrowRight className="size-3.5" />
+          <a href="#/builders/studio" aria-label="Open Visual Builder" title="Open Visual Builder" className="studio-icon-button">
+            <ArrowRight className="size-4" />
           </a>
         </div>
         <div className="grid gap-4 md:grid-cols-2">
@@ -190,10 +185,9 @@ export function LandingPage({
           <h2 className="font-heading text-xl font-semibold tracking-tight md:text-2xl">
             Presets
           </h2>
-          <Button size="sm" variant="outline" onClick={onOpenWorkbench} className="gap-1.5">
-            <Palette className="size-3.5" />
-            All {THEME_PRESETS.length} presets
-          </Button>
+          <button type="button" onClick={onOpenWorkbench} aria-label={`All ${THEME_PRESETS.length} presets`} title={`All ${THEME_PRESETS.length} presets`} className="inline-flex h-8 items-center justify-center rounded-[var(--ui-radius-control)] border border-[var(--ui-divider)] bg-[var(--ui-control-bg)] px-3 text-xs font-medium transition-colors hover:bg-[var(--ui-control-hover-bg)] active:bg-[var(--ui-control-active-bg)]">
+            All
+          </button>
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
