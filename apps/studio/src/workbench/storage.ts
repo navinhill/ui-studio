@@ -1,6 +1,6 @@
 import {
   BACKGROUND_ADJACENT_SOURCES, BUILDER_SHELL_VARIANTS, CHROME_BORDERS, CHROME_RADII, CHROME_SHADOWS,
-  CHROME_SURFACES, CHROME_TONES, createDefaultTheme, deriveControls, NAV_PLACEMENTS, OVERLAY_MODES,
+  CHROME_SURFACES, CHROME_TONES, createDefaultTheme, deriveControls, NAV_PLACEMENTS, normalizeFontId, OVERLAY_MODES,
   SHEET_LAYOUTS, SHELL_REGIONS, SHELL_SURFACES, SIDERAIL_COLLAPSE_MODES,
   type Controls, type DeepPartial, type Mode, type ModeColors, type ThemeParams,
 } from "@navin_hill/ui-studio-theme"
@@ -89,6 +89,10 @@ export function hydrateTheme(value: DeepPartial<ThemeParams>, legacyWorkspace = 
     radius: { ...fallback.radius, ...value.radius, pill },
     typography: {
       ...fallback.typography, ...value.typography,
+      ui: normalizeFontId(value.typography?.ui, fallback.typography.ui),
+      display: normalizeFontId(value.typography?.display, fallback.typography.display),
+      label: normalizeFontId(value.typography?.label, fallback.typography.label),
+      mono: normalizeFontId(value.typography?.mono, fallback.typography.mono),
       profiles: {
         ui: { ...fallback.typography.profiles.ui, ...value.typography?.profiles?.ui },
         display: { ...fallback.typography.profiles.display, ...value.typography?.profiles?.display },

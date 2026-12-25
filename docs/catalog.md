@@ -20,7 +20,7 @@ missing. Source of the upstream groups: `apps/studio/scripts/build-catalog.mjs`
 
 Catalog totals from `validate-library`: **67 components, 70 charts, 601 demos
 (524 mountable, 77 listed blockers); all 499 documented upstream previews catalogued.**
-Open-Code Registry (`pnpm build:registry` → `apps/studio/public/r/`): **144 framework-agnostic JSON payloads** across 14 categories (`theme`, `ui`, `charts`, `tables`, `ai`, `motion`, `backgrounds`, `hooks`, `blocks`, `patterns`, `forms`, `primitives`, `shells`, `apps`).
+Open-Code Registry (`pnpm build:registry` → `apps/studio/public/r/`): **145 framework-agnostic JSON payloads** across 14 categories (`theme`, `ui` including `ui-calendar` & `ui-date-picker`, `charts`, `tables`, `ai`, `motion`, `backgrounds`, `hooks`, `blocks`, `patterns`, `forms`, `primitives`, `shells`, `apps`).
 
 ## Components
 

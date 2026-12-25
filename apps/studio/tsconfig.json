@@ -31,6 +31,12 @@
       "@vendor-evilcharts/*": [
         "./src/vendor/evilcharts.d.ts"
       ],
+      "@/registry/bases/base/ui/calendar": [
+        "./src/vendor/calendar.tsx"
+      ],
+      "@/registry/bases/base/ui/date-picker": [
+        "./src/vendor/date-picker.tsx"
+      ],
       "@/registry/*": [
         "../../vendor/shadcn/registry/*"
       ],
@@ -39,6 +45,12 @@
       ],
       "@/app/(create)/components/icon-placeholder": [
         "./src/vendor/icon-placeholder.tsx"
+      ],
+      "@/components/ui/calendar": [
+        "./src/vendor/calendar.tsx"
+      ],
+      "@/components/ui/date-picker": [
+        "./src/vendor/date-picker.tsx"
       ],
       "@/components/ui/*": [
         "../../vendor/shadcn/registry/bases/base/ui/*"

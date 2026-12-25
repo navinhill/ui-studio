@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react"
+import { format } from "date-fns"
 import {
   columnVisibilityFeature,
   createPaginatedRowModel,
@@ -21,7 +22,7 @@ import {
   ArrowDown,
   ArrowUp,
   ArrowUpDown,
-  Calendar,
+  Calendar as CalendarIcon,
   Check,
   Download,
   Filter,
@@ -36,7 +37,9 @@ import {
 
 import { Badge } from "@/registry/bases/base/ui/badge"
 import { Button } from "@/registry/bases/base/ui/button"
+import { Calendar } from "@/components/ui/calendar"
 import { Checkbox } from "@/registry/bases/base/ui/checkbox"
+import { formatIsoDate, parseDateValue } from "@/components/ui/date-picker"
 import { Input } from "@/registry/bases/base/ui/input"
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/bases/base/ui/popover"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/bases/base/ui/select"
@@ -110,6 +113,7 @@ export function TablecnDataTableDemo() {
   const [priorityFilter, setPriorityFilter] = useState<string[]>([])
   const [hoursRange, setHoursRange] = useState<[number, number]>([0, 24])
   const [dateAfter, setDateAfter] = useState("")
+  const [datePopoverOpen, setDatePopoverOpen] = useState(false)
 
   const filteredData = useMemo(() => {
     return rows.filter((row) => {
@@ -357,18 +361,38 @@ export function TablecnDataTableDemo() {
             </PopoverContent>
           </Popover>
 
-          <Popover>
-            <PopoverTrigger render={<Button variant="outline" size="sm" className="h-8 gap-1.5 border-dashed text-xs" />}>
-              <Calendar className="size-3.5" />
-              {dateAfter ? `After ${dateAfter}` : "Created Date"}
+          <Popover open={datePopoverOpen} onOpenChange={setDatePopoverOpen}>
+            <PopoverTrigger render={<Button variant="outline" size="sm" className="h-8 gap-1.5 border-dashed text-xs tabular-nums" />}>
+              <CalendarIcon className="size-3.5" />
+              {dateAfter && parseDateValue(dateAfter) ? `After ${format(parseDateValue(dateAfter)!, "MMM d, yyyy")}` : "Created Date"}
             </PopoverTrigger>
-            <PopoverContent align="start" className="w-56 space-y-2 p-3">
-              <label className="text-xs font-medium">Created on or after</label>
-              <Input type="date" value={dateAfter} onChange={(e) => setDateAfter(e.target.value)} className="h-8 text-xs" />
+            <PopoverContent align="start" className="w-auto overflow-hidden p-0">
+              <Calendar
+                mode="single"
+                captionLayout="dropdown"
+                selected={parseDateValue(dateAfter)}
+                defaultMonth={parseDateValue(dateAfter)}
+                onSelect={(next) => {
+                  setDateAfter(formatIsoDate(next))
+                  if (next) setDatePopoverOpen(false)
+                }}
+              />
               {dateAfter ? (
-                <Button size="sm" variant="ghost" onClick={() => setDateAfter("")} className="h-7 w-full text-xs">
-                  Clear date
-                </Button>
+                <div className="border-border flex items-center justify-between border-t px-3 py-1.5">
+                  <span className="text-muted-foreground font-mono text-[11px] tabular-nums">{dateAfter}</span>
+                  <Button
+                    size="icon-xs"
+                    variant="ghost"
+                    aria-label="Clear date"
+                    title="Clear date"
+                    onClick={() => {
+                      setDateAfter("")
+                      setDatePopoverOpen(false)
+                    }}
+                  >
+                    <X className="size-3.5" />
+                  </Button>
+                </div>
               ) : null}
             </PopoverContent>
           </Popover>

@@ -39,7 +39,7 @@
 | `packages/builder` | `@navin_hill/ui-studio-builder`: normalized `StudioDocument` v1, Zod/graph validators, layout/Bento/flow/overlay/history ops, 31 blocks, 8 starter presets, share links, 5 exporters |
 | `packages/mcp` | `@navin_hill/ui-studio-mcp`: 12 MCP tools exposing catalog, themes, 34,201-icon search across 13 libraries, live Studio builds, and multi-target export |
 | `packages/ui`, `packages/shell` | `@navin_hill/ui-studio` & `@navin_hill/ui-studio-shell`: published React primitives and workstation shell (preserved for `studio-admin`) |
-| `apps/studio` | 4-layer showcase, live Theme Workbench, Unified Visual Builder, Backgrounds Builder, 144-item open-code registry (`public/r/`), Playwright verification |
+| `apps/studio` | 4-layer showcase, live Theme Workbench, Unified Visual Builder, Backgrounds Builder, 145-item open-code registry (`public/r/`), Playwright verification |
 | `vendor/` | Verbatim MIT upstream copies (`shadcn`, `evilcharts`, `base-ui`, reference `daisyui`). Never hand-edit; adapt via aliases or `apps/studio/src/vendor/` |
 | `docs/` | Durable architecture, configuration, radius, catalog, publishing, observability, and roadmap docs (start at `docs/README.md`) |
 | `.agents/skills/` | Project-scoped skills (internal dev skills + flagship product skills like `hue` intended for distribution with MCP workflows) |

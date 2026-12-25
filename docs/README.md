@@ -20,7 +20,7 @@ Documentation for **ui-studio**: the OKLCH parametric theme engine, 4-layer UI c
 | [../packages/mcp/README.md](../packages/mcp/README.md) | Connecting AI coding agents to the 12-tool MCP server and 34,201-icon search. |
 | [../apps/studio/README.md](../apps/studio/README.md) | How to run, navigate, and verify the Studio app. |
 
-## Status (2026-12-24)
+## Status (2026-12-25)
 
 - `apps/studio`, `packages/theme`, `packages/builder`, `packages/mcp`, and `vendor/` live on `main` as local workspace packages.
 - `packages/ui` (`@navin_hill/ui-studio@0.1.6`) and `packages/shell` (`@navin_hill/ui-studio-shell@0.1.6`) remain published and untouched for existing consumers (`studio-admin`).
@@ -47,4 +47,4 @@ pnpm --filter @navin_hill/studio test:e2e         # library + 15 workbench check
 pnpm --filter @navin_hill/studio walk             # full showcase walk
 ```
 
-Verified baseline: **108 presets** across 5 groups, **8 style profiles**, **261 font families** (47 bundled + 457 self-hosted assets), **10 background engines** (4 CSS + 6 WebGL shaders), **67 upstream components + 9 MIT Studio primitives**, **70 shadcn + 18 EvilCharts + 5 TanStack charts**, **5 forms & hooks pages**, **9 blocks**, **7 structural shells**, **23 apps**, **2 builders** (Visual Builder + Backgrounds Builder), **4 Studio icon galleries + 34,201 MCP icons across 13 libraries**, **144 open-code registry items**, and **601 upstream demos (524 mountable, 77 listed blockers; all 499 documented previews catalogued)**.
+Verified baseline: **108 presets** across 5 groups, **8 style profiles**, **261 font families** (47 bundled + 457 self-hosted assets), **10 background engines** (4 CSS + 6 WebGL shaders), **67 upstream components + 9 MIT Studio primitives**, **70 shadcn + 18 EvilCharts + 5 TanStack charts**, **5 forms & hooks pages**, **9 blocks**, **7 structural shells**, **23 apps**, **2 builders** (Visual Builder + Backgrounds Builder), **4 Studio icon galleries + 34,201 MCP icons across 13 libraries**, **145 open-code registry items**, and **601 upstream demos (524 mountable, 77 listed blockers; all 499 documented previews catalogued)**.

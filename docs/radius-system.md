@@ -34,7 +34,7 @@ The earlier temporary 0–48 / default 16 range was removed.
   - Vendor `[data-slot]` bridge (see below): card, accordion item, alert, dialog/sheet/
     drawer content, popover, hover card, dropdown/context/menubar/select/combobox/command/
     navigation-menu content, empty, item, code block, table container, carousel,
-    attachment, bubble, questionnaire, tooltip content.
+    standalone calendar, attachment, bubble, questionnaire, tooltip content.
   - Clickable cards/list tiles in app examples use Panel, never Control (Eucordia
     checklist/guest rows, vendor list rows, photo tiles, summary tiles, etc.).
 - **Control** → `--ui-radius-control` (also `--radius`)

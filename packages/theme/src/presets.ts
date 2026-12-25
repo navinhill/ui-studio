@@ -1,6 +1,7 @@
 import presetData from "./preset-data.json" with { type: "json" }
-import { createDefaultTheme, deriveControls } from "./defaults.ts"
+import { createDefaultTheme, createDefaultTypography, deriveControls } from "./defaults.ts"
 import type { Controls, DeepPartial, Mode, ThemeParams } from "./schema.ts"
+import { normalizeFontId } from "./typography.ts"
 
 export interface ThemePreset {
   id: string
@@ -54,6 +55,11 @@ export function applyPreset(id: string): ThemeParams {
   const preset = THEME_PRESETS.find((entry) => entry.id === id)
   if (!preset) return theme
   mergeInto(theme as unknown as Record<string, unknown>, preset.patch as Record<string, unknown>)
+  const fallbackType = createDefaultTypography()
+  theme.typography.ui = normalizeFontId(theme.typography.ui, fallbackType.ui)
+  theme.typography.display = normalizeFontId(theme.typography.display, fallbackType.display)
+  theme.typography.label = normalizeFontId(theme.typography.label, fallbackType.label)
+  theme.typography.mono = normalizeFontId(theme.typography.mono, fallbackType.mono)
   resolvePresetControls(theme, preset.patch)
   theme.library = { preset: id, style: null }
   return theme

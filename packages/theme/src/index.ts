@@ -14,7 +14,7 @@ export { applyStyle, THEME_STYLES, type StyleDefinition } from "./styles.ts"
 export { validateThemeRanges } from "./validate.ts"
 export {
   FONT_OPTIONS, FONT_SCALE_STEPS, SELF_HOSTED_FONT_OPTIONS, describeFontSize, describeFontWeight,
-  fontIdFromCssStack, fontOptionsForRole, getFontOption, resolveFontSizes, resolveFontWeights, resolveTypography,
+  fontIdFromCssStack, fontOptionsForRole, getFontOption, isValidFontId, normalizeFontId, resolveFontSizes, resolveFontWeights, resolveTypography,
   type FontCategory, type FontOption, type FontSource, type FontWeightScale, type SelfHostedFontFile, type SelfHostedFontSource,
 } from "./typography.ts"
 export {

@@ -100,7 +100,7 @@ function SelectContent({
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
           className={cn(
-            "cn-select-content cn-select-content-logical cn-menu-target cn-menu-translucent relative isolate z-[75] max-h-[min(22rem,var(--available-height))] min-w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto overscroll-contain",
+            "cn-select-content cn-select-content-logical cn-menu-target relative isolate z-[75] max-h-[min(22rem,var(--available-height))] min-w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto overscroll-contain border border-border bg-[var(--popover)] p-1 text-popover-foreground shadow-[var(--shadow-md)]",
             className
           )}
           {...props}

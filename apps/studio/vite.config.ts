@@ -53,6 +53,8 @@ export default defineConfig({
       { find: /^next\/link$/, replacement: resolve(import.meta.dirname, "src/vendor/next-link.tsx") },
       { find: /^@\/hooks\/use-media-query$/, replacement: resolve(import.meta.dirname, "src/vendor/use-media-query.ts") },
       { find: /^@\/hooks\/use-mobile$/, replacement: resolve(import.meta.dirname, "src/vendor/use-mobile.ts") },
+      { find: /^@\/(?:styles\/[^/]+\/ui|components\/ui|registry\/bases\/base\/ui)\/calendar$/, replacement: resolve(import.meta.dirname, "src/vendor/calendar.tsx") },
+      { find: /^@\/(?:styles\/[^/]+\/ui|components\/ui|registry\/bases\/base\/ui)\/date-picker$/, replacement: resolve(import.meta.dirname, "src/vendor/date-picker.tsx") },
       { find: /^@\/(?:styles\/[^/]+\/ui|components\/ui|registry\/bases\/base\/ui)\/input-otp$/, replacement: resolve(import.meta.dirname, "src/vendor/input-otp.tsx") },
       { find: /^@\/(?:styles\/[^/]+\/ui|components\/ui|registry\/bases\/base\/ui)\/select$/, replacement: resolve(import.meta.dirname, "src/vendor/select.tsx") },
       { find: /^@vendor-shadcn\/examples\/base\/sidebar-rsc\.tsx/, replacement: resolve(import.meta.dirname, "src/vendor/sidebar-rsc.tsx") },

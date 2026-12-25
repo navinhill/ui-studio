@@ -115,7 +115,7 @@ export function FontPickerField({
     <div className="flex flex-col gap-1.5">
       <div className="flex items-center justify-between gap-2">
         <span className="workbench-label text-muted-foreground">{label}</span>
-        <span className="text-muted-foreground font-mono text-[10px]">{options.length}</span>
+        <span className="text-muted-foreground font-mono text-[10px] tabular-nums">{options.length}</span>
       </div>
       <Popover.Root
         open={open}
@@ -140,11 +140,12 @@ export function FontPickerField({
               aria-label={label + " picker"}
               className="border-border bg-[var(--popover)] text-popover-foreground flex w-[300px] max-w-[calc(100vw-2rem)] flex-col gap-2 rounded-[var(--ui-radius-panel)] border p-2 shadow-[var(--shadow-md)] outline-none"
             >
-              <div className="bg-muted/70 flex h-8 items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5">
+              <div className="border-border bg-[var(--ui-control-bg)] focus-within:border-ring focus-within:ring-ring/40 flex h-8 items-center gap-2 rounded-[var(--ui-radius-control)] border px-2.5 transition-colors focus-within:ring-2">
                 <Search className="text-muted-foreground size-3.5 shrink-0" />
                 <input
                   autoFocus
                   type="search"
+                  data-slot="font-search-input"
                   aria-label="Search fonts"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
@@ -172,10 +173,10 @@ export function FontPickerField({
                       type="button"
                       onClick={() => setCategory(tab.id)}
                       className={
-                        "h-6 cursor-pointer rounded-[var(--ui-radius-control)] px-2 text-[11px] font-medium transition-colors " +
+                        "h-6 cursor-pointer rounded-[var(--ui-radius-control)] border px-2 text-[11px] font-medium transition-colors " +
                         (active
-                          ? "bg-primary text-primary-foreground"
-                          : "bg-muted/60 text-muted-foreground hover:text-foreground")
+                          ? "border-primary bg-[var(--ui-control-active-bg)] text-primary"
+                          : "border-transparent bg-[var(--ui-control-bg)] text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
                       }
                     >
                       {tab.label}

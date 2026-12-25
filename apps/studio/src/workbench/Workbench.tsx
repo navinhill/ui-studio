@@ -194,7 +194,7 @@ export function Workbench({
               aria-pressed={activeTab === tab.id}
               data-active={activeTab === tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className="workbench-label min-h-9 rounded-[var(--ui-radius-control)] border border-border bg-[var(--ui-control-bg)] px-1 text-xs font-medium transition-colors hover:bg-[var(--ui-control-hover-bg)] data-[active=true]:border-primary data-[active=true]:bg-[var(--ui-control-active-bg)] data-[active=true]:text-primary"
+              className="workbench-label min-h-9 rounded-[var(--ui-radius-control)] border border-border bg-[var(--ui-control-bg)] px-1 transition-colors hover:bg-[var(--ui-control-hover-bg)] data-[active=true]:border-primary data-[active=true]:bg-[var(--ui-control-active-bg)] data-[active=true]:text-primary"
             >
               {tab.label}
             </button>

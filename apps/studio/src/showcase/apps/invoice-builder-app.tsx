@@ -3,6 +3,7 @@ import { Plus, Printer, Trash2 } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { DatePicker } from "@/components/ui/date-picker"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -83,8 +84,8 @@ export function InvoiceBuilderApp() {
           <div className="grid gap-1">
             <Label className="text-xs">Client</Label>
             <Select value={clientId} onValueChange={(v) => v && setClientId(v)}>
-              <SelectTrigger className="h-8 text-xs">
-                <SelectValue />
+              <SelectTrigger className="h-8 w-full text-xs">
+                <SelectValue>{client.name}</SelectValue>
               </SelectTrigger>
               <SelectContent>
                 {CLIENTS.map((c) => (
@@ -96,12 +97,24 @@ export function InvoiceBuilderApp() {
             </Select>
           </div>
           <div className="grid gap-1">
-            <Label className="text-xs">Issue Date</Label>
-            <Input type="date" value={issueDate} onChange={(e) => setIssueDate(e.target.value)} className="h-8 text-xs" />
+            <Label htmlFor="invoice-issue-date" className="text-xs">Issue Date</Label>
+            <DatePicker
+              id="invoice-issue-date"
+              size="sm"
+              value={issueDate}
+              onValueChange={setIssueDate}
+              placeholder="Select issue date"
+            />
           </div>
           <div className="grid gap-1">
-            <Label className="text-xs">Due Date</Label>
-            <Input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} className="h-8 text-xs" />
+            <Label htmlFor="invoice-due-date" className="text-xs">Due Date</Label>
+            <DatePicker
+              id="invoice-due-date"
+              size="sm"
+              value={dueDate}
+              onValueChange={setDueDate}
+              placeholder="Select due date"
+            />
           </div>
         </div>
 

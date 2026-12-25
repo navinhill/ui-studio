@@ -68,7 +68,7 @@ export function ThemePicker({ label, value, currentLabel, groups, onPreview, onC
       <Popover.Root open={open} onOpenChange={changeOpen}>
         <Popover.Trigger
           aria-label={label}
-          className="flex min-h-9 w-full min-w-0 items-center justify-between gap-2 rounded-[var(--ui-radius-control)] border border-border bg-[var(--ui-control-bg)] px-3 py-2 text-left text-sm outline-none transition-colors hover:bg-[var(--ui-control-hover-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] data-[popup-open]:bg-[var(--ui-control-active-bg)]"
+          className="flex min-h-9 w-full min-w-0 items-center justify-between gap-2 rounded-[var(--ui-radius-control)] border border-border bg-[var(--ui-control-bg)] px-3 py-2 text-left text-xs font-medium outline-none transition-colors hover:bg-[var(--ui-control-hover-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] data-[popup-open]:bg-[var(--ui-control-active-bg)]"
         >
           <span className="truncate">{currentLabel}</span>
           <ChevronDown data-select-chevron="" className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />

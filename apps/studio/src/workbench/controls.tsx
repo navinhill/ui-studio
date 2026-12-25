@@ -127,7 +127,7 @@ export function SelectField({ label, value, options, onValueChange }: SelectFiel
       >
         <Select.Trigger
           aria-label={label}
-          className="flex min-h-9 w-full items-center justify-between gap-2 rounded-[var(--ui-radius-control)] border border-border bg-[var(--ui-control-bg)] px-3 py-2 text-left text-sm outline-none transition-colors hover:bg-[var(--ui-control-hover-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] data-[popup-open]:bg-[var(--ui-control-active-bg)]"
+          className="flex min-h-9 w-full items-center justify-between gap-2 rounded-[var(--ui-radius-control)] border border-border bg-[var(--ui-control-bg)] px-3 py-2 text-left text-xs font-medium outline-none transition-colors hover:bg-[var(--ui-control-hover-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] data-[popup-open]:bg-[var(--ui-control-active-bg)]"
         >
           <Select.Value className="truncate" />
           <ChevronDown data-select-chevron="" className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -140,7 +140,7 @@ export function SelectField({ label, value, options, onValueChange }: SelectFiel
                   <Select.Item
                     key={option.value}
                     value={option.value}
-                    className="flex min-h-9 cursor-default items-center justify-between gap-3 rounded-[var(--ui-radius-control)] px-3 py-2 text-sm outline-none select-none data-[highlighted]:bg-[var(--ui-control-hover-bg)] data-[selected]:text-primary"
+                    className="flex min-h-8 cursor-default items-center justify-between gap-3 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-xs outline-none select-none data-[highlighted]:bg-[var(--ui-control-hover-bg)] data-[selected]:font-medium data-[selected]:text-primary"
                   >
                     <Select.ItemText>{option.label}</Select.ItemText>
                   </Select.Item>

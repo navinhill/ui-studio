@@ -1,6 +1,5 @@
 import { useState } from "react"
 import {
-  Calendar,
   Code2,
   CreditCard,
   Eye,
@@ -22,6 +21,7 @@ import {
 import { Avatar, AvatarFallback } from "@/registry/bases/base/ui/avatar"
 import { Badge } from "@/registry/bases/base/ui/badge"
 import { Button } from "@/registry/bases/base/ui/button"
+import { DatePicker, formatIsoDate } from "@/components/ui/date-picker"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -143,20 +143,17 @@ export function DateInputDemo() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-2 rounded-[var(--ui-radius-panel)] border border-border bg-card p-5">
       <Label htmlFor="studio-date-input" className="text-xs font-medium">Launch Date</Label>
-      <div className="relative">
-        <Calendar className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2" />
-        <Input
-          id="studio-date-input"
-          type="date"
-          value={date}
-          onChange={(e) => setDate(e.target.value)}
-          className="pl-9 text-xs"
-        />
-      </div>
+      <DatePicker
+        id="studio-date-input"
+        value={date}
+        onValueChange={setDate}
+        placeholder="Select launch date"
+        clearable
+      />
       <div className="flex items-center justify-between pt-1 text-[11px] text-muted-foreground">
         <span>ISO: <code className="font-mono text-foreground">{date || "—"}</code></span>
         <div className="flex gap-1">
-          <Button size="sm" variant="ghost" className="h-6 px-2 text-[10px]" onClick={() => setDate("2026-12-22")}>Today</Button>
+          <Button size="sm" variant="ghost" className="h-6 px-2 text-[10px]" onClick={() => setDate(formatIsoDate(new Date()))}>Today</Button>
           <Button size="sm" variant="ghost" className="h-6 px-2 text-[10px]" onClick={() => setDate("2027-01-01")}>New Year</Button>
         </div>
       </div>

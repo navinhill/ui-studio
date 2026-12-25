@@ -1,5 +1,6 @@
 import defaultOverrides from "./default-overrides.json" with { type: "json" }
 import { GRAPH_HUE_OFFSETS, type Controls, type DeepPartial, type Layer, type Mode, type ModeColors, type SurfaceScale, type ThemeParams, type Tone, type Typography } from "./schema.ts"
+import { normalizeFontId } from "./typography.ts"
 
 function deepMerge(target: Record<string, unknown>, patch: Record<string, unknown>) {
   for (const [key, value] of Object.entries(patch)) {
@@ -183,7 +184,12 @@ export function createDefaultTheme(): ThemeParams {
   }
   const overrides = defaultOverrides as DeepPartial<ThemeParams>
   if (overrides && typeof overrides === "object" && Object.keys(overrides).length > 0) {
+    const fallbackType = createDefaultTypography()
     deepMerge(baseTheme as unknown as Record<string, unknown>, overrides as Record<string, unknown>)
+    baseTheme.typography.ui = normalizeFontId(baseTheme.typography.ui, fallbackType.ui)
+    baseTheme.typography.display = normalizeFontId(baseTheme.typography.display, fallbackType.display)
+    baseTheme.typography.label = normalizeFontId(baseTheme.typography.label, fallbackType.label)
+    baseTheme.typography.mono = normalizeFontId(baseTheme.typography.mono, fallbackType.mono)
   }
   return baseTheme
 }

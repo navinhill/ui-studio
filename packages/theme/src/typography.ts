@@ -1,3 +1,4 @@
+import { PAIRING_NAME_TO_LABEL_FONT } from "./font-pairing.ts"
 import selfHostedData from "./self-hosted-fonts.json" with { type: "json" }
 import type { FontProfile, FontRole, Typography } from "./schema.ts"
 
@@ -117,6 +118,15 @@ export const SELF_HOSTED_FONT_OPTIONS: FontOption[] = (selfHostedData as RawSelf
 export const FONT_OPTIONS: FontOption[] = [...BUNDLED_FONT_OPTIONS, ...SELF_HOSTED_FONT_OPTIONS]
 
 const FONT_BY_ID = new Map(FONT_OPTIONS.map((font) => [font.id, font]))
+export const isValidFontId = (id: string | undefined): id is string => Boolean(id && FONT_BY_ID.has(id))
+export function normalizeFontId(id: string | undefined, fallback: string): string {
+  if (id && FONT_BY_ID.has(id)) return id
+  if (id) {
+    const repaired = PAIRING_NAME_TO_LABEL_FONT[id.trim().toLowerCase()]
+    if (repaired && FONT_BY_ID.has(repaired)) return repaired
+  }
+  return FONT_BY_ID.has(fallback) ? fallback : FONT_OPTIONS[0]!.id
+}
 export const getFontOption = (id: string) => FONT_BY_ID.get(id) ?? FONT_OPTIONS[0]!
 export function fontIdFromCssStack(stack: string | undefined): string | null {
   if (!stack) return null

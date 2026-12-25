@@ -11,49 +11,69 @@
   --radius-3xl: var(--ui-radius-shell);
   --radius-4xl: var(--ui-radius-shell);
 }
-body {
-  margin: 0;
-  min-width: 320px;
-  font-family: var(--font-sans);
-  font-size: calc(var(--font-size-base) * var(--font-ui-scale));
-  font-weight: var(--font-ui-weight);
-  letter-spacing: var(--font-ui-tracking);
-  line-height: var(--font-ui-leading);
+@layer base {
+  body {
+    margin: 0;
+    min-width: 320px;
+    font-family: var(--font-sans);
+    font-size: calc(var(--font-size-base) * var(--font-ui-scale));
+    font-weight: var(--font-ui-weight);
+    letter-spacing: var(--font-ui-tracking);
+    line-height: var(--font-ui-leading);
+  }
+  button, input, select, textarea { font: inherit; }
+  button, a, input, select { -webkit-tap-highlight-color: transparent; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  [data-slot="command-input"]:focus-visible,
+  [data-slot="font-search-input"]:focus-visible {
+    outline: none;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: var(--font-display-weight);
+    letter-spacing: var(--font-display-tracking);
+    line-height: var(--font-display-leading);
+  }
+  code, pre {
+    font-family: var(--font-mono);
+    font-weight: var(--font-mono-weight);
+    letter-spacing: var(--font-mono-tracking);
+    line-height: var(--font-mono-leading);
+  }
 }
-button, input, select, textarea { font: inherit; }
-button, a, input, select { -webkit-tap-highlight-color: transparent; }
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
-}
-[data-slot="command-input"]:focus-visible {
-  outline: none;
-}
-h1, .font-heading {
-  font-family: var(--font-display);
-  font-weight: var(--font-display-weight);
-  letter-spacing: var(--font-display-tracking);
-  line-height: var(--font-display-leading);
-}
-/* Studio chrome panels stay strictly on UI Sans & Label roles so display serifs/scripts
-   never leak into Inspector, Workbench, Sidebar, or Builder shell chrome. */
-.studio-catalog,
-.studio-workbench,
-.studio-builder-panel,
-.studio-builder-header {
-  font-family: var(--font-sans);
-  letter-spacing: var(--font-ui-tracking);
-}
-/* Builder inception scoping: authored stage content resets to crisp application body scale. */
-[data-builder-stage] {
-  font-family: var(--font-sans);
-  font-size: calc(var(--font-size-sm) * var(--font-ui-scale, 1));
-  line-height: var(--font-ui-leading, 1.5);
-  letter-spacing: var(--font-ui-tracking, 0em);
-}
-code, pre, .font-mono {
-  font-family: var(--font-mono);
-  letter-spacing: var(--font-mono-tracking);
+
+@layer components {
+  .font-heading {
+    font-family: var(--font-display);
+    font-weight: var(--font-display-weight);
+    letter-spacing: var(--font-display-tracking);
+    line-height: var(--font-display-leading);
+  }
+  /* Studio chrome panels stay strictly on UI Sans & Label roles so display serifs/scripts
+     never leak into Inspector, Workbench, Sidebar, or Builder shell chrome. */
+  .studio-catalog,
+  .studio-workbench,
+  .studio-builder-panel,
+  .studio-builder-header {
+    font-family: var(--font-sans);
+    letter-spacing: var(--font-ui-tracking);
+  }
+  /* Builder inception scoping: authored stage content resets to crisp application body scale. */
+  [data-builder-stage] {
+    font-family: var(--font-sans);
+    font-size: calc(var(--font-size-sm) * var(--font-ui-scale, 1));
+    line-height: var(--font-ui-leading, 1.5);
+    letter-spacing: var(--font-ui-tracking, 0em);
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+    font-weight: var(--font-mono-weight);
+    letter-spacing: var(--font-mono-tracking);
+    line-height: var(--font-mono-leading);
+  }
 }
 
 .studio-shell {
@@ -620,15 +640,25 @@ code, pre, .font-mono {
   background-size: 10px 10px;
 }
 
-.workbench-label, .workbench-value {
-  font-family: var(--font-label);
-  font-size: calc(var(--font-size-xs) * var(--font-label-scale));
-  font-weight: var(--font-label-weight);
-  letter-spacing: var(--font-label-tracking);
-  line-height: var(--font-label-leading);
-  text-transform: uppercase;
+@layer components {
+  .workbench-label {
+    font-family: var(--font-label);
+    font-size: calc(var(--font-size-xs) * var(--font-label-scale));
+    font-weight: var(--font-label-weight);
+    letter-spacing: var(--font-label-tracking);
+    line-height: var(--font-label-leading);
+    text-transform: uppercase;
+  }
+  .workbench-value {
+    font-family: var(--font-mono);
+    font-size: calc(var(--font-size-xs) * var(--font-mono-scale));
+    font-weight: var(--font-mono-weight);
+    letter-spacing: var(--font-mono-tracking);
+    line-height: var(--font-mono-leading);
+    font-variant-numeric: tabular-nums;
+    color: var(--muted-foreground);
+  }
 }
-.workbench-value { color: var(--muted-foreground); }
 .workbench-range {
   width: 100%;
   height: 1.25rem;
@@ -699,8 +729,6 @@ html[data-scrollbar="hidden"] ::-webkit-scrollbar-thumb:hover {
   }
 }
 
-.font-heading, h1 { font-weight: var(--font-display-weight); letter-spacing: var(--font-display-tracking); line-height: var(--font-display-leading); }
-.font-mono, pre, code { font-weight: var(--font-mono-weight); line-height: var(--font-mono-leading); }
 .font-heading.text-lg { font-size: calc(var(--font-size-lg) * var(--font-display-scale)); }
 .font-heading.text-xl { font-size: calc(var(--font-size-xl) * var(--font-display-scale)); }
 .font-heading.text-2xl { font-size: calc(var(--font-size-2xl) * var(--font-display-scale)); }
@@ -878,10 +906,46 @@ html[data-scrollbar="hidden"] ::-webkit-scrollbar-thumb:hover {
 [data-slot="code-block"],
 [data-slot="table-container"],
 [data-slot="carousel"],
+[data-slot="calendar"],
 [data-slot="attachment"],
 [data-slot="bubble"],
 [data-slot="questionnaire"],
 [data-slot="tooltip-content"] { border-radius: var(--ui-radius-panel); }
+
+/* Popover & calendar surface parity: align vendor popovers and calendars with the active
+   divider border, shadow, and panel radius tokens without touching vendor/ sources. */
+[data-slot="popover-content"] {
+  border: var(--ui-divider-width) solid var(--ui-divider);
+  box-shadow: var(--shadow-md);
+}
+[data-slot="popover-content"] [data-slot="calendar"],
+[data-slot="card-content"] [data-slot="calendar"] {
+  border-radius: 0;
+}
+/* Ensure range-date triggers never clip formatted ranges across wider display/UI font families. */
+[data-slot="field"]:has(#date-picker-range) {
+  width: fit-content;
+  min-width: 15rem;
+}
+/* Align native date/time segment focus highlights (e.g. time inputs) with the theme accent. */
+input[type="date"]::-webkit-datetime-edit-year-field:focus,
+input[type="date"]::-webkit-datetime-edit-month-field:focus,
+input[type="date"]::-webkit-datetime-edit-day-field:focus,
+input[type="time"]::-webkit-datetime-edit-hour-field:focus,
+input[type="time"]::-webkit-datetime-edit-minute-field:focus,
+input[type="time"]::-webkit-datetime-edit-second-field:focus,
+input[type="time"]::-webkit-datetime-edit-ampm-field:focus,
+input[type="datetime-local"]::-webkit-datetime-edit-year-field:focus,
+input[type="datetime-local"]::-webkit-datetime-edit-month-field:focus,
+input[type="datetime-local"]::-webkit-datetime-edit-day-field:focus,
+input[type="datetime-local"]::-webkit-datetime-edit-hour-field:focus,
+input[type="datetime-local"]::-webkit-datetime-edit-minute-field:focus,
+input[type="datetime-local"]::-webkit-datetime-edit-second-field:focus,
+input[type="datetime-local"]::-webkit-datetime-edit-ampm-field:focus {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: 2px;
+}
 
 /* Builder pages lock the outer workspace scroll so the Elements sidebar, main canvas,
    and Inspector panel each scroll independently as ONE cohesive zero-gap instrument.
@@ -1242,6 +1306,9 @@ html[data-scrollbar="hidden"] ::-webkit-scrollbar-thumb:hover {
 :root:not([data-select-chevrons="true"]) [data-slot="dropdown-menu-trigger"] svg.lucide-chevrons-up-down,
 :root:not([data-select-chevrons="true"]) [data-slot="select-trigger"] svg.lucide-chevron-down,
 :root:not([data-select-chevrons="true"]) [data-slot="select-trigger"] svg.lucide-chevrons-up-down,
+:root:not([data-select-chevrons="true"]) [data-slot="popover-trigger"] svg.lucide-chevron-down,
+:root:not([data-select-chevrons="true"]) [data-slot="popover-trigger"] svg.lucide-chevrons-up-down,
+:root:not([data-select-chevrons="true"]) .cn-calendar-caption-label svg.lucide-chevron-down,
 :root:not([data-select-chevrons="true"]) [aria-haspopup="listbox"] svg.lucide-chevron-down,
 :root:not([data-select-chevrons="true"]) [aria-haspopup="listbox"] svg.lucide-chevrons-up-down,
 :root:not([data-select-chevrons="true"]) [aria-haspopup="menu"] svg.lucide-chevron-down,

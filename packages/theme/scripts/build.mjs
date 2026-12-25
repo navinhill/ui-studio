@@ -44,10 +44,15 @@ const tokensCss = `/* @navin_hill/ui-studio-theme — framework-agnostic semanti
  * Works in plain HTML, React, Vue, Svelte, Solid, Astro, or Tailwind v4. */
 
 :root {
+  color-scheme: light;
   --ui-radius-shell: var(--ui-radius-shell, 10px);
   --ui-radius-panel: var(--ui-radius-panel, 6px);
   --ui-radius-control: var(--ui-radius-control, 4px);
   --ui-radius-pill: var(--ui-radius-pill, 999px);
+}
+
+.dark {
+  color-scheme: dark;
 }
 
 [data-ui-surface="shell"] {

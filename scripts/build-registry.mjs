@@ -103,6 +103,7 @@ if (fs.existsSync(themeDist)) {
 // 2. Base UI primitives (vendor/shadcn/registry/bases/base/ui, with Studio-side overrides where needed).
 const shadcnUiDir = path.join(repo, "vendor/shadcn/registry/bases/base/ui")
 const uiOverrides = {
+  calendar: "apps/studio/src/vendor/calendar.tsx",
   select: "apps/studio/src/vendor/select.tsx",
 }
 for (const entry of fs.readdirSync(shadcnUiDir).filter((f) => f.endsWith(".tsx") && !f.startsWith("_")).sort()) {
@@ -115,9 +116,25 @@ for (const entry of fs.readdirSync(shadcnUiDir).filter((f) => f.endsWith(".tsx")
     title: titleFromSlug(slug),
     description: `Base UI ${titleFromSlug(slug)} primitive wired to ui-studio semantic tokens.`,
     dependencies: extractNpmDeps(content),
-    registryDependencies: [],
+    registryDependencies: slug === "calendar" ? ["ui-button", "ui-select"] : [],
     uiStudio: { framework: "react", runtime: "base-ui", category: "ui", license: "MIT" },
     files: [{ path: rel, target: `components/ui/${entry}`, type: "registry:ui", content }],
+  })
+}
+
+// 2b. Studio-authored composed Base UI primitives (DatePicker + DateRangePicker).
+const datePickerRel = "apps/studio/src/vendor/date-picker.tsx"
+if (fs.existsSync(path.join(repo, datePickerRel))) {
+  const content = readText(datePickerRel)
+  registerItem({
+    name: "ui-date-picker",
+    type: "registry:ui",
+    title: "Date Picker",
+    description: "System-styled DatePicker and DateRangePicker primitives built on Base UI Popover, Select, and react-day-picker with local ISO helpers.",
+    dependencies: extractNpmDeps(content),
+    registryDependencies: ["ui-button", "ui-calendar", "ui-popover"],
+    uiStudio: { framework: "react", runtime: "base-ui", category: "ui", license: "MIT" },
+    files: [{ path: datePickerRel, target: "components/ui/date-picker.tsx", type: "registry:ui", content }],
   })
 }
 
@@ -169,7 +186,7 @@ for (const suite of extraChartSuites) {
 
 // 4b. Data Tables, AI Suite, Motion, Backgrounds, Hooks & UI Examples
 const extendedSuites = [
-  { name: "table-faceted-data-table", rel: "apps/studio/src/showcase/tables/tablecn-data-table.tsx", target: "components/tables/faceted-data-table.tsx", title: "Faceted Data Table", description: "Faceted filters, slider ranges, date filtering, multi-sort, bulk actions, and CSV export.", category: "tables", runtime: "tanstack-table-v9" },
+  { name: "table-faceted-data-table", rel: "apps/studio/src/showcase/tables/tablecn-data-table.tsx", target: "components/tables/faceted-data-table.tsx", title: "Faceted Data Table", description: "Faceted filters, slider ranges, date filtering, multi-sort, bulk actions, and CSV export.", category: "tables", runtime: "tanstack-table-v9", deps: ["ui-calendar", "ui-date-picker"] },
   { name: "table-spreadsheet-grid", rel: "apps/studio/src/showcase/tables/tablecn-data-grid.tsx", target: "components/tables/spreadsheet-data-grid.tsx", title: "Spreadsheet Data Grid", description: "Keyboard-navigable spreadsheet grid with inline editing, density controls, and TSV clipboard copy.", category: "tables", runtime: "tanstack-table-v9" },
   { name: "ai-conversation-suite", rel: "apps/studio/src/showcase/ai/ai-conversation.tsx", target: "components/ai/ai-conversation.tsx", title: "AI Conversation Suite", description: "Message bubbles, auto-scroller, conversation branches, prompt attachments, and inline citations.", category: "ai", runtime: "base-ui" },
   { name: "ai-agents-reasoning", rel: "apps/studio/src/showcase/ai/ai-agents-reasoning.tsx", target: "components/ai/ai-agents-reasoning.tsx", title: "AI Agents & Reasoning Suite", description: "Agent persona switcher, subagent status, context meter, reasoning traces, plans, and tool approval.", category: "ai", runtime: "base-ui" },
@@ -180,7 +197,7 @@ const extendedSuites = [
   { name: "backgrounds-suite", rel: "apps/studio/src/showcase/backgrounds/backgrounds-suite.tsx", target: "components/backgrounds/backgrounds-suite.tsx", title: "Procedural Backgrounds Suite", description: "Aurora, beams, fog, conic and mesh gradients, dot and grid patterns, matrix rain, particles, and warp starfield.", category: "backgrounds", runtime: "canvas-css" },
   { name: "hooks-utility-library", rel: "apps/studio/src/showcase/hooks/shadcn-hooks.ts", target: "hooks/use-studio-utilities.ts", title: "React Utility Hooks Library", description: "35 reusable React hooks covering state, storage, timing, debounce, DOM observation, viewport, and lifecycle.", category: "hooks", runtime: "react" },
   { name: "block-gallery-suite", rel: "apps/studio/src/showcase/blocks/gallery-blocks.tsx", target: "components/blocks/gallery-blocks.tsx", title: "Gallery & Carousel Blocks", description: "3D carousel, vertical carousel, app screens showcase, slide carousel, and coverflow galleries.", category: "blocks", runtime: "base-ui" },
-  { name: "ui-input-dropdown-patterns", rel: "apps/studio/src/showcase/examples/inputs-dropdowns.tsx", target: "components/patterns/inputs-dropdowns.tsx", title: "Input & Dropdown Patterns", description: "Account dropdown, block-type selector, date input, password toggle, numeric stepper, and phone input.", category: "patterns", runtime: "base-ui" },
+  { name: "ui-input-dropdown-patterns", rel: "apps/studio/src/showcase/examples/inputs-dropdowns.tsx", target: "components/patterns/inputs-dropdowns.tsx", title: "Input & Dropdown Patterns", description: "Account dropdown, block-type selector, date input, password toggle, numeric stepper, and phone input.", category: "patterns", runtime: "base-ui", deps: ["ui-date-picker"] },
   { name: "ui-alert-patterns", rel: "apps/studio/src/showcase/examples/alerts-suite.tsx", target: "components/patterns/alerts-suite.tsx", title: "Alert Patterns Suite", description: "Complete library of standard, info, success, warning, and error alert banners.", category: "patterns", runtime: "base-ui" },
   { name: "ui-tabs-accordion-patterns", rel: "apps/studio/src/showcase/examples/forms-tabs-accordions.tsx", target: "components/patterns/forms-tabs-accordions.tsx", title: "Tabs, Accordion & Dialog Patterns", description: "Controlled and nested tabs, plus/minus accordions, centered confirmation dialogs, and form control patterns.", category: "patterns", runtime: "base-ui" },
 ]
@@ -193,7 +210,7 @@ for (const entry of extendedSuites) {
     title: entry.title,
     description: entry.description,
     dependencies: extractNpmDeps(content),
-    registryDependencies: [],
+    registryDependencies: entry.deps ?? [],
     uiStudio: { framework: "react", runtime: entry.runtime, category: entry.category, license: "MIT" },
     files: [{ path: entry.rel, target: entry.target, type: entry.category === "hooks" ? "registry:hook" : "registry:block", content }],
   })
@@ -315,7 +332,7 @@ const layer4Apps = [
   { name: "app-messages", rel: "apps/studio/src/showcase/apps/messages-app.tsx", title: "Messages App" },
   { name: "app-ide-workbench", rel: "apps/studio/src/showcase/apps/ide-workbench-app.tsx", title: "IDE & AI Workbench App" },
   { name: "app-kanban-tasks", rel: "apps/studio/src/showcase/apps/kanban-tasks-app.tsx", title: "Kanban & Tasks App" },
-  { name: "app-invoice-builder", rel: "apps/studio/src/showcase/apps/invoice-builder-app.tsx", title: "Invoice Builder App" },
+  { name: "app-invoice-builder", rel: "apps/studio/src/showcase/apps/invoice-builder-app.tsx", title: "Invoice Builder App", deps: ["ui-date-picker"] },
   { name: "app-analytics-crm", rel: "apps/studio/src/showcase/apps/analytics-crm-app.tsx", title: "Analytics & CRM App" },
   { name: "app-finance-ops", rel: "apps/studio/src/showcase/apps/finance-ops-app.tsx", title: "Finance & Billing App" },
   { name: "app-workflow-graph-studio", rel: "apps/studio/src/showcase/apps/workflow-graph-studio-app.tsx", title: "Workflow & Graph Studio App" },
@@ -330,7 +347,7 @@ for (const appItem of layer4Apps) {
     title: appItem.title,
     description: `${appItem.title} built on ui-studio primitives and ThemeParams.`,
     dependencies: extractNpmDeps(content),
-    registryDependencies: [],
+    registryDependencies: appItem.deps ?? [],
     uiStudio: { framework: "react", runtime: "base-ui", category: "apps", license: "MIT" },
     files: [{ path: appItem.rel, target: `components/apps/${path.basename(appItem.rel)}`, type: "registry:block", content }],
   })

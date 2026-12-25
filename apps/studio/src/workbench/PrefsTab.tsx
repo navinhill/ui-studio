@@ -155,12 +155,12 @@ export function PrefsTab({
           value={name}
           onChange={(event) => onNameChange(event.currentTarget.value)}
           onKeyDown={(event) => { if (event.key === "Enter" && name.trim()) onSave(name) }}
-          className="min-h-9 rounded-[var(--ui-radius-control)] border border-border bg-[var(--ui-control-bg)] px-3 py-2 text-sm"
+          className="min-h-9 rounded-[var(--ui-radius-control)] border border-border bg-[var(--ui-control-bg)] px-3 py-2 text-xs"
         />
       </label>
       <div className="grid grid-cols-2 gap-2">
-        <WorkbenchButton variant="primary" onClick={() => onSave(name)} disabled={!name.trim()} className="workbench-label">Save</WorkbenchButton>
-        <WorkbenchButton onClick={onRevert} className="workbench-label">Revert</WorkbenchButton>
+        <WorkbenchButton variant="primary" onClick={() => onSave(name)} disabled={!name.trim()}>Save</WorkbenchButton>
+        <WorkbenchButton onClick={onRevert}>Revert</WorkbenchButton>
       </div>
       <SwitchField label="Sync light & dark" checked={syncModes} onChange={onSyncModes} />
 

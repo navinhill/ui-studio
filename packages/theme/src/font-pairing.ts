@@ -29,15 +29,23 @@ export const FONT_PAIRINGS: (FontPairingProfile & { hues: readonly [number, numb
 
 export interface DetectedFontPairing extends FontPairing {
   id: string
-  label: string
+  name: string
 }
+
+/**
+ * Legacy lookup for earlier themes saved when `DetectedFontPairing.label`
+ * accidentally overwrote `FontPairing.label` with the profile display name.
+ */
+export const PAIRING_NAME_TO_LABEL_FONT: Record<string, string> = Object.fromEntries(
+  FONT_PAIRINGS.map((profile) => [profile.label.toLowerCase(), profile.fonts.label]),
+)
 
 /** Detects the curated font pairing that fits the palette's accent. */
 export function detectFontPairing(colors: Pick<ModeColors, "accent">): DetectedFontPairing {
   const hue = ((colors.accent.hue % 360) + 360) % 360
   const chroma = colors.accent.chroma
-  if (chroma < 0.035) return { ...FONT_PAIRINGS[0]!.fonts, id: "neutral", label: "Classic neutral" }
+  if (chroma < 0.035) return { ...FONT_PAIRINGS[0]!.fonts, id: "neutral", name: "Classic neutral" }
   const shifted = hue < 45 ? hue + 360 : hue
   const match = FONT_PAIRINGS.find((profile) => profile.hues && shifted >= profile.hues[0] && shifted < profile.hues[1]) ?? FONT_PAIRINGS[0]!
-  return { ...match.fonts, id: match.id, label: match.label }
+  return { ...match.fonts, id: match.id, name: match.label }
 }
