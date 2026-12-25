@@ -1,1 +1,500 @@
-{}
+{
+  "colors": {
+    "light": {
+      "ink": {
+        "hue": 25,
+        "lightness": 0.215,
+        "chroma": 0.022
+      },
+      "accent": {
+        "hue": 355,
+        "lightness": 0.36,
+        "chroma": 0.1
+      },
+      "secondary": {
+        "hue": 15,
+        "lightness": 0.85,
+        "chroma": 0.055
+      },
+      "status": {
+        "info": {
+          "hue": 232,
+          "lightness": 0.52,
+          "chroma": 0.15
+        },
+        "success": {
+          "hue": 158,
+          "lightness": 0.58,
+          "chroma": 0.14
+        },
+        "warning": {
+          "hue": 68,
+          "lightness": 0.72,
+          "chroma": 0.16
+        },
+        "error": {
+          "hue": 24,
+          "lightness": 0.66,
+          "chroma": 0.18
+        }
+      },
+      "graphs": [
+        {
+          "hue": 355,
+          "lightness": 0.36,
+          "chroma": 0.1,
+          "opacity": 1
+        },
+        {
+          "hue": 40,
+          "lightness": 0.36,
+          "chroma": 0.1,
+          "opacity": 1
+        },
+        {
+          "hue": 155,
+          "lightness": 0.36,
+          "chroma": 0.1,
+          "opacity": 1
+        },
+        {
+          "hue": 205,
+          "lightness": 0.36,
+          "chroma": 0.1,
+          "opacity": 1
+        },
+        {
+          "hue": 275,
+          "lightness": 0.36,
+          "chroma": 0.1,
+          "opacity": 1
+        }
+      ],
+      "background": {
+        "hue": 25,
+        "lightness": 0.958,
+        "chroma": 0.022,
+        "opacity": 1,
+        "variant": "dot-grid",
+        "patternInk": 0.9,
+        "patternOpacity": 0.38,
+        "gridSize": 28,
+        "glowOpacity": 0.14,
+        "scanlineOpacity": 0.08,
+        "shaderShape": "sphere",
+        "shaderType": "4x4",
+        "shaderSize": 2,
+        "shaderSpeed": 0.6,
+        "colorMixCount": 2,
+        "adjacentSource": "accent",
+        "tertiarySource": "secondary",
+        "color3Source": "tertiary",
+        "shaderAngle": 0,
+        "shaderOffsetX": 0,
+        "shaderOffsetY": 0,
+        "shaderScale": 1,
+        "image": null,
+        "imageMode": "duotone"
+      },
+      "surfaces": {
+        "shell": {
+          "hue": 25,
+          "lightness": 0.958,
+          "chroma": 0.022,
+          "opacity": 1
+        },
+        "rail": {
+          "hue": 25,
+          "lightness": 0.928,
+          "chroma": 0.026,
+          "opacity": 1
+        },
+        "panel": {
+          "hue": 25,
+          "lightness": 0.98,
+          "chroma": 0.019,
+          "opacity": 1
+        },
+        "surface": {
+          "hue": 25,
+          "lightness": 0.994,
+          "chroma": 0.024,
+          "opacity": 1
+        }
+      },
+      "shade": {
+        "hue": 0,
+        "lightness": 0,
+        "chroma": 0
+      },
+      "fills": {
+        "muted": 0.04,
+        "hover": 0.04
+      },
+      "inkMuted": 0.62,
+      "dividers": {
+        "tone": {
+          "hue": 25,
+          "lightness": 0.42,
+          "chroma": 0.048,
+          "opacity": 1
+        },
+        "width": 1,
+        "strength": 0.22,
+        "accentTint": 0.12,
+        "edgeGlow": 0.14
+      },
+      "shadow": {
+        "tone": {
+          "hue": 25,
+          "lightness": 0.28,
+          "chroma": 0.03
+        },
+        "opacity": 0.09,
+        "blur": 12,
+        "spread": -3,
+        "offsetX": 0,
+        "offsetY": 4
+      },
+      "controls": {
+        "base": {
+          "hue": 355,
+          "lightness": 0.9349999999999999,
+          "chroma": 0.005000000000000001,
+          "opacity": 0.73
+        },
+        "hover": {
+          "hue": 355,
+          "lightness": 0.89,
+          "chroma": 0.011000000000000001,
+          "opacity": 0.74
+        },
+        "active": {
+          "hue": 355,
+          "lightness": 0.865,
+          "chroma": 0.04000000000000001,
+          "opacity": 0.85
+        },
+        "button": {
+          "hue": 355,
+          "lightness": 0.36,
+          "chroma": 0.1,
+          "opacity": 0.78
+        },
+        "buttonHover": {
+          "hue": 358,
+          "lightness": 0.3455,
+          "chroma": 0.0922,
+          "opacity": 0.86
+        },
+        "buttonActive": {
+          "hue": 2,
+          "lightness": 0.3281,
+          "chroma": 0.08284,
+          "opacity": 0.87
+        }
+      }
+    },
+    "dark": {
+      "ink": {
+        "hue": 12,
+        "lightness": 0.94,
+        "chroma": 0.018
+      },
+      "accent": {
+        "hue": 354,
+        "lightness": 0.62,
+        "chroma": 0.085
+      },
+      "secondary": {
+        "hue": 18,
+        "lightness": 0.33,
+        "chroma": 0.05
+      },
+      "status": {
+        "info": {
+          "hue": 232,
+          "lightness": 0.72,
+          "chroma": 0.145
+        },
+        "success": {
+          "hue": 156,
+          "lightness": 0.72,
+          "chroma": 0.14
+        },
+        "warning": {
+          "hue": 78,
+          "lightness": 0.78,
+          "chroma": 0.155
+        },
+        "error": {
+          "hue": 24,
+          "lightness": 0.72,
+          "chroma": 0.18
+        }
+      },
+      "graphs": [
+        {
+          "hue": 354,
+          "lightness": 0.62,
+          "chroma": 0.085,
+          "opacity": 1
+        },
+        {
+          "hue": 39,
+          "lightness": 0.62,
+          "chroma": 0.085,
+          "opacity": 1
+        },
+        {
+          "hue": 154,
+          "lightness": 0.62,
+          "chroma": 0.085,
+          "opacity": 1
+        },
+        {
+          "hue": 204,
+          "lightness": 0.62,
+          "chroma": 0.085,
+          "opacity": 1
+        },
+        {
+          "hue": 274,
+          "lightness": 0.62,
+          "chroma": 0.085,
+          "opacity": 1
+        }
+      ],
+      "background": {
+        "hue": 12,
+        "lightness": 0.11,
+        "chroma": 0.022,
+        "opacity": 1,
+        "variant": "dot-grid",
+        "patternInk": 0.9,
+        "patternOpacity": 0.46,
+        "gridSize": 28,
+        "glowOpacity": 0.245,
+        "scanlineOpacity": 0.12,
+        "shaderShape": "sphere",
+        "shaderType": "4x4",
+        "shaderSize": 2,
+        "shaderSpeed": 0.6,
+        "colorMixCount": 2,
+        "adjacentSource": "accent",
+        "tertiarySource": "secondary",
+        "color3Source": "tertiary",
+        "shaderAngle": 0,
+        "shaderOffsetX": 0,
+        "shaderOffsetY": 0,
+        "shaderScale": 1,
+        "image": null,
+        "imageMode": "duotone"
+      },
+      "surfaces": {
+        "shell": {
+          "hue": 12,
+          "lightness": 0.11,
+          "chroma": 0.022,
+          "opacity": 1
+        },
+        "rail": {
+          "hue": 12,
+          "lightness": 0.14,
+          "chroma": 0.029,
+          "opacity": 1
+        },
+        "panel": {
+          "hue": 12,
+          "lightness": 0.088,
+          "chroma": 0.019,
+          "opacity": 1
+        },
+        "surface": {
+          "hue": 12,
+          "lightness": 0.074,
+          "chroma": 0.024,
+          "opacity": 1
+        }
+      },
+      "shade": {
+        "hue": 0,
+        "lightness": 0,
+        "chroma": 0
+      },
+      "fills": {
+        "muted": 0.04,
+        "hover": 0.04
+      },
+      "inkMuted": 0.66,
+      "dividers": {
+        "tone": {
+          "hue": 12,
+          "lightness": 0.92,
+          "chroma": 0.02,
+          "opacity": 1
+        },
+        "width": 1,
+        "strength": 0.18,
+        "accentTint": 0.22,
+        "edgeGlow": 0.22
+      },
+      "shadow": {
+        "tone": {
+          "hue": 12,
+          "lightness": 0.05,
+          "chroma": 0.02
+        },
+        "opacity": 0.32,
+        "blur": 18,
+        "spread": -5,
+        "offsetX": 0,
+        "offsetY": 6
+      },
+      "controls": {
+        "base": {
+          "hue": 354,
+          "lightness": 0.133,
+          "chroma": 0.00425,
+          "opacity": 1
+        },
+        "hover": {
+          "hue": 354,
+          "lightness": 0.178,
+          "chroma": 0.00935,
+          "opacity": 1
+        },
+        "active": {
+          "hue": 354,
+          "lightness": 0.203,
+          "chroma": 0.034,
+          "opacity": 1
+        },
+        "button": {
+          "hue": 354,
+          "lightness": 0.62,
+          "chroma": 0.085,
+          "opacity": 1
+        },
+        "buttonHover": {
+          "hue": 356,
+          "lightness": 0.652,
+          "chroma": 0.07830000000000001,
+          "opacity": 1
+        },
+        "buttonActive": {
+          "hue": 0,
+          "lightness": 0.4415,
+          "chroma": 0.06295,
+          "opacity": 1
+        }
+      }
+    }
+  },
+  "typography": {
+    "ui": "jost",
+    "display": "cormorant-garamond",
+    "label": "Romantic blush",
+    "mono": "geist-mono",
+    "size": 0,
+    "weight": 0,
+    "autoPairing": true,
+    "profiles": {
+      "ui": {
+        "sizeAdjust": 0,
+        "weightAdjust": 0,
+        "trackingAdjust": 0,
+        "leadingAdjust": 0
+      },
+      "display": {
+        "sizeAdjust": 0,
+        "weightAdjust": 0,
+        "trackingAdjust": 0,
+        "leadingAdjust": 0
+      },
+      "label": {
+        "sizeAdjust": 0,
+        "weightAdjust": 0,
+        "trackingAdjust": 0,
+        "leadingAdjust": 0
+      },
+      "mono": {
+        "sizeAdjust": 0,
+        "weightAdjust": 0,
+        "trackingAdjust": 0,
+        "leadingAdjust": 0
+      }
+    }
+  },
+  "radius": {
+    "shell": 16,
+    "panel": 8,
+    "control": 8,
+    "pill": 999
+  },
+  "shell": {
+    "sidebarWidth": 224,
+    "utilityWidth": 360,
+    "builderElementsWidth": 268,
+    "builderInspectorWidth": 280,
+    "toolbarHeight": 64,
+    "contentWidth": 1160,
+    "density": 1,
+    "surfaceOpacity": 1,
+    "navPlacement": "side",
+    "siderailCollapse": "icons",
+    "overlayMode": "sheet",
+    "sheetLayout": "overlay",
+    "surfaces": {
+      "nav": "floating",
+      "utility": "floating",
+      "content": "floating"
+    },
+    "resizing": {
+      "sidebar": true,
+      "footer": true,
+      "panel": true
+    },
+    "scrollbar": {
+      "visible": false,
+      "size": 10
+    },
+    "header": {
+      "sticky": true,
+      "floating": false,
+      "surface": "panel",
+      "tone": "surface",
+      "opacity": 1,
+      "blur": 12,
+      "border": "edge",
+      "shadow": "none",
+      "radius": "auto"
+    },
+    "footer": {
+      "visible": false,
+      "sticky": false,
+      "surface": "panel",
+      "tone": "surface",
+      "opacity": 1,
+      "height": 40,
+      "border": "edge",
+      "shadow": "none",
+      "radius": "auto"
+    },
+    "builder": {
+      "elementsSurface": "floating",
+      "inspectorSurface": "floating",
+      "canvasSurface": "floating",
+      "shellVariant": "sidebar",
+      "showNav": true,
+      "showHeader": true,
+      "defaultView": "page"
+    },
+    "selectChevrons": false,
+    "sidebarTabs": true,
+    "sidebarSearch": false
+  },
+  "accessibility": {
+    "autoInk": true
+  }
+}
