@@ -35,20 +35,14 @@ function shouldUseColumns(item: CatalogItem, demoCount: number): boolean {
   )
 }
 
-export function ComponentPage({ item, breadcrumb }: { item: CatalogItem; breadcrumb?: string[] }) {
+export function ComponentPage({ item }: { item: CatalogItem; breadcrumb?: string[] }) {
   const demos = item.demos.filter((demo) => !demo.rtl && demo.mountable)
   const inColumns = shouldUseColumns(item, demos.length)
 
   return (
     <article className="studio-content mx-auto flex flex-col gap-6 px-6 py-8 sm:px-8 sm:py-10">
-      <header className="flex flex-col gap-2">
-        {breadcrumb?.length ? (
-          <p className="workbench-label text-muted-foreground">{breadcrumb.join(" · ")}</p>
-        ) : null}
+      <header>
         <h1 className="studio-page-title font-heading font-semibold tracking-tight">{item.title}</h1>
-        {item.description ? (
-          <p className="text-muted-foreground max-w-2xl text-sm leading-relaxed">{item.description}</p>
-        ) : null}
       </header>
 
       <div className={inColumns ? "grid grid-cols-1 gap-x-6 gap-y-8 xl:grid-cols-2" : "flex flex-col gap-8"}>

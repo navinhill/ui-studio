@@ -43,19 +43,19 @@ export const BACKDROP_PRESETS: BackdropPreset[] = [
     id: "backdrop-surface-wash",
     title: "Tinted Surface",
     description: "Soft accent wash over card or screen background.",
-    config: { kind: "color", token: "accent", opacity: 24 },
+    config: { kind: "color", token: "accent", opacity: 32 },
   },
   {
     id: "backdrop-primary-wash",
     title: "Primary Wash",
     description: "Hero spotlight wash derived from primary OKLCH token.",
-    config: { kind: "color", token: "primary", opacity: 14 },
+    config: { kind: "color", token: "primary", opacity: 22 },
   },
 ]
 
 export function backdropStyle(backdrop?: BackdropConfig): CSSProperties | null {
   if (!backdrop || backdrop.kind === "none") return null
-  const alpha = Math.max(0, Math.min(100, backdrop.opacity ?? 70)) / 100
+  const alpha = Math.max(0, Math.min(100, backdrop.opacity ?? 75)) / 100
 
   if (backdrop.kind === "color") {
     const token =
@@ -67,7 +67,7 @@ export function backdropStyle(backdrop?: BackdropConfig): CSSProperties | null {
             ? "var(--muted)"
             : "var(--accent)"
     return {
-      background: `color-mix(in oklch, ${token} ${Math.round(alpha * 100)}%, transparent)`,
+      backgroundColor: `color-mix(in oklch, ${token} ${Math.round(alpha * 100)}%, transparent)`,
     }
   }
 
@@ -75,19 +75,22 @@ export function backdropStyle(backdrop?: BackdropConfig): CSSProperties | null {
     if (backdrop.variant === "aurora-mesh") {
       return {
         backgroundImage: [
-          `radial-gradient(circle at 15% 15%, color-mix(in oklch, var(--primary) ${Math.round(28 * alpha)}%, transparent), transparent 55%)`,
-          `radial-gradient(circle at 85% 25%, color-mix(in oklch, var(--chart-2, var(--accent)) ${Math.round(26 * alpha)}%, transparent), transparent 50%)`,
-          `radial-gradient(circle at 60% 88%, color-mix(in oklch, var(--chart-3, var(--secondary)) ${Math.round(22 * alpha)}%, transparent), transparent 55%)`,
+          `radial-gradient(circle at 14% 18%, color-mix(in oklch, var(--primary) ${Math.round(44 * alpha)}%, transparent), transparent 58%)`,
+          `radial-gradient(circle at 86% 24%, color-mix(in oklch, var(--chart-2, var(--accent)) ${Math.round(40 * alpha)}%, transparent), transparent 54%)`,
+          `radial-gradient(circle at 58% 88%, color-mix(in oklch, var(--chart-3, var(--secondary)) ${Math.round(34 * alpha)}%, transparent), transparent 58%)`,
         ].join(", "),
       }
     }
     return {
-      backgroundImage: `radial-gradient(ellipse 85% 65% at 50% 0%, color-mix(in oklch, var(--primary) ${Math.round(24 * alpha)}%, transparent), transparent 72%)`,
+      backgroundImage: [
+        `radial-gradient(ellipse 90% 70% at 50% 0%, color-mix(in oklch, var(--primary) ${Math.round(42 * alpha)}%, transparent), transparent 72%)`,
+        `radial-gradient(ellipse 60% 45% at 80% 100%, color-mix(in oklch, var(--chart-2, var(--accent)) ${Math.round(18 * alpha)}%, transparent), transparent 70%)`,
+      ].join(", "),
     }
   }
 
   if (backdrop.kind === "pattern") {
-    const line = `color-mix(in oklch, var(--foreground) ${Math.round(14 * alpha)}%, transparent)`
+    const line = `color-mix(in oklch, var(--foreground) ${Math.round(28 * alpha)}%, transparent)`
     if (backdrop.variant === "grid") {
       return {
         backgroundImage: `linear-gradient(to right, ${line} 1px, transparent 1px), linear-gradient(to bottom, ${line} 1px, transparent 1px)`,
@@ -100,7 +103,7 @@ export function backdropStyle(backdrop?: BackdropConfig): CSSProperties | null {
       }
     }
     return {
-      backgroundImage: `radial-gradient(${line} 1.25px, transparent 1.25px)`,
+      backgroundImage: `radial-gradient(${line} 1.35px, transparent 1.35px)`,
       backgroundSize: "16px 16px",
     }
   }
@@ -120,5 +123,12 @@ export function backdropStyle(backdrop?: BackdropConfig): CSSProperties | null {
 export function BackdropLayer({ backdrop }: { backdrop?: BackdropConfig }) {
   const style = backdropStyle(backdrop)
   if (!style) return null
-  return <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[inherit]" style={style} />
+  return (
+    <div
+      aria-hidden="true"
+      data-backdrop-layer={backdrop?.variant ?? backdrop?.token ?? backdrop?.kind ?? "active"}
+      className="pointer-events-none absolute inset-0 z-0 rounded-[inherit]"
+      style={style}
+    />
+  )
 }

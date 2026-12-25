@@ -593,18 +593,12 @@ function AllIconsSearchBrowser() {
   )
 }
 
-export function IconPage({ item, breadcrumb }: { item: CatalogItem; breadcrumb?: string[] }) {
+export function IconPage({ item }: { item: CatalogItem; breadcrumb?: string[] }) {
   const meta = ICON_LIBRARY_MAP.get(item.name)
   return (
     <article className="studio-content mx-auto flex flex-col gap-8 px-8 py-10">
-      <header className="flex flex-col gap-2">
-        {breadcrumb?.length ? (
-          <p className="workbench-label text-muted-foreground">{breadcrumb.join(" · ")}</p>
-        ) : null}
+      <header>
         <h1 className="studio-page-title font-heading font-semibold">{item.title}</h1>
-        {item.description ? (
-          <p className="text-muted-foreground max-w-2xl text-sm leading-relaxed">{item.description}</p>
-        ) : null}
       </header>
       {meta ? <SingleLibraryBrowser meta={meta} /> : <AllIconsSearchBrowser />}
     </article>

@@ -170,9 +170,6 @@ export function PrefsTab({
           open={openSections.includes("source-persist")}
           onToggle={() => toggleSection("source-persist")}
         >
-          <p className="text-muted-foreground text-xs leading-relaxed">
-            Persist live light &amp; dark tweaks straight into <code className="font-mono text-[11px]">packages/theme</code> source so every user &amp; build ships your tuned presets.
-          </p>
           <label className="grid gap-1.5">
             <span className="workbench-label">Target Preset ID</span>
             <input

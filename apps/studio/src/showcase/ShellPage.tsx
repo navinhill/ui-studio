@@ -54,7 +54,7 @@ function Dial<T extends string>({ label, value, options, onChange }: {
 }
 
 /** Renders one curated app template with its live configuration controls. */
-export function ShellPage({ item, breadcrumb }: { item: CatalogItem; breadcrumb?: string[] }) {
+export function ShellPage({ item }: { item: CatalogItem; breadcrumb?: string[] }) {
   const Shell = getShell(item.name)
   const demo = item.demos[0]
   const definition = SHELL_DEFINITIONS[item.name]
@@ -80,29 +80,22 @@ export function ShellPage({ item, breadcrumb }: { item: CatalogItem; breadcrumb?
 
   return (
     <article className="studio-content mx-auto flex flex-col gap-8 px-8 py-10">
-      <header className="flex flex-col gap-2">
-        {breadcrumb?.length ? (
-          <p className="workbench-label text-muted-foreground">{breadcrumb.join(" · ")}</p>
-        ) : null}
+      <header>
         <h1 className="studio-page-title font-heading font-semibold">{item.title}</h1>
-        {item.description ? (
-          <p className="text-muted-foreground max-w-2xl text-sm leading-relaxed">{item.description}</p>
-        ) : null}
       </header>
       {Shell && demo ? (
         <>
           <Card className="gap-0 rounded-[var(--ui-radius-panel)] border border-border bg-[var(--ui-card-section-bg)] p-4 text-sm ring-0" data-shell-configurator="">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="workbench-label text-muted-foreground">App configuration</span>
+            <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                {definition?.hasHeader ? <Dial label="Header" value={config.header} options={HEADER_OPTIONS} onChange={(header) => update({ header })} /> : null}
+                {definition?.hasNav ? <Dial label="Navigation" value={config.nav} options={NAV_OPTIONS} onChange={(nav) => update({ nav })} /> : null}
+                <Dial label="Surface" value={config.surface} options={SURFACE_OPTIONS} onChange={(surface) => update({ surface })} />
+                <Dial label="Density" value={config.density} options={DENSITY_OPTIONS} onChange={(density) => update({ density })} />
+              </div>
               <Button type="button" size="icon-xs" variant="ghost" aria-label="Reset configuration" title="Reset configuration" onClick={reset}>
                 <RotateCcw className="size-3.5" />
               </Button>
-            </div>
-            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-3">
-              {definition?.hasHeader ? <Dial label="Header" value={config.header} options={HEADER_OPTIONS} onChange={(header) => update({ header })} /> : null}
-              {definition?.hasNav ? <Dial label="Navigation" value={config.nav} options={NAV_OPTIONS} onChange={(nav) => update({ nav })} /> : null}
-              <Dial label="Surface" value={config.surface} options={SURFACE_OPTIONS} onChange={(surface) => update({ surface })} />
-              <Dial label="Density" value={config.density} options={DENSITY_OPTIONS} onChange={(density) => update({ density })} />
             </div>
             {definition?.sections.length ? (
               <>

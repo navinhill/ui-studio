@@ -1,4 +1,4 @@
-import { Suspense, useCallback, useMemo, useRef, useState } from "react"
+import { Suspense, useCallback, useMemo, useRef, useState, type CSSProperties } from "react"
 import { Popover } from "@base-ui/react/popover"
 import { Select } from "@base-ui/react/select"
 import { Dithering, GodRays, GrainGradient, ImageDithering, MeshGradient, Warp } from "@paper-design/shaders-react"
@@ -6,6 +6,7 @@ import {
   Check,
   Code2,
   Copy,
+  Folder,
   ImagePlus,
   Laptop,
   Layers,
@@ -47,7 +48,6 @@ import {
   type ThemeParams,
   type Tone,
 } from "@navin_hill/ui-studio-theme"
-import { Badge } from "@/registry/bases/base/ui/badge"
 import { Button } from "@/registry/bases/base/ui/button"
 
 import { EdgeResize } from "../components/EdgeResize"
@@ -1339,103 +1339,20 @@ export function BackgroundsBuilder({
           style={{ width: "var(--ui-shell-builder-elements-width, 268px)" }}
           aria-label="Background templates and layers"
         >
-          {/* Sidebar header aligned to --ui-shell-toolbar-height: [toggle] [avatar + template selector] */}
+          {/* Left panel header houses the Templates / Layers nav tabs */}
           <div className="studio-builder-panel-header">
-            <div className="flex min-w-0 flex-1 items-center gap-1.5 px-0.5">
-              <button
-                type="button"
-                onClick={() => setLeftOpen(false)}
-                aria-label="Close templates panel"
-                title="Close templates panel"
-                className="studio-icon-button size-7 shrink-0"
-              >
-                <PanelLeftClose className="size-4" />
-              </button>
-
-              <Popover.Root open={templateMenuOpen} onOpenChange={setTemplateMenuOpen}>
-                <Popover.Trigger
-                  type="button"
-                  aria-label="Background template menu"
-                  className="hover:bg-[var(--ui-control-hover-bg)] relative flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-full py-1 pr-2.5 pl-1 text-left transition-colors outline-none"
-                >
-                  <span className="bg-primary/12 text-primary flex size-6.5 shrink-0 items-center justify-center rounded-full">
-                    <Palette className="size-3.5" />
-                  </span>
-                  <span className="text-foreground truncate text-xs font-medium">{comp.name}</span>
-                </Popover.Trigger>
-                <Popover.Portal>
-                  <Popover.Positioner side="right" align="start" sideOffset={10} className="isolate z-[80]">
-                    <Popover.Popup
-                      aria-label="Background templates menu"
-                      className="border-border bg-[var(--popover)] text-popover-foreground w-64 rounded-[var(--ui-radius-panel)] border p-1.5 shadow-[var(--shadow-md)] outline-none"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => {
-                          handleShuffleTemplate()
-                          setTemplateMenuOpen(false)
-                        }}
-                        className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium"
-                      >
-                        <Shuffle className="text-muted-foreground size-3.5" />
-                        Random Studio Template
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          handleApplyToStudioTheme()
-                          setTemplateMenuOpen(false)
-                        }}
-                        className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium"
-                      >
-                        <Check className="text-muted-foreground size-3.5" />
-                        Apply
-                      </button>
-                      <div className="bg-border my-1.5 h-px" />
-                      <div className="text-muted-foreground px-2.5 py-1 text-[10px] font-medium tracking-wider uppercase">
-                        Studio Templates
-                      </div>
-                      <div className="studio-scroll-fade flex max-h-56 flex-col gap-0.5 overflow-y-auto pb-2">
-                        {templates.map((tpl) => {
-                          const active = tpl.id === comp.id
-                          return (
-                            <button
-                              key={tpl.id}
-                              type="button"
-                              onClick={() => {
-                                applyTemplate(tpl)
-                                setTemplateMenuOpen(false)
-                              }}
-                              className={
-                                "flex w-full cursor-pointer items-center justify-between gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs transition-colors " +
-                                (active
-                                  ? "bg-[var(--ui-control-active-bg)] text-foreground font-medium"
-                                  : "text-foreground/80 hover:bg-[var(--ui-control-hover-bg)]")
-                              }
-                            >
-                              <span className="truncate">{tpl.name}</span>
-                              {active ? <Check className="text-primary size-3.5 shrink-0" /> : null}
-                            </button>
-                          )
-                        })}
-                      </div>
-                    </Popover.Popup>
-                  </Popover.Positioner>
-                </Popover.Portal>
-              </Popover.Root>
+            <div className="w-full min-w-0">
+              <StudioSmoothTabs
+                tabs={SIDEBAR_TABS}
+                activeTabKey={leftTab}
+                onSelect={(key) => setLeftTab(key as "templates" | "layers")}
+                ariaLabel="Backgrounds sidebar views"
+              />
             </div>
           </div>
 
-          {/* Nav tabs & filter sit cleanly below the sidebar header */}
-          <div className="flex flex-col gap-2 px-2.5 pt-2.5 pb-2">
-            <StudioSmoothTabs
-              tabs={SIDEBAR_TABS}
-              activeTabKey={leftTab}
-              onSelect={(key) => setLeftTab(key as "templates" | "layers")}
-              ariaLabel="Backgrounds sidebar views"
-            />
-
-            {leftTab === "templates" ? (
+          {leftTab === "templates" ? (
+            <div className="px-2.5 pt-2.5 pb-2">
               <div className="border-border/60 bg-muted/65 focus-within:border-primary/50 focus-within:bg-background focus-within:ring-primary/20 flex h-9 w-full min-w-0 items-center gap-2 rounded-[var(--ui-radius-control)] border px-2.5 transition-all focus-within:ring-2">
                 <Search className="text-muted-foreground size-3.5 shrink-0" aria-hidden="true" />
                 <input
@@ -1457,8 +1374,8 @@ export function BackgroundsBuilder({
                   </button>
                 ) : null}
               </div>
-            ) : null}
-          </div>
+            </div>
+          ) : null}
 
           <div className="studio-builder-panel-body px-2.5 pt-1.5 pb-8">
             {leftTab === "templates" ? (
@@ -1491,26 +1408,7 @@ export function BackgroundsBuilder({
               </div>
             ) : (
               <div className="flex flex-col gap-3 p-1 text-xs">
-                <div className="border-[var(--ui-divider)] bg-[var(--ui-card-section-bg)] flex flex-col gap-2.5 rounded-[var(--ui-radius-panel)] border p-3">
-                  <span className="workbench-label text-muted-foreground">Active Layers</span>
-                  <div className="flex items-center justify-between py-0.5">
-                    <span>Base Engine</span>
-                    <Badge variant="outline" className="font-mono text-[10px]">{comp.engine}</Badge>
-                  </div>
-                  <div className="flex items-center justify-between py-0.5">
-                    <span>Color Mix</span>
-                    <Badge variant="outline" className="font-mono text-[10px]">
-                      {Math.min(maxMixColors, comp.colorMixCount)} {Math.min(maxMixColors, comp.colorMixCount) === 1 ? "color" : "colors"}
-                    </Badge>
-                  </div>
-                  <div className="flex items-center justify-between py-0.5">
-                    <span>Pattern Overlay</span>
-                    <Badge variant="outline" className="font-mono text-[10px]">{comp.pattern}</Badge>
-                  </div>
-                </div>
-
                 <div className="border-[var(--ui-divider)] bg-[var(--ui-card-section-bg)] flex flex-col gap-2 rounded-[var(--ui-radius-panel)] border p-3">
-                  <span className="workbench-label text-muted-foreground">Atmospheric Effects</span>
                   <SwitchField label="Aurora veil" checked={comp.auroraEnabled} onChange={(auroraEnabled) => updateComp({ auroraEnabled })} />
                   <SwitchField label="Volumetric shafts" checked={comp.beamsEnabled} onChange={(beamsEnabled) => updateComp({ beamsEnabled })} />
                   <SwitchField label="Cursor spotlight" checked={comp.interactiveSpotlight} onChange={(interactiveSpotlight) => updateComp({ interactiveSpotlight })} />
@@ -1533,139 +1431,232 @@ export function BackgroundsBuilder({
         </aside>
       ) : null}
 
-      {/* Center Canvas Column */}
-      <div className="studio-builder-main @container">
-        <header className="studio-builder-header">
-          {/* Left Track: Collapsed Left-Panel Open Toggle + Overlay Selector immediately before centered Screen Size */}
-          <div className="flex min-w-0 items-center justify-between gap-2">
-            <div className="flex min-w-0 items-center gap-1.5">
-              {sidebarHidden ? (
-                <>
-                  <a
-                    href="#/"
-                    aria-label="n_h home"
-                    className="inline-flex shrink-0 items-center text-foreground transition-opacity hover:opacity-80"
-                  >
-                    <NavinHillLogo className="h-[18px] w-[31px]" />
-                  </a>
-                  <button
-                    type="button"
-                    onClick={onOpenSidebar}
-                    aria-label="Open sidebar"
-                    title="Open sidebar"
-                    className="studio-icon-button"
-                  >
-                    <PanelLeftOpen className="size-4" />
-                  </button>
-                  {!leftOpen ? <span className="bg-[var(--ui-divider)] mx-0.5 h-4 w-px shrink-0" aria-hidden="true" /> : null}
-                </>
-              ) : null}
-
-              {!leftOpen ? (
+      {/* Unified Right Workspace Column: single continuous header spanning Canvas + Inspector */}
+      <div className="studio-builder-workspace @container">
+        <header
+          className="studio-builder-header"
+          style={
+            {
+              "--builder-inspector-offset": inspectorOpen
+                ? "var(--ui-shell-builder-inspector-width, 280px)"
+                : "0px",
+            } as CSSProperties
+          }
+        >
+          {/* Left Group: optional hidden-sidebar trigger, Templates toggle, and Project/Template Selector */}
+          <div className="relative z-10 flex min-w-0 items-center gap-1.5">
+            {sidebarHidden ? (
+              <>
+                <a
+                  href="#/"
+                  aria-label="n_h home"
+                  className="inline-flex shrink-0 items-center text-foreground transition-opacity hover:opacity-80"
+                >
+                  <NavinHillLogo className="h-[18px] w-[31px]" />
+                </a>
                 <button
                   type="button"
-                  onClick={() => setLeftOpen(true)}
-                  aria-label="Open templates panel"
-                  title="Open templates panel"
+                  onClick={onOpenSidebar}
+                  aria-label="Open sidebar"
+                  title="Open sidebar"
                   className="studio-icon-button"
                 >
                   <PanelLeftOpen className="size-4" />
                 </button>
-              ) : null}
-            </div>
+                <span className="bg-[var(--ui-divider)] mx-0.5 h-4 w-px shrink-0" aria-hidden="true" />
+              </>
+            ) : null}
 
-            <Select.Root
-              value={overlayMode}
-              onValueChange={(next) => setOverlayMode(next as PreviewOverlayMode)}
+            <button
+              type="button"
+              onClick={() => setLeftOpen((o) => !o)}
+              aria-label={leftOpen ? "Close templates panel" : "Open templates panel"}
+              aria-pressed={leftOpen}
+              data-active={leftOpen ? "true" : undefined}
+              data-builder-left-toggle=""
+              title={leftOpen ? "Close templates panel" : "Open templates panel"}
+              className="studio-icon-button shrink-0"
             >
-              <Select.Trigger
-                aria-label="Preview overlay"
-                title="Preview overlay"
-                className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] text-foreground hover:bg-[var(--ui-control-hover-bg)] inline-flex h-8 min-w-[74px] shrink-0 cursor-pointer items-center justify-center rounded-[var(--ui-radius-control)] border px-2.5 text-xs font-medium transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
+              {leftOpen ? <PanelLeftClose className="size-4" /> : <PanelLeftOpen className="size-4" />}
+            </button>
+
+            <Popover.Root open={templateMenuOpen} onOpenChange={setTemplateMenuOpen}>
+              <Popover.Trigger
+                type="button"
+                aria-label="Background template menu"
+                data-builder-project-trigger=""
+                className="hover:bg-[var(--ui-control-hover-bg)] relative flex max-w-[200px] min-w-0 cursor-pointer items-center gap-2 rounded-full py-1 pr-2.5 pl-1 text-left transition-colors outline-none"
               >
-                <Select.Value>
-                  {PREVIEW_OVERLAY_OPTIONS.find((o) => o.value === overlayMode)?.label ?? "Clean"}
-                </Select.Value>
-              </Select.Trigger>
-              <Select.Portal>
-                <Select.Positioner side="bottom" align="center" sideOffset={6} alignItemWithTrigger={false} collisionPadding={8} className="isolate z-[80]">
-                  <Select.Popup className="border-border bg-[var(--popover)] text-popover-foreground min-w-[110px] rounded-[var(--ui-radius-panel)] border p-1 shadow-[var(--shadow-md)] outline-none">
-                    <Select.List className="grid gap-0.5">
-                      {PREVIEW_OVERLAY_OPTIONS.map((opt) => (
-                        <Select.Item
-                          key={opt.value}
-                          value={opt.value}
-                          className="flex cursor-pointer items-center rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-xs font-medium outline-none data-[highlighted]:bg-[var(--ui-control-hover-bg)] data-[selected]:bg-[var(--ui-control-active-bg)] data-[selected]:text-primary"
-                        >
-                          <Select.ItemText>{opt.label}</Select.ItemText>
-                        </Select.Item>
-                      ))}
-                    </Select.List>
-                  </Select.Popup>
-                </Select.Positioner>
-              </Select.Portal>
-            </Select.Root>
+                <span className="bg-primary/12 text-primary flex size-6.5 shrink-0 items-center justify-center rounded-full">
+                  <Folder className="size-3.5" />
+                </span>
+                <span className="text-foreground truncate text-xs font-medium">{comp.name}</span>
+              </Popover.Trigger>
+              <Popover.Portal>
+                <Popover.Positioner side="bottom" align="start" sideOffset={8} className="isolate z-[80]">
+                  <Popover.Popup
+                    aria-label="Background templates menu"
+                    className="border-border bg-[var(--popover)] text-popover-foreground w-64 rounded-[var(--ui-radius-panel)] border p-1.5 shadow-[var(--shadow-md)] backdrop-blur-xl outline-none"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => {
+                        handleShuffleTemplate()
+                        setTemplateMenuOpen(false)
+                      }}
+                      className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium"
+                    >
+                      <Shuffle className="text-muted-foreground size-3.5" />
+                      Random Studio Template
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        handleApplyToStudioTheme()
+                        setTemplateMenuOpen(false)
+                      }}
+                      className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium"
+                    >
+                      <Check className="text-muted-foreground size-3.5" />
+                      Apply
+                    </button>
+                    <div className="bg-border my-1.5 h-px" />
+                    <div className="text-muted-foreground px-2.5 py-1 text-[10px] font-medium tracking-wider uppercase">
+                      Studio Templates
+                    </div>
+                    <div className="studio-scroll-fade flex max-h-56 flex-col gap-0.5 overflow-y-auto pb-2">
+                      {templates.map((tpl) => {
+                        const active = tpl.id === comp.id
+                        return (
+                          <button
+                            key={tpl.id}
+                            type="button"
+                            onClick={() => {
+                              applyTemplate(tpl)
+                              setTemplateMenuOpen(false)
+                            }}
+                            className={
+                              "flex w-full cursor-pointer items-center justify-between gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs transition-colors " +
+                              (active
+                                ? "bg-[var(--ui-control-active-bg)] text-foreground font-medium"
+                                : "text-foreground/80 hover:bg-[var(--ui-control-hover-bg)]")
+                            }
+                          >
+                            <span className="truncate">{tpl.name}</span>
+                            {active ? <Check className="text-primary size-3.5 shrink-0" /> : null}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </Popover.Popup>
+                </Popover.Positioner>
+              </Popover.Portal>
+            </Popover.Root>
           </div>
 
-          {/* Center Track: Independently Centered Screen Size Group ONLY */}
-          <div
-            className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex h-8 shrink-0 items-center justify-self-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5"
-            role="group"
-            aria-label="Viewport size"
-            data-builder-viewport-group=""
-          >
-            {(
-              [
-                ["lg", Laptop, "Desktop"],
-                ["md", Tablet, "Tablet"],
-                ["sm", Smartphone, "Mobile"],
-              ] as const
-            ).map(([bp, Icon, label]) => (
-              <button
-                key={bp}
-                type="button"
-                title={label}
-                aria-label={label}
-                aria-pressed={breakpoint === bp}
-                onClick={() => setBreakpoint(bp)}
-                className={
-                  "inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
-                  (breakpoint === bp
-                    ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
-                    : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
-                }
+          {/* Center Anchor: ONLY the Screen Size group defines horizontal center over Main Canvas;
+              Clean selector places OFF its left edge, Apply + Play place OFF its right edge. */}
+          <div className="studio-builder-header-center" data-builder-header-center="">
+            <div className="pointer-events-auto relative flex items-center gap-2">
+              <div
+                data-builder-flank="left"
+                className="absolute right-[calc(100%+8px)] flex shrink-0 items-center whitespace-nowrap"
               >
-                <Icon className="size-3.5" />
-              </button>
-            ))}
-          </div>
+                <Select.Root
+                  value={overlayMode}
+                  onValueChange={(next) => setOverlayMode(next as PreviewOverlayMode)}
+                >
+                  <Select.Trigger
+                    aria-label="Preview overlay"
+                    title="Preview overlay"
+                    className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] text-foreground hover:bg-[var(--ui-control-hover-bg)] inline-flex h-8 min-w-[74px] shrink-0 cursor-pointer items-center justify-center rounded-[var(--ui-radius-control)] border px-2.5 text-xs font-medium transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
+                  >
+                    <Select.Value>
+                      {PREVIEW_OVERLAY_OPTIONS.find((o) => o.value === overlayMode)?.label ?? "Clean"}
+                    </Select.Value>
+                  </Select.Trigger>
+                  <Select.Portal>
+                    <Select.Positioner side="bottom" align="center" sideOffset={6} alignItemWithTrigger={false} collisionPadding={8} className="isolate z-[80]">
+                      <Select.Popup className="border-border bg-[var(--popover)] text-popover-foreground min-w-[110px] rounded-[var(--ui-radius-panel)] border p-1 shadow-[var(--shadow-md)] outline-none">
+                        <Select.List className="grid gap-0.5">
+                          {PREVIEW_OVERLAY_OPTIONS.map((opt) => (
+                            <Select.Item
+                              key={opt.value}
+                              value={opt.value}
+                              className="flex cursor-pointer items-center rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-xs font-medium outline-none data-[highlighted]:bg-[var(--ui-control-hover-bg)] data-[selected]:bg-[var(--ui-control-active-bg)] data-[selected]:text-primary"
+                            >
+                              <Select.ItemText>{opt.label}</Select.ItemText>
+                            </Select.Item>
+                          ))}
+                        </Select.List>
+                      </Select.Popup>
+                    </Select.Positioner>
+                  </Select.Portal>
+                </Select.Root>
+              </div>
 
-          {/* Right Track: Apply + Play immediately after Screen Size + Action Split Groups & Panel Open Toggles on far right */}
-          <div className="flex min-w-0 items-center justify-between gap-2">
-            <div className="flex shrink-0 items-center gap-1.5">
-              <button
-                type="button"
-                onClick={handleApplyToStudioTheme}
-                aria-label="Apply"
-                title="Apply to theme"
-                className="bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)] hover:bg-[var(--ui-button-hover-bg)] inline-flex h-8 shrink-0 cursor-pointer items-center justify-center rounded-[var(--ui-radius-control)] px-3 text-xs font-medium transition-colors"
+              <div
+                className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex h-8 shrink-0 items-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5"
+                role="group"
+                aria-label="Viewport size"
+                data-builder-viewport-group=""
               >
-                Apply
-              </button>
+                {(
+                  [
+                    ["lg", Laptop, "Desktop"],
+                    ["md", Tablet, "Tablet"],
+                    ["sm", Smartphone, "Mobile"],
+                  ] as const
+                ).map(([bp, Icon, label]) => (
+                  <button
+                    key={bp}
+                    type="button"
+                    title={label}
+                    aria-label={label}
+                    aria-pressed={breakpoint === bp}
+                    onClick={() => setBreakpoint(bp)}
+                    className={
+                      "inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
+                      (breakpoint === bp
+                        ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
+                        : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
+                    }
+                  >
+                    <Icon className="size-3.5" />
+                  </button>
+                ))}
+              </div>
 
-              <button
-                type="button"
-                onClick={() => setPaused((p) => !p)}
-                aria-pressed={paused}
-                aria-label={paused ? "Play" : "Pause"}
-                title={paused ? "Play" : "Pause"}
-                className="studio-icon-button"
+              <div
+                data-builder-flank="right"
+                className="absolute left-[calc(100%+8px)] flex shrink-0 items-center gap-1.5 whitespace-nowrap"
               >
-                {paused ? <Play className="size-4" /> : <Pause className="size-4" />}
-              </button>
+                <button
+                  type="button"
+                  onClick={handleApplyToStudioTheme}
+                  aria-label="Apply"
+                  title="Apply to theme"
+                  className="bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)] hover:bg-[var(--ui-button-hover-bg)] inline-flex h-8 shrink-0 cursor-pointer items-center justify-center rounded-[var(--ui-radius-control)] px-3 text-xs font-medium transition-colors"
+                >
+                  Apply
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setPaused((p) => !p)}
+                  aria-pressed={paused}
+                  aria-label={paused ? "Play" : "Pause"}
+                  title={paused ? "Play" : "Pause"}
+                  className="studio-icon-button"
+                >
+                  {paused ? <Play className="size-4" /> : <Pause className="size-4" />}
+                </button>
+              </div>
             </div>
+          </div>
 
-            <div className="flex shrink-0 items-center gap-1.5">
+          {/* Right Group: ALL action icons stay unified at the far right above Canvas + Inspector */}
+          <div className="relative z-10 flex shrink-0 items-center gap-1.5">
               <div
                 role="group"
                 aria-label="History actions"
@@ -1809,20 +1800,19 @@ export function BackgroundsBuilder({
               </Popover.Root>
             </div>
 
-              {!inspectorOpen ? (
-                <>
-                  <span className="bg-[var(--ui-divider)] mx-0.5 h-4 w-px shrink-0" aria-hidden="true" />
-                  <button
-                    type="button"
-                    onClick={() => setInspectorOpen(true)}
-                    aria-label="Open inspector panel"
-                    title="Open inspector panel"
-                    className="studio-icon-button"
-                  >
-                    <PanelRightOpen className="size-4" />
-                  </button>
-                </>
-              ) : null}
+              <span className="bg-[var(--ui-divider)] mx-0.5 h-4 w-px shrink-0" aria-hidden="true" />
+              <button
+                type="button"
+                onClick={() => setInspectorOpen((o) => !o)}
+                aria-label={inspectorOpen ? "Close inspector panel" : "Open inspector panel"}
+                aria-pressed={inspectorOpen}
+                data-active={inspectorOpen ? "true" : undefined}
+                data-builder-inspector-toggle=""
+                title={inspectorOpen ? "Close inspector panel" : "Open inspector panel"}
+                className="studio-icon-button"
+              >
+                {inspectorOpen ? <PanelRightClose className="size-4" /> : <PanelRightOpen className="size-4" />}
+              </button>
 
               {showShellToggles ? (
                 <>
@@ -1849,12 +1839,14 @@ export function BackgroundsBuilder({
                   </button>
                 </>
               ) : null}
-            </div>
           </div>
         </header>
 
-        {/* Live Full-Bleed Background Composition Stage */}
-        <section className="flex min-h-0 flex-1 flex-col items-center justify-center overflow-hidden p-4">
+        {/* Body row below unified header: Stage shifts cleanly when Inspector opens */}
+        <div className="studio-builder-body">
+          <div className="studio-builder-main @container">
+            {/* Live Full-Bleed Background Composition Stage */}
+            <section className="flex min-h-0 flex-1 flex-col items-center justify-center overflow-hidden p-4">
           <div
             ref={stageRef}
             onPointerMove={(e) => {
@@ -1888,7 +1880,7 @@ export function BackgroundsBuilder({
         </section>
       </div>
 
-      {/* Full-Height Right Inspector Panel */}
+      {/* Contextual Right Inspector opens directly below unified header, shifting stage */}
       {inspectorOpen ? (
         <aside
           className="studio-builder-panel studio-builder-panel--right shrink-0"
@@ -1906,18 +1898,6 @@ export function BackgroundsBuilder({
               onChange={(builderInspectorWidth) => onUpdateShell({ builderInspectorWidth })}
             />
           ) : null}
-          <div className="studio-builder-panel-header">
-            <span className="workbench-label text-muted-foreground">Inspector</span>
-            <button
-              type="button"
-              onClick={() => setInspectorOpen(false)}
-              aria-label="Close inspector"
-              title="Close inspector"
-              className="studio-icon-button size-7 shrink-0"
-            >
-              <PanelRightClose className="size-4" />
-            </button>
-          </div>
           <div className="studio-builder-panel-body flex flex-col gap-4 p-3.5 pb-10 text-xs">
             <SelectField
               label="Base Engine"
@@ -2320,6 +2300,8 @@ export function BackgroundsBuilder({
           </div>
         </aside>
       ) : null}
+        </div>
+      </div>
 
       {toastMsg ? (
         <div className="bg-[var(--ui-panel)] text-foreground border-[var(--ui-divider)] pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-[var(--ui-radius-control)] border px-3 py-1.5 text-xs font-medium shadow-[var(--shadow-md)]">

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react"
 import {
   DndContext,
   DragOverlay,
@@ -32,6 +32,7 @@ import {
   Download,
   File,
   FileText,
+  Folder,
   GitBranch,
   Grid2x2Check,
   GripVertical,
@@ -534,7 +535,6 @@ function DroppableNextGhost({
     id: dropId,
     data: { targetKind: "ghost", gridId },
   })
-  const isPaletteDragging = activeDrag?.source === "palette"
   const active = isOver || Boolean(previewEntry)
   return (
     <button
@@ -542,6 +542,7 @@ function DroppableNextGhost({
       type="button"
       data-builder-ghost="next"
       data-drop-over={isOver ? "true" : "false"}
+      aria-label={previewEntry ? `Place ${previewEntry.title}` : labelFallback}
       onClick={(e) => {
         e.stopPropagation()
         onClick()
@@ -573,20 +574,16 @@ function DroppableNextGhost({
       >
         <Plus className="size-4" />
       </span>
-      <div className="space-y-0.5">
-        <div className="text-xs font-medium">
-          {isOver && previewEntry
-            ? `Drop ${previewEntry.title} here`
-            : previewEntry
-              ? `Place ${previewEntry.title}`
-              : labelFallback}
+      {previewEntry ? (
+        <div className="space-y-0.5">
+          <div className="text-xs font-medium">{previewEntry.title}</div>
+          {colSpan && rowSpan ? (
+            <div className="text-muted-foreground font-mono text-[10px]">
+              {colSpan}×{rowSpan}
+            </div>
+          ) : null}
         </div>
-        {colSpan && rowSpan ? (
-          <div className="text-muted-foreground font-mono text-[10px]">
-            {colSpan}×{rowSpan} · {isPaletteDragging ? "Drop into this slot" : previewEntry ? "Click or drag to place" : "Drag or click from Elements"}
-          </div>
-        ) : null}
-      </div>
+      ) : null}
     </button>
   )
 }
@@ -671,6 +668,7 @@ function DroppableBentoGridSurface({
   })
   const showProjection = Boolean(projection && projection.gridId === grid.id)
   const guideCols = Array.from({ length: cols }, (_, i) => i)
+  const hasGridBackdrop = Boolean(grid.backdrop && grid.backdrop.kind !== "none")
 
   return (
     <div
@@ -679,6 +677,7 @@ function DroppableBentoGridSurface({
         registerGridDom(grid.id, node)
       }}
       data-builder-bento={grid.id}
+      data-has-backdrop={hasGridBackdrop ? "true" : undefined}
       style={{
         display: "grid",
         gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
@@ -686,8 +685,12 @@ function DroppableBentoGridSurface({
         gridAutoRows: `minmax(${grid.rowHeight}px, auto)`,
         gridAutoFlow: grid.dense ? "dense" : "row",
       }}
-      className="relative min-h-[200px]"
+      className={
+        "relative min-h-[200px] " +
+        (hasGridBackdrop ? "overflow-hidden rounded-[var(--ui-radius-panel)] p-3" : "")
+      }
     >
+      <BackdropLayer backdrop={grid.backdrop} />
       {/* Subtle 12-col track helper guides shown ONLY while actively dragging */}
       {isDragging ? (
         <div
@@ -895,6 +898,8 @@ function InteractiveBentoTile({
     ? `${Math.max(1, span.rowStart)} / span ${span.rowSpan}`
     : `span ${span.rowSpan} / span ${span.rowSpan}`
 
+  const hasBackdrop = Boolean(tile.backdrop && tile.backdrop.kind !== "none")
+
   return (
     <div
       ref={(node) => {
@@ -903,6 +908,7 @@ function InteractiveBentoTile({
         setDropRef(node)
       }}
       data-builder-tile={tile.id}
+      data-has-backdrop={hasBackdrop ? "true" : undefined}
       data-drop-over={isOver ? "true" : "false"}
       data-dragging={isDragging ? "true" : "false"}
       onClick={(e) => {
@@ -941,11 +947,20 @@ function InteractiveBentoTile({
         onRemove={onRemove}
       />
 
-      <div className="relative flex h-full min-h-0 w-full flex-1 flex-col overflow-hidden rounded-[inherit]">
+      <div
+        data-builder-tile-inner=""
+        className="relative flex h-full min-h-0 w-full flex-1 flex-col overflow-hidden rounded-[inherit]"
+      >
         <BackdropLayer backdrop={tile.backdrop} />
-        <div className="relative z-10 flex h-full min-h-0 w-full flex-1 flex-col">
+        <div
+          data-builder-block-wrap=""
+          className="relative z-10 flex h-full min-h-0 w-full flex-1 flex-col"
+        >
           {isComposedMulti ? (
-            <div className="border-[var(--ui-divider)] bg-card/85 flex h-full flex-1 flex-col gap-2.5 rounded-[var(--ui-radius-panel)] border p-3.5">
+            <div
+              data-builder-tile-surface=""
+              className="border-[var(--ui-divider)] bg-card/85 flex h-full flex-1 flex-col gap-2.5 rounded-[var(--ui-radius-panel)] border p-3.5"
+            >
               {tile.children.map((cid) => (
                 <NodeView
                   key={cid}
@@ -964,12 +979,15 @@ function InteractiveBentoTile({
               ))}
             </div>
           ) : primaryChild && (primaryChild.kind === "widget" || primaryChild.kind === "marketing") ? (
-            <div className="flex h-full min-h-0 w-full flex-1 flex-col">
+            <div data-builder-block-wrap="" className="flex h-full min-h-0 w-full flex-1 flex-col">
               <BlockRenderer blockType={primaryChild.blockType} props={primaryChild.props} nodeId={primaryChild.id} />
             </div>
           ) : (
-            <div className="border-[var(--ui-divider)] bg-card flex h-full flex-1 items-center justify-center rounded-[var(--ui-radius-panel)] border p-4 text-xs text-muted-foreground">
-              Empty tile · Drop controls or blocks
+            <div
+              data-builder-tile-surface=""
+              className="border-[var(--ui-divider)] bg-card text-muted-foreground flex h-full flex-1 items-center justify-center rounded-[var(--ui-radius-panel)] border p-4"
+            >
+              <Plus className="size-4 opacity-50" />
             </div>
           )}
         </div>
@@ -2713,197 +2731,28 @@ export function BuilderWorkspace({
       onDragCancel={handleDndCancel}
     >
     <div className="studio-builder-root" data-builder-mode={mode}>
-      {/* Full-Height Left Elements & Layers Sidebar (aligned with App StudioSidebar) */}
+      {/* Full-Height Left Elements & Layers Sidebar */}
       {leftOpen ? (
         <aside
           className="studio-builder-panel studio-builder-panel--left shrink-0"
           style={{ width: "var(--ui-shell-builder-elements-width, 268px)" }}
           aria-label="Elements and layers panel"
         >
-          {/* Sidebar header aligned to --ui-shell-toolbar-height: [toggle] [avatar + project selector] */}
+          {/* Left panel header houses the Elements / Layers nav tabs */}
           <div className="studio-builder-panel-header">
-            <div className="flex min-w-0 flex-1 items-center gap-1.5 px-0.5">
-              <button
-                type="button"
-                onClick={() => setLeftOpen(false)}
-                aria-label="Close elements panel"
-                title="Close elements panel"
-                className="studio-icon-button size-7 shrink-0"
-              >
-                <PanelLeftClose className="size-4" />
-              </button>
-
-              <Popover.Root open={projectMenuOpen} onOpenChange={setProjectMenuOpen}>
-                <Popover.Trigger
-                  type="button"
-                  aria-label="Project and starter menu"
-                  data-builder-project-trigger=""
-                  className="hover:bg-[var(--ui-control-hover-bg)] relative flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-full py-1 pr-2.5 pl-1 text-left transition-colors outline-none"
-                >
-                  <span className="bg-primary/12 text-primary flex size-6.5 shrink-0 items-center justify-center rounded-full">
-                    <LayoutGrid className="size-3.5" />
-                  </span>
-                  <span className="text-foreground truncate text-xs font-medium">{activeProjectTitle}</span>
-                </Popover.Trigger>
-                <Popover.Portal>
-                  <Popover.Positioner side="right" align="start" sideOffset={10} className="isolate z-[80]">
-                    <Popover.Popup
-                      aria-label="Projects and starters menu"
-                      className="border-border bg-[var(--popover)] text-popover-foreground w-68 rounded-[var(--ui-radius-panel)] border p-1.5 shadow-[var(--shadow-md)] outline-none"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => void handleCreateBlankProject()}
-                        className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium transition-colors"
-                      >
-                        <Plus className="text-muted-foreground size-3.5 shrink-0" />
-                        New Blank Project
-                      </button>
-                      {activeProject ? (
-                        <button
-                          type="button"
-                          onClick={() => void handleDuplicateActiveProject()}
-                          className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium transition-colors"
-                        >
-                          <Copy className="text-muted-foreground size-3.5 shrink-0" />
-                          Duplicate Current
-                        </button>
-                      ) : null}
-
-                      {savedProjects.length > 0 ? (
-                        <>
-                          <div className="bg-border my-1.5 h-px" />
-                          <div className="text-muted-foreground px-2.5 py-1 text-[10px] font-medium tracking-wider uppercase">
-                            Projects
-                          </div>
-                          <div className="flex max-h-36 flex-col gap-0.5 overflow-y-auto">
-                            {savedProjects.map((proj) => {
-                              const isCurrent = proj.id === activeProject?.id && !activeAgentBuildId
-                              return (
-                                <div
-                                  key={proj.id}
-                                  className={
-                                    "group flex items-center justify-between gap-1 rounded-[var(--ui-radius-control)] px-2 py-1 text-xs transition-colors " +
-                                    (isCurrent
-                                      ? "bg-[var(--ui-control-active-bg)] text-foreground font-medium"
-                                      : "text-foreground/80 hover:bg-[var(--ui-control-hover-bg)]")
-                                  }
-                                >
-                                  <button
-                                    type="button"
-                                    onClick={() => void handleOpenSavedProject(proj)}
-                                    className="flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 truncate text-left"
-                                  >
-                                    <span className="truncate">{proj.title}</span>
-                                    {isCurrent ? <Check className="text-primary size-3 shrink-0" /> : null}
-                                  </button>
-                                  {savedProjects.length > 1 ? (
-                                    <button
-                                      type="button"
-                                      aria-label={`Delete ${proj.title}`}
-                                      onClick={() => void handleDeleteSavedProject(proj.id)}
-                                      className="text-muted-foreground hover:text-destructive opacity-0 transition-opacity group-hover:opacity-100"
-                                    >
-                                      <Trash2 className="size-3" />
-                                    </button>
-                                  ) : null}
-                                </div>
-                              )
-                            })}
-                          </div>
-                        </>
-                      ) : null}
-
-                      <div className="bg-border my-1.5 h-px" />
-                      <div className="text-muted-foreground px-2.5 py-1 text-[10px] font-medium tracking-wider uppercase">
-                        Starters
-                      </div>
-                      <div className="flex max-h-44 flex-col gap-0.5 overflow-y-auto">
-                        {agentBuilds.map((b) => (
-                          <button
-                            key={`agent:${b.id}`}
-                            type="button"
-                            onClick={() => {
-                              handlePresetChange(`agent:${b.id}`)
-                              setProjectMenuOpen(false)
-                            }}
-                            className="text-foreground/85 hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center justify-between gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs transition-colors"
-                          >
-                            <span className="truncate">{b.title}</span>
-                            <Badge variant="outline" className="text-[9px]">Agent</Badge>
-                          </button>
-                        ))}
-                        {BUILDER_PRESETS.map((p) => {
-                          const isCurrent = doc.id === p.id && !activeAgentBuildId
-                          return (
-                            <button
-                              key={p.id}
-                              type="button"
-                              onClick={() => {
-                                handlePresetChange(p.id)
-                                setProjectMenuOpen(false)
-                              }}
-                              className={
-                                "flex w-full cursor-pointer items-center justify-between gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs transition-colors " +
-                                (isCurrent
-                                  ? "bg-[var(--ui-control-active-bg)] text-foreground font-medium"
-                                  : "text-foreground/80 hover:bg-[var(--ui-control-hover-bg)]")
-                              }
-                            >
-                              <span className="truncate">{p.title}</span>
-                              {isCurrent ? <Check className="text-primary size-3.5 shrink-0" /> : null}
-                            </button>
-                          )
-                        })}
-                      </div>
-
-                      <div className="bg-border my-1.5 h-px" />
-                      <div className="flex items-center gap-1.5 p-0.5">
-                        <button
-                          type="button"
-                          aria-label="Import JSON"
-                          title="Import JSON"
-                          onClick={() => projectFileRef.current?.click()}
-                          className="border-border bg-background hover:bg-[var(--ui-control-hover-bg)] flex h-8 flex-1 cursor-pointer items-center justify-center rounded-[var(--ui-radius-control)] border transition-colors"
-                        >
-                          <Upload className="size-3.5 shrink-0" />
-                        </button>
-                        <button
-                          type="button"
-                          aria-label="Export backup"
-                          title="Export backup"
-                          onClick={() => void handleExportAllProjects()}
-                          className="border-border bg-background hover:bg-[var(--ui-control-hover-bg)] flex h-8 flex-1 cursor-pointer items-center justify-center rounded-[var(--ui-radius-control)] border transition-colors"
-                        >
-                          <Download className="size-3.5 shrink-0" />
-                        </button>
-                        <input
-                          ref={projectFileRef}
-                          type="file"
-                          accept="application/json,.json"
-                          className="sr-only"
-                          onChange={(e) => void handleImportProjectsFile(e)}
-                        />
-                      </div>
-                    </Popover.Popup>
-                  </Popover.Positioner>
-                </Popover.Portal>
-              </Popover.Root>
+            <div className="w-full min-w-0">
+              <StudioSmoothTabs
+                tabs={BUILDER_SIDEBAR_TABS}
+                activeTabKey={leftTab}
+                onSelect={(key) => setLeftTab(key as "elements" | "layers")}
+                ariaLabel="Builder sidebar views"
+              />
             </div>
           </div>
 
-          {/* Nav tabs & filter sit cleanly below the sidebar header */}
-          <div className="flex flex-col gap-2 px-2.5 pt-2.5 pb-2">
-            {/* Same Smooth NavTabs as StudioSidebar */}
-            <StudioSmoothTabs
-              tabs={BUILDER_SIDEBAR_TABS}
-              activeTabKey={leftTab}
-              onSelect={(key) => setLeftTab(key as "elements" | "layers")}
-              ariaLabel="Builder sidebar views"
-            />
-
-            {/* Same Search input style as StudioSidebar when on Elements tab */}
-            {leftTab === "elements" ? (
+          {/* Search input sits cleanly at top of panel when on Elements tab */}
+          {leftTab === "elements" ? (
+            <div className="px-2.5 pt-2.5 pb-2">
               <div className="border-border/60 bg-muted/65 focus-within:border-primary/50 focus-within:bg-background focus-within:ring-primary/20 flex h-9 w-full min-w-0 items-center gap-2 rounded-[var(--ui-radius-control)] border px-2.5 transition-all focus-within:ring-2">
                 <Search className="text-muted-foreground size-3.5 shrink-0" aria-hidden="true" />
                 <input
@@ -2926,8 +2775,8 @@ export function BuilderWorkspace({
                   </button>
                 ) : null}
               </div>
-            ) : null}
-          </div>
+            </div>
+          ) : null}
 
           <div className="studio-builder-panel-body">
             {leftTab === "layers" ? (
@@ -3062,167 +2911,341 @@ export function BuilderWorkspace({
         </aside>
       ) : null}
 
-      {/* Center Main Column: Header + Reclaimed Canvas */}
-      <div className="studio-builder-main @container">
-        <header className="studio-builder-header">
-          {/* Left Track: Collapsed Left-Panel Open Toggle + Grid Columns immediately before centered Screen Size */}
-          <div className="flex min-w-0 items-center justify-between gap-2">
-            <div className="flex min-w-0 items-center gap-1.5">
-              {sidebarHidden ? (
-                <>
-                  <a
-                    href="#/"
-                    aria-label="n_h home"
-                    className="inline-flex shrink-0 items-center text-foreground transition-opacity hover:opacity-80"
-                  >
-                    <NavinHillLogo className="h-[18px] w-[31px]" />
-                  </a>
-                  <button
-                    type="button"
-                    onClick={onOpenSidebar}
-                    aria-label="Open sidebar"
-                    title="Open sidebar"
-                    className="studio-icon-button"
-                  >
-                    <PanelLeftOpen className="size-4" />
-                  </button>
-                  {!leftOpen ? <span className="bg-[var(--ui-divider)] mx-0.5 h-4 w-px shrink-0" aria-hidden="true" /> : null}
-                </>
-              ) : null}
-
-              {!leftOpen ? (
+      {/* Unified Right Workspace Column: single continuous header spanning Main Canvas + Inspector */}
+      <div className="studio-builder-workspace @container">
+        <header
+          className="studio-builder-header"
+          style={
+            {
+              "--builder-inspector-offset": inspectorOpen
+                ? "var(--ui-shell-builder-inspector-width, 280px)"
+                : "0px",
+            } as CSSProperties
+          }
+        >
+          {/* Left Group: optional hidden-sidebar trigger, Elements Panel toggle, and Project Selector */}
+          <div className="relative z-10 flex min-w-0 items-center gap-1.5">
+            {sidebarHidden ? (
+              <>
+                <a
+                  href="#/"
+                  aria-label="n_h home"
+                  className="inline-flex shrink-0 items-center text-foreground transition-opacity hover:opacity-80"
+                >
+                  <NavinHillLogo className="h-[18px] w-[31px]" />
+                </a>
                 <button
                   type="button"
-                  onClick={() => setLeftOpen(true)}
-                  aria-label="Open elements panel"
-                  title="Open elements panel"
+                  onClick={onOpenSidebar}
+                  aria-label="Open sidebar"
+                  title="Open sidebar"
                   className="studio-icon-button"
                 >
                   <PanelLeftOpen className="size-4" />
                 </button>
-              ) : null}
-            </div>
+                <span className="bg-[var(--ui-divider)] mx-0.5 h-4 w-px shrink-0" aria-hidden="true" />
+              </>
+            ) : null}
+
+            <button
+              type="button"
+              onClick={() => setLeftOpen((o) => !o)}
+              aria-label={leftOpen ? "Close elements panel" : "Open elements panel"}
+              aria-pressed={leftOpen}
+              data-active={leftOpen ? "true" : undefined}
+              data-builder-left-toggle=""
+              title={leftOpen ? "Close elements panel" : "Open elements panel"}
+              className="studio-icon-button shrink-0"
+            >
+              {leftOpen ? <PanelLeftClose className="size-4" /> : <PanelLeftOpen className="size-4" />}
+            </button>
+
+            <Popover.Root open={projectMenuOpen} onOpenChange={setProjectMenuOpen}>
+              <Popover.Trigger
+                type="button"
+                aria-label="Project and starter menu"
+                data-builder-project-trigger=""
+                className="hover:bg-[var(--ui-control-hover-bg)] relative flex max-w-[200px] min-w-0 cursor-pointer items-center gap-2 rounded-full py-1 pr-2.5 pl-1 text-left transition-colors outline-none"
+              >
+                <span className="bg-primary/12 text-primary flex size-6.5 shrink-0 items-center justify-center rounded-full">
+                  <Folder className="size-3.5" />
+                </span>
+                <span className="text-foreground truncate text-xs font-medium">{activeProjectTitle}</span>
+              </Popover.Trigger>
+              <Popover.Portal>
+                <Popover.Positioner side="bottom" align="start" sideOffset={8} className="isolate z-[80]">
+                  <Popover.Popup
+                    aria-label="Projects and starters menu"
+                    className="border-border bg-[var(--popover)] text-popover-foreground w-68 rounded-[var(--ui-radius-panel)] border p-1.5 shadow-[var(--shadow-md)] backdrop-blur-xl outline-none"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => void handleCreateBlankProject()}
+                      className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium transition-colors"
+                    >
+                      <Plus className="text-muted-foreground size-3.5 shrink-0" />
+                      New Blank Project
+                    </button>
+                    {activeProject ? (
+                      <button
+                        type="button"
+                        onClick={() => void handleDuplicateActiveProject()}
+                        className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium transition-colors"
+                      >
+                        <Copy className="text-muted-foreground size-3.5 shrink-0" />
+                        Duplicate Current
+                      </button>
+                    ) : null}
+
+                    {savedProjects.length > 0 ? (
+                      <>
+                        <div className="bg-border my-1.5 h-px" />
+                        <div className="text-muted-foreground px-2.5 py-1 text-[10px] font-medium tracking-wider uppercase">
+                          Projects
+                        </div>
+                        <div className="flex max-h-36 flex-col gap-0.5 overflow-y-auto">
+                          {savedProjects.map((proj) => {
+                            const isCurrent = proj.id === activeProject?.id && !activeAgentBuildId
+                            return (
+                              <div
+                                key={proj.id}
+                                className={
+                                  "group flex items-center justify-between gap-1 rounded-[var(--ui-radius-control)] px-2 py-1 text-xs transition-colors " +
+                                  (isCurrent
+                                    ? "bg-[var(--ui-control-active-bg)] text-foreground font-medium"
+                                    : "text-foreground/80 hover:bg-[var(--ui-control-hover-bg)]")
+                                }
+                              >
+                                <button
+                                  type="button"
+                                  onClick={() => void handleOpenSavedProject(proj)}
+                                  className="flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 truncate text-left"
+                                >
+                                  <span className="truncate">{proj.title}</span>
+                                  {isCurrent ? <Check className="text-primary size-3 shrink-0" /> : null}
+                                </button>
+                                {savedProjects.length > 1 ? (
+                                  <button
+                                    type="button"
+                                    aria-label={`Delete ${proj.title}`}
+                                    onClick={() => void handleDeleteSavedProject(proj.id)}
+                                    className="text-muted-foreground hover:text-destructive opacity-0 transition-opacity group-hover:opacity-100"
+                                  >
+                                    <Trash2 className="size-3" />
+                                  </button>
+                                ) : null}
+                              </div>
+                            )
+                          })}
+                        </div>
+                      </>
+                    ) : null}
+
+                    <div className="bg-border my-1.5 h-px" />
+                    <div className="text-muted-foreground px-2.5 py-1 text-[10px] font-medium tracking-wider uppercase">
+                      Starters
+                    </div>
+                    <div className="flex max-h-44 flex-col gap-0.5 overflow-y-auto">
+                      {agentBuilds.map((b) => (
+                        <button
+                          key={`agent:${b.id}`}
+                          type="button"
+                          onClick={() => {
+                            handlePresetChange(`agent:${b.id}`)
+                            setProjectMenuOpen(false)
+                          }}
+                          className="text-foreground/85 hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center justify-between gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs transition-colors"
+                        >
+                          <span className="truncate">{b.title}</span>
+                          <Badge variant="outline" className="text-[9px]">Agent</Badge>
+                        </button>
+                      ))}
+                      {BUILDER_PRESETS.map((p) => {
+                        const isCurrent = doc.id === p.id && !activeAgentBuildId
+                        return (
+                          <button
+                            key={p.id}
+                            type="button"
+                            onClick={() => {
+                              handlePresetChange(p.id)
+                              setProjectMenuOpen(false)
+                            }}
+                            className={
+                              "flex w-full cursor-pointer items-center justify-between gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs transition-colors " +
+                              (isCurrent
+                                ? "bg-[var(--ui-control-active-bg)] text-foreground font-medium"
+                                : "text-foreground/80 hover:bg-[var(--ui-control-hover-bg)]")
+                            }
+                          >
+                            <span className="truncate">{p.title}</span>
+                            {isCurrent ? <Check className="text-primary size-3.5 shrink-0" /> : null}
+                          </button>
+                        )
+                      })}
+                    </div>
+
+                    <div className="bg-border my-1.5 h-px" />
+                    <div className="flex items-center gap-1.5 p-0.5">
+                      <button
+                        type="button"
+                        aria-label="Import JSON"
+                        title="Import JSON"
+                        onClick={() => projectFileRef.current?.click()}
+                        className="border-border bg-background hover:bg-[var(--ui-control-hover-bg)] flex h-8 flex-1 cursor-pointer items-center justify-center rounded-[var(--ui-radius-control)] border transition-colors"
+                      >
+                        <Upload className="size-3.5 shrink-0" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="Export backup"
+                        title="Export backup"
+                        onClick={() => void handleExportAllProjects()}
+                        className="border-border bg-background hover:bg-[var(--ui-control-hover-bg)] flex h-8 flex-1 cursor-pointer items-center justify-center rounded-[var(--ui-radius-control)] border transition-colors"
+                      >
+                        <Download className="size-3.5 shrink-0" />
+                      </button>
+                      <input
+                        ref={projectFileRef}
+                        type="file"
+                        accept="application/json,.json"
+                        className="sr-only"
+                        onChange={(e) => void handleImportProjectsFile(e)}
+                      />
+                    </div>
+                  </Popover.Popup>
+                </Popover.Positioner>
+              </Popover.Portal>
+            </Popover.Root>
           </div>
 
-          {/* Center Track: Independently Centered Screen Size Group ONLY */}
-          <div
-            className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex h-8 shrink-0 items-center justify-self-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5"
-            role="group"
-            aria-label="Viewport size"
-            data-builder-viewport-group=""
-          >
-            {(
-              [
-                ["lg", Laptop, "Desktop"],
-                ["md", Tablet, "Tablet"],
-                ["sm", Smartphone, "Mobile"],
-              ] as const
-            ).map(([bp, Icon, label]) => {
-              const active = breakpoint === bp
-              return (
-                <button
-                  key={bp}
-                  type="button"
-                  title={label}
-                  aria-label={label}
-                  aria-pressed={active}
-                  onClick={() => handleViewportSelect(bp)}
-                  className={
-                    "inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
-                    (active
-                      ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
-                      : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
-                  }
-                >
-                  <Icon className="size-3.5" />
-                </button>
-              )
-            })}
-          </div>
-
-          {/* Right Track: Page/Play immediately after Screen Size + Action Split Groups & Panel Open Toggles on far right */}
-          <div className="flex min-w-0 items-center justify-between gap-2">
-            <div className="flex shrink-0 items-center gap-1.5">
+          {/* Center Anchor: ONLY the Screen Size group defines the horizontal center over the Main Canvas;
+              flanking groups (Page/Play + Flow tools) anchor directly OFF its edge. */}
+          <div className="studio-builder-header-center" data-builder-header-center="">
+            <div className="pointer-events-auto relative flex items-center gap-2">
               <div
                 className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex h-8 shrink-0 items-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5"
                 role="group"
-                aria-label="Canvas mode"
-                data-builder-view-group=""
+                aria-label="Viewport size"
+                data-builder-viewport-group=""
               >
-                <button
-                  type="button"
-                  title="Page"
-                  aria-label="Page view"
-                  aria-pressed={viewMode === "page"}
-                  onClick={() => setViewMode("page")}
-                  className={
-                    "inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
-                    (viewMode === "page"
-                      ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
-                      : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
-                  }
-                >
-                  <File className="size-3.5 shrink-0" />
-                </button>
-                <button
-                  type="button"
-                  title="Play"
-                  aria-label="Play flow"
-                  aria-pressed={viewMode === "flow"}
-                  onClick={() => setViewMode("flow")}
-                  className={
-                    "inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
-                    (viewMode === "flow"
-                      ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
-                      : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
-                  }
-                >
-                  <Play className="size-3.5 shrink-0" />
-                </button>
+                {(
+                  [
+                    ["lg", Laptop, "Desktop"],
+                    ["md", Tablet, "Tablet"],
+                    ["sm", Smartphone, "Mobile"],
+                  ] as const
+                ).map(([bp, Icon, label]) => {
+                  const active = breakpoint === bp
+                  return (
+                    <button
+                      key={bp}
+                      type="button"
+                      title={label}
+                      aria-label={label}
+                      aria-pressed={active}
+                      onClick={() => handleViewportSelect(bp)}
+                      className={
+                        "inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
+                        (active
+                          ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
+                          : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
+                      }
+                    >
+                      <Icon className="size-3.5" />
+                    </button>
+                  )
+                })}
               </div>
 
-              {viewMode === "flow" ? (
+              {/* Right-flanking mode controls placed OFF the right edge of the centered sizing group */}
+              <div
+                data-builder-flank="right"
+                className="absolute left-[calc(100%+8px)] flex shrink-0 items-center gap-1.5 whitespace-nowrap"
+              >
                 <div
-                  className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex h-8 shrink-0 items-center justify-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5"
+                  className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex h-8 shrink-0 items-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5"
                   role="group"
-                  aria-label="Flow canvas tools"
-                  data-builder-flow-tools=""
+                  aria-label="Canvas mode"
+                  data-builder-view-group=""
                 >
                   <button
                     type="button"
-                    title="Select tool (V)"
-                    aria-label="Select tool"
-                    aria-pressed={tool === "select"}
-                    onClick={() => setTool("select")}
+                    title="Page"
+                    aria-label="Page view"
+                    aria-pressed={viewMode === "page"}
+                    onClick={() => setViewMode("page")}
                     className={
                       "inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
-                      (tool === "select"
+                      (viewMode === "page"
                         ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
                         : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
                     }
                   >
-                    <MousePointer2 className="size-3.5" />
+                    <File className="size-3.5 shrink-0" />
                   </button>
                   <button
                     type="button"
-                    title="Hand pan tool (H or Space)"
-                    aria-label="Hand pan tool"
-                    aria-pressed={tool === "hand"}
-                    onClick={() => setTool("hand")}
+                    title="Play"
+                    aria-label="Play flow"
+                    aria-pressed={viewMode === "flow"}
+                    onClick={() => setViewMode("flow")}
                     className={
                       "inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
-                      (tool === "hand"
+                      (viewMode === "flow"
                         ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
                         : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
                     }
                   >
-                    <Hand className="size-3.5" />
+                    <Play className="size-3.5 shrink-0" />
                   </button>
                 </div>
-              ) : null}
-            </div>
 
-            <div className="flex shrink-0 items-center gap-1.5">
+                {viewMode === "flow" ? (
+                  <div
+                    className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] inline-flex h-8 shrink-0 items-center justify-center gap-0.5 rounded-[var(--ui-radius-control)] border p-0.5"
+                    role="group"
+                    aria-label="Flow canvas tools"
+                    data-builder-flow-tools=""
+                  >
+                    <button
+                      type="button"
+                      title="Select tool (V)"
+                      aria-label="Select tool"
+                      aria-pressed={tool === "select"}
+                      onClick={() => setTool("select")}
+                      className={
+                        "inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
+                        (tool === "select"
+                          ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
+                          : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
+                      }
+                    >
+                      <MousePointer2 className="size-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      title="Hand pan tool (H or Space)"
+                      aria-label="Hand pan tool"
+                      aria-pressed={tool === "hand"}
+                      onClick={() => setTool("hand")}
+                      className={
+                        "inline-flex size-7 shrink-0 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors " +
+                        (tool === "hand"
+                          ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
+                          : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
+                      }
+                    >
+                      <Hand className="size-3.5" />
+                    </button>
+                  </div>
+                ) : null}
+              </div>
+            </div>
+          </div>
+
+          {/* Right Group: ALL action icons (Tidy, History, Exports, Inspector toggle, Search, Theme, Workbench)
+              stay unified at the far right above Canvas + Inspector */}
+          <div className="relative z-10 flex shrink-0 items-center gap-1.5">
               {/* Tidy & Alignment Split Button Group */}
               <div
                 role="group"
@@ -3472,20 +3495,19 @@ export function BuilderWorkspace({
               </Popover.Root>
             </div>
 
-              {!inspectorOpen ? (
-                <>
-                  <span className="bg-[var(--ui-divider)] mx-0.5 h-4 w-px shrink-0" aria-hidden="true" />
-                  <button
-                    type="button"
-                    onClick={() => setInspectorOpen(true)}
-                    aria-label="Open inspector panel"
-                    title="Open inspector panel"
-                    className="studio-icon-button"
-                  >
-                    <PanelRightOpen className="size-4" />
-                  </button>
-                </>
-              ) : null}
+              <span className="bg-[var(--ui-divider)] mx-0.5 h-4 w-px shrink-0" aria-hidden="true" />
+              <button
+                type="button"
+                onClick={() => setInspectorOpen((o) => !o)}
+                aria-label={inspectorOpen ? "Close inspector panel" : "Open inspector panel"}
+                aria-pressed={inspectorOpen}
+                data-active={inspectorOpen ? "true" : undefined}
+                data-builder-inspector-toggle=""
+                title={inspectorOpen ? "Close inspector panel" : "Open inspector panel"}
+                className="studio-icon-button"
+              >
+                {inspectorOpen ? <PanelRightClose className="size-4" /> : <PanelRightOpen className="size-4" />}
+              </button>
 
               {showCommandTrigger && onOpenCommand ? (
                 <button
@@ -3525,9 +3547,12 @@ export function BuilderWorkspace({
                   </button>
                 </>
               ) : null}
-            </div>
           </div>
         </header>
+
+        {/* Body row below unified header: Main Canvas shifts cleanly when Inspector opens */}
+        <div className="studio-builder-body">
+          <div className="studio-builder-main @container">
 
         {/* CENTER WORKSPACE: Page Mode (Polished Studio Canvas) OR Flow Mode (Multi-Screen Spatial Board) */}
         {viewMode === "page" ? (
@@ -4153,7 +4178,7 @@ export function BuilderWorkspace({
           </div>
         )}
 
-        {/* Full-Height Right Contextual Inspector Panel */}
+        {/* Contextual Inspector Panel opens cleanly below unified header, shifting Main Canvas */}
       </div>
 
       {inspectorOpen ? (
@@ -4173,18 +4198,6 @@ export function BuilderWorkspace({
                 onChange={(builderInspectorWidth) => onUpdateShell({ builderInspectorWidth })}
               />
             ) : null}
-            <div className="studio-builder-panel-header">
-              <span className="workbench-label text-muted-foreground">Inspector</span>
-              <button
-                type="button"
-                onClick={() => setInspectorOpen(false)}
-                aria-label="Close inspector panel"
-                title="Close inspector panel"
-                className="studio-icon-button size-7 shrink-0"
-              >
-                <PanelRightClose className="size-4" />
-              </button>
-            </div>
             <div className="studio-builder-panel-body">
               <NodeInspector
                 doc={doc}
@@ -4270,6 +4283,8 @@ export function BuilderWorkspace({
             </div>
           </aside>
         ) : null}
+        </div>
+      </div>
 
         {toastMsg ? (
           <div className="bg-[var(--ui-panel)] text-foreground border-[var(--ui-divider)] pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-[var(--ui-radius-control)] border px-3 py-1.5 text-xs font-medium shadow-[var(--shadow-md)]">

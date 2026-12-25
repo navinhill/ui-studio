@@ -2,11 +2,9 @@ import {
   useCallback,
   useEffect,
   useId,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
-  type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
 } from "react"
@@ -41,9 +39,6 @@ export const GROUP_ICONS = Object.fromEntries(
   Object.entries(DEFAULT_GROUP_ICON_KEYS).map(([groupId, iconKey]) => [groupId, NAV_ICONS[iconKey]!]),
 )
 
-const TAB_OPEN_WIDTH = 78
-const TAB_OPEN_INSET = 8
-const TAB_ICON = 16
 const TAB_GAP = 2
 const TAB_MORPH = "duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none"
 
@@ -196,53 +191,19 @@ export function StudioSmoothTabs({
 }) {
   const fallbackId = useId()
   const resolveId = idFor ?? ((part: "tab" | "panel", key: string) => `${fallbackId}-${part}-${key}`)
-  const labelNodes = useRef(new Map<string, HTMLSpanElement>())
-  const labelObserver = useRef<ResizeObserver | null>(null)
-  const [labelWidths, setLabelWidths] = useState<Record<string, number>>({})
-
-  const measure = useCallback(() => {
-    const next: Record<string, number> = {}
-    labelNodes.current.forEach((node, key) => {
-      const width = parseFloat(getComputedStyle(node).width)
-      if (Number.isFinite(width)) next[key] = Math.ceil(width / 2) * 2
-    })
-    setLabelWidths((previous) =>
-      Object.keys(previous).length === Object.keys(next).length &&
-      Object.keys(next).every((key) => previous[key] === next[key])
-        ? previous
-        : next,
-    )
-  }, [])
-
-  useLayoutEffect(() => {
-    if (typeof ResizeObserver === "undefined") return
-    const observer = new ResizeObserver(measure)
-    labelObserver.current = observer
-    labelNodes.current.forEach((node) => observer.observe(node))
-    measure()
-    return () => {
-      observer.disconnect()
-      labelObserver.current = null
-    }
-  }, [measure])
-
   const activeIndex = Math.max(0, tabs.findIndex((t) => t.key === activeTabKey))
-  const others = tabs.length - 1
-  const labelWidth = labelWidths[activeTabKey]
-  const measured = labelWidth !== undefined
-  const openWidth = Math.max(TAB_OPEN_WIDTH, TAB_OPEN_INSET * 2 + TAB_ICON + (labelWidth ?? 0))
-
-  const thumbStart =
-    others > 0
-      ? `calc(${TAB_GAP}px + ${activeIndex} * ((100% - ${TAB_GAP * 2}px - var(--tab-open) - ${others * TAB_GAP}px) / ${others} + ${TAB_GAP}px))`
-      : `${TAB_GAP}px`
+  const count = Math.max(1, tabs.length)
+  const others = count - 1
+  const cellWidth = `((100% - ${(count + 1) * TAB_GAP}px) / ${count})`
+  const thumbWidth = `calc(${cellWidth})`
+  const thumbStart = `calc(${TAB_GAP}px + ${activeIndex} * (${cellWidth} + ${TAB_GAP}px))`
 
   const onKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     const next =
       event.key === "ArrowRight"
-        ? (activeIndex + 1) % tabs.length
+        ? (activeIndex + 1) % count
         : event.key === "ArrowLeft"
-          ? (activeIndex + others) % tabs.length
+          ? (activeIndex + others) % count
           : event.key === "Home"
             ? 0
             : event.key === "End"
@@ -255,29 +216,25 @@ export function StudioSmoothTabs({
   }
 
   return (
-    <div
-      className="bg-muted/70 relative w-full rounded-[calc(var(--ui-radius-panel)+2px)]"
-      style={{ "--tab-open": `${openWidth}px` } as CSSProperties}
-    >
-      {measured ? (
-        <span
-          aria-hidden="true"
-          className={
-            "bg-background pointer-events-none absolute top-0.5 h-8 rounded-[var(--ui-radius-panel)] shadow-[0_2px_4px_0_rgb(0_0_0/0.06),0_1px_0_0_rgb(0_0_0/0.05)] transition-[inset-inline-start,width] " +
-            TAB_MORPH
-          }
-          style={{
-            insetInlineStart: thumbStart,
-            width: others > 0 ? "var(--tab-open)" : `calc(100% - ${TAB_GAP * 2}px)`,
-          }}
-        />
-      ) : null}
+    <div className="bg-muted/70 relative w-full rounded-[calc(var(--ui-radius-panel)+2px)]">
+      <span
+        aria-hidden="true"
+        className={
+          "bg-background pointer-events-none absolute top-0.5 h-8 rounded-[var(--ui-radius-panel)] shadow-[0_2px_4px_0_rgb(0_0_0/0.06),0_1px_0_0_rgb(0_0_0/0.05)] transition-[inset-inline-start,width] " +
+          TAB_MORPH
+        }
+        style={{
+          insetInlineStart: thumbStart,
+          width: thumbWidth,
+        }}
+      />
       <div
         role="tablist"
         aria-label={ariaLabel}
         aria-orientation="horizontal"
         onKeyDown={onKeyDown}
-        className="relative flex w-full items-center gap-0.5 p-0.5"
+        style={{ gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }}
+        className="relative grid w-full items-center gap-0.5 p-0.5"
       >
         {tabs.map((tab) => {
           const Icon = tab.icon
@@ -294,14 +251,9 @@ export function StudioSmoothTabs({
               title={isActive ? undefined : tab.label}
               onClick={() => onSelect(tab.key)}
               className={
-                "group flex h-8 cursor-pointer items-center justify-center rounded-[var(--ui-radius-panel)] outline-none transition-[flex-grow,flex-basis,background-color] " +
-                TAB_MORPH +
-                (!isActive ? " hover:bg-[var(--ui-control-hover-bg)]" : "") +
-                (isActive && !measured ? " bg-background min-w-[78px] px-2 shadow-[var(--shadow-xs)]" : "")
+                "group flex h-8 min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-[var(--ui-radius-panel)] px-2 outline-none transition-colors " +
+                (!isActive ? "hover:bg-[var(--ui-control-hover-bg)]" : "")
               }
-              style={{
-                flex: isActive && others > 0 ? (measured ? "0 0 var(--tab-open)" : "0 0 auto") : "1 0 0px",
-              }}
             >
               <Icon
                 className={
@@ -310,29 +262,16 @@ export function StudioSmoothTabs({
                 }
                 aria-hidden="true"
               />
-              <span
-                className={
-                  "overflow-hidden text-left transition-[width,opacity] " +
-                  TAB_MORPH +
-                  (isActive ? " opacity-100" : " w-0 opacity-0")
-                }
-                style={measured ? { width: isActive ? labelWidths[tab.key] : 0 } : undefined}
-              >
+              {isActive || count <= 2 ? (
                 <span
-                  ref={(node) => {
-                    if (!node) return
-                    labelNodes.current.set(tab.key, node)
-                    labelObserver.current?.observe(node)
-                    return () => {
-                      if (labelNodes.current.get(tab.key) === node) labelNodes.current.delete(tab.key)
-                      labelObserver.current?.unobserve(node)
-                    }
-                  }}
-                  className="text-foreground inline-block pl-1.5 text-xs font-medium whitespace-nowrap"
+                  className={
+                    "truncate text-xs font-medium whitespace-nowrap transition-colors duration-150 " +
+                    (isActive ? "text-foreground" : "text-muted-foreground group-hover:text-foreground")
+                  }
                 >
                   {tab.label}
                 </span>
-              </span>
+              ) : null}
             </button>
           )
         })}
@@ -421,9 +360,51 @@ export function StudioSidebar({
   const [selectorOpen, setSelectorOpen] = useState(false)
   const [searchActive, setSearchActive] = useState(false)
   const [query, setQuery] = useState("")
+  const [collapseVisible, setCollapseVisible] = useState(false)
+  const collapseTimerRef = useRef<number | null>(null)
+  const headerHoveredRef = useRef(false)
   const searchTriggerRef = useRef<HTMLButtonElement>(null)
   const searchInputRef = useRef<HTMLInputElement>(null)
   const lastNonceRef = useRef(searchFocusNonce)
+
+  const clearCollapseTimer = useCallback(() => {
+    if (collapseTimerRef.current !== null) {
+      window.clearTimeout(collapseTimerRef.current)
+      collapseTimerRef.current = null
+    }
+  }, [])
+
+  const scheduleCollapseFade = useCallback(() => {
+    clearCollapseTimer()
+    collapseTimerRef.current = window.setTimeout(() => {
+      collapseTimerRef.current = null
+      if (!headerHoveredRef.current) setCollapseVisible(false)
+    }, 1800)
+  }, [clearCollapseTimer])
+
+  const handleSidebarEnter = useCallback(() => {
+    setCollapseVisible(true)
+    if (!headerHoveredRef.current) scheduleCollapseFade()
+  }, [scheduleCollapseFade])
+
+  const handleSidebarLeave = useCallback(() => {
+    headerHoveredRef.current = false
+    clearCollapseTimer()
+    setCollapseVisible(false)
+  }, [clearCollapseTimer])
+
+  const handleHeaderEnter = useCallback(() => {
+    headerHoveredRef.current = true
+    clearCollapseTimer()
+    setCollapseVisible(true)
+  }, [clearCollapseTimer])
+
+  const handleHeaderLeave = useCallback(() => {
+    headerHoveredRef.current = false
+    scheduleCollapseFade()
+  }, [scheduleCollapseFade])
+
+  useEffect(() => () => clearCollapseTimer(), [clearCollapseTimer])
 
   const idFor = (part: "tab" | "panel", key: string) => `${baseId}-${part}-${key}`
 
@@ -579,18 +560,31 @@ export function StudioSidebar({
   }
 
   return (
-    <aside className="studio-catalog">
-      {/* Sidebar header aligned to --ui-shell-toolbar-height across all Studio panels */}
-      <div className="studio-catalog-toolbar" data-sidebar-header-top="">
-        <div className="flex min-w-0 flex-1 items-center justify-between gap-2 px-0.5">
+    <aside
+      className="studio-catalog"
+      onMouseEnter={handleSidebarEnter}
+      onMouseLeave={handleSidebarLeave}
+    >
+      {/* Sidebar header aligned to --ui-shell-toolbar-height across all Studio panels.
+          Fixed 11px left inset keeps the 36px n_h logo badge dead-centered at x=29px, matching
+          the 58px collapsed rail icons with 0px shift on expand/collapse. */}
+      <div
+        className="studio-catalog-toolbar"
+        data-sidebar-header-top=""
+        onMouseEnter={handleHeaderEnter}
+        onMouseLeave={handleHeaderLeave}
+      >
+        <div className="flex min-w-0 flex-1 items-center justify-between gap-1.5">
           <Popover.Root open={selectorOpen} onOpenChange={setSelectorOpen}>
             <Popover.Trigger
               type="button"
               aria-label="Workspace and theme selector"
-              className="hover:bg-[var(--ui-control-hover-bg)] relative flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-full py-1 pr-2.5 pl-1 text-left transition-colors outline-none"
+              className="hover:bg-[var(--ui-control-hover-bg)] relative flex h-[2.25rem] min-w-0 flex-1 cursor-pointer items-center gap-1.5 rounded-full py-0 pr-2.5 pl-0 text-left transition-colors outline-none"
             >
-              <span className="bg-primary/12 text-primary flex size-6.5 shrink-0 items-center justify-center rounded-full">
-                <NavinHillLogo variant="icon" className="size-3.5" />
+              <span className="flex h-[2.25rem] w-[2.25rem] shrink-0 items-center justify-center">
+                <span className="bg-primary/12 text-primary flex size-7 shrink-0 items-center justify-center rounded-full">
+                  <NavinHillLogo variant="icon" className="size-4" />
+                </span>
               </span>
               <span className="text-foreground truncate text-xs font-medium">{activeThemeName}</span>
             </Popover.Trigger>
@@ -697,10 +691,28 @@ export function StudioSidebar({
 
           <button
             type="button"
-            onClick={onCollapse}
+            onClick={() => {
+              clearCollapseTimer()
+              setCollapseVisible(false)
+              onCollapse()
+            }}
+            onFocus={() => {
+              clearCollapseTimer()
+              setCollapseVisible(true)
+            }}
+            onBlur={() => {
+              if (!headerHoveredRef.current) setCollapseVisible(false)
+            }}
             aria-label="Collapse sidebar"
             title="Collapse sidebar"
-            className="studio-icon-button size-7 shrink-0"
+            data-sidebar-collapse-trigger=""
+            data-collapse-visible={collapseVisible ? "true" : "false"}
+            className={
+              "studio-icon-button size-7 shrink-0 transition-all duration-300 ease-out " +
+              (collapseVisible
+                ? "scale-100 opacity-100"
+                : "pointer-events-none scale-95 opacity-0 focus-visible:pointer-events-auto focus-visible:scale-100 focus-visible:opacity-100")
+            }
           >
             <PanelLeftClose className="size-4" />
           </button>

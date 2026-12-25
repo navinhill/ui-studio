@@ -630,52 +630,51 @@ export default function App() {
             onMouseEnter={handleRailMouseEnter}
             onMouseLeave={handleRailMouseLeave}
           >
-            {/* Stationary n_h logo locked to exact expanded coordinates inside the shared toolbar header;
-                morphs to expand icon on sidebar hover and fades back to n_h after ~1.6s if unclicked. */}
+            {/* Stationary n_h logo dead-centered in the 58px rail (x=29px, matching expanded
+                coordinates & every rail icon below); morphs to expand icon on sidebar hover
+                and fades back to n_h after ~1.6s if unclicked. */}
             <div className="studio-catalog-toolbar studio-catalog-toolbar--rail">
-              <div className="flex items-center px-0.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    clearRailExpandTimer()
-                    setRailExpandVisible(false)
-                    setSidebarCollapsed(false)
-                    setFlyoutGroup(null)
-                  }}
-                  onMouseEnter={() => {
-                    railButtonHovered.current = true
-                    clearRailExpandTimer()
-                    setRailExpandVisible(true)
-                  }}
-                  onMouseLeave={() => {
-                    railButtonHovered.current = false
-                    startRailExpandFade()
-                  }}
-                  onFocus={() => setRailExpandVisible(true)}
-                  onBlur={() => setRailExpandVisible(false)}
-                  aria-label="Expand sidebar"
-                  title="Expand sidebar"
-                  data-rail-expand-trigger=""
-                  data-expand-visible={railExpandVisible ? "true" : "false"}
-                  className="hover:bg-[var(--ui-control-hover-bg)] relative flex cursor-pointer items-center justify-center rounded-full p-1 transition-colors outline-none"
-                >
-                  <span className="bg-primary/12 text-primary relative flex size-6.5 shrink-0 items-center justify-center rounded-full">
-                    <NavinHillLogo
-                      variant="icon"
-                      className={
-                        "size-3.5 transition-all duration-300 ease-out " +
-                        (railExpandVisible ? "scale-90 opacity-0" : "scale-100 opacity-100")
-                      }
-                    />
-                    <PanelLeftOpen
-                      className={
-                        "absolute size-3.5 transition-all duration-300 ease-out " +
-                        (railExpandVisible ? "scale-100 opacity-100" : "scale-90 opacity-0")
-                      }
-                    />
-                  </span>
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  clearRailExpandTimer()
+                  setRailExpandVisible(false)
+                  setSidebarCollapsed(false)
+                  setFlyoutGroup(null)
+                }}
+                onMouseEnter={() => {
+                  railButtonHovered.current = true
+                  clearRailExpandTimer()
+                  setRailExpandVisible(true)
+                }}
+                onMouseLeave={() => {
+                  railButtonHovered.current = false
+                  startRailExpandFade()
+                }}
+                onFocus={() => setRailExpandVisible(true)}
+                onBlur={() => setRailExpandVisible(false)}
+                aria-label="Expand sidebar"
+                title="Expand sidebar"
+                data-rail-expand-trigger=""
+                data-expand-visible={railExpandVisible ? "true" : "false"}
+                className="hover:bg-[var(--ui-control-hover-bg)] relative flex h-[2.25rem] w-[2.25rem] shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors outline-none"
+              >
+                <span className="bg-primary/12 text-primary relative flex size-7 shrink-0 items-center justify-center rounded-full">
+                  <NavinHillLogo
+                    variant="icon"
+                    className={
+                      "size-4 transition-all duration-300 ease-out " +
+                      (railExpandVisible ? "scale-90 opacity-0" : "scale-100 opacity-100")
+                    }
+                  />
+                  <PanelLeftOpen
+                    className={
+                      "absolute size-4 transition-all duration-300 ease-out " +
+                      (railExpandVisible ? "scale-100 opacity-100" : "scale-90 opacity-0")
+                    }
+                  />
+                </span>
+              </button>
             </div>
             <nav className="studio-catalog-rail" aria-label="Component catalog">
               {mergedGroups.visible.map((entry) => {

@@ -129,7 +129,7 @@ code, pre, .font-mono {
   justify-content: space-between;
   gap: 0.5rem;
   border-bottom: var(--ui-divider-width) solid var(--ui-divider);
-  padding-inline: calc(var(--spacing) * 2.5);
+  padding-inline: 11px;
   box-shadow: var(--ui-divider-glow-bottom);
 }
 .studio-catalog-nav { flex: 1; overflow-x: hidden; overflow-y: auto; padding-block: calc(var(--spacing) * 3); }
@@ -340,14 +340,15 @@ code, pre, .font-mono {
   color: var(--primary);
   font-weight: 500;
 }
-/* Collapsed side rail: 58px wide so the 26px n_h logo sits at exact left: 16px, top: 14px
-   — zero pixel shift from expanded sidebar and mathematically centered in the rail. */
+/* Collapsed side rail: 58px wide; toolbar centers the 36px n_h/expand trigger at exact x=29px,
+   matching the expanded toolbar's 11px left inset + 36px trigger and every centered rail icon below. */
 .studio-catalog[data-collapsed="true"] {
   width: 58px;
   flex: 0 0 58px;
 }
 .studio-catalog-toolbar--rail {
-  justify-content: flex-start;
+  justify-content: center;
+  padding-inline: 0;
 }
 .studio-catalog-rail {
   display: flex;
@@ -945,7 +946,7 @@ html[data-scrollbar="hidden"] ::-webkit-scrollbar-thumb:hover {
   margin-right: 0;
 }
 
-.studio-builder-main {
+.studio-builder-workspace {
   position: relative;
   display: flex;
   min-width: 0;
@@ -954,6 +955,24 @@ html[data-scrollbar="hidden"] ::-webkit-scrollbar-thumb:hover {
   flex-direction: column;
   overflow: hidden;
   background: var(--ui-panel);
+}
+.studio-builder-body {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+.studio-builder-main {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  overflow: hidden;
+  background: transparent;
 }
 .studio-builder-panel {
   position: relative;
@@ -995,27 +1014,20 @@ html[data-scrollbar="hidden"] ::-webkit-scrollbar-thumb:hover {
   box-shadow: var(--shadow-md);
   overflow: hidden;
 }
-.studio-shell[data-builder-page="true"]:not([data-builder-elements-surface="floating"][data-builder-canvas-surface="floating"][data-builder-inspector-surface="floating"])[data-builder-canvas-surface="floating"] .studio-builder-main {
-  margin-block: var(--ui-shell-gutter);
-  border-block: var(--ui-divider-width) solid var(--ui-divider);
-  border-radius: var(--ui-radius-shell);
-  box-shadow: var(--shadow-md);
-}
-.studio-shell[data-builder-page="true"]:not([data-builder-elements-surface="floating"][data-builder-canvas-surface="floating"][data-builder-inspector-surface="floating"])[data-builder-canvas-surface="floating"][data-builder-elements-surface="floating"] .studio-builder-main {
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-}
-.studio-shell[data-builder-page="true"]:not([data-builder-elements-surface="floating"][data-builder-canvas-surface="floating"][data-builder-inspector-surface="floating"])[data-builder-canvas-surface="floating"][data-builder-inspector-surface="floating"] .studio-builder-main {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-}
-.studio-shell[data-builder-page="true"]:not([data-builder-elements-surface="floating"][data-builder-canvas-surface="floating"][data-builder-inspector-surface="floating"])[data-builder-inspector-surface="floating"] .studio-builder-panel--right {
+.studio-shell[data-builder-page="true"]:not([data-builder-elements-surface="floating"][data-builder-canvas-surface="floating"][data-builder-inspector-surface="floating"]) .studio-builder-workspace {
   margin-block: var(--ui-shell-gutter);
   border-block: var(--ui-divider-width) solid var(--ui-divider);
   border-right: var(--ui-divider-width) solid var(--ui-divider);
   border-radius: 0 var(--ui-radius-shell) var(--ui-radius-shell) 0;
   box-shadow: var(--shadow-md);
   overflow: hidden;
+}
+.studio-shell[data-builder-elements-surface="seamed"][data-builder-canvas-surface="seamed"][data-builder-inspector-surface="seamed"] .studio-builder-workspace {
+  margin-block: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
 }
 /* Seamed wing attached to a floating Builder respects --ui-radius-shell on its outer corners
    and seams cleanly onto the Builder with zero gap. */
@@ -1028,17 +1040,11 @@ html[data-scrollbar="hidden"] ::-webkit-scrollbar-thumb:hover {
   overflow: hidden;
 }
 .studio-shell[data-builder-page="true"]:not([data-builder-elements-surface="seamed"][data-builder-canvas-surface="seamed"][data-builder-inspector-surface="seamed"])[data-builder-inspector-surface="seamed"] .studio-builder-panel--right {
-  margin-block: var(--ui-shell-gutter);
   background: var(--ui-rail);
-  border-block: var(--ui-divider-width) solid var(--ui-divider);
-  border-right: var(--ui-divider-width) solid var(--ui-divider);
-  border-radius: 0 var(--ui-radius-shell) var(--ui-radius-shell) 0;
-  overflow: hidden;
 }
-.studio-shell[data-builder-page="true"]:not([data-builder-elements-surface="seamed"][data-builder-canvas-surface="seamed"][data-builder-inspector-surface="seamed"])[data-builder-canvas-surface="seamed"] .studio-builder-main {
-  margin-block: var(--ui-shell-gutter);
+.studio-shell[data-builder-page="true"]:not([data-builder-elements-surface="seamed"][data-builder-canvas-surface="seamed"][data-builder-inspector-surface="seamed"])[data-builder-canvas-surface="seamed"] .studio-builder-workspace {
   background: transparent;
-  border-block: var(--ui-divider-width) solid var(--ui-divider);
+  box-shadow: none;
 }
 /* Full-bleed seamed Builder next to floating outer Sidebar or Workbench still respects radius on facing outer edges. */
 .studio-shell[data-builder-elements-surface="seamed"][data-builder-canvas-surface="seamed"][data-builder-inspector-surface="seamed"][data-surface-nav="floating"][data-nav-placement="side"][data-sidebar-hidden="false"] .studio-builder-panel--left {
@@ -1046,7 +1052,7 @@ html[data-scrollbar="hidden"] ::-webkit-scrollbar-thumb:hover {
   border-top-left-radius: var(--ui-radius-shell);
   border-bottom-left-radius: var(--ui-radius-shell);
 }
-.studio-shell[data-builder-elements-surface="seamed"][data-builder-canvas-surface="seamed"][data-builder-inspector-surface="seamed"][data-surface-utility="floating"][data-workbench-open="true"][data-overlay-mode="sheet"][data-sheet-layout="push"] .studio-builder-panel--right {
+.studio-shell[data-builder-elements-surface="seamed"][data-builder-canvas-surface="seamed"][data-builder-inspector-surface="seamed"][data-surface-utility="floating"][data-workbench-open="true"][data-overlay-mode="sheet"][data-sheet-layout="push"] .studio-builder-workspace {
   border-right: var(--ui-divider-width) solid var(--ui-divider);
   border-top-right-radius: var(--ui-radius-shell);
   border-bottom-right-radius: var(--ui-radius-shell);
@@ -1072,13 +1078,29 @@ html[data-scrollbar="hidden"] ::-webkit-scrollbar-thumb:hover {
   height: 100%;
   width: 100%;
 }
+
+/* Builder tile & grid backdrops: when a tile has an active Backdrop (Radial Glow, Aurora Mesh,
+   Dot Matrix, Graph Grid, Diagonal Grain, Tinted/Primary Wash), the tile's inner frame supplies
+   the base --card fill beneath BackdropLayer while inner card/section/chart wrappers go
+   transparent so the backdrop renders cleanly behind borders, text, and charts. */
+[data-builder-tile][data-has-backdrop="true"] [data-builder-tile-inner] {
+  background-color: var(--card);
+}
+[data-builder-tile][data-has-backdrop="true"] [data-slot="card"],
+[data-builder-tile][data-has-backdrop="true"] [data-builder-block-wrap] > section,
+[data-builder-tile][data-has-backdrop="true"] [data-builder-block-wrap] > div,
+[data-builder-tile][data-has-backdrop="true"] [data-builder-tile-surface] {
+  background-color: transparent !important;
+}
+
 .studio-builder-header {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  position: relative;
+  display: flex;
   height: var(--ui-shell-toolbar-height);
   min-height: var(--ui-shell-toolbar-height);
   flex-shrink: 0;
   align-items: center;
+  justify-content: space-between;
   gap: calc(var(--spacing) * 2);
   border-bottom: var(--ui-divider-width) solid var(--ui-divider);
   background: var(--ui-header-bg, var(--ui-panel));
@@ -1087,15 +1109,33 @@ html[data-scrollbar="hidden"] ::-webkit-scrollbar-thumb:hover {
   padding-inline: calc(var(--spacing) * 3);
   box-shadow: var(--ui-header-shadow, var(--ui-divider-glow-bottom));
 }
-@container (max-width: 639px) {
+.studio-builder-header-center {
+  position: absolute;
+  inset-block: 0;
+  left: calc((100% - var(--builder-inspector-offset, 0px)) / 2);
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+@container (max-width: 720px) {
   .studio-builder-header {
-    display: flex;
-    justify-content: space-between;
     overflow-x: auto;
     scrollbar-width: none;
   }
   .studio-builder-header::-webkit-scrollbar {
     display: none;
+  }
+  .studio-builder-header-center {
+    position: static;
+    left: auto;
+    transform: none;
+    pointer-events: auto;
+  }
+  .studio-builder-header-center [data-builder-flank] {
+    position: static;
+    inset: auto;
   }
 }
 .studio-shell[data-header-border="none"] .studio-builder-header {

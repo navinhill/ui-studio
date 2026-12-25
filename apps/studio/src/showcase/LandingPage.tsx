@@ -10,16 +10,16 @@ import {
   Layers,
   LayoutGrid,
   LayoutTemplate,
+  Moon,
   Palette,
   PanelTop,
   Shapes,
-  SlidersHorizontal,
   Sparkles,
+  Sun,
   Table2,
 } from "lucide-react"
 
 import { applyPreset, FONT_OPTIONS, THEME_PRESETS, THEME_STYLES, type ThemeParams } from "@navin_hill/ui-studio-theme"
-import { Badge } from "@/registry/bases/base/ui/badge"
 import { Button } from "@/registry/bases/base/ui/button"
 
 import { NavinHillLogo } from "../components/NavinHillLogo"
@@ -101,35 +101,27 @@ export function LandingPage({
         <div className="relative flex flex-col gap-6">
           <div className="flex flex-wrap items-center gap-3">
             <NavinHillLogo className="h-8 w-[54px] text-foreground" />
-            <Badge variant="outline" className="rounded-[var(--ui-radius-pill)] px-3 py-1 font-mono text-[11px]">
-              Design System · Visual Studio · Open-Code Registry
-            </Badge>
           </div>
 
-          <div className="max-w-3xl space-y-3">
+          <div className="max-w-3xl">
             <h1 className="studio-page-title font-heading text-3xl font-semibold tracking-tight md:text-5xl">
               Compose, theme, and ship interfaces from one parametric system.
             </h1>
-            <p className="text-muted-foreground max-w-2xl text-base leading-relaxed md:text-lg">
-              Base UI primitives, visual App &amp; Bento builders, multi-engine charts across shadcn, EvilCharts, and
-              TanStack, interactive data grids, AI interfaces, motion primitives, and procedural backgrounds — all driven
-              live by a single parametric OKLCH theme engine.
-            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <Button nativeButton={false} render={<a href="#/builders/studio" />} className="gap-2">
               <LayoutGrid className="size-4" />
-              Open Visual Builder
+              Visual Builder
               <ArrowRight className="size-3.5" />
             </Button>
             <Button variant="secondary" onClick={onOpenWorkbench} className="gap-2">
-              <SlidersHorizontal className="size-4" />
-              Theme Workbench
+              <Palette className="size-4" />
+              Workbench
             </Button>
             <Button variant="ghost" onClick={onToggleDark} className="gap-2 text-muted-foreground">
-              <Palette className="size-4" />
-              {dark ? "Switch to Light" : "Switch to Dark"}
+              {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+              {dark ? "Light" : "Dark"}
             </Button>
           </div>
 
@@ -155,60 +147,39 @@ export function LandingPage({
         </div>
       </section>
 
-      {/* Builders Spotlight (Priority First) */}
+      {/* Builders */}
       <section className="space-y-4">
         <div className="flex items-end justify-between gap-4">
-          <div>
-            <p className="workbench-label text-muted-foreground">Visual Composition First</p>
-            <h2 className="font-heading text-xl font-semibold tracking-tight md:text-2xl">Studio Builders</h2>
-          </div>
+          <h2 className="font-heading text-xl font-semibold tracking-tight md:text-2xl">Builders</h2>
           <a href="#/builders/studio" className="text-primary inline-flex items-center gap-1 text-xs font-medium hover:underline">
-            Launch workspace <ArrowRight className="size-3.5" />
+            Open <ArrowRight className="size-3.5" />
           </a>
         </div>
         <div className="grid gap-4 md:grid-cols-2">
           <a
             href="#/builders/studio"
-            className="group flex flex-col justify-between gap-4 rounded-[var(--ui-radius-panel)] border border-border bg-card p-6 transition-all hover:border-primary/50 hover:shadow-[var(--shadow-md)]"
+            className="group flex items-center justify-between gap-4 rounded-[var(--ui-radius-panel)] border border-border bg-card p-5 transition-all hover:border-primary/50 hover:shadow-[var(--shadow-md)]"
           >
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="inline-flex size-9 items-center justify-center rounded-[var(--ui-radius-control)] bg-primary/10 text-primary">
-                  <LayoutGrid className="size-4" />
-                </span>
-                <Badge variant="secondary">Unified Spatial Canvas</Badge>
-              </div>
+            <div className="flex items-center gap-3">
+              <span className="inline-flex size-9 items-center justify-center rounded-[var(--ui-radius-control)] bg-primary/10 text-primary">
+                <LayoutGrid className="size-4" />
+              </span>
               <h3 className="font-heading text-lg font-semibold group-hover:text-primary">Visual Builder</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                Compose multi-screen apps, docked chrome, horizontal control groups, backdrops, overlays, and Bezier
-                trigger flows with live interactive preview and clean code export.
-              </p>
             </div>
-            <span className="text-primary inline-flex items-center gap-1.5 text-xs font-medium">
-              Open Visual Builder <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-            </span>
+            <ArrowRight className="text-muted-foreground group-hover:text-primary size-4 transition-transform group-hover:translate-x-0.5" />
           </a>
 
           <a
-            href="#/builders/bento-builder"
-            className="group flex flex-col justify-between gap-4 rounded-[var(--ui-radius-panel)] border border-border bg-card p-6 transition-all hover:border-primary/50 hover:shadow-[var(--shadow-md)]"
+            href="#/builders/backgrounds"
+            className="group flex items-center justify-between gap-4 rounded-[var(--ui-radius-panel)] border border-border bg-card p-5 transition-all hover:border-primary/50 hover:shadow-[var(--shadow-md)]"
           >
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="inline-flex size-9 items-center justify-center rounded-[var(--ui-radius-control)] bg-primary/10 text-primary">
-                  <Layers className="size-4" />
-                </span>
-                <Badge variant="secondary">12-Column Grid</Badge>
-              </div>
-              <h3 className="font-heading text-lg font-semibold group-hover:text-primary">Bento Starter</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                Responsive 12-column Bento layout canvas with drag-to-reorder tiles, corner-drag span resizing, smart
-                presets, shuffle layouts, live token preview, and instant production code export.
-              </p>
+            <div className="flex items-center gap-3">
+              <span className="inline-flex size-9 items-center justify-center rounded-[var(--ui-radius-control)] bg-primary/10 text-primary">
+                <Layers className="size-4" />
+              </span>
+              <h3 className="font-heading text-lg font-semibold group-hover:text-primary">Backgrounds</h3>
             </div>
-            <span className="text-primary inline-flex items-center gap-1.5 text-xs font-medium">
-              Open Bento Builder <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-            </span>
+            <ArrowRight className="text-muted-foreground group-hover:text-primary size-4 transition-transform group-hover:translate-x-0.5" />
           </a>
         </div>
       </section>
@@ -216,15 +187,12 @@ export function LandingPage({
       {/* Live Theme Preset Strip */}
       <section className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="workbench-label text-muted-foreground">Parametric Theme Engine</p>
-            <h2 className="font-heading text-xl font-semibold tracking-tight md:text-2xl">
-              Try Live OKLCH Presets
-            </h2>
-          </div>
+          <h2 className="font-heading text-xl font-semibold tracking-tight md:text-2xl">
+            Presets
+          </h2>
           <Button size="sm" variant="outline" onClick={onOpenWorkbench} className="gap-1.5">
-            <SlidersHorizontal className="size-3.5" />
-            Customize all {THEME_PRESETS.length} presets
+            <Palette className="size-3.5" />
+            All {THEME_PRESETS.length} presets
           </Button>
         </div>
 
@@ -265,12 +233,9 @@ export function LandingPage({
 
       {/* Catalog Map */}
       <section className="space-y-4">
-        <div>
-          <p className="workbench-label text-muted-foreground">Complete Architecture</p>
-          <h2 className="font-heading text-xl font-semibold tracking-tight md:text-2xl">
-            Explore the Catalog
-          </h2>
-        </div>
+        <h2 className="font-heading text-xl font-semibold tracking-tight md:text-2xl">
+          Catalog
+        </h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {groups.map((g) => {
             const meta = GROUP_META[g.id] ?? { icon: LayoutTemplate, badge: "Catalog" }
@@ -285,22 +250,18 @@ export function LandingPage({
               <a
                 key={g.id}
                 href={href}
-                className="group flex flex-col justify-between gap-4 rounded-[var(--ui-radius-panel)] border border-border bg-card p-5 transition-all hover:border-primary/45 hover:shadow-[var(--shadow-sm)]"
+                className="group flex items-center justify-between gap-4 rounded-[var(--ui-radius-panel)] border border-border bg-card p-4 transition-all hover:border-primary/45 hover:shadow-[var(--shadow-sm)]"
               >
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex size-8 items-center justify-center rounded-[var(--ui-radius-control)] border border-border bg-background text-foreground">
-                      <Icon className="size-4" />
-                    </span>
-                    <Badge variant="outline" className="text-[10px]">
-                      {meta.badge} · {displayCount}
-                    </Badge>
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-[var(--ui-radius-control)] border border-border bg-background text-foreground">
+                    <Icon className="size-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="font-heading truncate text-base font-semibold group-hover:text-primary">{g.title}</h3>
                   </div>
-                  <h3 className="font-heading text-base font-semibold group-hover:text-primary">{g.title}</h3>
-                  <p className="text-muted-foreground line-clamp-2 text-xs leading-relaxed">{g.description}</p>
                 </div>
-                <div className="text-muted-foreground flex items-center justify-between border-t border-border/60 pt-3 text-xs">
-                  <span className="truncate">{firstItem?.title ?? "Browse"}</span>
+                <div className="text-muted-foreground flex shrink-0 items-center gap-2 font-mono text-xs">
+                  <span>{displayCount}</span>
                   <ArrowRight className="size-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
                 </div>
               </a>

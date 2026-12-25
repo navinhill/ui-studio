@@ -456,22 +456,14 @@ export function NodeInspector({
 }) {
   const [tab, setTab] = useState<"design" | "trigger">("design")
 
-  // 1. Nothing selected -> Canvas, Grid & Project Overview
+  // 1. Nothing selected -> Grid & Project Settings (no filler dev copy)
   if (!selection) {
     return (
       <div className="flex flex-col gap-5 p-4 text-xs">
-        <div>
-          <h3 className="text-body-2-semibold text-foreground">Canvas &amp; Project</h3>
-          <p className="text-muted-foreground mt-1 text-caption-1-regular">
-            Select any tile, section, control, rail, or flow curve on the canvas to configure its Design and Trigger.
-          </p>
-        </div>
-
         {parentGrid ? (
           <>
-            <Separator />
             <div className="flex flex-col gap-3">
-              <span className="workbench-label text-muted-foreground">Grid Layout</span>
+              <span className="workbench-label text-muted-foreground">Grid</span>
               <div className="flex items-center justify-between gap-2">
                 <Label className="text-xs font-normal">Dense auto-pack</Label>
                 <Switch
@@ -528,13 +520,17 @@ export function NodeInspector({
                   />
                 </div>
               </div>
+              <BackdropPicker
+                value={parentGrid.backdrop}
+                onChange={(backdrop) => onSetBackdrop({ kind: "node", nodeId: parentGrid.id }, backdrop)}
+              />
             </div>
+            <Separator />
           </>
         ) : null}
 
-        <Separator />
         <div className="flex flex-col gap-3">
-          <span className="workbench-label text-muted-foreground">Project Settings</span>
+          <span className="workbench-label text-muted-foreground">Project</span>
           <div className="flex flex-col gap-1">
             <Label className="text-[11px] text-muted-foreground">Project Name</Label>
             <Input
@@ -682,11 +678,8 @@ export function NodeInspector({
     if (!overlay) return null
     return (
       <div className="flex flex-col gap-4 p-4 text-xs">
-        <div className="flex items-start justify-between gap-2">
-          <div>
-            <h3 className="text-body-2-semibold text-foreground">{overlay.title}</h3>
-            <p className="text-muted-foreground text-[11px] capitalize">{overlay.kind} overlay</p>
-          </div>
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="text-body-2-semibold text-foreground truncate">{overlay.title}</h3>
           <Button
             type="button"
             size="icon"
@@ -781,15 +774,10 @@ export function NodeInspector({
   return (
     <div className="flex flex-col gap-3 p-4 text-xs">
       {/* Header */}
-      <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <h3 className="text-body-2-semibold text-foreground truncate">
-            {selected.label ?? blockDef?.title ?? selected.kind}
-          </h3>
-          <p className="text-muted-foreground mt-0.5 text-[11px] leading-snug">
-            {blockDef?.description ?? (selected.kind === "container" ? "Composable flex or card container" : selected.kind)}
-          </p>
-        </div>
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="text-body-2-semibold text-foreground min-w-0 truncate">
+          {selected.label ?? blockDef?.title ?? selected.kind}
+        </h3>
         <div className="flex shrink-0 gap-1">
           <Button
             type="button"
@@ -856,9 +844,6 @@ export function NodeInspector({
       {/* TRIGGER TAB */}
       {tab === "trigger" && isWidgetOrMarketing && contentNode && (contentNode.kind === "widget" || contentNode.kind === "marketing") ? (
         <div className="flex flex-col gap-3 pt-1">
-          <p className="text-muted-foreground text-[11px] leading-relaxed">
-            Wire taps to navigate between screens or open overlays. Linked screens automatically draw Bezier flow arrows on the canvas.
-          </p>
           {triggerSlots.map((slot) => (
             <TriggerSlotEditor
               key={slot.slot}
@@ -1111,6 +1096,11 @@ export function NodeInspector({
                   />
                 </div>
               </div>
+              <Separator />
+              <BackdropPicker
+                value={selected.backdrop}
+                onChange={(backdrop) => onSetBackdrop({ kind: "node", nodeId: selected.id }, backdrop)}
+              />
             </div>
           ) : null}
 

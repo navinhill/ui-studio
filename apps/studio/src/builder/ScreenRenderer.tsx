@@ -377,7 +377,7 @@ export function NodeView({
         ) : null}
         {c.children.length === 0 && !ctx.isPreview ? (
           <div className="border-border/70 text-muted-foreground relative z-10 flex min-h-16 w-full items-center justify-center rounded-[var(--ui-radius-control)] border border-dashed px-3 py-4 text-xs">
-            Drop controls, text, or blocks inside {c.label ?? "Container"}
+            <span className="opacity-60">+</span>
           </div>
         ) : (
           c.children.map((cid, idx) => {
@@ -421,8 +421,10 @@ export function NodeView({
           gap: grid.gap,
           gridAutoFlow: grid.dense ? "dense" : "row",
         }}
-        className={`group/node relative w-full rounded-[var(--ui-radius-panel)] transition-shadow ${ringCls}`}
+        data-has-backdrop={grid.backdrop && grid.backdrop.kind !== "none" ? "true" : undefined}
+        className={`group/node relative w-full overflow-hidden rounded-[var(--ui-radius-panel)] transition-shadow ${grid.backdrop && grid.backdrop.kind !== "none" ? "p-3" : ""} ${ringCls}`}
       >
+        <BackdropLayer backdrop={grid.backdrop} />
         {!ctx.isPreview ? (
           <NodeMiniBar
             visible={isSelected}
@@ -435,10 +437,9 @@ export function NodeView({
         {grid.children.length === 0 && !ctx.isPreview ? (
           <div
             style={{ gridColumn: `span ${cols} / span ${cols}` }}
-            className="border-border text-muted-foreground flex min-h-32 flex-col items-center justify-center gap-1 rounded-[var(--ui-radius-panel)] border-2 border-dashed text-xs"
+            className="border-border text-muted-foreground flex min-h-32 flex-col items-center justify-center rounded-[var(--ui-radius-panel)] border-2 border-dashed text-xs"
           >
-            <span className="font-medium">Empty {cols}-Column Bento Grid</span>
-            <span>Drag blocks, charts, or controls here</span>
+            <span className="font-mono text-[11px] opacity-60">{cols} cols</span>
           </div>
         ) : (
           grid.children.map((tid) => <NodeView key={tid} nodeId={tid} ctx={ctx} parentMaxCols={cols} />)
@@ -468,18 +469,20 @@ export function NodeView({
       ? `${Math.max(1, sp.rowStart)} / span ${sp.rowSpan}`
       : `span ${sp.rowSpan} / span ${sp.rowSpan}`
 
+    const hasBackdrop = Boolean(tile.backdrop && tile.backdrop.kind !== "none")
+
     return (
       <div
         ref={setRef}
         data-builder-node={nodeId}
         data-builder-tile={nodeId}
+        data-has-backdrop={hasBackdrop ? "true" : undefined}
         {...selectHandlers}
         {...(!ctx.isPreview ? listeners : {})}
         {...(!ctx.isPreview ? attributes : {})}
         style={{ gridColumn, gridRow }}
         className={`group/node relative flex h-full min-w-0 flex-col rounded-[var(--ui-radius-panel)] transition-shadow ${variantCls} ${ringCls} ${isDragging ? "opacity-40" : ""}`}
       >
-        <BackdropLayer backdrop={tile.backdrop} />
         {!ctx.isPreview ? (
           <NodeMiniBar
             visible={isSelected}
@@ -493,14 +496,22 @@ export function NodeView({
           />
         ) : null}
         <div
-          className={
-            "relative z-10 flex h-full min-h-0 w-full flex-1 flex-col " +
-            (isMulti ? "border-border bg-card gap-2.5 rounded-[var(--ui-radius-panel)] border p-4" : "")
-          }
+          data-builder-tile-inner=""
+          className="relative flex h-full min-h-0 w-full flex-1 flex-col overflow-hidden rounded-[inherit]"
         >
-          {tile.children.map((cid) => (
-            <NodeView key={cid} nodeId={cid} ctx={ctx} />
-          ))}
+          <BackdropLayer backdrop={tile.backdrop} />
+          <div
+            data-builder-block-wrap=""
+            data-builder-tile-surface={isMulti ? "" : undefined}
+            className={
+              "relative z-10 flex h-full min-h-0 w-full flex-1 flex-col " +
+              (isMulti ? "border-border bg-card gap-2.5 rounded-[var(--ui-radius-panel)] border p-4" : "")
+            }
+          >
+            {tile.children.map((cid) => (
+              <NodeView key={cid} nodeId={cid} ctx={ctx} />
+            ))}
+          </div>
         </div>
         {hoverPlacement ? <DropIndicator placement={hoverPlacement} label={dropLabel} /> : null}
       </div>
