@@ -8,7 +8,7 @@ import {
   ClipboardList,
   Component as ComponentIcon,
   Layers,
-  LayoutGrid,
+  Terminal,
   LayoutTemplate,
   Moon,
   Palette,
@@ -42,8 +42,8 @@ const FEATURED_PRESET_IDS = [
   "cobalt-studio",
 ]
 
-const GROUP_META: Record<string, { icon: typeof LayoutGrid; badge: string }> = {
-  builders: { icon: LayoutGrid, badge: "Visual" },
+const GROUP_META: Record<string, { icon: typeof Terminal; badge: string }> = {
+  builders: { icon: Terminal, badge: "Visual" },
   components: { icon: ComponentIcon, badge: "Primitives" },
   tables: { icon: Table2, badge: "Data Grids" },
   charts: { icon: ChartColumn, badge: "3 Engines" },
@@ -110,7 +110,7 @@ export function LandingPage({
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <a href="#/builders/studio" aria-label="Visual Builder" title="Visual Builder" className="studio-icon-button">
-              <LayoutGrid className="size-4" />
+              <Terminal className="size-4" />
             </a>
             <button type="button" onClick={onOpenWorkbench} aria-label="Workbench" title="Workbench" className="studio-icon-button">
               <Palette className="size-4" />
@@ -157,7 +157,7 @@ export function LandingPage({
           >
             <div className="flex items-center gap-3">
               <span className="inline-flex size-9 items-center justify-center rounded-[var(--ui-radius-control)] bg-primary/10 text-primary">
-                <LayoutGrid className="size-4" />
+                <Terminal className="size-4" />
               </span>
               <h3 className="font-heading text-lg font-semibold group-hover:text-primary">Visual Builder</h3>
             </div>

@@ -154,7 +154,7 @@ export const NAV_ICONS: Record<string, LucideIcon> = {
 export const NAV_ICON_NAMES = Object.keys(NAV_ICONS)
 
 export const DEFAULT_GROUP_ICON_KEYS: Record<string, string> = {
-  builders: "layout-grid",
+  builders: "terminal",
   blocks: "boxes",
   shells: "panel-top",
   apps: "layout-template",
