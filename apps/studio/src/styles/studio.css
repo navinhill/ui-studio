@@ -233,11 +233,6 @@ code, pre, .font-mono {
   padding-inline: calc(var(--spacing) * 4);
   pointer-events: none;
 }
-.studio-shell[data-surface-content="floating"] .studio-main-overlay {
-  top: var(--ui-shell-gutter);
-  right: var(--ui-shell-gutter);
-  left: var(--ui-shell-gutter);
-}
 .studio-main-overlay > * { pointer-events: none; }
 .studio-main-overlay button,
 .studio-main-overlay a { pointer-events: auto; }
@@ -259,7 +254,15 @@ code, pre, .font-mono {
 .studio-icon-button:active { background: var(--ui-control-active-bg); }
 .studio-icon-button[data-active="true"] { background: var(--ui-control-active-bg); color: var(--primary); }
 .studio-content { width: 100%; max-width: var(--ui-shell-content-width); }
-.studio-content-surface { display: flex; min-width: 0; flex: 1 1 auto; flex-direction: column; }
+.studio-content-surface {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  overflow: hidden;
+}
 
 /* Top-rail navigation stacks the rail above the shell body. */
 .studio-shell[data-nav-placement="top"] { flex-direction: column; }
@@ -387,6 +390,7 @@ code, pre, .font-mono {
   border-radius: var(--ui-radius-shell);
   background: var(--ui-panel);
   box-shadow: var(--shadow-md);
+  overflow: hidden;
 }
 .studio-shell[data-surface-nav="floating"] .studio-catalog::before { display: block; }
 .studio-shell[data-surface-nav="floating"] .studio-catalog::after { display: none; }
@@ -405,6 +409,7 @@ code, pre, .font-mono {
   border-radius: var(--ui-radius-shell);
   background: var(--ui-panel);
   box-shadow: var(--shadow-md);
+  overflow: hidden;
 }
 .studio-shell[data-surface-utility="floating"] .studio-workbench::before { display: block; }
 .studio-shell[data-surface-utility="floating"] .studio-workbench[data-placement="right"]::after { display: none; }
@@ -437,19 +442,19 @@ code, pre, .font-mono {
   flex-direction: column;
 }
 .studio-workspace-workbench { overflow: hidden !important; }
-/* The page scroller fills the full main column from top to bottom (no header row above it).
-   Scrollbars are native and take zero space when hidden; when shown they take their normal
-   native gutter and the content makes way for them. */
+/* Inner transparent scroller nested inside .studio-content-surface so the parent surface
+   frame (background, border, rounded shell corners) stays unbroken while scroll-fade masks
+   only the scrolling content cleanly into the parent surface. */
 .studio-workspace-main {
   position: relative;
   flex: 1 1 auto;
   width: 100%;
   min-height: 0;
+  background: transparent;
   overflow-x: hidden !important;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
-.studio-content-surface { position: relative; }
 .studio-content-surface::before {
   content: "";
   position: absolute;
@@ -1116,9 +1121,11 @@ html[data-scrollbar="hidden"] ::-webkit-scrollbar-thumb:hover {
   overscroll-behavior: contain;
 }
 
-/* Native scroll fades at the top and bottom of scrollable containers (stronger at the bottom).
-   Uses CSS scroll-driven timelines where supported so non-overflowing containers never clip
-   and edge fades smoothly clear when scrolled all the way to the top or bottom. */
+/* Native scroll fades at the top and bottom of background-free inner scroll containers.
+   Every target below sits INSIDE its painted surface container (.studio-content-surface,
+   .studio-catalog, .studio-workbench, .studio-builder-panel, Popover.Popup) so the mask
+   fades only scrolled content into the parent surface — never punching holes in container
+   backgrounds/borders or leaking backdrop patterns/shaders through top or bottom edges. */
 @property --studio-scroll-fade-top {
   syntax: "<length>";
   inherits: false;
@@ -1152,7 +1159,6 @@ html[data-scrollbar="hidden"] ::-webkit-scrollbar-thumb:hover {
 .studio-workbench-body,
 .studio-catalog-nav,
 .studio-catalog-rail,
-.studio-catalog-flyout,
 .studio-shell:not([data-builder-page="true"]) .studio-workspace-main {
   --studio-scroll-fade-top: 18px;
   --studio-scroll-fade-bottom: 44px;
@@ -1177,7 +1183,6 @@ html[data-scrollbar="hidden"] ::-webkit-scrollbar-thumb:hover {
   .studio-workbench-body,
   .studio-catalog-nav,
   .studio-catalog-rail,
-  .studio-catalog-flyout,
   .studio-shell:not([data-builder-page="true"]) .studio-workspace-main {
     --studio-scroll-fade-top: 0px;
     --studio-scroll-fade-bottom: 0px;

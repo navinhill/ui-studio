@@ -793,8 +793,9 @@ export default function App() {
         <ResizablePanelGroup orientation="horizontal" className="studio-workspace">
           <ResizablePanel id="main" minSize={320} className="studio-workspace-panel studio-workspace-panel-main">
             <main className="studio-main">
-              {sideNav && !isBuilderPage ? (
-                <div className="studio-main-overlay" data-studio-overlay="">
+              <div className="studio-content-surface">
+                {sideNav && !isBuilderPage ? (
+                  <div className="studio-main-overlay" data-studio-overlay="">
                   <div className="flex items-center gap-1.5">
                     {sidebarHidden ? (
                       <Popover.Root open={hiddenNavOpen} onOpenChange={setHiddenNavOpen}>
@@ -905,11 +906,10 @@ export default function App() {
                       </Popover.Root>
                     ) : null}
                   </div>
-                  {headerActions}
-                </div>
-              ) : null}
-              <div className="studio-workspace-main">
-                <div className="studio-content-surface">
+                    {headerActions}
+                  </div>
+                ) : null}
+                <div className="studio-workspace-main">
                   {isLandingPage ? (
                     <LandingPage
                       groups={groups}
@@ -995,13 +995,13 @@ export default function App() {
                         : group.kind === "icons" ? <IconPage item={item} breadcrumb={[group.title, ...findSubgroupPath(group, item.name)]} />
                           : <ComponentPage item={item} breadcrumb={[group.title, ...findSubgroupPath(group, item.name)]} />
                   ) : null}
+                  {shell.footer.visible && !isBuilderPage && !shell.footer.sticky ? (
+                    <footer className="studio-main-footer" data-studio-footer="">
+                      <span className="workbench-label text-muted-foreground">n_h Studio · {savedTheme.name}</span>
+                      <span className="font-mono text-[11px] text-muted-foreground">{dark ? "Dark" : "Light"} · {theme.shell.surfaces.content}</span>
+                    </footer>
+                  ) : null}
                 </div>
-                {shell.footer.visible && !isBuilderPage && !shell.footer.sticky ? (
-                  <footer className="studio-main-footer" data-studio-footer="">
-                    <span className="workbench-label text-muted-foreground">n_h Studio · {savedTheme.name}</span>
-                    <span className="font-mono text-[11px] text-muted-foreground">{dark ? "Dark" : "Light"} · {theme.shell.surfaces.content}</span>
-                  </footer>
-                ) : null}
               </div>
               {shell.footer.visible && !isBuilderPage && shell.footer.sticky ? (
                 <footer className="studio-main-footer" data-studio-footer="">
