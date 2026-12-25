@@ -579,7 +579,7 @@ export function StudioSidebar({
             <Popover.Trigger
               type="button"
               aria-label="Workspace and theme selector"
-              className="hover:bg-[var(--ui-control-hover-bg)] relative flex h-[2.25rem] min-w-0 flex-1 cursor-pointer items-center gap-1.5 rounded-full py-0 pr-2.5 pl-0 text-left transition-colors outline-none"
+              className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] text-foreground hover:bg-[var(--ui-control-hover-bg)] data-[popup-open]:bg-[var(--ui-control-active-bg)] relative flex h-[2.25rem] min-w-0 flex-1 cursor-pointer items-center gap-1.5 rounded-[var(--ui-radius-control)] border py-0 pr-2.5 pl-0 text-left transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
             >
               <span className="flex h-[2.25rem] w-[2.25rem] shrink-0 items-center justify-center">
                 <span className="bg-primary/12 text-primary flex size-7 shrink-0 items-center justify-center rounded-full">

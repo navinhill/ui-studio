@@ -1485,12 +1485,10 @@ export function BackgroundsBuilder({
                 type="button"
                 aria-label="Background template menu"
                 data-builder-project-trigger=""
-                className="hover:bg-[var(--ui-control-hover-bg)] relative flex max-w-[200px] min-w-0 cursor-pointer items-center gap-2 rounded-full py-1 pr-2.5 pl-1 text-left transition-colors outline-none"
+                className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] text-foreground hover:bg-[var(--ui-control-hover-bg)] data-[popup-open]:bg-[var(--ui-control-active-bg)] inline-flex h-8 max-w-[200px] min-w-0 cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] border px-2.5 text-left text-xs font-medium transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
               >
-                <span className="bg-primary/12 text-primary flex size-6.5 shrink-0 items-center justify-center rounded-full">
-                  <Folder className="size-3.5" />
-                </span>
-                <span className="text-foreground truncate text-xs font-medium">{comp.name}</span>
+                <Folder className="text-muted-foreground size-3.5 shrink-0" />
+                <span className="truncate">{comp.name}</span>
               </Popover.Trigger>
               <Popover.Portal>
                 <Popover.Positioner side="bottom" align="start" sideOffset={8} className="isolate z-[80]">
@@ -1748,17 +1746,17 @@ export function BackgroundsBuilder({
                 </Popover.Trigger>
                 <Popover.Portal>
                   <Popover.Positioner side="bottom" align="end" sideOffset={6} className="isolate z-[80]">
-                    <Popover.Popup className="border-border bg-[var(--popover)] text-popover-foreground w-48 rounded-[var(--ui-radius-panel)] border p-1 shadow-[var(--shadow-md)] outline-none">
+                    <Popover.Popup className="border-border bg-[var(--popover)] text-popover-foreground min-w-[144px] rounded-[var(--ui-radius-panel)] border p-1 shadow-[var(--shadow-md)] backdrop-blur-xl outline-none">
                       <button
                         type="button"
                         onClick={() => {
                           void copyPayload(generateBackgroundTsx(comp, colors), "React TSX")
                           setExportMenuOpen(false)
                         }}
-                        className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium"
+                        className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium whitespace-nowrap"
                       >
-                        <Code2 className="text-muted-foreground size-3.5" />
-                        Copy React TSX
+                        <Code2 className="text-muted-foreground size-3.5 shrink-0" />
+                        Export Code
                       </button>
                       <button
                         type="button"
@@ -1766,21 +1764,21 @@ export function BackgroundsBuilder({
                           void copyPayload(generateBackgroundCss(comp, colors), "CSS")
                           setExportMenuOpen(false)
                         }}
-                        className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium"
+                        className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium whitespace-nowrap"
                       >
-                        <Copy className="text-muted-foreground size-3.5" />
-                        Copy CSS Snippet
+                        <Copy className="text-muted-foreground size-3.5 shrink-0" />
+                        Copy CSS
                       </button>
                       <button
                         type="button"
                         onClick={() => {
-                          void copyPayload(JSON.stringify(comp, null, 2), "JSON Spec")
+                          void copyPayload(JSON.stringify(comp, null, 2), "JSON")
                           setExportMenuOpen(false)
                         }}
-                        className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium"
+                        className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium whitespace-nowrap"
                       >
-                        <Copy className="text-muted-foreground size-3.5" />
-                        Copy JSON Spec
+                        <Copy className="text-muted-foreground size-3.5 shrink-0" />
+                        Copy JSON
                       </button>
                       <div className="bg-border my-1 h-px" />
                       <button
@@ -1789,9 +1787,9 @@ export function BackgroundsBuilder({
                           handleApplyToStudioTheme()
                           setExportMenuOpen(false)
                         }}
-                        className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium"
+                        className="hover:bg-[var(--ui-control-hover-bg)] flex w-full cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] px-2.5 py-1.5 text-left text-xs font-medium whitespace-nowrap"
                       >
-                        <Check className="text-muted-foreground size-3.5" />
+                        <Check className="text-muted-foreground size-3.5 shrink-0" />
                         Apply
                       </button>
                     </Popover.Popup>

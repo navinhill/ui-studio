@@ -129,7 +129,7 @@ code, pre, .font-mono {
   justify-content: space-between;
   gap: 0.5rem;
   border-bottom: var(--ui-divider-width) solid var(--ui-divider);
-  padding-inline: 11px;
+  padding-inline: 10px;
   box-shadow: var(--ui-divider-glow-bottom);
 }
 .studio-catalog-nav { flex: 1; overflow-x: hidden; overflow-y: auto; padding-block: calc(var(--spacing) * 3); }

@@ -8,17 +8,22 @@ import { CopyIconButton } from "../components/CopyIconButton"
 const focusRing = "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] disabled:pointer-events-none disabled:opacity-50"
 
 /** Quiet control button: selection chips, toggles and list rows. Consumes only control tokens. */
-export const workbenchButtonClass = "inline-flex min-h-9 items-center justify-center gap-2 rounded-[var(--ui-radius-control)] border border-border bg-[var(--ui-control-bg)] px-3 py-2 text-xs font-medium transition-colors hover:bg-[var(--ui-control-hover-bg)] active:bg-[var(--ui-control-active-bg)] data-[active=true]:border-primary data-[active=true]:bg-[var(--ui-control-active-bg)] data-[active=true]:text-primary " + focusRing
+const workbenchButtonBase = "inline-flex min-h-9 items-center gap-2 rounded-[var(--ui-radius-control)] border border-border bg-[var(--ui-control-bg)] px-3 py-2 text-xs font-medium transition-colors hover:bg-[var(--ui-control-hover-bg)] active:bg-[var(--ui-control-active-bg)] data-[active=true]:border-primary data-[active=true]:bg-[var(--ui-control-active-bg)] data-[active=true]:text-primary " + focusRing
+export const workbenchButtonClass = workbenchButtonBase + " justify-center"
 
 /** Action button: accent fill with its own shaded hover and pressed states. */
-export const primaryButtonClass = "inline-flex min-h-9 items-center justify-center gap-2 rounded-[var(--ui-radius-control)] border border-transparent bg-[var(--ui-button-bg)] px-3 py-2 text-xs font-medium text-[var(--ui-button-foreground)] transition-colors hover:bg-[var(--ui-button-hover-bg)] active:bg-[var(--ui-button-active-bg)] data-[active=true]:bg-[var(--ui-button-active-bg)] " + focusRing
+const primaryButtonBase = "inline-flex min-h-9 items-center gap-2 rounded-[var(--ui-radius-control)] border border-transparent bg-[var(--ui-button-bg)] px-3 py-2 text-xs font-medium text-[var(--ui-button-foreground)] transition-colors hover:bg-[var(--ui-button-hover-bg)] active:bg-[var(--ui-button-active-bg)] data-[active=true]:bg-[var(--ui-button-active-bg)] " + focusRing
+export const primaryButtonClass = primaryButtonBase + " justify-center"
 
 interface WorkbenchButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "quiet" | "primary"
+  align?: "center" | "start" | "between"
 }
 
-export function WorkbenchButton({ className = "", variant = "quiet", ...props }: WorkbenchButtonProps) {
-  return <button type="button" className={(variant === "primary" ? primaryButtonClass : workbenchButtonClass) + " " + className} {...props} />
+export function WorkbenchButton({ className = "", variant = "quiet", align = "center", ...props }: WorkbenchButtonProps) {
+  const justify = align === "start" ? "justify-start" : align === "between" ? "justify-between" : "justify-center"
+  const base = variant === "primary" ? primaryButtonBase : workbenchButtonBase
+  return <button type="button" className={`${base} ${justify} ${className}`.trim()} {...props} />
 }
 
 interface SectionProps {

@@ -154,8 +154,9 @@ export function ThemeTab({ theme, savedTheme, mode, syncModes, updateTheme, open
       <Section title="Status Colors" open={openSections.includes("status")} onToggle={() => toggleSection("status")} actionLabel={`Reset ${statusLabels[statusKey]}`} onReset={() => resetColors((current, saved) => ({ ...current, status: { ...current.status, [statusKey]: { ...saved.status[statusKey] } } }))}>
         <div className="grid grid-cols-2 gap-2">
           {(Object.keys(statusLabels) as StatusKey[]).map((key) => (
-            <WorkbenchButton key={key} data-active={statusKey === key} onClick={() => setStatusKey(key)} className="justify-between">
-              <span>{statusLabels[key]}</span><span className="size-5 rounded-sm border border-border" style={{ background: cssColor(colors.status[key]) }} />
+            <WorkbenchButton key={key} align="start" data-active={statusKey === key} onClick={() => setStatusKey(key)} className="gap-2.5 text-left">
+              <span className="size-4 shrink-0 rounded-full border border-border/80" style={{ background: cssColor(colors.status[key]) }} />
+              <span className="truncate">{statusLabels[key]}</span>
             </WorkbenchButton>
           ))}
         </div>
@@ -168,8 +169,9 @@ export function ThemeTab({ theme, savedTheme, mode, syncModes, updateTheme, open
       }))}>
         <div className="grid grid-cols-2 gap-2">
           {colors.graphs.map((graph, index) => (
-            <WorkbenchButton key={index} data-active={activeGraphIndex === index} onClick={() => setActiveGraphIndex(index)} className="justify-between">
-              <span>Graph {index + 1}</span><span className="size-5 rounded-sm border border-border" style={{ background: cssColor(graph) }} />
+            <WorkbenchButton key={index} align="start" data-active={activeGraphIndex === index} onClick={() => setActiveGraphIndex(index)} className="gap-2.5 text-left">
+              <span className="size-4 shrink-0 rounded-full border border-border/80" style={{ background: cssColor(graph) }} />
+              <span className="truncate">Graph {index + 1}</span>
             </WorkbenchButton>
           ))}
         </div>
@@ -314,8 +316,9 @@ export function ThemeTab({ theme, savedTheme, mode, syncModes, updateTheme, open
       }))}>
         <div className="grid grid-cols-2 gap-2">
           {(Object.keys(surfaceLabels) as SurfaceKey[]).map((key) => (
-            <WorkbenchButton key={key} data-active={surfaceKey === key} onClick={() => setSurfaceKey(key)} className="justify-between">
-              <span>{surfaceLabels[key]}</span><span className="size-5 rounded-sm border border-border" style={{ background: cssColor(colors.surfaces[key]) }} />
+            <WorkbenchButton key={key} align="start" data-active={surfaceKey === key} onClick={() => setSurfaceKey(key)} className="gap-2.5 text-left">
+              <span className="size-4 shrink-0 rounded-full border border-border/80" style={{ background: cssColor(colors.surfaces[key]) }} />
+              <span className="truncate">{surfaceLabels[key]}</span>
             </WorkbenchButton>
           ))}
         </div>
@@ -352,8 +355,9 @@ export function ThemeTab({ theme, savedTheme, mode, syncModes, updateTheme, open
         </div>
         <div className="grid grid-cols-2 gap-2">
           {controlKeys.map((key) => (
-            <WorkbenchButton key={key} data-active={controlKey === key} onClick={() => setControlKey(key)} className="justify-between">
-              <span>{controlLabels[key]}</span><span className="size-5 shrink-0 rounded-sm border border-border" style={{ background: cssColor(colors.controls[key]) }} />
+            <WorkbenchButton key={key} align="start" data-active={controlKey === key} onClick={() => setControlKey(key)} className="gap-2.5 text-left">
+              <span className="size-4 shrink-0 rounded-full border border-border/80" style={{ background: cssColor(colors.controls[key]) }} />
+              <span className="truncate">{controlLabels[key]}</span>
             </WorkbenchButton>
           ))}
         </div>
