@@ -169,9 +169,9 @@ export function BackgroundColorMixControls({
   ]
 
   return (
-    <div className="grid gap-2.5">
+    <div className="grid min-w-0 grid-cols-1 gap-2.5">
       {maxColors > 1 ? (
-        <div className="grid gap-1.5">
+        <div className="grid min-w-0 grid-cols-1 gap-1.5">
           <div className="flex items-center justify-between gap-2">
             <span className="workbench-label">Color Mix</span>
             <span className="workbench-value">{activeCount === 1 ? "1 Color" : `${activeCount} Colors`}</span>
@@ -191,7 +191,7 @@ export function BackgroundColorMixControls({
                   data-mix-count={count}
                   onClick={() => onChange({ colorMixCount: count })}
                   className={
-                    "inline-flex h-7 cursor-pointer items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] px-2 text-xs font-medium transition-colors " +
+                    "inline-flex h-7 min-w-0 cursor-pointer items-center justify-center truncate rounded-[calc(var(--ui-radius-control)-2px)] px-1 text-xs font-medium whitespace-nowrap transition-colors " +
                     (selected
                       ? "bg-[var(--ui-button-bg)] text-[var(--ui-button-foreground)]"
                       : "text-muted-foreground hover:bg-[var(--ui-control-hover-bg)] hover:text-foreground")
@@ -205,18 +205,18 @@ export function BackgroundColorMixControls({
         </div>
       ) : null}
 
-      <div className="grid gap-2">
+      <div className="grid min-w-0 grid-cols-1 gap-2">
         {slots.slice(0, activeCount).map((slot) => {
           const resolved = resolveMixColorTone(slot.source, slot.custom, colors, slot.fallback)
           const hex = opaqueHex(resolved)
-          const pickerOpen = openSlot === slot.index || (slot.source === "custom" && openSlot === null && activeCount === 1)
+          const pickerOpen = openSlot === slot.index
           return (
             <div
               key={slot.index}
               data-mix-slot={slot.index}
-              className="grid gap-2 rounded-[var(--ui-radius-panel)] border border-border bg-[var(--ui-card-section-bg)] p-2"
+              className="grid min-w-0 grid-cols-1 gap-2 rounded-[var(--ui-radius-panel)] border border-border bg-[var(--ui-card-section-bg)] p-2"
             >
-              <div className="flex items-center gap-2">
+              <div className="flex min-w-0 items-center gap-2">
                 <button
                   type="button"
                   aria-label={`Edit ${slot.label} color`}
@@ -228,8 +228,8 @@ export function BackgroundColorMixControls({
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-1.5">
-                    <span className="text-foreground text-xs font-medium">{slot.label}</span>
-                    <span className="text-muted-foreground font-mono text-[10px] uppercase">{hex}</span>
+                    <span className="text-foreground truncate text-xs font-medium">{slot.label}</span>
+                    <span className="text-muted-foreground shrink-0 font-mono text-[10px] uppercase">{hex}</span>
                   </div>
                 </div>
                 <Select.Root
@@ -242,7 +242,7 @@ export function BackgroundColorMixControls({
                 >
                   <Select.Trigger
                     aria-label={`${slot.label} source`}
-                    className="inline-flex h-7 min-w-[82px] cursor-pointer items-center justify-center rounded-[var(--ui-radius-control)] border border-border bg-[var(--ui-control-bg)] px-2 text-[11px] font-medium text-foreground transition-colors hover:bg-[var(--ui-control-hover-bg)]"
+                    className="inline-flex h-7 w-[88px] shrink-0 cursor-pointer items-center justify-center truncate rounded-[var(--ui-radius-control)] border border-border bg-[var(--ui-control-bg)] px-2 text-[11px] font-medium text-foreground transition-colors hover:bg-[var(--ui-control-hover-bg)]"
                   >
                     <Select.Value>{COLOR_SOURCE_LABELS[slot.source]}</Select.Value>
                   </Select.Trigger>

@@ -334,7 +334,7 @@ export function ColorPicker<T extends Tone | Layer>({
           ) : (
             <span className="flex min-w-0 flex-1 items-center truncate px-2 font-mono text-[10px]" title={formatValue}>{formatValue}</span>
           )}
-          <span className="flex shrink-0 items-center border-l border-border/70 px-1.5 font-mono text-[10px] tabular-nums text-muted-foreground">
+          <span className="flex w-10 shrink-0 items-center justify-center border-l border-border/70 font-mono text-[10px] tabular-nums text-muted-foreground">
             {Math.round(opacity * 100)}%
           </span>
           <span className="flex shrink-0 items-center border-l border-border">

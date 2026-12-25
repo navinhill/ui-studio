@@ -80,7 +80,7 @@ interface RangeFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "v
 export function RangeField({ label, value, onChange, formatValue = String, ...props }: RangeFieldProps) {
   const id = useId()
   return (
-    <div className="grid gap-2">
+    <div className="grid min-w-0 grid-cols-1 gap-2">
       <div className="flex items-center justify-between gap-3">
         <label htmlFor={id} className="workbench-label">{label}</label>
         <output htmlFor={id} className="workbench-value">{formatValue(value)}</output>
@@ -118,7 +118,7 @@ export function SelectField({ label, value, options, onValueChange }: SelectFiel
     label: option.label,
   }))
   return (
-    <div className="grid gap-2">
+    <div className="grid min-w-0 grid-cols-1 gap-2">
       <span className="workbench-label">{label}</span>
       <Select.Root
         value={value === "" ? EMPTY_OPTION : value}
@@ -127,7 +127,7 @@ export function SelectField({ label, value, options, onValueChange }: SelectFiel
       >
         <Select.Trigger
           aria-label={label}
-          className="flex min-h-9 w-full items-center justify-between gap-2 rounded-[var(--ui-radius-control)] border border-border bg-[var(--ui-control-bg)] px-3 py-2 text-left text-xs font-medium outline-none transition-colors hover:bg-[var(--ui-control-hover-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] data-[popup-open]:bg-[var(--ui-control-active-bg)]"
+          className="flex min-h-9 w-full min-w-0 items-center justify-between gap-2 rounded-[var(--ui-radius-control)] border border-border bg-[var(--ui-control-bg)] px-3 py-2 text-left text-xs font-medium outline-none transition-colors hover:bg-[var(--ui-control-hover-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] data-[popup-open]:bg-[var(--ui-control-active-bg)]"
         >
           <Select.Value className="truncate" />
           <ChevronDown data-select-chevron="" className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -166,7 +166,7 @@ interface SegmentedFieldProps {
 export function SegmentedField({ label, value, options, onChange, disabled = false }: SegmentedFieldProps) {
   const id = useId()
   return (
-    <div className="grid gap-2" role="group" aria-labelledby={id} data-disabled={disabled || undefined}>
+    <div className="grid min-w-0 grid-cols-1 gap-2" role="group" aria-labelledby={id} data-disabled={disabled || undefined}>
       <span id={id} className="workbench-label">{label}</span>
       <div className="grid auto-cols-fr grid-flow-col gap-1 rounded-[var(--ui-radius-control)] border border-border bg-[var(--ui-card-section-subtle-bg)] p-1">
         {options.map((option) => {

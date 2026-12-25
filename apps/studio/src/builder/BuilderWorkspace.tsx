@@ -2965,7 +2965,7 @@ export function BuilderWorkspace({
                 type="button"
                 aria-label="Project and starter menu"
                 data-builder-project-trigger=""
-                className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] text-foreground hover:bg-[var(--ui-control-hover-bg)] data-[popup-open]:bg-[var(--ui-control-active-bg)] inline-flex h-8 max-w-[200px] min-w-0 cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] border px-2.5 text-left text-xs font-medium transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
+                className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] text-foreground hover:bg-[var(--ui-control-hover-bg)] data-[popup-open]:bg-[var(--ui-control-active-bg)] inline-flex h-8 w-[184px] max-w-full min-w-0 cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] border px-2.5 text-left text-xs font-medium transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
               >
                 <Folder className="text-muted-foreground size-3.5 shrink-0" />
                 <span className="truncate">{activeProjectTitle}</span>

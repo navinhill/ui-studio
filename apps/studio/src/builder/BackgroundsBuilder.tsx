@@ -1485,7 +1485,7 @@ export function BackgroundsBuilder({
                 type="button"
                 aria-label="Background template menu"
                 data-builder-project-trigger=""
-                className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] text-foreground hover:bg-[var(--ui-control-hover-bg)] data-[popup-open]:bg-[var(--ui-control-active-bg)] inline-flex h-8 max-w-[200px] min-w-0 cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] border px-2.5 text-left text-xs font-medium transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
+                className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] text-foreground hover:bg-[var(--ui-control-hover-bg)] data-[popup-open]:bg-[var(--ui-control-active-bg)] inline-flex h-8 w-[184px] max-w-full min-w-0 cursor-pointer items-center gap-2 rounded-[var(--ui-radius-control)] border px-2.5 text-left text-xs font-medium transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
               >
                 <Folder className="text-muted-foreground size-3.5 shrink-0" />
                 <span className="truncate">{comp.name}</span>
@@ -1567,7 +1567,7 @@ export function BackgroundsBuilder({
                   <Select.Trigger
                     aria-label="Preview overlay"
                     title="Preview overlay"
-                    className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] text-foreground hover:bg-[var(--ui-control-hover-bg)] inline-flex h-8 min-w-[74px] shrink-0 cursor-pointer items-center justify-center rounded-[var(--ui-radius-control)] border px-2.5 text-xs font-medium transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
+                    className="border-[var(--ui-divider)] bg-[var(--ui-control-bg)] text-foreground hover:bg-[var(--ui-control-hover-bg)] inline-flex h-8 w-[78px] shrink-0 cursor-pointer items-center justify-center rounded-[var(--ui-radius-control)] border px-2.5 text-xs font-medium transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
                   >
                     <Select.Value>
                       {PREVIEW_OVERLAY_OPTIONS.find((o) => o.value === overlayMode)?.label ?? "Clean"}
@@ -1896,7 +1896,7 @@ export function BackgroundsBuilder({
               onChange={(builderInspectorWidth) => onUpdateShell({ builderInspectorWidth })}
             />
           ) : null}
-          <div className="studio-builder-panel-body flex flex-col gap-4 p-3.5 pb-10 text-xs">
+          <div className="studio-builder-panel-body flex min-w-0 flex-col gap-4 p-3.5 pb-10 text-xs [&_.grid:not([class*=grid-cols])]:grid-cols-1 [&_.grid]:min-w-0 [&_.grid>*]:min-w-0">
             <SelectField
               label="Base Engine"
               value={comp.engine}
@@ -1914,7 +1914,7 @@ export function BackgroundsBuilder({
             />
 
             {/* Base Surface (tracks active theme unless customized) */}
-            <div className="grid gap-2 rounded-[var(--ui-radius-panel)] border border-border bg-[var(--ui-card-section-bg)] p-2">
+            <div className="grid min-w-0 grid-cols-1 gap-2 rounded-[var(--ui-radius-panel)] border border-border bg-[var(--ui-card-section-bg)] p-2">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -1930,18 +1930,15 @@ export function BackgroundsBuilder({
                     <span className="text-muted-foreground font-mono text-[10px] uppercase">{opaqueHex(activeBaseTone)}</span>
                   </div>
                 </div>
-                {comp.baseColorCustom ? (
-                  <button
-                    type="button"
-                    onClick={() => updateComp({ baseColorCustom: false })}
-                    className="text-muted-foreground hover:text-foreground cursor-pointer rounded-[var(--ui-radius-control)] px-1.5 py-0.5 text-[10px] font-medium hover:bg-[var(--ui-control-hover-bg)]"
-                    title="Follow active theme background"
-                  >
-                    Theme
-                  </button>
-                ) : (
-                  <span className="text-muted-foreground px-1.5 text-[10px]">Theme</span>
-                )}
+                <button
+                  type="button"
+                  disabled={!comp.baseColorCustom}
+                  onClick={() => updateComp({ baseColorCustom: false })}
+                  className="text-muted-foreground inline-flex h-6 w-12 shrink-0 cursor-pointer items-center justify-center rounded-[var(--ui-radius-control)] text-[10px] font-medium enabled:hover:bg-[var(--ui-control-hover-bg)] enabled:hover:text-foreground disabled:cursor-default"
+                  title="Follow active theme background"
+                >
+                  Theme
+                </button>
               </div>
               {basePickerOpen ? (
                 <div className="border-t border-border/70 pt-2">

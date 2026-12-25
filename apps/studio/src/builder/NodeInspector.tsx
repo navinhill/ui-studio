@@ -251,7 +251,7 @@ function TriggerSlotEditor({
       </div>
 
       <Select value={kind} onValueChange={(v) => setKind(String(v))}>
-        <SelectTrigger className="h-8 !w-full text-xs">
+        <SelectTrigger className="h-8 !w-full min-w-0 text-xs">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -275,7 +275,7 @@ function TriggerSlotEditor({
               value={action.screenId}
               onValueChange={(v) => onChange({ ...action, screenId: String(v) })}
             >
-              <SelectTrigger className="h-8 !w-full text-xs">
+              <SelectTrigger className="h-8 !w-full min-w-0 text-xs">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -341,7 +341,7 @@ function TriggerSlotEditor({
               value={action.overlayId}
               onValueChange={(v) => onChange({ ...action, overlayId: String(v) })}
             >
-              <SelectTrigger className="h-8 !w-full text-xs">
+              <SelectTrigger className="h-8 !w-full min-w-0 text-xs">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -966,7 +966,7 @@ export function NodeInspector({
                         )
                       }
                     >
-                      <SelectTrigger className="h-8 !w-full text-xs">
+                      <SelectTrigger className="h-8 !w-full min-w-0 text-xs">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -987,7 +987,7 @@ export function NodeInspector({
                       onUpdateContainer(selected.id, (n) => ({ ...n, surface: String(v) as SurfaceOverride }))
                     }
                   >
-                    <SelectTrigger className="h-8 text-xs">
+                    <SelectTrigger className="h-8 !w-full min-w-0 text-xs">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -1211,7 +1211,7 @@ export function NodeInspector({
                   value={tile.variant}
                   onValueChange={(v) => onChangeTileVariant(tile.id, String(v) as BentoTileNode["variant"])}
                 >
-                  <SelectTrigger className="h-8 text-xs">
+                  <SelectTrigger className="h-8 !w-full min-w-0 text-xs">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -1269,7 +1269,7 @@ export function NodeInspector({
                         value={String(value ?? "")}
                         onValueChange={(next) => onUpdateProps(contentNode.id, { [field.key]: String(next) })}
                       >
-                        <SelectTrigger className="h-8 text-xs">
+                        <SelectTrigger className="h-8 !w-full min-w-0 text-xs">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
