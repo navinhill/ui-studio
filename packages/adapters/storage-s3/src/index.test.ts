@@ -69,6 +69,7 @@ test("storage-s3: put sends path-style signed PUT with content headers and metad
   assert.equal(call.method, "PUT");
   assert.equal(call.url, "https://account123.r2.cloudflarestorage.com/my-bucket/dir/hello%20world.txt");
   assert.equal(call.headers.get("content-type"), "text/plain");
+  assert.equal(call.headers.get("accept-encoding"), "identity");
   assert.equal(call.headers.get("cache-control"), "public, max-age=3600");
   assert.equal(call.headers.get("x-amz-meta-author"), "james");
   assert.equal(call.headers.get("x-amz-meta-x-note"), "hi");
@@ -236,4 +237,28 @@ test("storage-s3: rejects empty and relative key segments instead of silently re
     await assert.rejects(() => storage.put(key, new TextEncoder().encode("x")), /Invalid storage key/);
   }
   assert.equal(calls.length, 0);
+});
+
+test("storage-s3: head falls back to a ranged GET when content-length is missing (CDN-compressed R2 responses)", async () => {
+  const { calls, fetchImpl } = mockFetch((call) => {
+    if (call.method === "HEAD") {
+      return new Response(null, { status: 200, headers: { "content-type": "text/plain", etag: 'W/"weak-etag"' } });
+    }
+    if (call.method === "GET" && call.headers.get("range") === "bytes=0-0") {
+      return new Response(new Uint8Array([104]), {
+        status: 206,
+        headers: { "content-length": "1", "content-range": "bytes 0-0/78", "content-type": "text/plain" },
+      });
+    }
+    return new Response(null, { status: 500 });
+  });
+  const storage = createS3Storage({ ...credentials, fetch: fetchImpl });
+  const head = await storage.head("docs/hello.txt");
+  assert.ok(head);
+  assert.equal(head.size, 78);
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0]?.method, "HEAD");
+  assert.equal(calls[1]?.method, "GET");
+  assert.equal(calls[1]?.headers.get("range"), "bytes=0-0");
+  assert.equal(calls[1]?.headers.get("accept-encoding"), "identity");
 });

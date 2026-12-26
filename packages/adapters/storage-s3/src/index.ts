@@ -154,12 +154,34 @@ export function createS3Storage(options: S3StorageOptions): StorageAdapter {
   }
 
   async function send(method: string, url: URL, init: { headers?: Headers; body?: BodyInit } = {}): Promise<Response> {
+    // Cloudflare R2 (and some CDNs in front of S3) gzip responses on the fly when the client
+    // advertises gzip. Compressed responses drop content-length, use chunked encoding and weaken
+    // the ETag, which breaks head().size. S3 SDKs request the raw bytes with identity encoding.
+    const headers = new Headers(init.headers);
+    if (!headers.has("accept-encoding")) headers.set("accept-encoding", "identity");
     const request = await client.sign(url.toString(), {
       method,
-      ...(init.headers ? { headers: init.headers } : {}),
+      headers,
       ...(init.body ? { body: init.body } : {}),
     });
     return fetchImpl(request);
+  }
+
+  /** Last-resort size lookup for servers that omit content-length on HEAD: range GET + Content-Range total. */
+  async function sizeFromRange(url: URL): Promise<number> {
+    const headers = new Headers({ range: "bytes=0-0" });
+    const response = await send("GET", url, { headers });
+    try {
+      if (response.status === 206) {
+        const match = /\/(\d+)\s*$/.exec(response.headers.get("content-range") ?? "");
+        if (match) return Number(match[1]);
+      }
+      const length = response.headers.get("content-length");
+      if (length !== null && Number.isFinite(Number(length))) return Number(length);
+      return 0;
+    } finally {
+      await response.body?.cancel().catch(() => {});
+    }
   }
 
   const adapter: StorageAdapter = {
@@ -212,9 +234,13 @@ export function createS3Storage(options: S3StorageOptions): StorageAdapter {
       if (!response.ok) throw await failure(response, `HEAD ${key}`);
       const metadata = parseUserMetadata(response.headers);
       const contentLength = response.headers.get("content-length");
+      const size =
+        contentLength !== null && Number.isFinite(Number(contentLength))
+          ? Number(contentLength)
+          : await sizeFromRange(objectUrl(key));
       return {
         key,
-        size: contentLength !== null && Number.isFinite(Number(contentLength)) ? Number(contentLength) : 0,
+        size,
         etag: stripQuotes(response.headers.get("etag")),
         contentType: response.headers.get("content-type"),
         lastModified: response.headers.get("last-modified"),
