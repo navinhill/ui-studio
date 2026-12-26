@@ -110,25 +110,105 @@ test("write omits authorization_model_id and Authorization header when not confi
   });
 });
 
-test("remove deletes the tuple for every writable relation in one request", async () => {
-  const fetchMock = mockFetch(() => jsonResponse({}));
+test("remove reads the subject's tuples and deletes only the relations that exist", async () => {
+  const fetchMock = mockFetch((call) => {
+    if (call.url.endsWith("/read")) {
+      const body = call.body as { continuation_token?: string };
+      if (!body.continuation_token) {
+        return jsonResponse({
+          tuples: [
+            // Different subject -> ignored.
+            { key: { user: "user:someone_else", relation: "viewer", object: "project:proj_9" } },
+            // Unknown relation -> ignored.
+            { key: { user: "user:user_7", relation: "can_share", object: "project:proj_9" } },
+            { key: { user: "user:user_7", relation: "editor", object: "project:proj_9" } },
+          ],
+          continuation_token: "page_2",
+        });
+      }
+      return jsonResponse({
+        tuples: [{ key: { user: "user:user_7", relation: "admin", object: "project:proj_9" } }],
+      });
+    }
+    return jsonResponse({});
+  });
   const adapter = createOpenFgaSharingAdapter({ ...BASE, fetch: fetchMock.fn });
 
   const { level: _level, ...withoutLevel } = { ...TUPLE, level: "viewer" as const };
   await adapter.remove(withoutLevel);
 
-  const call = fetchMock.calls[0];
-  assert.ok(call);
-  assert.equal(call.url, "https://fga.test/stores/store_01/write");
-  assert.deepEqual(call.body, {
-    deletes: {
-      tuple_keys: [
-        { user: "user:user_7", relation: "viewer", object: "project:proj_9" },
-        { user: "user:user_7", relation: "editor", object: "project:proj_9" },
-        { user: "user:user_7", relation: "admin", object: "project:proj_9" },
-      ],
-    },
+  assert.equal(fetchMock.calls.length, 4);
+  assert.equal(fetchMock.calls[0]?.url, "https://fga.test/stores/store_01/read");
+  assert.deepEqual(fetchMock.calls[0]?.body, { tuple_key: { object: "project:proj_9", user: "user:user_7" } });
+  assert.deepEqual(fetchMock.calls[1]?.body, {
+    tuple_key: { object: "project:proj_9", user: "user:user_7" },
+    continuation_token: "page_2",
   });
+  assert.equal(fetchMock.calls[2]?.url, "https://fga.test/stores/store_01/write");
+  assert.deepEqual(fetchMock.calls[2]?.body, {
+    deletes: { tuple_keys: [{ user: "user:user_7", relation: "editor", object: "project:proj_9" }] },
+  });
+  assert.deepEqual(fetchMock.calls[3]?.body, {
+    deletes: { tuple_keys: [{ user: "user:user_7", relation: "admin", object: "project:proj_9" }] },
+  });
+});
+
+test("remove is a no-op when the subject holds no writable tuple", async () => {
+  const fetchMock = mockFetch(() => jsonResponse({ tuples: [] }));
+  const adapter = createOpenFgaSharingAdapter({ ...BASE, fetch: fetchMock.fn });
+
+  const { level: _level, ...withoutLevel } = { ...TUPLE, level: "viewer" as const };
+  await adapter.remove(withoutLevel);
+
+  assert.equal(fetchMock.calls.length, 1);
+  assert.equal(fetchMock.calls[0]?.url, "https://fga.test/stores/store_01/read");
+});
+
+test("remove tolerates a tuple that disappeared concurrently and deletes the rest", async () => {
+  const fetchMock = mockFetch((call) => {
+    if (call.url.endsWith("/read")) {
+      return jsonResponse({
+        tuples: [
+          { key: { user: "user:user_7", relation: "viewer", object: "project:proj_9" } },
+          { key: { user: "user:user_7", relation: "admin", object: "project:proj_9" } },
+        ],
+      });
+    }
+    const body = call.body as { deletes?: { tuple_keys?: Array<{ relation?: string }> } };
+    if (body.deletes?.tuple_keys?.[0]?.relation === "viewer") {
+      return jsonResponse(
+        {
+          code: "write_failed_due_to_invalid_input",
+          message: "cannot delete a tuple which does not exist: user: 'user:user_7', relation: 'viewer', object: 'project:proj_9'",
+        },
+        400,
+      );
+    }
+    return jsonResponse({});
+  });
+  const adapter = createOpenFgaSharingAdapter({ ...BASE, fetch: fetchMock.fn });
+
+  const { level: _level, ...withoutLevel } = { ...TUPLE, level: "viewer" as const };
+  await adapter.remove(withoutLevel);
+
+  assert.equal(fetchMock.calls.length, 3);
+  assert.equal(fetchMock.calls[1]?.url, "https://fga.test/stores/store_01/write");
+  assert.deepEqual(fetchMock.calls[2]?.body, {
+    deletes: { tuple_keys: [{ user: "user:user_7", relation: "admin", object: "project:proj_9" }] },
+  });
+});
+
+test("remove still surfaces other OpenFGA errors", async () => {
+  const fetchMock = mockFetch((call) => {
+    if (call.url.endsWith("/read")) {
+      return jsonResponse({ tuples: [{ key: { user: "user:user_7", relation: "viewer", object: "project:proj_9" } }] });
+    }
+    return jsonResponse({ code: "internal_error", message: "store unavailable" }, 500);
+  });
+  const adapter = createOpenFgaSharingAdapter({ ...BASE, fetch: fetchMock.fn });
+
+  const { level: _level, ...withoutLevel } = { ...TUPLE, level: "viewer" as const };
+  await assert.rejects(() => adapter.remove(withoutLevel), /500.*store unavailable/);
 });
 
 test("check posts tuple_key with minimumLevel relation and returns allowed", async () => {

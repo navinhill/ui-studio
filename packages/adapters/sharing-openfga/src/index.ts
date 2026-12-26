@@ -58,6 +58,24 @@ export function relationToLevel(relation: string): ShareLevel | null {
 
 type JsonRecord = Record<string, unknown>;
 
+class OpenFgaRequestError extends Error {
+  readonly status: number;
+  readonly code: string | null;
+
+  constructor(message: string, status: number, code: string | null) {
+    super(message);
+    this.name = "OpenFgaRequestError";
+    this.status = status;
+    this.code = code;
+  }
+}
+
+/** OpenFGA rejects a Write that deletes a tuple which is not there; callers treat that as success. */
+function isMissingTupleDeleteError(error: unknown): boolean {
+  if (!(error instanceof OpenFgaRequestError)) return false;
+  return /cannot delete a tuple which does not exist/i.test(error.message) || /tuple to be deleted did not exist/i.test(error.message);
+}
+
 function asRecord(value: unknown): JsonRecord | null {
   return value !== null && typeof value === "object" && !Array.isArray(value) ? (value as JsonRecord) : null;
 }
@@ -149,11 +167,9 @@ function createOpenFgaClient(options: OpenFgaSharingOptions) {
     const { text, payload } = await readResponseBody(response);
     if (!response.ok) {
       const record = asRecord(payload);
-      const message =
-        asString(record?.message) ??
-        asString(record?.code) ??
-        (text.trim() || response.statusText || "Unknown error");
-      throw new Error(`OpenFGA request failed (${response.status}): ${message}`);
+      const code = asString(record?.code);
+      const message = asString(record?.message) ?? code ?? (text.trim() || response.statusText || "Unknown error");
+      throw new OpenFgaRequestError(`OpenFGA request failed (${response.status}): ${message}`, response.status, code);
     }
     return asRecord(payload) ?? {};
   }
@@ -191,17 +207,39 @@ export function createOpenFgaSharingAdapter(options: OpenFgaSharingOptions): Ope
       });
     },
     async remove(tuple: Omit<ShareTuple, "level">): Promise<void> {
-      // OpenFGA deletes require the exact relation, and remove() does not receive a level:
-      // delete every relation this adapter can write in one Write request.
-      await client.post("/write", {
-        deletes: {
-          tuple_keys: DELETE_RELATIONS.map((relation) => ({
-            user: userRef(mapper, tuple),
-            relation,
-            object: objectRef(mapper, tuple),
-          })),
-        },
-      });
+      // remove() carries no level and OpenFGA rejects a Write that deletes a tuple which does
+      // not exist, so read which of the writable relations the subject actually holds and delete
+      // only those. Deleting one relation per request keeps the call idempotent when a concurrent
+      // request removes another relation first (that specific error is treated as success).
+      const user = userRef(mapper, tuple);
+      const object = objectRef(mapper, tuple);
+      const relations: string[] = [];
+      let continuationToken: string | undefined;
+      for (let page = 0; page < 1000; page += 1) {
+        const readBody: Record<string, unknown> = { tuple_key: { object, user } };
+        if (continuationToken) readBody.continuation_token = continuationToken;
+        const response = await client.post("/read", readBody);
+        const rows = Array.isArray(response.tuples) ? response.tuples : [];
+        for (const row of rows) {
+          const key = asRecord(asRecord(row)?.key);
+          if (!key || asString(key.user) !== user || asString(key.object) !== object) continue;
+          const relation = asString(key.relation);
+          if (!relation) continue;
+          if ((DELETE_RELATIONS as readonly string[]).includes(relation) && !relations.includes(relation)) {
+            relations.push(relation);
+          }
+        }
+        const next = asString(response.continuation_token);
+        if (!next || next === continuationToken) break;
+        continuationToken = next;
+      }
+      for (const relation of relations) {
+        try {
+          await client.post("/write", { deletes: { tuple_keys: [{ user, relation, object }] } });
+        } catch (error) {
+          if (!isMissingTupleDeleteError(error)) throw error;
+        }
+      }
     },
     async check(tuple: Omit<ShareTuple, "level">, minimumLevel: ShareLevel): Promise<boolean> {
       // The authorization model encodes role hierarchy (admin implies editor implies viewer),
