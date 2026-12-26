@@ -9,11 +9,12 @@ name: Release
 # whose current version is not yet on npm via OIDC (no stored npm token), then tags
 # and creates a GitHub release from each package's CHANGELOG.
 #
-# First publish bootstrap: npm only lets you configure a trusted publisher for a
-# package that already exists. Until a package has been published once with an npm
-# owner token and its trusted publisher is saved on npmjs.com, the publish step
-# skips it with a notice instead of failing the workflow. After bootstrap, every
-# subsequent version publishes automatically from here.
+# Auth: OIDC trusted publishing (id-token: write) is the primary path. Saving a
+# trusted publisher on npmjs.com requires an interactive 2FA session, which granular
+# npm tokens cannot perform, so the workflow falls back to the NPM_TOKEN repository
+# secret when OIDC trust is not configured for a package yet.
+# Any package name missing from npm entirely is skipped with a notice instead of
+# failing the workflow.
 
 on:
   push:
@@ -40,9 +41,22 @@ jobs:
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
       - run: pnpm -r typecheck
-      - name: publish unpublished versions to npm (OIDC trusted publishing)
+      - name: publish unpublished versions to npm (OIDC trusted publishing, NPM_TOKEN fallback)
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           set -e
+          # OIDC trusted publishing is the primary path. Packages whose trusted publisher has not
+          # been saved on npmjs.com yet (that step needs an interactive 2FA session, which granular
+          # tokens cannot perform) are published with the NPM_TOKEN repository secret instead.
+          # Once every package has a trusted publisher, delete the secret and this branch is skipped.
+          if [ -n "$NPM_TOKEN" ]; then
+            echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > "$RUNNER_TEMP/.npmrc"
+            export NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/.npmrc"
+            echo "npm auth: repository NPM_TOKEN secret"
+          else
+            echo "npm auth: OIDC trusted publishing"
+          fi
           while IFS=$'\t' read -r pkg name ver; do
             if npm view "$name@$ver" version >/dev/null 2>&1; then
               echo "$name@$ver already on npm, skipping publish"
@@ -52,7 +66,7 @@ jobs:
               echo "::notice title=Bootstrap required::$name is not on npm yet; skipping. Publish $ver once with an npm owner token, then save the trusted publisher (workflow release.yml, environment npm-publish) on npmjs.com."
               continue
             fi
-            echo "publishing $name@$ver via pnpm (converts workspace:* deps, OIDC auth)"
+            echo "publishing $name@$ver via pnpm (converts workspace:* deps)"
             out=$(pnpm --filter "$name" publish --access public --no-git-checks 2>&1) || true
             echo "$out"
             if echo "$out" | grep -q "Published package"; then
