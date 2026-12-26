@@ -50,3 +50,13 @@ Blueprint: `_ops/research/2026-12-26-systems-blueprint.md` (untracked research n
 - `@navin_hill/cli` (`navin init`/`navin migrate`), dynamic-role management UI/API, teams service/UI, resource sharing helpers, mail/notifications/billing, agents/MCP, content/commerce, admin/SSO/SCIM/OIDC/OpenFGA/hybrid are next slices.
 - `_ops/research/` (blueprint + research docs) left untracked; pre-existing untracked `_ops/references/` and `vendor/daisyui/` untouched.
 - `pnpm-workspace.yaml` gained `hono@5.0.6` in `minimumReleaseAgeExclude` (pnpm auto-added on install).
+
+
+## Post-push CI (commit eedccec)
+
+- Initial push `b12d711` failed at CI `pnpm install --frozen-lockfile` with `ERR_PNPM_IGNORED_BUILDS: esbuild@0.28.2, workerd@1.20261217.1` (introduced by the `wrangler` devDependency via pnpm 11's strict ignored-builds check).
+- Fix commit `eedccec` — `fix(ci): allow esbuild and workerd build scripts for wrangler devDependency` adds `esbuild: true` and `workerd: true` under `allowBuilds` in `pnpm-workspace.yaml`; `pnpm install --frozen-lockfile` verified locally.
+- CI on `eedccec` (all green):
+  - Release completed success eedccec: https://github.com/navinhill/ui-studio/actions/runs/51918294679
+  - Changesets completed success eedccec: https://github.com/navinhill/ui-studio/actions/runs/51918294664
+  - Push on main completed success eedccec: https://github.com/navinhill/ui-studio/actions/runs/51918294197
