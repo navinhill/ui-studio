@@ -14,6 +14,7 @@ Documentation for **ui-studio**: the OKLCH parametric theme engine, 4-layer UI c
 | [catalog.md](./catalog.md) | Full 4-layer showcase coverage: components, Studio primitives, charts (shadcn, EvilCharts, TanStack Charts), forms & hooks, blocks, shells, apps, builders, icons (4 Studio galleries + 34,201 MCP icons), and pipeline integrity. |
 | [publishing.md](./publishing.md) | Framework-agnostic distribution: standalone CSS, compiled theme & builder packages, 144-item open-code registry (`/r/*.json`), MCP server, and preserving `packages/ui` & `packages/shell` for `studio-admin`. |
 | [observability.md](./observability.md) | Cross-linked Sentry + PostHog instrumentation across Studio (`@sentry/react`, `posthog-js`, source maps, replay, tracing, logs, metrics) and MCP (`@sentry/node`, `posthog-node`, `wrapMcpServerWithSentry`) from root `.env`. |
+| [platform.md](./platform.md) | Platform packages (auth, organizations, access, projects) + agnostic adapters: package map, tenancy/RBAC model, modes, HTTP API, example app, verification. |
 | [roadmap.md](./roadmap.md) | Shipped platform milestones, architectural guardrails, and upcoming phases. |
 | [../packages/theme/MAPPING.md](../packages/theme/MAPPING.md) | Exact `ThemeParams` → CSS variable contract for the theme engine, preset, and font adapters. |
 | [../packages/builder/README.md](../packages/builder/README.md) | Pure-TS `StudioDocument` model, operations, history, presets, share links, and 5 exporters. |
@@ -34,6 +35,8 @@ Run from `ui-studio/`:
 pnpm --filter @navin_hill/ui-studio-theme test    # 25/25 unit tests
 pnpm --filter @navin_hill/ui-studio-builder test  # 7/7 unit tests
 pnpm --filter @navin_hill/ui-studio-mcp test      # 3/3 unit tests
+pnpm --filter @navin_hill/db-pglite test          # platform DB adapter contract (4/4)
+pnpm --filter @navin_hill/http-hono test          # authless + Better Auth HTTP stacks (2/2)
 pnpm --filter @navin_hill/studio test:library     # 108 presets, 8 styles, 261 fonts, catalog integrity
 pnpm typecheck
 pnpm --filter @navin_hill/studio build

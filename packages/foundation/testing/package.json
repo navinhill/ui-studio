@@ -1,0 +1,33 @@
+{
+  "name": "@navin_hill/testing",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Adapter contract test suite and fixtures for @navin_hill platform packages.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "src",
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@navin_hill/contracts": "workspace:*",
+    "@navin_hill/db": "workspace:*",
+    "@navin_hill/core": "workspace:*",
+    "drizzle-orm": "^0.45.4"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "@types/node": "26.2.0"
+  }
+}

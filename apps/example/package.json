@@ -1,0 +1,48 @@
+{
+  "name": "@navin_hill/example",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reference app for @navin_hill platform packages: browser (PGlite + authless), local (PGlite + authless or Better Auth), cloud (Neon + Better Auth on Workers).",
+  "scripts": {
+    "dev": "vite --mode browser",
+    "dev:http": "vite --mode http",
+    "build": "vite build --mode browser",
+    "build:http": "vite build --mode http --outDir dist-http",
+    "server": "node --experimental-strip-types server/node.ts",
+    "server:better-auth": "node --experimental-strip-types server/node.ts --auth better-auth",
+    "typecheck": "tsc --noEmit",
+    "worker:dry-run": "wrangler deploy --dry-run --outdir .wrangler-dry --config wrangler.toml"
+  },
+  "dependencies": {
+    "@navin_hill/access": "workspace:*",
+    "@navin_hill/auth": "workspace:*",
+    "@navin_hill/auth-better-auth": "workspace:*",
+    "@navin_hill/auth-none": "workspace:*",
+    "@navin_hill/contracts": "workspace:*",
+    "@navin_hill/core": "workspace:*",
+    "@navin_hill/db": "workspace:*",
+    "@navin_hill/db-neon": "workspace:*",
+    "@navin_hill/db-pglite": "workspace:*",
+    "@navin_hill/http-hono": "workspace:*",
+    "@navin_hill/organizations": "workspace:*",
+    "@navin_hill/projects": "workspace:*",
+    "@navin_hill/runtime-cloudflare": "workspace:*",
+    "@navin_hill/runtime-node": "workspace:*",
+    "@navin_hill/ui-studio": "workspace:*",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "devDependencies": {
+    "@hono/node-server": "^2.2.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/node": "26.2.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "@vitejs/plugin-react": "^6",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^7.0.2",
+    "vite": "^8",
+    "wrangler": "^4.177.0"
+  }
+}

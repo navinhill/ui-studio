@@ -1,0 +1,37 @@
+{
+  "name": "@navin_hill/auth-better-auth",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Better Auth adapter: organizations, teams, dynamic access control, sessions, Drizzle/Postgres.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "src",
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test src/*.test.ts"
+  },
+  "dependencies": {
+    "better-auth": "^1.7.32",
+    "@better-auth/drizzle-adapter": "^1.7.32",
+    "@navin_hill/contracts": "workspace:*",
+    "@navin_hill/core": "workspace:*",
+    "@navin_hill/db": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "@types/node": "26.2.0",
+    "@navin_hill/db-pglite": "workspace:*",
+    "@navin_hill/auth-none": "workspace:*"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "@navin_hill/db-pg",
+  "version": "0.1.0",
+  "private": true,
+  "description": "node-postgres database adapter for Node, Vercel, Netlify, self-host and Supabase Postgres.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "src",
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test src/*.test.ts"
+  },
+  "dependencies": {
+    "pg": "^8.23.1",
+    "drizzle-orm": "^0.45.4",
+    "@navin_hill/db": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "@types/node": "26.2.0",
+    "@types/pg": "^8.15.6",
+    "@navin_hill/testing": "workspace:*",
+    "@navin_hill/core": "workspace:*"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "@navin_hill/db-pglite",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PGlite database adapter: local filesystem, in-browser IndexedDB (idb://) and in-memory.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "src",
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test src/*.test.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "drizzle-orm": "^0.45.4",
+    "@navin_hill/db": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "@types/node": "26.2.0",
+    "@navin_hill/testing": "workspace:*",
+    "@navin_hill/core": "workspace:*",
+    "@navin_hill/contracts": "workspace:*"
+  }
+}

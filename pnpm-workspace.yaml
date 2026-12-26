@@ -1,5 +1,8 @@
 packages:
   - packages/*
+  - packages/foundation/*
+  - packages/features/*
+  - packages/adapters/*
   - apps/*
   - vendor/shadcn
   - vendor/evilcharts
@@ -8,3 +11,4 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - '@tabler/icons-react@3.60.0'
   - '@tabler/icons@3.60.0'
+  - hono@5.0.6

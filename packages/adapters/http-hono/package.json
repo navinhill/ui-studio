@@ -1,0 +1,40 @@
+{
+  "name": "@navin_hill/http-hono",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hono HTTP adapter: REST routes, session/org guards, RFC 9457 errors; runs on CF, Vercel, Netlify and Node.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "src",
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test src/*.test.ts"
+  },
+  "dependencies": {
+    "hono": "^5.0.6",
+    "zod": "^4.6.7",
+    "@navin_hill/contracts": "workspace:*",
+    "@navin_hill/core": "workspace:*",
+    "@navin_hill/db": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "@types/node": "26.2.0",
+    "@navin_hill/testing": "workspace:*",
+    "@navin_hill/auth-none": "workspace:*",
+    "@navin_hill/auth-better-auth": "workspace:*",
+    "@navin_hill/db-pglite": "workspace:*",
+    "@navin_hill/runtime-node": "workspace:*"
+  }
+}
