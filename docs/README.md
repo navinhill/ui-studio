@@ -25,7 +25,7 @@ Documentation for **ui-studio**: the OKLCH parametric theme engine, 4-layer UI c
 
 - `apps/studio`, `packages/theme`, `packages/builder`, `packages/mcp`, and `vendor/` live on `main` as local workspace packages.
 - `packages/ui` (`@navin_hill/ui-studio@0.1.6`) and `packages/shell` (`@navin_hill/ui-studio-shell@0.1.6`) remain published and untouched for existing consumers (`studio-admin`).
-- Platform family on `main`: `packages/foundation/*` (contracts, db, core, cli, testing), `packages/features/*` (access, auth, organizations, projects, billing, notifications, agents, audit, content, commerce, admin) and `packages/adapters/*` (27 provider adapters) — 43 publishable packages plus the reference app `apps/example`. See [platform.md](./platform.md).
+- Platform family: 43 publishable packages — `packages/foundation/*` (contracts, db, core, cli, testing), `packages/features/*` (access, auth, organizations, projects, billing, notifications, agents, audit, content, commerce, admin) and `packages/adapters/*` (27 provider adapters) — published on npm at `0.2.1` (compiled `dist/` ESM + `.d.ts`), with the reference app `apps/example` live at <https://navin-example.navin-hill.workers.dev> (Cloudflare Workers + Neon + Resend + R2). See [platform.md](./platform.md).
 - Default theme uses the **Ivory & Sage** palette with floating regions, hidden scrollbars, and WCAG AA compliance across both light and dark modes.
 
 ## Checks at a glance
@@ -37,6 +37,7 @@ pnpm --filter @navin_hill/ui-studio-theme test    # 25/25 unit tests
 pnpm --filter @navin_hill/ui-studio-builder test  # 7/7 unit tests
 pnpm --filter @navin_hill/ui-studio-mcp test      # 3/3 unit tests
 pnpm --filter "./packages/foundation/*" --filter "./packages/adapters/*" --filter "./packages/features/*" test   # platform unit + integration suites
+pnpm build:platform                              # compile all 43 platform packages to dist/
 pnpm --filter @navin_hill/example build:http      # example app wired to the HTTP API
 pnpm --filter @navin_hill/example worker:dry-run  # Cloudflare Worker bundle check
 pnpm --filter @navin_hill/studio test:library     # 108 presets, 8 styles, 261 fonts, catalog integrity

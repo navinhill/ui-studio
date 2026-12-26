@@ -68,14 +68,25 @@ pnpm --filter @navin_hill/studio build
 
 ## Platform packages release
 
-The platform family ships TypeScript source (`exports` resolve to `./src/*.ts`, same convention as `@navin_hill/ui-studio`), with MIT license, README and `src` in every tarball (`pnpm pack` rewrites `workspace:*` dependencies to the current versions at pack time). The publishable package list lives in `scripts/release-packages.mjs` (45 packages: `packages/ui`, `packages/shell`, and the 43 packages under `packages/foundation/*`, `packages/adapters/*`, `packages/features/*`, emitted in dependency order).
+The platform family ships compiled ESM + `.d.ts` under `dist/` in every published tarball, alongside `src`, README, LICENSE and `CHANGELOG.md` (`pnpm pack` rewrites `workspace:*` dependencies to the current versions at pack time and runs the `prepack` build). The publishable package list lives in `scripts/release-packages.mjs` (45 packages: `packages/ui`, `packages/shell`, and the 43 packages under `packages/foundation/*`, `packages/adapters/*`, `packages/features/*`, emitted in dependency order).
 
-1. A changeset (e.g. `.changeset/platform-packages-slices-2-6.md`) lists every new/changed package. When it lands on `main`, the Changesets workflow runs `pnpm changeset version`, commits the version bumps + per-package `CHANGELOG.md`, and dispatches `release.yml`.
+1. A changeset (e.g. `.changeset/platform-0-2-1-dist-build.md`) lists every changed package. When it lands on `main`, the Changesets workflow runs `pnpm changeset version`, commits the version bumps + per-package `CHANGELOG.md`, and dispatches `release.yml`.
 2. `release.yml` runs `pnpm -r typecheck`, then iterates `node scripts/release-packages.mjs`:
-   - version already on npm → skip;
+   - version already on npm (`npm view "$name@$ver" version --prefer-online`) → skip;
    - package name not on npm at all → `::notice` and skip (see bootstrap below);
-   - otherwise `pnpm --filter <name> publish --access public --no-git-checks` via OIDC (environment `npm-publish`, `id-token: write`), tolerating already-published conflicts.
-3. Tagging: the legacy fixed-version `v<version>` tag/release for `@navin_hill/ui-studio` + `@navin_hill/ui-studio-shell` is unchanged. Each platform package whose version is on npm gets its own `<name>@<version>` tag and GitHub release built from its `CHANGELOG.md` first section.
+   - otherwise `pnpm --filter <name> publish --access public --no-git-checks`, which runs `prepack` (`tsc -p tsconfig.build.json`) and publishes with `publishConfig` swapped to `./dist/*`; already-published conflicts are tolerated.
+3. Tagging: the legacy fixed-version `v<version>` tag/release for `@navin_hill/ui-studio` + `@navin_hill/ui-studio-shell` is unchanged. Each platform package gets its own `<name>@<version>` tag and GitHub release built from its `CHANGELOG.md` first section. The version lookup in this step polls with `--prefer-online` and a 10 s backoff (12 attempts) because npm's read path can lag a fresh publish by minutes; do not assume a skip means the publish failed.
+
+### npm authentication: OIDC trusted publishing vs `NPM_TOKEN`
+
+OIDC trusted publishing (`id-token: write`, environment `npm-publish`) is the primary path: no stored token, and npm accepts the workflow's OIDC token for packages that have a trusted publisher saved. However, saving a trusted publisher on npmjs.com requires an interactive 2FA browser session (`npm trust github ...` is refused for granular access tokens: "Granular access tokens that bypass two-factor authentication may not perform this action").
+
+Until every package has a trusted publisher saved (npmjs.com → package → Settings → Trusted Publisher: owner/user `navinhill`, repository `ui-studio`, workflow filename `release.yml`, environment `npm-publish`, allowed actions `publish` + `dist-tag`), the workflow authenticates with the `NPM_TOKEN` repository secret (`secrets.NPM_TOKEN`, an npm owner token for the `@navin_hill` scope). pnpm logs `[WARN] Skipped OIDC: ERR_PNPM_AUTH_TOKEN_EXCHANGE ... 404` once per package and then publishes with the token. Once every package has a trusted publisher, delete the `NPM_TOKEN` secret; the OIDC branch is then skipped automatically.
+
+### Publication status
+
+- `@navin_hill/*` platform packages: bootstrapped at `0.2.0` with the owner token (43/43), then `0.2.1` (dist builds + `db-pglite` mkdir fix + `storage-s3` R2 size fix) published by the Release workflow via the `NPM_TOKEN` fallback, with 43 `<name>@0.2.1` tags and GitHub releases.
+- `@navin_hill/ui-studio` and `@navin_hill/ui-studio-shell` remain at `0.1.6`.
 
 ### First-publish bootstrap (one-time per new package name)
 
@@ -84,20 +95,21 @@ npm's OIDC trusted publishing only works for a package that already exists on th
 ```sh
 # from ui-studio/ after the changeset version commit (version bumped, e.g. 0.2.0)
 pnpm --filter @navin_hill/contracts publish --access public --no-git-checks
-# then repeat for each platform package; or publish all in dependency order:
+# or publish every missing platform package in dependency order:
 node scripts/release-packages.mjs | while IFS=$'\t' read -r pkg name ver; do
   case "$pkg" in packages/ui|packages/shell) continue ;; esac
   npm view "$name@$ver" version >/dev/null 2>&1 || pnpm --filter "$name" publish --access public --no-git-checks
 done
 ```
 
-Then on npmjs.com → package → Settings → Trusted Publisher: owner/user `navinhill`, repository `ui-studio`, workflow filename `release.yml`, environment `npm-publish`, allowed actions `publish` + `dist-tag`. After that every version bump publishes automatically via OIDC. `pnpm --filter <name> publish --dry-run` (or `pnpm pack`) works locally without auth to inspect the tarball.
+Then save the trusted publisher on npmjs.com as described above. `pnpm pack` (or `pnpm --filter <name> publish --dry-run`) works locally without auth to inspect the tarball.
 
 ### Local verification before release
 
 ```sh
 pnpm --filter "./packages/foundation/*" --filter "./packages/adapters/*" --filter "./packages/features/*" test
 pnpm -r typecheck
+pnpm build:platform                                    # compile all 43 platform packages to dist/
 node scripts/release-packages.mjs                      # 45 publishable packages, dependency order
 pnpm --filter @navin_hill/example build && pnpm --filter @navin_hill/example build:http
 pnpm --filter @navin_hill/example worker:dry-run
