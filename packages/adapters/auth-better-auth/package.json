@@ -1,7 +1,6 @@
 {
   "name": "@navin_hill/auth-better-auth",
   "version": "0.1.0",
-  "private": true,
   "description": "Better Auth adapter: organizations, teams, dynamic access control, sessions, Drizzle/Postgres.",
   "license": "MIT",
   "type": "module",
@@ -18,8 +17,7 @@
     "README.md"
   ],
   "scripts": {
-    "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test src/*.test.ts"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "better-auth": "^1.7.32",

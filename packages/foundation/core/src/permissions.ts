@@ -3,6 +3,7 @@ import {
   flattenStatements,
   hasPermission,
   isBuiltinRole,
+  normalizePermissions,
   ROLE_PERMISSIONS,
 } from "@navin_hill/contracts";
 import { type SystemsDb, organizationRoles } from "@navin_hill/db";
@@ -32,7 +33,9 @@ export async function loadCustomRoles(
     try {
       const parsed: unknown = JSON.parse(row.permission);
       if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-        out[row.role] = flattenStatements(parsed as Record<string, readonly string[]>);
+        out[row.role] = normalizePermissions(
+          flattenStatements(parsed as Record<string, readonly string[]>),
+        );
       }
     } catch {
       // Ignore malformed dynamic role rows; built-in permissions still apply.

@@ -1,7 +1,6 @@
 {
   "name": "@navin_hill/testing",
   "version": "0.1.0",
-  "private": true,
   "description": "Adapter contract test suite and fixtures for @navin_hill platform packages.",
   "license": "MIT",
   "type": "module",

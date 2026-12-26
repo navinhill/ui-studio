@@ -1,7 +1,6 @@
 {
   "name": "@navin_hill/contracts",
   "version": "0.1.0",
-  "private": true,
   "description": "Agnostic contracts for @navin_hill platform packages: permission registry, schemas, session/auth/runtime ports, config.",
   "license": "MIT",
   "type": "module",

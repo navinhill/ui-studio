@@ -1,7 +1,6 @@
 {
   "name": "@navin_hill/db-pg",
   "version": "0.1.0",
-  "private": true,
   "description": "node-postgres database adapter for Node, Vercel, Netlify, self-host and Supabase Postgres.",
   "license": "MIT",
   "type": "module",

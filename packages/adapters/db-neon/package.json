@@ -1,7 +1,6 @@
 {
   "name": "@navin_hill/db-neon",
   "version": "0.1.0",
-  "private": true,
   "description": "Neon serverless HTTP database adapter for Cloudflare Workers and edge runtimes.",
   "license": "MIT",
   "type": "module",
@@ -18,7 +17,8 @@
     "README.md"
   ],
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test src/*.test.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

@@ -515,4 +515,108 @@ export async function countPendingInvitations(db: SystemsDb, organizationId: str
   return row?.value ?? 0;
 }
 
+export async function updateOrganization(
+  db: SystemsDb,
+  params: { organizationId: string; name?: string; slug?: string; actorUserId: string },
+): Promise<OrganizationSummary> {
+  const current = await getOrganization(db, params.organizationId);
+  if (!current) throw DomainError.notFound("Organization not found");
+  const membership = await getMembership(db, params.organizationId, params.actorUserId);
+  if (!membership) throw DomainError.forbidden("You are not a member of this organization");
+  const patch: Partial<typeof organizations.$inferInsert> = {};
+  if (params.name !== undefined) patch.name = params.name.trim();
+  if (params.slug !== undefined) {
+    const slug = params.slug.trim().toLowerCase();
+    if (slug !== current.slug) {
+      if (isPersonalOrganizationId(params.organizationId)) {
+        throw DomainError.validation("The personal organization slug cannot be changed");
+      }
+      const [conflict] = await db
+        .select({ id: organizations.id })
+        .from(organizations)
+        .where(eq(organizations.slug, slug))
+        .limit(1);
+      if (conflict) throw DomainError.conflict(`Organization slug "${slug}" is already taken`);
+      patch.slug = slug;
+    }
+  }
+  if (Object.keys(patch).length === 0) return toOrganizationSummary(current, membership.role);
+  const [updated] = await db
+    .update(organizations)
+    .set(patch)
+    .where(eq(organizations.id, params.organizationId))
+    .returning();
+  if (!updated) throw DomainError.notFound("Organization not found");
+  await recordAudit(db, {
+    organizationId: updated.id,
+    actorUserId: params.actorUserId,
+    action: "organization.updated",
+    resourceType: "organization",
+    resourceId: updated.id,
+    metadata: { from: { name: current.name, slug: current.slug }, to: { name: updated.name, slug: updated.slug } },
+  });
+  return toOrganizationSummary(updated, membership.role);
+}
+
+export async function leaveOrganization(
+  db: SystemsDb,
+  params: { organizationId: string; userId: string },
+): Promise<{ left: true }> {
+  const membership = await getMembership(db, params.organizationId, params.userId);
+  if (!membership) throw DomainError.notFound("Membership not found");
+  if (parseRoles(membership.role).includes("owner") && (await ownerCount(db, params.organizationId)) <= 1) {
+    throw DomainError.validation("Transfer ownership before leaving: an organization must keep at least one owner");
+  }
+  const orgTeams = await db
+    .select({ id: teams.id })
+    .from(teams)
+    .where(eq(teams.organizationId, params.organizationId));
+  await db.delete(members).where(eq(members.id, membership.id));
+  for (const team of orgTeams) {
+    await db
+      .delete(teamMembers)
+      .where(and(eq(teamMembers.teamId, team.id), eq(teamMembers.userId, params.userId)));
+  }
+  for (const team of orgTeams) {
+    const [row] = await db
+      .select({ value: count() })
+      .from(teamMembers)
+      .where(eq(teamMembers.teamId, team.id));
+    await db
+      .update(teams)
+      .set({ memberCount: Number(row?.value ?? 0), updatedAt: new Date() })
+      .where(eq(teams.id, team.id));
+  }
+  await recordAudit(db, {
+    organizationId: params.organizationId,
+    actorUserId: params.userId,
+    action: "organization.member_left",
+    resourceType: "member",
+    resourceId: membership.id,
+    metadata: { role: membership.role },
+  });
+  return { left: true };
+}
+
+export async function deleteOrganization(
+  db: SystemsDb,
+  params: { organizationId: string; actorUserId: string },
+): Promise<{ deleted: true }> {
+  const current = await getOrganization(db, params.organizationId);
+  if (!current) throw DomainError.notFound("Organization not found");
+  if (isPersonalOrganizationId(params.organizationId)) {
+    throw DomainError.validation("The personal organization cannot be deleted");
+  }
+  await recordAudit(db, {
+    organizationId: params.organizationId,
+    actorUserId: params.actorUserId,
+    action: "organization.deleted",
+    resourceType: "organization",
+    resourceId: params.organizationId,
+    metadata: { name: current.name, slug: current.slug },
+  });
+  await db.delete(organizations).where(eq(organizations.id, params.organizationId));
+  return { deleted: true };
+}
+
 export { resolveRolePermissions };

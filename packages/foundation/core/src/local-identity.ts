@@ -12,7 +12,13 @@ export const LOCAL_OWNER_ID = "local_owner";
  */
 export async function ensureLocalOwner(
   db: SystemsDb,
-  options: { id?: string; email?: string; name?: string } = {},
+  options: {
+    id?: string;
+    email?: string;
+    name?: string;
+    /** Optional platform role for local demo owners (e.g. "super_admin"). */
+    platformRole?: "user" | "admin" | "super_admin";
+  } = {},
 ): Promise<Session> {
   const id = options.id ?? LOCAL_OWNER_ID;
   const email = (options.email ?? "owner@local.test").trim().toLowerCase();
@@ -23,6 +29,9 @@ export async function ensureLocalOwner(
       .insert(users)
       .values({ id, email, name, emailVerified: true })
       .onConflictDoNothing();
+  }
+  if (options.platformRole && existing?.role !== options.platformRole) {
+    await db.update(users).set({ role: options.platformRole }).where(eq(users.id, id));
   }
   const session = await loadSessionForUser(db, id, { authMethod: "none" });
   if (!session) throw new Error("Failed to create the local owner session");

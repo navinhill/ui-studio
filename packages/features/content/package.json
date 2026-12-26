@@ -1,0 +1,32 @@
+{
+  "name": "@navin_hill/content",
+  "version": "0.1.0",
+  "description": "Content feature: typed collections, entry service, SEO sitemap/robots/RSS/JSON-LD/meta helpers (pure).",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "src",
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@navin_hill/contracts": "workspace:*",
+    "@navin_hill/core": "workspace:*",
+    "@navin_hill/db": "workspace:*",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "@types/node": "26.2.0"
+  }
+}

@@ -1,8 +1,7 @@
 {
   "name": "@navin_hill/core",
   "version": "0.1.0",
-  "private": true,
-  "description": "Pure domain core for @navin_hill platform packages: permissions, orgs, members, invitations, projects, sessions, audit.",
+  "description": "Pure domain core for @navin_hill platform packages: permissions, orgs, teams, roles, sharing, projects/tasks, billing, notifications/outbox, agents/approvals, oauth, content/SEO, commerce, admin, audit.",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -24,10 +23,12 @@
   "dependencies": {
     "@navin_hill/contracts": "workspace:*",
     "@navin_hill/db": "workspace:*",
-    "drizzle-orm": "^0.45.4"
+    "drizzle-orm": "^0.45.4",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "typescript": "^7.0.2",
-    "@types/node": "26.2.0"
+    "@types/node": "26.2.0",
+    "@navin_hill/db-pglite": "workspace:*"
   }
 }

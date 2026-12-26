@@ -1,0 +1,59 @@
+{
+  "name": "@navin_hill/cli",
+  "version": "0.1.0",
+  "description": "CLI for @navin_hill platform packages: navin init, navin doctor, navin migrate (loads navinhill.config.ts).",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "bin": {
+    "navin": "./src/bin.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "src",
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test src/*.test.ts"
+  },
+  "dependencies": {
+    "@navin_hill/contracts": "workspace:*",
+    "@navin_hill/db": "workspace:*",
+    "jiti": "^2.7.0"
+  },
+  "peerDependencies": {
+    "@navin_hill/db-pglite": "workspace:*",
+    "@navin_hill/db-pg": "workspace:*",
+    "@navin_hill/db-neon": "workspace:*",
+    "@navin_hill/db-memory": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@navin_hill/db-pglite": {
+      "optional": true
+    },
+    "@navin_hill/db-pg": {
+      "optional": true
+    },
+    "@navin_hill/db-neon": {
+      "optional": true
+    },
+    "@navin_hill/db-memory": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "@types/node": "26.2.0",
+    "@navin_hill/db-pglite": "workspace:*",
+    "@navin_hill/db-pg": "workspace:*",
+    "@navin_hill/db-neon": "workspace:*",
+    "@navin_hill/db-memory": "workspace:*"
+  }
+}

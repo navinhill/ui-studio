@@ -4,7 +4,16 @@ import type { SystemsDb } from "@navin_hill/db";
 
 export interface NoneAuthOptions {
   db: SystemsDb;
-  user?: { id?: string; email?: string; name?: string };
+  /**
+   * Local owner overrides. `platformRole` is opt-in for demos that need the Admin UI
+   * (defaults to the schema default, "user").
+   */
+  user?: {
+    id?: string;
+    email?: string;
+    name?: string;
+    platformRole?: "user" | "admin" | "super_admin";
+  };
 }
 
 /**
@@ -13,11 +22,17 @@ export interface NoneAuthOptions {
  */
 export function createNoneAuth(options: NoneAuthOptions): AuthAdapter {
   const userId = options.user?.id ?? LOCAL_OWNER_ID;
-  let seeded: Session | null = null;
+  let ensured = false;
 
   async function seed(): Promise<Session> {
-    if (!seeded) seeded = await ensureLocalOwner(options.db, options.user);
-    return seeded;
+    if (!ensured) {
+      await ensureLocalOwner(options.db, options.user);
+      ensured = true;
+    }
+    // Reload on each request so role changes, bans and platform roles take effect immediately.
+    const current = await loadSessionForUser(options.db, userId, { authMethod: "none" });
+    if (!current) throw new Error("Local owner session unavailable");
+    return current;
   }
 
   return {

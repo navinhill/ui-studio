@@ -35,15 +35,34 @@ export const builtinRoles = {
   member: accessControl.newRole(roleStatements(ROLE_PERMISSIONS.member)),
 };
 
+type BetterAuthConfig = NonNullable<Parameters<typeof betterAuth>[0]>;
+type BetterAuthPlugins = NonNullable<BetterAuthConfig["plugins"]>;
+
 export interface BetterAuthOptions {
   db: SystemsDb;
   secret: string;
   baseURL: string;
   trustedOrigins?: string[];
   runtime?: RuntimeAdapter;
-  emailAndPassword?: { enabled?: boolean; minPasswordLength?: number };
+  emailAndPassword?: {
+    enabled?: boolean;
+    minPasswordLength?: number;
+    /** Send password reset email (wire @navin_hill/notifications/email). */
+    sendResetPassword?: (params: { user: { id: string; email: string; name: string }; url: string; token: string }) => Promise<void> | void;
+    resetPasswordTokenExpiresIn?: number;
+  };
+  /** Enable email verification when sendVerificationEmail is provided. */
+  emailVerification?: {
+    sendVerificationEmail?: (params: { user: { id: string; email: string; name: string }; url: string; token: string }) => Promise<void> | void;
+    sendOnSignUp?: boolean;
+    autoSignInAfterVerification?: boolean;
+  };
+  /** Enable/disable Better Auth's built-in rate limiter. */
+  rateLimit?: { enabled?: boolean; window?: number; max?: number };
   /** Provider map passed through to Better Auth (e.g. { google: { clientId, clientSecret } }). */
   socialProviders?: Record<string, unknown>;
+  /** Extra Better Auth plugins (admin, passkey, magic-link, two-factor, api-key, sso, scim, ...). */
+  plugins?: BetterAuthPlugins;
   organization?: {
     teams?: boolean;
     dynamicAccessControl?: boolean;
@@ -75,7 +94,29 @@ export function createBetterAuth(options: BetterAuthOptions) {
     emailAndPassword: {
       enabled: options.emailAndPassword?.enabled ?? true,
       minPasswordLength: options.emailAndPassword?.minPasswordLength ?? 8,
+      ...(options.emailAndPassword?.sendResetPassword
+        ? {
+            sendResetPassword: async (data: { user: { id: string; email: string; name: string }; url: string; token: string }) => {
+              await options.emailAndPassword?.sendResetPassword?.({ user: data.user, url: data.url, token: data.token });
+            },
+          }
+        : {}),
+      ...(options.emailAndPassword?.resetPasswordTokenExpiresIn
+        ? { resetPasswordTokenExpiresIn: options.emailAndPassword.resetPasswordTokenExpiresIn }
+        : {}),
     },
+    ...(options.emailVerification?.sendVerificationEmail
+      ? {
+          emailVerification: {
+            sendVerificationEmail: async (data: { user: { id: string; email: string; name: string }; url: string; token: string }) => {
+              await options.emailVerification?.sendVerificationEmail?.({ user: data.user, url: data.url, token: data.token });
+            },
+            sendOnSignUp: options.emailVerification.sendOnSignUp ?? false,
+            autoSignInAfterVerification: options.emailVerification.autoSignInAfterVerification ?? true,
+          },
+        }
+      : {}),
+    ...(options.rateLimit ? { rateLimit: options.rateLimit } : {}),
     socialProviders: options.socialProviders as never,
     advanced: {
       useSecureCookies: options.runtime?.isProduction ?? options.baseURL.startsWith("https://"),
@@ -91,7 +132,8 @@ export function createBetterAuth(options: BetterAuthOptions) {
         },
         teams: { enabled: options.organization?.teams ?? true },
       }),
-    ],
+      ...(options.plugins ?? []),
+    ] as BetterAuthPlugins,
   });
 }
 
@@ -118,7 +160,10 @@ export function createBetterAuthAuthAdapter(params: {
     },
     async activateOrganization(request, organizationId) {
       try {
-        await auth.api.setActiveOrganization({
+        const api = auth.api as unknown as {
+          setActiveOrganization(input: { headers: Headers; body: { organizationId: string } }): Promise<unknown>;
+        };
+        await api.setActiveOrganization({
           headers: request.headers,
           body: { organizationId },
         });

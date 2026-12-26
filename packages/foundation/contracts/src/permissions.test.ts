@@ -5,6 +5,7 @@ import {
   ALL_PERMISSIONS,
   flattenStatements,
   hasPermission,
+  permissionsForScopes,
   ROLE_PERMISSIONS,
   splitPermissionKey,
   statements,
@@ -40,4 +41,17 @@ test("statement maps round-trip", () => {
   assert.deepEqual(flattenStatements(map).sort(), ["member:read", "project:create", "project:read"]);
   assert.deepEqual(splitPermissionKey("audit:read"), ["audit", "read"]);
   assert.equal(splitPermissionKey("broken"), null);
+});
+
+test("permissionsForScopes maps singular and plural OAuth/MCP scope names to registry permissions", () => {
+  assert.deepEqual(permissionsForScopes(["projects:read", "projects:write"]).sort(), ["project:create", "project:read", "project:share", "project:update"]);
+  assert.deepEqual(permissionsForScopes(["tasks:read"]).sort(), ["task:read"]);
+  assert.ok(permissionsForScopes(["tasks:write"]).includes("task:create"));
+  assert.ok(permissionsForScopes(["tasks:write"]).includes("task:update"));
+  assert.ok(!permissionsForScopes(["tasks:write"]).includes("task:delete"));
+  assert.deepEqual(permissionsForScopes(["project:read", "offline_access", "profile"]), ["project:read"]);
+  assert.deepEqual(permissionsForScopes(["admin:manage", "unknown:read"]), []);
+  assert.ok(permissionsForScopes(["agent:write"]).includes("agent:manage"));
+  assert.ok(!permissionsForScopes(["agent:write"]).includes("agent:read"));
+  assert.ok(!permissionsForScopes(["*"]).some((permission) => permission.startsWith("admin:")));
 });

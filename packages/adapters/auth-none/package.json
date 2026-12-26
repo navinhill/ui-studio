@@ -1,7 +1,6 @@
 {
   "name": "@navin_hill/auth-none",
   "version": "0.1.0",
-  "private": true,
   "description": "Authless adapter: synthetic single owner (local, browser, static).",
   "license": "MIT",
   "type": "module",

@@ -1,7 +1,6 @@
 {
   "name": "@navin_hill/db-memory",
   "version": "0.1.0",
-  "private": true,
   "description": "In-memory database adapter (PGlite memory://) for tests, demos and browser mode.",
   "license": "MIT",
   "type": "module",

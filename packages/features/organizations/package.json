@@ -1,8 +1,7 @@
 {
   "name": "@navin_hill/organizations",
   "version": "0.1.0",
-  "private": true,
-  "description": "Organizations feature: orgs, members, invitations, roles service + ui-studio React screens.",
+  "description": "Organizations feature: orgs, members, invitations, dynamic roles, teams services + ui-studio React screens.",
   "license": "MIT",
   "type": "module",
   "sideEffects": [

@@ -7,6 +7,13 @@
 @source "../../../packages/features/access/src";
 @source "../../../packages/features/organizations/src";
 @source "../../../packages/features/projects/src";
+@source "../../../packages/features/admin/src";
+@source "../../../packages/features/commerce/src";
+@source "../../../packages/features/content/src";
+@source "../../../packages/features/audit/src";
+@source "../../../packages/features/agents/src";
+@source "../../../packages/features/notifications/src";
+@source "../../../packages/features/billing/src";
 @source "./";
 
 @custom-variant dark (&:is(.dark *));

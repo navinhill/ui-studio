@@ -22,3 +22,26 @@ export async function sha256Hex(value: string): Promise<string> {
 export function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();
 }
+
+/** base64url without padding (PKCE verifiers, challenges, opaque tokens). */
+export function base64UrlEncode(bytes: Uint8Array): string {
+  return base64Url(bytes);
+}
+
+/** SHA-256 base64url digest (PKCE S256 challenge). */
+export async function sha256Base64Url(value: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return base64Url(new Uint8Array(digest));
+}
+
+/** Constant-time-ish string comparison for secrets/signatures. */
+export function timingSafeEqualString(a: string, b: string): boolean {
+  const left = new TextEncoder().encode(a);
+  const right = new TextEncoder().encode(b);
+  const length = Math.max(left.length, right.length);
+  let diff = left.length ^ right.length;
+  for (let i = 0; i < length; i += 1) {
+    diff |= (left[i] ?? 0) ^ (right[i] ?? 0);
+  }
+  return diff === 0;
+}

@@ -234,3 +234,157 @@ export function UserBadge({ user, onSignOut }: UserBadgeProps) {
     </div>
   );
 }
+
+
+export interface ForgotPasswordFormProps {
+  onRequestReset: (input: { email: string }) => Promise<void> | void;
+  onBackToSignIn?: () => void;
+}
+
+/** Password reset request screen (wire to auth.api.requestPasswordReset / POST /api/auth/request-password-reset). */
+export function ForgotPasswordForm({ onRequestReset, onBackToSignIn }: ForgotPasswordFormProps) {
+  const [email, setEmail] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [sent, setSent] = useState(false);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBusy(true);
+    setError(null);
+    try {
+      await onRequestReset({ email });
+      setSent(true);
+    } catch (cause) {
+      setError(errorText(cause));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Card className="w-full max-w-sm">
+      <CardHeader>
+        <CardTitle>Reset password</CardTitle>
+        <CardDescription>We will email you a single-use link to choose a new password.</CardDescription>
+      </CardHeader>
+      <form onSubmit={handleSubmit}>
+        <CardContent className="grid gap-4">
+          <div className="grid gap-1.5">
+            <Label htmlFor="navin-forgot-email">Email</Label>
+            <Input
+              id="navin-forgot-email"
+              type="email"
+              autoComplete="email"
+              required
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              disabled={busy}
+            />
+          </div>
+          {sent ? (
+            <p className="text-muted-foreground text-xs">
+              If an account exists for that email, a reset link is on its way.
+            </p>
+          ) : null}
+          {error ? (
+            <p role="alert" className="text-destructive text-xs">
+              {error}
+            </p>
+          ) : null}
+        </CardContent>
+        <CardFooter className="flex items-center justify-between gap-2 border-t pt-4">
+          <Button type="submit" disabled={busy || !email.trim()}>
+            {busy ? "Sending…" : "Send reset link"}
+          </Button>
+          {onBackToSignIn ? (
+            <Button type="button" variant="link" size="sm" onClick={onBackToSignIn}>
+              Back to sign in
+            </Button>
+          ) : null}
+        </CardFooter>
+      </form>
+    </Card>
+  );
+}
+
+export interface ResetPasswordFormProps {
+  token: string;
+  onResetPassword: (input: { token: string; newPassword: string }) => Promise<void> | void;
+  onDone?: () => void;
+}
+
+/** New-password screen (wire token from the reset email link). */
+export function ResetPasswordForm({ token, onResetPassword, onDone }: ResetPasswordFormProps) {
+  const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (password !== confirm) {
+      setError("Passwords do not match");
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    try {
+      await onResetPassword({ token, newPassword: password });
+      onDone?.();
+    } catch (cause) {
+      setError(errorText(cause));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Card className="w-full max-w-sm">
+      <CardHeader>
+        <CardTitle>Choose a new password</CardTitle>
+        <CardDescription>Use at least 8 characters. The reset link works once.</CardDescription>
+      </CardHeader>
+      <form onSubmit={handleSubmit}>
+        <CardContent className="grid gap-4">
+          <div className="grid gap-1.5">
+            <Label htmlFor="navin-reset-password">New password</Label>
+            <Input
+              id="navin-reset-password"
+              type="password"
+              autoComplete="new-password"
+              required
+              minLength={8}
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              disabled={busy}
+            />
+          </div>
+          <div className="grid gap-1.5">
+            <Label htmlFor="navin-reset-confirm">Confirm password</Label>
+            <Input
+              id="navin-reset-confirm"
+              type="password"
+              autoComplete="new-password"
+              required
+              minLength={8}
+              value={confirm}
+              onChange={(event) => setConfirm(event.target.value)}
+              disabled={busy}
+            />
+          </div>
+          {error ? (
+            <p role="alert" className="text-destructive text-xs">
+              {error}
+            </p>
+          ) : null}
+        </CardContent>
+        <CardFooter className="border-t pt-4">
+          <Button type="submit" disabled={busy || !token || password.length < 8}>
+            {busy ? "Saving…" : "Update password"}
+          </Button>
+        </CardFooter>
+      </form>
+    </Card>
+  );
+}

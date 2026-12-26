@@ -1,7 +1,6 @@
 {
   "name": "@navin_hill/runtime-vercel",
   "version": "0.1.0",
-  "private": true,
   "description": "Vercel runtime adapter.",
   "license": "MIT",
   "type": "module",

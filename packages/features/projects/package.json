@@ -1,8 +1,7 @@
 {
   "name": "@navin_hill/projects",
   "version": "0.1.0",
-  "private": true,
-  "description": "Projects feature: tenant-scoped projects service + ui-studio React screens.",
+  "description": "Projects feature: tenant-scoped projects, members, sharing, task board service + ui-studio React screens.",
   "license": "MIT",
   "type": "module",
   "sideEffects": [

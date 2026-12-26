@@ -1,7 +1,6 @@
 {
   "name": "@navin_hill/runtime-cloudflare",
   "version": "0.1.0",
-  "private": true,
   "description": "Cloudflare Workers runtime adapter (cf-connecting-ip trust, secure cookies).",
   "license": "MIT",
   "type": "module",

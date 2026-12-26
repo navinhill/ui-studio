@@ -1,0 +1,31 @@
+{
+  "name": "@navin_hill/storage-s3",
+  "version": "0.1.0",
+  "description": "S3-compatible storage adapter (AWS S3, Cloudflare R2, MinIO) using SigV4 via aws4fetch.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "src",
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test src/*.test.ts"
+  },
+  "dependencies": {
+    "@navin_hill/contracts": "workspace:*",
+    "aws4fetch": "^1.0.20"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "@types/node": "26.2.0"
+  }
+}

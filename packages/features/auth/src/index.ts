@@ -1,5 +1,7 @@
 export {
   LOCAL_OWNER_ID,
+  composeAuthAdapters,
+  createApiKeyAuthAdapter,
   ensureLocalOwner,
   getOrgAccess,
   loadSessionForUser,

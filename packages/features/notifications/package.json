@@ -1,0 +1,49 @@
+{
+  "name": "@navin_hill/notifications",
+  "version": "0.1.0",
+  "description": "Notifications feature: inbox, preferences, transactional outbox with retries/dead-letter, webhook delivery, alerts + ui-studio ./react panels and ./email React Email templates.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./react": "./src/react.tsx",
+    "./email": "./src/email.ts"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "src",
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test src/*.test.ts"
+  },
+  "dependencies": {
+    "@navin_hill/contracts": "workspace:*",
+    "@navin_hill/core": "workspace:*",
+    "@navin_hill/db": "workspace:*",
+    "@react-email/components": "^1.0.12",
+    "@react-email/render": "^2.3.2",
+    "react": "^19.2.8"
+  },
+  "peerDependencies": {
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "@navin_hill/ui-studio": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "@types/node": "26.2.0",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "@navin_hill/ui-studio": "workspace:*",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  }
+}

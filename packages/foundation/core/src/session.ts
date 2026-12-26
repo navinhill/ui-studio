@@ -9,6 +9,12 @@ import { loadCustomRoles, parseRoles, resolveRolePermissions } from "./permissio
 
 type UserRow = typeof users.$inferSelect;
 
+export function isUserBanned(user: Pick<UserRow, "banned" | "banExpires">, now = new Date()): boolean {
+  if (!user.banned) return false;
+  if (user.banExpires && user.banExpires.getTime() <= now.getTime()) return false;
+  return true;
+}
+
 /**
  * Resolves the full session for a user: ensures the personal org exists, picks the active
  * organization (requested if still a member, else personal/first) and expands permissions.
@@ -20,6 +26,7 @@ export async function loadSessionForUser(
 ): Promise<Session | null> {
   const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
   if (!user) return null;
+  if (isUserBanned(user)) return null;
   await ensurePersonalOrganization(db, user);
 
   const rows = await db
@@ -61,6 +68,7 @@ export async function loadSessionForUser(
     roles,
     permissions,
     authMethod: options.authMethod,
+    platformRole: user.role ?? "user",
   };
 }
 

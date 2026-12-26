@@ -10,11 +10,17 @@ export const statements = {
   team: ["read", "create", "update", "delete"],
   ac: ["read", "create", "update", "delete"],
   project: ["read", "create", "update", "delete", "share"],
+  task: ["read", "create", "update", "delete"],
   billing: ["read", "manage"],
   notification: ["read", "manage"],
+  webhook: ["read", "manage"],
   apiKey: ["read", "create", "delete"],
   agent: ["read", "manage", "run_tools", "approve"],
   audit: ["read"],
+  content: ["read", "create", "update", "delete", "publish"],
+  commerce: ["read", "manage"],
+  storage: ["read", "write", "delete"],
+  admin: ["read", "manage", "impersonate"],
 } as const;
 
 export type PermissionStatements = typeof statements;
@@ -37,15 +43,25 @@ const MEMBER_READ_PERMISSIONS = [
   "team:read",
   "ac:read",
   "project:read",
+  "task:read",
   "billing:read",
   "notification:read",
   "agent:read",
+  "content:read",
+  "commerce:read",
 ] as const satisfies readonly PermissionKey[];
+
+/** Platform-admin resources are never granted by an organization role. */
+const PLATFORM_ONLY_PERMISSIONS: readonly string[] = ALL_PERMISSIONS.filter((permission) =>
+  permission.startsWith("admin:"),
+);
 
 /** Built-in role -> permission keys. `"*"` means every permission (owner). */
 export const ROLE_PERMISSIONS: Record<BuiltinRole, readonly string[]> = {
   owner: ["*"],
-  admin: ALL_PERMISSIONS.filter((permission) => permission !== "organization:delete"),
+  admin: ALL_PERMISSIONS.filter(
+    (permission) => permission !== "organization:delete" && !PLATFORM_ONLY_PERMISSIONS.includes(permission),
+  ),
   member: MEMBER_READ_PERMISSIONS,
 };
 
@@ -86,4 +102,96 @@ export function toStatementMap(permissions: readonly string[]): Record<string, s
     (out[resource] ??= []).push(action);
   }
   return out;
+}
+
+/** Validate and de-duplicate permission keys, dropping wildcard duplicates. */
+export function normalizePermissions(permissions: readonly string[]): PermissionKey[] {
+  const valid = new Set<string>(ALL_PERMISSIONS);
+  const out = new Set<PermissionKey>();
+  for (const raw of permissions) {
+    const permission = raw.trim();
+    if (permission === "*") {
+      return [...ALL_PERMISSIONS];
+    }
+    if (permission.endsWith(":*")) {
+      const resource = permission.slice(0, -2) as PermissionResource;
+      if (resource in statements) {
+        for (const action of statements[resource]) out.add(`${resource}:${action}` as PermissionKey);
+      }
+      continue;
+    }
+    if (!valid.has(permission)) {
+      throw new Error(`Unknown permission "${permission}"`);
+    }
+    out.add(permission as PermissionKey);
+  }
+  return [...out];
+}
+
+/** Intersect permission lists using wildcard-aware satisfaction. */
+export function intersectPermissions(
+  a: readonly string[],
+  b: readonly string[],
+): string[] {
+  const out: string[] = [];
+  for (const permission of ALL_PERMISSIONS) {
+    if (hasPermission(a, permission) && hasPermission(b, permission)) out.push(permission);
+  }
+  return out;
+}
+
+/**
+ * Map an OAuth/MCP scope to platform permissions. Scopes use `resource:read` / `resource:write`
+ * (write implies every non-read action on the resource) plus `resource:action` exact keys and `*`.
+ */
+const SCOPE_RESOURCE_ALIASES: Record<string, PermissionResource> = {
+  projects: "project",
+  tasks: "task",
+  notifications: "notification",
+  agents: "agent",
+  webhooks: "webhook",
+  members: "member",
+  invitations: "invitation",
+  teams: "team",
+  contents: "content",
+};
+
+/** Resolve a scope resource name; plural OAuth scope names (projects, tasks, ...) alias the registry resource. */
+function scopeResource(name: string): PermissionResource | null {
+  if (name in statements) return name as PermissionResource;
+  return SCOPE_RESOURCE_ALIASES[name] ?? null;
+}
+
+export function permissionsForScopes(scopes: readonly string[]): string[] {
+  const out = new Set<string>();
+  const valid = new Set<string>(ALL_PERMISSIONS);
+  for (const raw of scopes) {
+    const scope = raw.trim();
+    if (!scope) continue;
+    if (scope === "*" || scope === "platform") {
+      for (const permission of ALL_PERMISSIONS) {
+        if (!permission.startsWith("admin:")) out.add(permission);
+      }
+      continue;
+    }
+    if (scope.endsWith(":read")) {
+      const resource = scopeResource(scope.slice(0, -5));
+      if (resource && (statements[resource] as readonly string[]).includes("read")) {
+        out.add(`${resource}:read`);
+        continue;
+      }
+    }
+    if (scope.endsWith(":write")) {
+      const resource = scopeResource(scope.slice(0, -6));
+      if (resource && resource !== "admin") {
+        for (const action of statements[resource]) {
+          if (action === "read" || action === "delete") continue;
+          out.add(`${resource}:${action}`);
+        }
+        continue;
+      }
+    }
+    if (valid.has(scope) && !scope.startsWith("admin:")) out.add(scope);
+  }
+  return [...out];
 }
