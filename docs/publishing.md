@@ -86,6 +86,7 @@ Until every package has a trusted publisher saved (npmjs.com → package → Set
 ### Publication status
 
 - `@navin_hill/*` platform packages: bootstrapped at `0.2.0` with the owner token (43/43), then `0.2.1` (dist builds + `db-pglite` mkdir fix + `storage-s3` R2 size fix) published by the Release workflow via the `NPM_TOKEN` fallback, with 43 `<name>@0.2.1` tags and GitHub releases.
+- `@navin_hill/sharing-openfga@0.2.2` (live OpenFGA `remove()` fix from changeset `8c47d7d`) was published by the same workflow with tag and GitHub release `@navin_hill/sharing-openfga@0.2.2`.
 - `@navin_hill/ui-studio` and `@navin_hill/ui-studio-shell` remain at `0.1.6`.
 
 ### First-publish bootstrap (one-time per new package name)
