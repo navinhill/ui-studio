@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/http-hono",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Hono HTTP adapter: REST routes, session/org guards, RFC 9457 errors; runs on CF, Vercel, Netlify and Node.",
   "license": "MIT",
   "type": "module",

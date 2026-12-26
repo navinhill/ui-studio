@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/notifications",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Notifications feature: inbox, preferences, transactional outbox with retries/dead-letter, webhook delivery, alerts + ui-studio ./react panels and ./email React Email templates.",
   "license": "MIT",
   "type": "module",

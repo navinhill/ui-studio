@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/auth-better-auth",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Better Auth adapter: organizations, teams, dynamic access control, sessions, Drizzle/Postgres.",
   "license": "MIT",
   "type": "module",

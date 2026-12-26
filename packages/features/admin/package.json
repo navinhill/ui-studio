@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/admin",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Platform admin feature: stats, user and organization management, bans, platform roles + ui-studio ./react AdminPanel.",
   "license": "MIT",
   "type": "module",

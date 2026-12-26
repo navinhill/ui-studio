@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/agents",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Agents feature: grants, API keys, tool registry, approvals, tool calls + ui-studio ./react panels.",
   "license": "MIT",
   "type": "module",

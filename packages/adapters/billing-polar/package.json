@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/billing-polar",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Polar billing + commerce gateway adapter (merchant of record) with Standard Webhooks verification.",
   "license": "MIT",
   "type": "module",

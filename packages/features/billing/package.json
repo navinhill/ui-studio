@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/billing",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Billing feature: plans, entitlements, usage, seat limits, checkout/portal/plan switches, webhook handling + ui-studio ./react panels.",
   "license": "MIT",
   "type": "module",

@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/runtime-node",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Node runtime adapter (base for local, Vercel, Netlify and self-host).",
   "license": "MIT",
   "type": "module",

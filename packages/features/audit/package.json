@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/audit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Audit feature: searchable audit trail, filters and CSV export + ui-studio ./react AuditLogPanel.",
   "license": "MIT",
   "type": "module",

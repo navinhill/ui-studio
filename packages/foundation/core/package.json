@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Pure domain core for @navin_hill platform packages: permissions, orgs, teams, roles, sharing, projects/tasks, billing, notifications/outbox, agents/approvals, oauth, content/SEO, commerce, admin, audit.",
   "license": "MIT",
   "type": "module",

@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/billing-stripe",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Stripe billing + commerce gateway adapter (Checkout, Portal, signed webhooks) over the Stripe REST API.",
   "license": "MIT",
   "type": "module",

@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/db-pglite",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "PGlite database adapter: local filesystem, in-browser IndexedDB (idb://) and in-memory.",
   "license": "MIT",
   "type": "module",

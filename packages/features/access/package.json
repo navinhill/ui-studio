@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/access",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Access feature: permission registry, built-in roles, can(), React role controls (RoleBadge, RoleSelect, PermissionGate, RolesPanel).",
   "license": "MIT",
   "type": "module",

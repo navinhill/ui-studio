@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/auth-oidc",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "OIDC/JWT external verifier auth adapter: JWKS or static key, claim mapping, org claims, same Session contract.",
   "license": "MIT",
   "type": "module",

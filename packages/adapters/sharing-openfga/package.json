@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/sharing-openfga",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "OpenFGA relationship-based authorization adapter behind the SharingAdapter port.",
   "license": "MIT",
   "type": "module",

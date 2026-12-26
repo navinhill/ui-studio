@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/commerce",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Commerce feature: products, prices, orders, storefront checkout, digital fulfillment + ui-studio ./react panels.",
   "license": "MIT",
   "type": "module",

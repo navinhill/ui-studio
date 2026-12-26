@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/db",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Single Drizzle schema + SQL migrations for @navin_hill platform packages (Better Auth + org-above-project domain tables).",
   "license": "MIT",
   "type": "module",
