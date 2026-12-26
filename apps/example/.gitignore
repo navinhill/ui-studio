@@ -4,3 +4,4 @@ dist-http
 .data
 .wrangler
 .wrangler-dry
+.vercel

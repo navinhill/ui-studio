@@ -10,3 +10,5 @@ artifacts/
 apps/studio/public/r/
 apps/studio/.studio-builds/
 _ops/audits*
+.vercel
+.env.local

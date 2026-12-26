@@ -25,7 +25,7 @@ Documentation for **ui-studio**: the OKLCH parametric theme engine, 4-layer UI c
 
 - `apps/studio`, `packages/theme`, `packages/builder`, `packages/mcp`, and `vendor/` live on `main` as local workspace packages.
 - `packages/ui` (`@navin_hill/ui-studio@0.1.6`) and `packages/shell` (`@navin_hill/ui-studio-shell@0.1.6`) remain published and untouched for existing consumers (`studio-admin`).
-- Platform family: 43 publishable packages — `packages/foundation/*` (contracts, db, core, cli, testing), `packages/features/*` (access, auth, organizations, projects, billing, notifications, agents, audit, content, commerce, admin) and `packages/adapters/*` (27 provider adapters) — published on npm at `0.2.1` (compiled `dist/` ESM + `.d.ts`), with the reference app `apps/example` live at <https://navin-example.navin-hill.workers.dev> (Cloudflare Workers + Neon + Resend + R2). See [platform.md](./platform.md).
+- Platform family: 43 publishable packages — `packages/foundation/*` (contracts, db, core, cli, testing), `packages/features/*` (access, auth, organizations, projects, billing, notifications, agents, audit, content, commerce, admin) and `packages/adapters/*` (27 provider adapters) — published on npm at `0.2.1` (`@navin_hill/sharing-openfga` 0.2.2; compiled `dist/` ESM + `.d.ts`), with the reference app `apps/example` live at <https://navin-example.navin-hill.workers.dev> (Cloudflare Workers + Neon + Resend + R2) and <https://navin-example-vercel.vercel.app> (Vercel prebuilt Function + Neon HTTP). See [platform.md](./platform.md).
 - Default theme uses the **Ivory & Sage** palette with floating regions, hidden scrollbars, and WCAG AA compliance across both light and dark modes.
 
 ## Checks at a glance

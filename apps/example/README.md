@@ -8,6 +8,7 @@ Reference app proving the platform mode matrix with the same UI and domain code.
 | Local (authless) | Hono on Node | `none` (`platformRole` via `DEMO_PLATFORM_ADMIN=true`) | PGlite file (`.data/navin-example`) | `build:http` then `server` → http://localhost:8787 |
 | Local (Better Auth) | Hono on Node | `better-auth` (email + password, personal org, org plugin, dynamic roles, teams) | PGlite file | `server:better-auth` → http://localhost:8787 |
 | Cloud | Cloudflare Worker (Hono + `/mcp`), live at https://navin-example.navin-hill.workers.dev | `better-auth` (or `AUTH_MODE=none`) | Neon HTTP (project `navin-platform-example`) | `pnpm --filter @navin_hill/example deploy` after `build:http` + `navin migrate` |
+| Vercel | Vercel Function `api` (prebuilt Build Output) + static `dist-http`, live at https://navin-example-vercel.vercel.app | `better-auth` (or `AUTH_MODE=none`) | Neon HTTP (project `navin-platform-example`) | `pnpm --filter @navin_hill/example vercel:build` then `vercel deploy --prebuilt --prod` |
 | Static assets | `[assets]` from `dist-http` | — | — | served by the Worker; API routes win via `run_worker_first` |
 
 ## Scripts
@@ -20,6 +21,7 @@ pnpm --filter @navin_hill/example server               # local authless Node ser
 pnpm --filter @navin_hill/example server:better-auth   # local Better Auth Node server (:8787)
 pnpm --filter @navin_hill/example dev:http             # Vite dev with /api proxy to :8787
 pnpm --filter @navin_hill/example worker:dry-run       # wrangler deploy --dry-run bundle check
+pnpm --filter @navin_hill/example vercel:build        # Vercel Build Output (.vercel/output): static SPA + esbuild-bundled api.func
 pnpm --filter @navin_hill/example deploy           # deploy the Worker + dist-http assets (needs CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID)
 pnpm --filter @navin_hill/example typecheck
 ```
@@ -63,8 +65,21 @@ pnpm --filter @navin_hill/example exec wrangler secret bulk ./secrets.json --con
 
 Live verification against the deployed Worker: 19/19 end-to-end steps passed (Better Auth sign-up/sign-in, org create + activate, team/role/project/task/share, notifications/preferences/webhooks/outbox, manual billing + usage, agents + approvals + API-key scopes, audit JSON/CSV, content draft -> publish + public feed/sitemap, commerce product, OAuth 2.1 PKCE + MCP `initialize`/`tools/list`/`tools/call`, admin gating); a promoted `super_admin` then exercised `/api/admin/stats`, users, organizations, audit and user role PATCH; invitation mail rendered and sent through Resend.
 
+## Live deployment (Vercel — prebuilt Build Output)
+
+Live at <https://navin-example-vercel.vercel.app> (Vercel team `studio-jami`, project `navin-example-vercel`, Neon project `navin-platform-example` over Neon HTTP, Resend mail).
+
+```sh
+pnpm --filter @navin_hill/example vercel:build   # theme + dist-http + esbuild bundle -> .vercel/output
+vercel deploy --prebuilt --prod                  # from the project directory (or a copy without .git on Hobby teams)
+```
+
+`server/vercel.ts` composes the same `createHttpApp` as the Node server and Worker using `createNeonDb` + `createVercelRuntime` and exports a Web-standard named `fetch(request)` handler (the signature Vercel's Node runtime expects — a default export is treated as a Node `(req, res)` handler). `scripts/build-vercel.mjs` runs the theme + HTTP builds, bundles the function with esbuild into `.vercel/output/functions/api.func/index.js` (workspace packages are TypeScript source resolved through `exports`, which Vercel's own function builder leaves external), and writes `.vercel/output/config.json`: `/api/*`, `/oauth/*`, `/.well-known/*`, `/mcp`, `/sitemap.xml` and `/robots.txt` route to the function, static files from `dist-http` are served directly, and other paths fall back to `index.html`. Required Vercel env vars: `DATABASE_URL` (Neon pooled), `BETTER_AUTH_SECRET`, `RESEND_API_KEY`, `MAIL_FROM`, `ALLOW_MANUAL_BILLING=true`; `APP_URL` defaults to `https://$VERCEL_PROJECT_PRODUCTION_URL`.
+
+Live verification against the Vercel URL: 19/19 API E2E steps (`vercel-live-e2e.mjs`) and 20/20 browser steps (Playwright, `verify-platform.mjs` with `MODE=better-auth`), zero unexpected console errors; `/api/health` reports `{"ok":true,"auth":"better-auth","runtime":"vercel","production":true}`. Preview deployments are protected by Vercel Authentication; production is public.
+
 ## Verified
 
 Playwright (Edge) runs cover the full tabbed flow in three modes — local authless HTTP, local Better Auth HTTP, and browser mode via `vite preview` — each ending with reload persistence and screenshots in `.data/` (`verify-platform-project.png`, `verify-platform-ba.png`, `verify-platform-browser.png`). See `docs/platform.md` for the full verification record.
 
-The deployed Worker was verified live end to end (see Live deployment above), and its UI was driven in a real browser (Playwright, Edge) through 20/20 steps: sign-up, personal org, create org, invite, team + member, dynamic role, project + tasks, team share, agent approval + executed tool call, API key create/revoke, test notification, manual Pro switch, content publish, store product, audit trail, reload persistence, sign out, sign in, org switch, projects still present — with zero unexpected console errors. Local modes were re-verified with Playwright after the final `db-pglite` / `storage-s3` fixes.
+The deployed Worker and the Vercel deployment were both verified live end to end (see Live deployment sections above), and the Worker UI was driven in a real browser (Playwright, Edge) through 20/20 steps: sign-up, personal org, create org, invite, team + member, dynamic role, project + tasks, team share, agent approval + executed tool call, API key create/revoke, test notification, manual Pro switch, content publish, store product, audit trail, reload persistence, sign out, sign in, org switch, projects still present — with zero unexpected console errors. Local modes were re-verified with Playwright after the final `db-pglite` / `storage-s3` fixes.
