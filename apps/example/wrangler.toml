@@ -7,8 +7,8 @@ compatibility_flags = ["nodejs_compat"]
 directory = "./dist-http"
 binding = "ASSETS"
 not_found_handling = "single-page-application"
-run_worker_first = ["/api/*"]
+run_worker_first = ["/api/*", "/oauth/*", "/.well-known/*", "/mcp", "/sitemap.xml", "/robots.txt"]
 
 [vars]
-APP_URL = "https://navin-example.example.workers.dev"
+APP_URL = "https://navin-example.navin-hill.workers.dev"
 ENVIRONMENT = "production"

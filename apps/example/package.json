@@ -12,7 +12,8 @@
     "server": "node --experimental-strip-types server/node.ts",
     "server:better-auth": "node --experimental-strip-types server/node.ts --auth better-auth",
     "typecheck": "tsc --noEmit",
-    "worker:dry-run": "wrangler deploy --dry-run --outdir .wrangler-dry --config wrangler.toml"
+    "worker:dry-run": "wrangler deploy --dry-run --outdir .wrangler-dry --config wrangler.toml",
+    "deploy": "wrangler deploy --config wrangler.toml"
   },
   "dependencies": {
     "@navin_hill/access": "workspace:*",
