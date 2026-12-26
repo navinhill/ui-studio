@@ -15,6 +15,7 @@ the `@navin_hill/*` namespace.
 | **4. Open-Code Registry** | `pnpm build:registry` → **145** JSON payloads (`apps/studio/public/r/{index,<name>}.json`) across 14 categories | `shadcn` CLI **or** plain HTTP/JSON fetch from any script/agent | Per-item metadata (`framework: "agnostic" \| "react"`) |
 | **5. AI-Native MCP Server** | `@navin_hill/ui-studio-mcp` (12 tools + 34,201 icons across 13 libraries) | Claude Code, Cursor, Antigravity, Codex, Windsurf | None (Model Context Protocol over stdio) |
 | **6. Published React Packages** | `@navin_hill/ui-studio` and `@navin_hill/ui-studio-shell` | React apps (`studio-admin`, `eucordia`, future apps) | React peers (`next` optional) |
+| **7. Platform Packages** | 43 packages under `@navin_hill/*`: `contracts`, `db`, `core`, `cli`, `testing`, 11 features, 27 adapters | Apps and services composing the platform family (see [platform.md](./platform.md)) | Agnostic ports; runtime peers optional (React 19 + `@navin_hill/ui-studio` for `./react`) |
 
 ### Why this is more agnostic than standard shadcn distribution
 
@@ -63,4 +64,41 @@ pnpm --filter @navin_hill/ui-studio-mcp test
 pnpm --filter @navin_hill/studio test:library
 pnpm typecheck
 pnpm --filter @navin_hill/studio build
+```
+
+## Platform packages release
+
+The platform family ships TypeScript source (`exports` resolve to `./src/*.ts`, same convention as `@navin_hill/ui-studio`), with MIT license, README and `src` in every tarball (`pnpm pack` rewrites `workspace:*` dependencies to the current versions at pack time). The publishable package list lives in `scripts/release-packages.mjs` (45 packages: `packages/ui`, `packages/shell`, and the 43 packages under `packages/foundation/*`, `packages/adapters/*`, `packages/features/*`, emitted in dependency order).
+
+1. A changeset (e.g. `.changeset/platform-packages-slices-2-6.md`) lists every new/changed package. When it lands on `main`, the Changesets workflow runs `pnpm changeset version`, commits the version bumps + per-package `CHANGELOG.md`, and dispatches `release.yml`.
+2. `release.yml` runs `pnpm -r typecheck`, then iterates `node scripts/release-packages.mjs`:
+   - version already on npm → skip;
+   - package name not on npm at all → `::notice` and skip (see bootstrap below);
+   - otherwise `pnpm --filter <name> publish --access public --no-git-checks` via OIDC (environment `npm-publish`, `id-token: write`), tolerating already-published conflicts.
+3. Tagging: the legacy fixed-version `v<version>` tag/release for `@navin_hill/ui-studio` + `@navin_hill/ui-studio-shell` is unchanged. Each platform package whose version is on npm gets its own `<name>@<version>` tag and GitHub release built from its `CHANGELOG.md` first section.
+
+### First-publish bootstrap (one-time per new package name)
+
+npm's OIDC trusted publishing only works for a package that already exists on the registry, and a trusted publisher is configured per package in the npmjs.com package settings. Until a new package name has been bootstrapped, the workflow skips it without failing. To bootstrap (as an npm owner of the `@navin_hill` scope):
+
+```sh
+# from ui-studio/ after the changeset version commit (version bumped, e.g. 0.2.0)
+pnpm --filter @navin_hill/contracts publish --access public --no-git-checks
+# then repeat for each platform package; or publish all in dependency order:
+node scripts/release-packages.mjs | while IFS=$'\t' read -r pkg name ver; do
+  case "$pkg" in packages/ui|packages/shell) continue ;; esac
+  npm view "$name@$ver" version >/dev/null 2>&1 || pnpm --filter "$name" publish --access public --no-git-checks
+done
+```
+
+Then on npmjs.com → package → Settings → Trusted Publisher: owner/user `navinhill`, repository `ui-studio`, workflow filename `release.yml`, environment `npm-publish`, allowed actions `publish` + `dist-tag`. After that every version bump publishes automatically via OIDC. `pnpm --filter <name> publish --dry-run` (or `pnpm pack`) works locally without auth to inspect the tarball.
+
+### Local verification before release
+
+```sh
+pnpm --filter "./packages/foundation/*" --filter "./packages/adapters/*" --filter "./packages/features/*" test
+pnpm -r typecheck
+node scripts/release-packages.mjs                      # 45 publishable packages, dependency order
+pnpm --filter @navin_hill/example build && pnpm --filter @navin_hill/example build:http
+pnpm --filter @navin_hill/example worker:dry-run
 ```

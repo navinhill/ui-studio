@@ -4,9 +4,16 @@ name: Release
 #   org/user: navinhill, repo: ui-studio, workflow filename: release.yml,
 #   environment: npm-publish, allowed actions: publish + dist-tag
 #
-# Runs when a "Version Packages" PR merges to main. Publishes any version not yet
-# on npm via OIDC (no stored npm token; id-token: write + environment npm-publish),
-# then tags and creates a GitHub release from each package's CHANGELOG.
+# Runs when a "Version Packages" commit lands on main, and on every push to main.
+# Publishes any publishable package (ui, shell, foundation/*, adapters/*, features/*)
+# whose current version is not yet on npm via OIDC (no stored npm token), then tags
+# and creates a GitHub release from each package's CHANGELOG.
+#
+# First publish bootstrap: npm only lets you configure a trusted publisher for a
+# package that already exists. Until a package has been published once with an npm
+# owner token and its trusted publisher is saved on npmjs.com, the publish step
+# skips it with a notice instead of failing the workflow. After bootstrap, every
+# subsequent version publishes automatically from here.
 
 on:
   push:
@@ -36,11 +43,13 @@ jobs:
       - name: publish unpublished versions to npm (OIDC trusted publishing)
         run: |
           set -e
-          for pkg in packages/ui packages/shell; do
-            name=$(node -p "require('./$pkg/package.json').name")
-            ver=$(node -p "require('./$pkg/package.json').version")
+          while IFS=$'\t' read -r pkg name ver; do
             if npm view "$name@$ver" version >/dev/null 2>&1; then
               echo "$name@$ver already on npm, skipping publish"
+              continue
+            fi
+            if ! npm view "$name" version >/dev/null 2>&1; then
+              echo "::notice title=Bootstrap required::$name is not on npm yet; skipping. Publish $ver once with an npm owner token, then save the trusted publisher (workflow release.yml, environment npm-publish) on npmjs.com."
               continue
             fi
             echo "publishing $name@$ver via pnpm (converts workspace:* deps, OIDC auth)"
@@ -53,7 +62,7 @@ jobs:
             else
               exit 1
             fi
-          done
+          done < <(node scripts/release-packages.mjs)
       - name: tag + GitHub release from CHANGELOG
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -61,7 +70,7 @@ jobs:
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          # both packages are fixed-versioned, so one tag per version with combined notes
+          # packages/ui and packages/shell are fixed-versioned: one shared v<version> tag with combined notes
           ver=$(node -p "require('./packages/ui/package.json').version")
           tag="v$ver"
           notes=""
@@ -81,3 +90,31 @@ jobs:
           else
             gh release create "$tag" --title "$tag" --notes "$notes"
           fi
+          # platform packages: one <name>@<version> tag/release per package once the version is on npm
+          while IFS=$'\t' read -r pkg name ver; do
+            case "$pkg" in
+              packages/ui|packages/shell) continue ;;
+            esac
+            if ! npm view "$name@$ver" version >/dev/null 2>&1; then
+              echo "skip tag $name@$ver (not on npm yet)"
+              continue
+            fi
+            tag="$name@$ver"
+            if git rev-parse "$tag" >/dev/null 2>&1; then
+              echo "$tag already exists"
+            else
+              git tag -a "$tag" -m "$tag"
+              git push origin "$tag"
+            fi
+            if [ -f "$pkg/CHANGELOG.md" ]; then
+              section=$(awk '/^## /{c++; if(c==1){p=1; next}} c==2{exit} p' "$pkg/CHANGELOG.md")
+            else
+              section="First public release of $name."
+            fi
+            notes="## ${name}@${ver}"$'\n\n'"${section}"$'\n'
+            if gh release view "$tag" >/dev/null 2>&1; then
+              gh release edit "$tag" --notes "$notes"
+            else
+              gh release create "$tag" --title "$tag" --notes "$notes"
+            fi
+          done < <(node scripts/release-packages.mjs)

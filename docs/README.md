@@ -14,17 +14,18 @@ Documentation for **ui-studio**: the OKLCH parametric theme engine, 4-layer UI c
 | [catalog.md](./catalog.md) | Full 4-layer showcase coverage: components, Studio primitives, charts (shadcn, EvilCharts, TanStack Charts), forms & hooks, blocks, shells, apps, builders, icons (4 Studio galleries + 34,201 MCP icons), and pipeline integrity. |
 | [publishing.md](./publishing.md) | Framework-agnostic distribution: standalone CSS, compiled theme & builder packages, 144-item open-code registry (`/r/*.json`), MCP server, and preserving `packages/ui` & `packages/shell` for `studio-admin`. |
 | [observability.md](./observability.md) | Cross-linked Sentry + PostHog instrumentation across Studio (`@sentry/react`, `posthog-js`, source maps, replay, tracing, logs, metrics) and MCP (`@sentry/node`, `posthog-node`, `wrapMcpServerWithSentry`) from root `.env`. |
-| [platform.md](./platform.md) | Platform packages (auth, organizations, access, projects) + agnostic adapters: package map, tenancy/RBAC model, modes, HTTP API, example app, verification. |
+| [platform.md](./platform.md) | Platform package family (43 publishable packages: foundation, features, adapters) + example app: tenancy/RBAC, sharing, policies, billing, notifications, agents/MCP, OAuth, content/SEO, commerce, admin, CLI, modes, HTTP API, verification, publication. |
 | [roadmap.md](./roadmap.md) | Shipped platform milestones, architectural guardrails, and upcoming phases. |
 | [../packages/theme/MAPPING.md](../packages/theme/MAPPING.md) | Exact `ThemeParams` → CSS variable contract for the theme engine, preset, and font adapters. |
 | [../packages/builder/README.md](../packages/builder/README.md) | Pure-TS `StudioDocument` model, operations, history, presets, share links, and 5 exporters. |
 | [../packages/mcp/README.md](../packages/mcp/README.md) | Connecting AI coding agents to the 12-tool MCP server and 34,201-icon search. |
 | [../apps/studio/README.md](../apps/studio/README.md) | How to run, navigate, and verify the Studio app. |
 
-## Status (2026-12-25)
+## Status (2026-12-26)
 
 - `apps/studio`, `packages/theme`, `packages/builder`, `packages/mcp`, and `vendor/` live on `main` as local workspace packages.
 - `packages/ui` (`@navin_hill/ui-studio@0.1.6`) and `packages/shell` (`@navin_hill/ui-studio-shell@0.1.6`) remain published and untouched for existing consumers (`studio-admin`).
+- Platform family on `main`: `packages/foundation/*` (contracts, db, core, cli, testing), `packages/features/*` (access, auth, organizations, projects, billing, notifications, agents, audit, content, commerce, admin) and `packages/adapters/*` (27 provider adapters) — 43 publishable packages plus the reference app `apps/example`. See [platform.md](./platform.md).
 - Default theme uses the **Ivory & Sage** palette with floating regions, hidden scrollbars, and WCAG AA compliance across both light and dark modes.
 
 ## Checks at a glance
@@ -35,8 +36,9 @@ Run from `ui-studio/`:
 pnpm --filter @navin_hill/ui-studio-theme test    # 25/25 unit tests
 pnpm --filter @navin_hill/ui-studio-builder test  # 7/7 unit tests
 pnpm --filter @navin_hill/ui-studio-mcp test      # 3/3 unit tests
-pnpm --filter @navin_hill/db-pglite test          # platform DB adapter contract (4/4)
-pnpm --filter @navin_hill/http-hono test          # authless + Better Auth HTTP stacks (2/2)
+pnpm --filter "./packages/foundation/*" --filter "./packages/adapters/*" --filter "./packages/features/*" test   # platform unit + integration suites
+pnpm --filter @navin_hill/example build:http      # example app wired to the HTTP API
+pnpm --filter @navin_hill/example worker:dry-run  # Cloudflare Worker bundle check
 pnpm --filter @navin_hill/studio test:library     # 108 presets, 8 styles, 261 fonts, catalog integrity
 pnpm typecheck
 pnpm --filter @navin_hill/studio build

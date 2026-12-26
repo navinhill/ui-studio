@@ -32,6 +32,17 @@ Everything below is built, tested, and verified on `main`:
 - **Full-Stack Observability (`docs/observability.md`)**:
   - Cross-linked Sentry (`@sentry/react`, `@sentry/node`, `wrapMcpServerWithSentry`) + PostHog (`posthog-js`, `posthog-node`) across Studio and MCP from a single workspace-root `.env`.
 
+## Shipped Platform Package Family (2026-12-26)
+
+43 publishable packages under `packages/foundation/*`, `packages/features/*`, and `packages/adapters/*`, proven end-to-end by `apps/example` — see [platform.md](./platform.md) for the full map, APIs and verification record.
+
+- **Foundation**: `@navin_hill/contracts` (17-resource permission registry, Zod schemas, ports, mode presets), `@navin_hill/db` (one Drizzle schema + embedded idempotent migrations), `@navin_hill/core` (orgs, teams, dynamic roles, sharing, policy engine, projects/tasks, billing, notifications/outbox, approval policy, agents/tools/API keys, OAuth 2.1, content/SEO, commerce, admin, audit), `@navin_hill/cli` (`navin init|doctor|migrate` + `navinhill.config.ts`), `@navin_hill/testing` (DB contract suite).
+- **Features**: `access`, `auth`, `organizations`, `projects`, `billing`, `notifications` (+ `./email` React Email templates), `agents`, `audit`, `content`, `commerce`, `admin` — each with pure `.` services and ui-studio `./react` screens.
+- **Adapters**: Better Auth / authless / OIDC, PGlite / memory / Postgres / Neon HTTP / none databases, Hono HTTP API (full REST surface + RFC 9457 errors + guards), Node / Cloudflare / Vercel / Netlify runtimes, console / Resend / Cloudflare / SMTP mail, signed webhooks, Stripe + Polar billing & commerce, OpenFGA sharing, files + DB content, memory / local / S3 storage, MCP server.
+- **Agents & MCP**: one registry for humans, API keys, agents, OAuth scopes and MCP scopes; approval policy (`deny` | `allowlist` | `allow`, deny-list always wins); OAuth 2.1 authorization server (DCR + PKCE + rotating refresh tokens) and JSON-RPC MCP endpoint at `/mcp`.
+- **Modes**: browser (PGlite `idb://` + authless), local (PGlite file + Better Auth or authless), cloud (Neon/pg + Better Auth/OIDC on Workers/Vercel/Netlify/Node), static (content files, no DB), hybrid preset.
+- **Not live-verified (no credentials)**: Neon/Cloudflare deploy, live Stripe/Polar/Resend/SMTP/S3/OpenFGA/OIDC providers. First npm publish of each new package name still requires a one-time owner-token bootstrap before OIDC trusted publishing takes over (see [publishing.md](./publishing.md#platform-packages-release)).
+
 ## Architectural Guardrails
 
 - **One Theme Model**: Every visual control resolves through `ThemeParams` (`packages/theme/src/schema.ts`); never fork a second theme engine or hard-code one app's design.
