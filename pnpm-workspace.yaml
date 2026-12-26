@@ -8,6 +8,8 @@ packages:
   - vendor/evilcharts
 allowBuilds:
   core-js: false
+  esbuild: true
+  workerd: true
 minimumReleaseAgeExclude:
   - '@tabler/icons-react@3.60.0'
   - '@tabler/icons@3.60.0'
