@@ -1,5 +1,14 @@
 # @navin_hill/auth
 
+## 0.2.1
+
+### Patch Changes
+
+- 877afa2: Ship compiled ESM + `.d.ts` under `dist/` in every platform tarball so published packages run on plain Node (and bundlers) without native TypeScript stripping; workspace development still resolves `src/`. Also fixes `@navin_hill/db-pglite` creating the PGlite data directory before opening a fresh file database, and `@navin_hill/storage-s3` reading object size from Cloudflare R2 (identity encoding + ranged GET fallback when content-length is missing).
+- Updated dependencies [877afa2]
+  - @navin_hill/contracts@0.2.1
+  - @navin_hill/core@0.2.1
+
 ## 0.2.0
 
 ### Minor Changes

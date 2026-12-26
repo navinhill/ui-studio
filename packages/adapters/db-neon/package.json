@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/db-neon",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Neon serverless HTTP database adapter for Cloudflare Workers and edge runtimes.",
   "license": "MIT",
   "type": "module",
