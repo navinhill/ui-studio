@@ -58,11 +58,11 @@ jobs:
             echo "npm auth: OIDC trusted publishing"
           fi
           while IFS=$'\t' read -r pkg name ver; do
-            if npm view "$name@$ver" version >/dev/null 2>&1; then
+            if npm view "$name@$ver" version --prefer-online >/dev/null 2>&1; then
               echo "$name@$ver already on npm, skipping publish"
               continue
             fi
-            if ! npm view "$name" version >/dev/null 2>&1; then
+            if ! npm view "$name" version --prefer-online >/dev/null 2>&1; then
               echo "::notice title=Bootstrap required::$name is not on npm yet; skipping. Publish $ver once with an npm owner token, then save the trusted publisher (workflow release.yml, environment npm-publish) on npmjs.com."
               continue
             fi
@@ -109,8 +109,18 @@ jobs:
             case "$pkg" in
               packages/ui|packages/shell) continue ;;
             esac
-            if ! npm view "$name@$ver" version >/dev/null 2>&1; then
-              echo "skip tag $name@$ver (not on npm yet)"
+            # npm's read path (CDN + local npm cache) can lag a fresh publish by a few minutes,
+            # so poll with --prefer-online before deciding this version is not on npm.
+            visible=0
+            for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
+              if npm view "$name@$ver" version --prefer-online >/dev/null 2>&1; then
+                visible=1
+                break
+              fi
+              sleep 10
+            done
+            if [ "$visible" -ne 1 ]; then
+              echo "skip tag $name@$ver (not on npm yet after retries)"
               continue
             fi
             tag="$name@$ver"
