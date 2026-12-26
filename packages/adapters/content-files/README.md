@@ -12,7 +12,7 @@ Implements the `ContentAdapter` port from `@navin_hill/contracts` as a read-only
 pnpm add @navin_hill/content-files
 ```
 
-Depends on `@navin_hill/contracts` and `gray-matter`. No environment variables are read. The package ships TypeScript source (`exports` resolve to `./src/index.ts`, consistent with `@navin_hill/ui-studio`).
+Depends on `@navin_hill/contracts` and `gray-matter`. No environment variables are read. Workspace development resolves the TypeScript source; published tarballs resolve compiled ESM and `.d.ts` under `./dist` (built by `tsc -p tsconfig.build.json` on `prepack`, swapped in by pnpm via `publishConfig`), so they run on plain Node as well as bundlers.
 
 ## Usage
 

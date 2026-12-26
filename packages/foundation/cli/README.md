@@ -14,7 +14,7 @@ pnpm add @navin_hill/cli
 
 Optional peers, needed only for the database you migrate against: `@navin_hill/db-pglite`, `@navin_hill/db-pg`, `@navin_hill/db-neon`, `@navin_hill/db-memory`.
 
-The package ships TypeScript source: the `navin` bin points at `./src/bin.ts` and exports resolve to `./src/*`, so run it with a TypeScript-aware Node (native type stripping) or a loader.
+The published package compiles to ESM + `.d.ts` under `./dist`; the `navin` bin points at `./dist/bin.js` and exports resolve to `./dist/*.js`, so it runs on plain Node. In this workspace, development still resolves the TypeScript source under `src/`.
 
 ## Usage
 

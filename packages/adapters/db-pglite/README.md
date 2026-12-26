@@ -12,7 +12,7 @@ Runs real Postgres in-process through `@electric-sql/pglite` and exposes it as a
 pnpm add @navin_hill/db-pglite
 ```
 
-Depends on `@electric-sql/pglite`, `drizzle-orm` and `@navin_hill/db`. Ships TypeScript source: `exports` resolves to `./src/index.ts` (consistent with `@navin_hill/ui-studio`), so consume it from a TypeScript-aware bundler or loader.
+Depends on `@electric-sql/pglite`, `drizzle-orm` and `@navin_hill/db`. Workspace development resolves the TypeScript source; published tarballs resolve compiled ESM and `.d.ts` under `./dist` (built by `tsc -p tsconfig.build.json` on `prepack`, swapped in by pnpm via `publishConfig`), so they run on plain Node as well as bundlers.
 
 ## Usage
 

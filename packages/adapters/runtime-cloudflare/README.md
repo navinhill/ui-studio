@@ -12,7 +12,7 @@ Implements the `RuntimeAdapter` port from `@navin_hill/contracts` with `kind: "c
 pnpm add @navin_hill/runtime-cloudflare
 ```
 
-Depends only on `@navin_hill/contracts`. Ships TypeScript source: `exports` resolves to `./src/index.ts` (consistent with `@navin_hill/ui-studio`), so consume it from a TypeScript-aware bundler or loader.
+Depends only on `@navin_hill/contracts`. Workspace development resolves the TypeScript source; published tarballs resolve compiled ESM and `.d.ts` under `./dist` (built by `tsc -p tsconfig.build.json` on `prepack`, swapped in by pnpm via `publishConfig`), so they run on plain Node as well as bundlers.
 
 ## Usage
 

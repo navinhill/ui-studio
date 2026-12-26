@@ -12,7 +12,7 @@ Database adapter contract test suite for `@navin_hill` platform packages.
 pnpm add -D @navin_hill/testing
 ```
 
-Dependencies: `@navin_hill/contracts`, `@navin_hill/db`, `@navin_hill/core`, `drizzle-orm`. Your test also needs the adapter under test and a runner that supports `node:test` (this workspace uses `node --experimental-strip-types --test src/*.test.ts`). Ships TypeScript source (exports resolve to `./src/index.ts`).
+Dependencies: `@navin_hill/contracts`, `@navin_hill/db`, `@navin_hill/core`, `drizzle-orm`. Your test also needs the adapter under test and a runner that supports `node:test` (this workspace uses `node --experimental-strip-types --test src/*.test.ts`). Workspace development resolves the TypeScript source; published tarballs resolve compiled ESM and `.d.ts` under `./dist` (built by `tsc -p tsconfig.build.json` on `prepack`, swapped in by pnpm via `publishConfig`), so they run on plain Node as well as bundlers.
 
 ## Usage
 

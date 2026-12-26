@@ -12,7 +12,7 @@ Implements the `MailAdapter` port from `@navin_hill/contracts` over the Cloudfla
 pnpm add @navin_hill/mail-cloudflare
 ```
 
-Depends on `@navin_hill/contracts`. Configure a `send_email` binding in your Worker (for example `[[send_email]]` in `wrangler.toml`) and pass the binding object in options; no environment variables are read. The package ships TypeScript source (`exports` resolve to `./src/index.ts`, consistent with `@navin_hill/ui-studio`).
+Depends on `@navin_hill/contracts`. Configure a `send_email` binding in your Worker (for example `[[send_email]]` in `wrangler.toml`) and pass the binding object in options; no environment variables are read. Workspace development resolves the TypeScript source; published tarballs resolve compiled ESM and `.d.ts` under `./dist` (built by `tsc -p tsconfig.build.json` on `prepack`, swapped in by pnpm via `publishConfig`), so they run on plain Node as well as bundlers.
 
 ## Usage
 

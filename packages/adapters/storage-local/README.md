@@ -12,7 +12,7 @@ Implements the `StorageAdapter` port from `@navin_hill/contracts` for local/offl
 pnpm add @navin_hill/storage-local
 ```
 
-Depends only on `@navin_hill/contracts`. No environment variables are read. The package ships TypeScript source (`exports` resolve to `./src/index.ts` and `./src/browser.ts`, consistent with `@navin_hill/ui-studio`).
+Depends only on `@navin_hill/contracts`. No environment variables are read. Workspace development resolves the TypeScript source; published tarballs resolve compiled ESM and `.d.ts` under `./dist` (built by `tsc -p tsconfig.build.json` on `prepack`, swapped in by pnpm via `publishConfig`), so they run on plain Node as well as bundlers.
 
 ## Usage
 

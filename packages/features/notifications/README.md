@@ -20,7 +20,7 @@ pnpm add react@^19 react-dom@^19 @navin_hill/ui-studio
 @import "@navin_hill/ui-studio-theme/tokens.css";
 ```
 
-Ships TypeScript source: `.` → `./src/index.ts`, `./react` → `./src/react.tsx`, `./email` → `./src/email.ts`.
+Workspace development resolves the TypeScript source (. -> ./src/index.ts, ./react -> ./src/react.tsx, ./email -> ./src/email.ts); published tarballs resolve compiled ESM and `.d.ts` under `./dist` (built by `tsc -p tsconfig.build.json` on `prepack`, swapped in by pnpm via `publishConfig`), so they run on plain Node as well as bundlers.
 
 ## Usage
 

@@ -12,7 +12,7 @@ Hono HTTP surface for the platform: session/org-guarded REST routes, RFC 9457 pr
 pnpm add @navin_hill/http-hono
 ```
 
-Depends on `hono` (`^5.0.6`), `zod`, `@navin_hill/contracts`, `@navin_hill/core` and `@navin_hill/db`; also install one auth, runtime and database adapter. Ships TypeScript source: `exports` resolves to `./src/index.ts` (consistent with `@navin_hill/ui-studio`), so consume it from a TypeScript-aware bundler or loader.
+Depends on `hono` (`^5.0.6`), `zod`, `@navin_hill/contracts`, `@navin_hill/core` and `@navin_hill/db`; also install one auth, runtime and database adapter. Workspace development resolves the TypeScript source; published tarballs resolve compiled ESM and `.d.ts` under `./dist` (built by `tsc -p tsconfig.build.json` on `prepack`, swapped in by pnpm via `publishConfig`), so they run on plain Node as well as bundlers.
 
 ## Usage
 

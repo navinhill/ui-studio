@@ -12,7 +12,7 @@ Wraps a Better Auth instance (`better-auth` + `@better-auth/drizzle-adapter`) as
 pnpm add @navin_hill/auth-better-auth
 ```
 
-Depends on `better-auth` and `@better-auth/drizzle-adapter` (`^1.7.32`), `@navin_hill/contracts`, `@navin_hill/core` and `@navin_hill/db`. Requires a migrated Postgres-compatible `SystemsDb` (`@navin_hill/db-pg`, `@navin_hill/db-neon`, or `@navin_hill/db-memory` for tests). Ships TypeScript source: `exports` resolves to `./src/index.ts` (consistent with `@navin_hill/ui-studio`), so consume it from a TypeScript-aware bundler or loader.
+Depends on `better-auth` and `@better-auth/drizzle-adapter` (`^1.7.32`), `@navin_hill/contracts`, `@navin_hill/core` and `@navin_hill/db`. Requires a migrated Postgres-compatible `SystemsDb` (`@navin_hill/db-pg`, `@navin_hill/db-neon`, or `@navin_hill/db-memory` for tests). Workspace development resolves the TypeScript source; published tarballs resolve compiled ESM and `.d.ts` under `./dist` (built by `tsc -p tsconfig.build.json` on `prepack`, swapped in by pnpm via `publishConfig`), so they run on plain Node as well as bundlers.
 
 ## Usage
 

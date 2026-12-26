@@ -12,7 +12,7 @@ A thin wrapper over `@navin_hill/db-pglite`'s `createPgliteDb` with `dataDir: "m
 pnpm add @navin_hill/db-memory
 ```
 
-Depends on `@navin_hill/db`, `@navin_hill/db-pglite` and `drizzle-orm` (PGlite itself comes through `@navin_hill/db-pglite`). Ships TypeScript source: `exports` resolves to `./src/index.ts` (consistent with `@navin_hill/ui-studio`), so consume it from a TypeScript-aware bundler or loader.
+Depends on `@navin_hill/db`, `@navin_hill/db-pglite` and `drizzle-orm` (PGlite itself comes through `@navin_hill/db-pglite`). Workspace development resolves the TypeScript source; published tarballs resolve compiled ESM and `.d.ts` under `./dist` (built by `tsc -p tsconfig.build.json` on `prepack`, swapped in by pnpm via `publishConfig`), so they run on plain Node as well as bundlers.
 
 ## Usage
 

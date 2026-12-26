@@ -12,7 +12,7 @@ Pure content feature: typed collections, a content service over a pluggable adap
 pnpm add @navin_hill/content
 ```
 
-Dependencies: `@navin_hill/contracts`, `@navin_hill/core`, `@navin_hill/db`, `zod`. You also need a `ContentAdapter` implementation to read or write entries. Ships TypeScript source (exports resolve to `./src/index.ts`).
+Dependencies: `@navin_hill/contracts`, `@navin_hill/core`, `@navin_hill/db`, `zod`. You also need a `ContentAdapter` implementation to read or write entries. Workspace development resolves the TypeScript source; published tarballs resolve compiled ESM and `.d.ts` under `./dist` (built by `tsc -p tsconfig.build.json` on `prepack`, swapped in by pnpm via `publishConfig`), so they run on plain Node as well as bundlers.
 
 ## Usage
 

@@ -12,7 +12,7 @@ Implements the `AuthAdapter` port from `@navin_hill/contracts` with `kind: "oidc
 pnpm add @navin_hill/auth-oidc
 ```
 
-Depends on `jose` (`^6.3.1`), `@navin_hill/contracts`, `@navin_hill/core` and `@navin_hill/db`. Ships TypeScript source: `exports` resolves to `./src/index.ts` (consistent with `@navin_hill/ui-studio`), so consume it from a TypeScript-aware bundler or loader.
+Depends on `jose` (`^6.3.1`), `@navin_hill/contracts`, `@navin_hill/core` and `@navin_hill/db`. Workspace development resolves the TypeScript source; published tarballs resolve compiled ESM and `.d.ts` under `./dist` (built by `tsc -p tsconfig.build.json` on `prepack`, swapped in by pnpm via `publishConfig`), so they run on plain Node as well as bundlers.
 
 ## Usage
 

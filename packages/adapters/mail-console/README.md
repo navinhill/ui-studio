@@ -12,7 +12,7 @@ Implements the `MailAdapter` port from `@navin_hill/contracts` without performin
 pnpm add @navin_hill/mail-console
 ```
 
-Depends only on `@navin_hill/contracts`. No environment variables are read. The package ships TypeScript source (`exports` resolve to `./src/index.ts`, consistent with `@navin_hill/ui-studio`).
+Depends only on `@navin_hill/contracts`. No environment variables are read. Workspace development resolves the TypeScript source; published tarballs resolve compiled ESM and `.d.ts` under `./dist` (built by `tsc -p tsconfig.build.json` on `prepack`, swapped in by pnpm via `publishConfig`), so they run on plain Node as well as bundlers.
 
 ## Usage
 

@@ -12,7 +12,7 @@ Implements the `BillingGateway` and `CommerceGateway` ports from `@navin_hill/co
 pnpm add @navin_hill/billing-stripe
 ```
 
-Depends on `@navin_hill/contracts`. No environment variables are read; pass credentials explicitly. Ships TypeScript source (`exports` resolve to `./src/index.ts`, consistent with `@navin_hill/ui-studio`).
+Depends on `@navin_hill/contracts`. No environment variables are read; pass credentials explicitly. Workspace development resolves the TypeScript source; published tarballs resolve compiled ESM and `.d.ts` under `./dist` (built by `tsc -p tsconfig.build.json` on `prepack`, swapped in by pnpm via `publishConfig`), so they run on plain Node as well as bundlers.
 
 ## Usage
 

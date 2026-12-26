@@ -12,7 +12,7 @@ Single Drizzle schema and embedded idempotent SQL migrations for `@navin_hill` p
 pnpm add @navin_hill/db
 ```
 
-Dependency: `drizzle-orm`. You also need one database adapter to obtain a live `SystemsDb`. Ships TypeScript source (exports resolve to `./src/index.ts`).
+Dependency: `drizzle-orm`. You also need one database adapter to obtain a live `SystemsDb`. Workspace development resolves the TypeScript source; published tarballs resolve compiled ESM and `.d.ts` under `./dist` (built by `tsc -p tsconfig.build.json` on `prepack`, swapped in by pnpm via `publishConfig`), so they run on plain Node as well as bundlers.
 
 ## Usage
 

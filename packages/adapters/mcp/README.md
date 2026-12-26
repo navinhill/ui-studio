@@ -12,7 +12,7 @@ Stateless MCP server factory: JSON-RPC 2.0 `tools/list` and `tools/call` over th
 pnpm add @navin_hill/mcp
 ```
 
-Depends on `zod`, `@navin_hill/contracts`, `@navin_hill/core` and `@navin_hill/db`. Ships TypeScript source: `exports` resolves to `./src/index.ts` (consistent with `@navin_hill/ui-studio`), so consume it from a TypeScript-aware bundler or loader.
+Depends on `zod`, `@navin_hill/contracts`, `@navin_hill/core` and `@navin_hill/db`. Workspace development resolves the TypeScript source; published tarballs resolve compiled ESM and `.d.ts` under `./dist` (built by `tsc -p tsconfig.build.json` on `prepack`, swapped in by pnpm via `publishConfig`), so they run on plain Node as well as bundlers.
 
 ## Usage
 

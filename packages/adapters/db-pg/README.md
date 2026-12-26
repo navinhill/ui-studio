@@ -12,7 +12,7 @@ Wraps a `pg` connection pool with Drizzle (`drizzle-orm/node-postgres`) over the
 pnpm add @navin_hill/db-pg
 ```
 
-Depends on `pg` (`^8.23.1`), `drizzle-orm` and `@navin_hill/db`. `pg` opens TCP connections, so the deployment runtime must be Node-compatible. Ships TypeScript source: `exports` resolves to `./src/index.ts` (consistent with `@navin_hill/ui-studio`), so consume it from a TypeScript-aware bundler or loader.
+Depends on `pg` (`^8.23.1`), `drizzle-orm` and `@navin_hill/db`. `pg` opens TCP connections, so the deployment runtime must be Node-compatible. Workspace development resolves the TypeScript source; published tarballs resolve compiled ESM and `.d.ts` under `./dist` (built by `tsc -p tsconfig.build.json` on `prepack`, swapped in by pnpm via `publishConfig`), so they run on plain Node as well as bundlers.
 
 ## Usage
 

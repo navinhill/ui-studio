@@ -12,7 +12,7 @@ Not a `@navin_hill/contracts` port; it supplies a stand-in that satisfies the `S
 pnpm add @navin_hill/db-none
 ```
 
-Depends on `@navin_hill/contracts`, `@navin_hill/db` and `drizzle-orm`. Ships TypeScript source: `exports` resolves to `./src/index.ts` (consistent with `@navin_hill/ui-studio`), so consume it from a TypeScript-aware bundler or loader.
+Depends on `@navin_hill/contracts`, `@navin_hill/db` and `drizzle-orm`. Workspace development resolves the TypeScript source; published tarballs resolve compiled ESM and `.d.ts` under `./dist` (built by `tsc -p tsconfig.build.json` on `prepack`, swapped in by pnpm via `publishConfig`), so they run on plain Node as well as bundlers.
 
 ## Usage
 

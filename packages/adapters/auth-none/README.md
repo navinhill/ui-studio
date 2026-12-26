@@ -12,7 +12,7 @@ Implements the `AuthAdapter` port from `@navin_hill/contracts` with `kind: "none
 pnpm add @navin_hill/auth-none
 ```
 
-Depends on `@navin_hill/contracts`, `@navin_hill/core` and `@navin_hill/db`. Needs a migrated `SystemsDb` (for example from `@navin_hill/db-memory` or `@navin_hill/db-pglite`; not `@navin_hill/db-none`). Ships TypeScript source: `exports` resolves to `./src/index.ts` (consistent with `@navin_hill/ui-studio`), so consume it from a TypeScript-aware bundler or loader.
+Depends on `@navin_hill/contracts`, `@navin_hill/core` and `@navin_hill/db`. Needs a migrated `SystemsDb` (for example from `@navin_hill/db-memory` or `@navin_hill/db-pglite`; not `@navin_hill/db-none`). Workspace development resolves the TypeScript source; published tarballs resolve compiled ESM and `.d.ts` under `./dist` (built by `tsc -p tsconfig.build.json` on `prepack`, swapped in by pnpm via `publishConfig`), so they run on plain Node as well as bundlers.
 
 ## Usage
 

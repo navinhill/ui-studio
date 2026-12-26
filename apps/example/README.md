@@ -7,7 +7,7 @@ Reference app proving the platform mode matrix with the same UI and domain code.
 | Browser | PGlite in the browser (IndexedDB `idb://navin-example`, memory fallback) | `none` (local owner promoted to `super_admin` so Admin is explorable) | PGlite | `pnpm --filter @navin_hill/example dev` → http://127.0.0.1:4340 (or `build` + `vite preview`) |
 | Local (authless) | Hono on Node | `none` (`platformRole` via `DEMO_PLATFORM_ADMIN=true`) | PGlite file (`.data/navin-example`) | `build:http` then `server` → http://localhost:8787 |
 | Local (Better Auth) | Hono on Node | `better-auth` (email + password, personal org, org plugin, dynamic roles, teams) | PGlite file | `server:better-auth` → http://localhost:8787 |
-| Cloud | Cloudflare Worker (Hono + `/mcp`) | `better-auth` (or `AUTH_MODE=none`) | Neon HTTP | `wrangler deploy` after `build:http` + migrations |
+| Cloud | Cloudflare Worker (Hono + `/mcp`), live at https://navin-example.navin-hill.workers.dev | `better-auth` (or `AUTH_MODE=none`) | Neon HTTP (project `navin-platform-example`) | `pnpm --filter @navin_hill/example deploy` after `build:http` + `navin migrate` |
 | Static assets | `[assets]` from `dist-http` | — | — | served by the Worker; API routes win via `run_worker_first` |
 
 ## Scripts
@@ -20,6 +20,7 @@ pnpm --filter @navin_hill/example server               # local authless Node ser
 pnpm --filter @navin_hill/example server:better-auth   # local Better Auth Node server (:8787)
 pnpm --filter @navin_hill/example dev:http             # Vite dev with /api proxy to :8787
 pnpm --filter @navin_hill/example worker:dry-run       # wrangler deploy --dry-run bundle check
+pnpm --filter @navin_hill/example deploy           # deploy the Worker + dist-http assets (needs CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID)
 pnpm --filter @navin_hill/example typecheck
 ```
 
@@ -43,8 +44,27 @@ Tabs: **General** (org overview, create org, switcher, permission-gated action c
 
 `/accept-invite?token=...` renders the invitation preview + accept card.
 
+## Live deployment (Cloudflare Workers + Neon + Resend)
+
+Deployed 2026-12-26 at <https://navin-example.navin-hill.workers.dev> (Cloudflare account `navin_hill`, Workers subdomain `navin-hill`, Neon project `navin-platform-example` in `aws-us-east-2`, Resend domain `mail.navinhill.com` with sending from `no-reply@mail.navinhill.com`).
+
+```sh
+# 1. build the HTTP-wired UI and deploy the bundle + static assets
+pnpm --filter @navin_hill/example build:http
+CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... pnpm --filter @navin_hill/example deploy
+# 2. upload Worker secrets (wrangler secret bulk expects a JSON object of name -> value)
+#    DATABASE_URL (Neon pooled connection string), BETTER_AUTH_SECRET (32+ chars),
+#    RESEND_API_KEY, MAIL_FROM, ALLOW_MANUAL_BILLING=true
+pnpm --filter @navin_hill/example exec wrangler secret bulk ./secrets.json --config wrangler.toml
+```
+
+`wrangler.toml` routes every non-asset endpoint to the Worker first:
+`run_worker_first = ["/api/*", "/oauth/*", "/.well-known/*", "/mcp", "/sitemap.xml", "/robots.txt"]`. Without those patterns the SPA `not_found_handling` fallback would answer OAuth discovery, MCP, sitemap and robots requests with `index.html`.
+
+Live verification against the deployed Worker: 19/19 end-to-end steps passed (Better Auth sign-up/sign-in, org create + activate, team/role/project/task/share, notifications/preferences/webhooks/outbox, manual billing + usage, agents + approvals + API-key scopes, audit JSON/CSV, content draft -> publish + public feed/sitemap, commerce product, OAuth 2.1 PKCE + MCP `initialize`/`tools/list`/`tools/call`, admin gating); a promoted `super_admin` then exercised `/api/admin/stats`, users, organizations, audit and user role PATCH; invitation mail rendered and sent through Resend.
+
 ## Verified
 
 Playwright (Edge) runs cover the full tabbed flow in three modes — local authless HTTP, local Better Auth HTTP, and browser mode via `vite preview` — each ending with reload persistence and screenshots in `.data/` (`verify-platform-project.png`, `verify-platform-ba.png`, `verify-platform-browser.png`). See `docs/platform.md` for the full verification record.
 
-Cloud deploy needs credentials not present in the dev environment (`DATABASE_URL`, Cloudflare); the Worker bundle is verified with `worker:dry-run`.
+The deployed Worker was verified live end to end (see Live deployment above). Local modes were re-verified with Playwright after the final `db-pglite` / `storage-s3` fixes.

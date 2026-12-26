@@ -12,7 +12,7 @@ Feature packages re-export focused slices of this package; the rules live here. 
 pnpm add @navin_hill/core
 ```
 
-Dependencies: `@navin_hill/contracts`, `@navin_hill/db`, `drizzle-orm`, `zod`. Ships TypeScript source (exports resolve to `./src/index.ts`).
+Dependencies: `@navin_hill/contracts`, `@navin_hill/db`, `drizzle-orm`, `zod`. Workspace development resolves the TypeScript source; published tarballs resolve compiled ESM and `.d.ts` under `./dist` (built by `tsc -p tsconfig.build.json` on `prepack`, swapped in by pnpm via `publishConfig`), so they run on plain Node as well as bundlers.
 
 ## Usage
 
