@@ -150,7 +150,19 @@ export async function createBrowserBackend(): Promise<AppBackend> {
   let activeOrgId: string | null =
     typeof localStorage !== "undefined" ? localStorage.getItem(ACTIVE_ORG_KEY) : null;
 
+  // The HTTP backend resolves the session and org access on every stateless request. In the
+  // single-tab browser backend that would repeat ~8 PGlite queries per read call (a workspace
+  // refresh issues 17 calls), so memoize them and clear the cache on every mutation and org switch.
+  let sessionCache: Promise<Session> | null = null;
+  const accessCache = new Map<string, Promise<Awaited<ReturnType<typeof getOrgAccess>>>>();
+
+  function invalidateAuthCache() {
+    sessionCache = null;
+    accessCache.clear();
+  }
+
   async function persist() {
+    invalidateAuthCache();
     try {
       await handle.sync();
     } catch (error) {
@@ -160,6 +172,7 @@ export async function createBrowserBackend(): Promise<AppBackend> {
 
   function rememberOrg(orgId: string | null) {
     activeOrgId = orgId;
+    invalidateAuthCache();
     try {
       if (orgId) localStorage.setItem(ACTIVE_ORG_KEY, orgId);
       else localStorage.removeItem(ACTIVE_ORG_KEY);
@@ -169,14 +182,38 @@ export async function createBrowserBackend(): Promise<AppBackend> {
   }
 
   async function session(): Promise<Session> {
-    const current = await loadSessionForUser(db, LOCAL_OWNER_ID, { activeOrgId, authMethod: "none" });
-    if (!current) throw new Error("Local session unavailable");
-    return current;
+    if (!sessionCache) {
+      const pending = (async () => {
+        const current = await loadSessionForUser(db, LOCAL_OWNER_ID, { activeOrgId, authMethod: "none" });
+        if (!current) throw new Error("Local session unavailable");
+        return current;
+      })();
+      sessionCache = pending;
+      pending.catch(() => {
+        if (sessionCache === pending) sessionCache = null;
+      });
+    }
+    return sessionCache;
+  }
+
+  async function orgAccess(orgId: string): Promise<Awaited<ReturnType<typeof getOrgAccess>>> {
+    let pending = accessCache.get(orgId);
+    if (!pending) {
+      const request = (async () => {
+        const current = await session();
+        return getOrgAccess(db, orgId, current.user.id);
+      })();
+      accessCache.set(orgId, request);
+      pending = request;
+      request.catch(() => {
+        if (accessCache.get(orgId) === request) accessCache.delete(orgId);
+      });
+    }
+    return pending;
   }
 
   async function guard(orgId: string, permission: string): Promise<Session> {
-    const current = await session();
-    const access = await getOrgAccess(db, orgId, current.user.id);
+    const [current, access] = await Promise.all([session(), orgAccess(orgId)]);
     if (!access || !hasPermission(access.permissions, permission)) {
       throw new Error(`Missing permission: ${permission}`);
     }
