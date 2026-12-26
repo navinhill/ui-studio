@@ -21,9 +21,23 @@ export interface PgliteHandle {
   close(): Promise<void>;
 }
 
+/**
+ * PGlite creates the leaf data directory itself but not missing parents, so a fresh app whose
+ * .data/ directory does not exist yet fails with ENOENT. Create the full path first on Node
+ * (browser runtimes use memory:// or idb:// and skip this).
+ */
+async function ensureDataDir(dataDir: string): Promise<void> {
+  if (dataDir === "memory://" || dataDir.startsWith("idb://")) return;
+  if (typeof process === "undefined" || !process.versions?.node) return;
+  const { mkdirSync } = await import("node:fs");
+  mkdirSync(dataDir, { recursive: true });
+}
+
 /** PGlite adapter: real Postgres in-process for local, browser and test modes. */
 export async function createPgliteDb(options: PgliteDbOptions = {}): Promise<PgliteHandle> {
-  const client = new PGlite(options.dataDir ?? "memory://");
+  const dataDir = options.dataDir ?? "memory://";
+  await ensureDataDir(dataDir);
+  const client = new PGlite(dataDir);
   await client.waitReady;
   const db = drizzle(client, { schema }) as unknown as SystemsDb;
   if (options.migrate !== false) await runMigrations(db);
