@@ -1,0 +1,125 @@
+---
+name: framer-import
+description: Convert a Framer archive project into a ui-studio site template — rebuild the project as a static oracle, bundle its code components, audit its motion vocabulary, then port its pages into @navin_hill/ui-studio-templates with replaceable content slots, semantic theme tokens, and motion recipes from @navin_hill/ui-studio-motion. Use when importing a Framer project/template (or an already-rebuilt Framer site) into ui-studio, or when adding motion recipes harvested from Framer archives.
+---
+
+# Framer Import → ui-studio Template
+
+Turn a Framer project into proper ui-studio code: a **template** (React sections on semantic tokens + curated motion) whose **copy, media and navigation are replaceable slots**, plus an **inspector/oracle site** used for pixel reference and verification.
+
+The pipeline is mechanical until the last stage. Do not skip the oracle — it is the ground truth for section structure, copy, media and motion.
+
+```
+Framer archive dir ──► framer-rebuild.mjs ──► static oracle site (per-page HTML/CSS + inspect.js)
+                         build-code.mjs   ──► code-bundle.js (original TSX hydrated, offline-safe)
+                         verify-site.mjs  ──► verify-report.json (0 code errors / 0 page errors / 0 broken images)
+                         shot.mjs         ──► screenshots (desktop + phone reference)
+                         motion-audit.mjs ──► motion vocabulary actually used (recipes to reference)
+                                              │
+                    port pages (this skill)   ▼
+packages/templates/src/templates/<slug>/  manifest.ts · content.ts · chrome.tsx · <page>.tsx · index.tsx
+packages/templates/assets/<slug>/*        replaceable media store (mirrored to apps/studio/public/templates/<slug>/)
+                                       ──►  register (package exports, showcase, registry) → verify in Studio
+```
+
+## Prerequisites
+
+- **Node ≥ 20**, **Chrome** (`C:\Program Files\Google\Chrome\Application\chrome.exe`, or Edge fallback) for screenshots/verification.
+- Install the script toolchain once per checkout:
+  `cd .agents/skills/framer-import/scripts && npm install`
+  (esbuild, react@18.3.1, react-dom@18.3.1, framer-motion@11, lenis, matter-js, puppeteer-core).
+- **Archive root** with one folder per project: `tree.serialized.json`, `components.json`, `code/`, `code-index.json`, `meta.json`, `context.json`, plus a shared `_assets/` pool. If you only have a live Framer project or a URL, extract the archive first (tree + code + assets) — this skill starts from the archive folder.
+- ui-studio workspace installed (`pnpm install` at repo root; new workspace packages need `pnpm install --offline` once to link).
+
+Use the `scripts/` dir as `$S` and the chosen output dir as `$O` below.
+
+## Stage 1 — Static oracle
+
+```bash
+node "$S/framer-rebuild.mjs" "<archive>/<Project> [id]" "<out>/<slug>" "<archive>/_assets"
+```
+
+- Emits `site/` (one HTML per `WebPageNode` + one per CMS collection item), `styles.css`, `fonts.css`, `inspect.js`, `rebuild-report.json`.
+- Good result: `"errors": 0`, `unresolvedRefs: 0`, `unresolvedTokens: []`, `unknownTransforms: []`, `iconsMissing: []`. Warnings about instance slots or external components are expected — record them.
+- Open `site/index.html` in Chrome; **Alt+click** any element to read its Framer node type/id/name (`inspect.js`).
+
+## Stage 2 — Hydrate code components
+
+```bash
+node "$S/build-code.mjs" "<archive>/<Project> [id]" "<out>/<slug>"
+node "$S/framer-rebuild.mjs" "<archive>/<Project> [id]" "<out>/<slug>" "<archive>/_assets"   # re-run so the script tag is added
+```
+
+- Copies every TSX file verbatim to `<out>/<slug>/source/code/` and bundles them with esbuild into `site/code-bundle.js` (classic IIFE, works from `file://`), mounting each `[data-code-component]` placeholder with its `data-code-props`.
+- Handles: incomplete `code-index.json` exports (scans TSX source), asset references nested in code props, CDN imports from `https://esm.sh/lenis@…` / `matter-js@…` mapped to local packages. Update `CDN_MAP` in `build-code.mjs` for other CDN packages.
+- `framer-shim.mjs` supplies `addPropertyControls`, `ControlType`, `RenderTarget`, `Link`, `useIsStaticRenderer`, `motion`.
+
+## Stage 3 — Verify and screenshot
+
+```bash
+node "$S/verify-site.mjs" "<out>/<slug>" 1300
+node "$S/shot.mjs" "<out>/<slug>/site/index.html" "<out>/<slug>/shots/home-top.png" 1440 900 view 3000 0
+node "$S/shot.mjs" "..." "<out>/<slug>/shots/home-full.png" 1440 900 full 3000 0
+node "$S/shot.mjs" "..." "<out>/<slug>/shots/home-phone.png" 390 844 view 2500 0
+```
+
+Acceptance: every page crawled, **code live == code total**, `ccErr == 0`, `pageErrors == 0`, `brokenImgs == 0`. Screenshots are the visual reference for the template.
+
+## Stage 4 — Motion audit
+
+```bash
+node "$S/motion-audit.mjs" "<archive>" --out "<out>/motion-audit.json" --md "<out>/MOTION-AUDIT.md"
+```
+
+Read the project's cluster of appear signatures, text effects, tickers and code components, then choose **existing recipe ids** from `@navin_hill/ui-studio-motion` (see `references/motion-catalogue.md`): `reveal-up`, `reveal-fade`, `reveal-scale`, `reveal-left/right`, `reveal-blur`, `reveal-rise` (onMount), `stagger`, `text-split`, `marquee`, `circular-text`, `counter`, `scroll-progress`, `scroll-parallax`. Only add a new recipe to `packages/motion` when the audit shows a repeating pattern with no equivalent.
+
+## Stage 5 — Port pages into a ui-studio template
+
+Work page by page, section by section. `references/template-spec.md` has the full schema and primitives; `references/ui-studio-integration.md` has every file to touch.
+
+1. **Inventory the page** from the oracle (section names, copy, links, images, forms):
+   - Section list: walk the visible breakpoint root in the built HTML (`[data-framer-name]` top-level frames under `Desktop > Main`) or read `rebuild-report.json` + screenshots.
+   - Copy: `section.innerText`; structure it into a few slots per section (titleTop/titleAccent/body/cta `{label, href}`/items…).
+   - Media: list `background-image` and `<img>` assets per section (map hash filenames to friendly names in `assets/<slug>/`).
+   - CMS collections: read `CollectionNode` children in `tree.serialized.json` (`$control__<varId>` per item); bake rendered values (e.g. formatted dates as shown in the oracle) into content slots.
+   - Nav + footer: from the layout template instance / footer component.
+2. **Create the template folder** `packages/templates/src/templates/<slug>/`:
+   - `manifest.ts` — `TemplateManifest` (slug, name, tags, `assetBase: "/templates/<slug>"`, pages with `kind: page|collection|item`, nav, `motion` recipe ids, `provenance`).
+   - `content.ts` — typed slot shapes + `CONTENT: TemplateContent` (flat `slots` map keyed `"<page>.<section>.<name>"`, plus `common.*`, `footer.*`; media as `{ media: "image" | "video", src, alt }`).
+   - `chrome.tsx` — nav, footer, button, FAQ accordion, CTA band, shared cards.
+   - `<page>.tsx` — section components per page, then a `<Slug>HomePage`-style composition.
+   - `index.tsx` — `<Slug>Template { page, content, assetBase, onNavigate }` wrapping `<TemplateProvider>`, `PadelNav`-style chrome, page switch.
+3. **Write sections with the rules below.**
+4. **Copy media** to `packages/templates/assets/<slug>/` (source of truth) and `apps/studio/public/templates/<slug>/` (served store). Every `MediaRef.src` must exist in both.
+5. **Register** (see `references/ui-studio-integration.md`): package exports, `packages/templates/src/templates.tsx`, root `index.ts`, showcase page `apps/studio/src/showcase/templates/<slug>.tsx`, `showcase/modules.ts` (loader + `curatedComponents` entry + `templatesSubgroups` + `groups`), `@source` already covers `packages/templates/src`, registry item in `scripts/build-registry.mjs`, `@navin_hill/ui-studio-templates` dependency in `apps/studio/package.json` (already present).
+6. **Verify**:
+   - `pnpm --filter @navin_hill/ui-studio-motion test && pnpm --filter @navin_hill/ui-studio-templates test`
+   - `pnpm --filter @navin_hill/ui-studio-templates typecheck && pnpm --filter @navin_hill/ui-studio-motion typecheck`
+   - `pnpm --filter @navin_hill/studio typecheck`
+   - `pnpm build:registry` (expects `motion-library` + `template-<slug>` items, new `templates` category)
+   - Run Studio (`pnpm --filter @navin_hill/studio dev` → `http://127.0.0.1:4330/#/templates/<slug>`), switch every page tab, check the console is clean, scroll each page (reveals fire on view), and compare against the oracle screenshots.
+
+## Rules (do not break)
+
+- **Tokens only.** Colour, radius, font and border utilities come from semantic tokens: `bg-background`, `bg-card`, `bg-primary text-primary-foreground`, `bg-secondary text-secondary-foreground`, `bg-accent text-accent-foreground`, `text-muted-foreground`, `border-border`, `bg-foreground text-background` (inverse band), `rounded-sm` (control), `rounded-[var(--ui-radius-panel)]`, `rounded-full`, `font-heading`, `font-sans`, `font-mono`. Never hex/rgb values, never Framer's raw palette.
+- **No raw copy or media in section markup.** Strings come from slots (`<Slot id="…"/>` or `slotString/slotList/slotObject`); images/videos through `<Media id="…"/>` or `media={…}`; links through `<TemplateLink href={…}>`.
+- **Motion only through `@navin_hill/ui-studio-motion/react`.** No hand-written keyframes in templates. Reveal in-view content with `Reveal` / `Stagger` / `StaggerItem` / `TextReveal`; tickers with `Marquee`; rings with `CircularText`; numbers with `Counter`. Every recipe already honours `prefers-reduced-motion`.
+- **Navigation is data.** `content.nav` (mirrors manifest `nav`) drives the nav drawer and footer; `TemplateLink` handles external links, `mailto:`/`tel:`/`#` and optional host routing.
+- **One concern per file.** `manifest.ts` (identity), `content.ts` (replaceable content), `chrome.tsx` (frame), `<page>.tsx` (sections), `index.tsx` (provider + routing).
+- **Do not copy Framer HTML/CSS.** The oracle is a reference; the template is hand-written React. 3 breakpoint frames become responsive Tailwind (`sm:` / `lg:`), absolute-pixel layouts become stacks/grids where possible.
+- **Forms** render real labelled inputs with the original field names/types; `onSubmit` is prevented (static template).
+- **Static only.** No network fetches at runtime except replaceable media and external links; no Framer runtime code.
+
+## Acceptance checklist
+
+- [ ] Oracle verified: `verify-report.json` totals show `ccErr 0`, `pageErrors 0`, `brokenImgs 0`, `live == cc`.
+- [ ] Manifest validates (`templateManifestSchema`) and `content.nav` equals `manifest.nav`.
+- [ ] Every `MediaRef` resolves to a file in `packages/templates/assets/<slug>/` and `apps/studio/public/templates/<slug>/` (test enforces this).
+- [ ] `validateTemplate(manifest, content, { hasAsset })` returns no errors.
+- [ ] No hex colours, no hardcoded copy/media in section JSX, no local keyframes.
+- [ ] Studio page `#/templates/<slug>` renders every page tab with a clean console, light and dark themes, desktop and narrow widths.
+- [ ] Registry includes `template-<slug>` and `motion-library`; `README.md` for the package lists the new template.
+
+## Gotchas
+
+Read `references/framer-tree-format.md` before debugging converter output; `references/motion-catalogue.md` for recipe mapping; `references/template-spec.md` for the slot model; `references/ui-studio-integration.md` for every registration point.

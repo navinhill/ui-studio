@@ -1,0 +1,399 @@
+{
+  "project": {
+    "id": "hIhJtGOaMpRgO9EkLtU5",
+    "title": "Padel Club (copy)",
+    "treeTitle": "Padel Club (copy)",
+    "url": "https://framer.com/projects/hIhJtGOaMpRgO9EkLtU5",
+    "createdAt": "2026-12-24T05:03:52.391Z",
+    "updatedAt": "2026-12-24T05:03:52.391Z",
+    "workspace": null
+  },
+  "builtAt": "2026-12-27T10:15:49.944Z",
+  "pages": [
+    {
+      "route": "/",
+      "file": "index.html",
+      "page": "Home",
+      "kind": "page",
+      "title": "Home",
+      "bytes": 1245264
+    },
+    {
+      "route": "/visit",
+      "file": "visit.html",
+      "page": "Visit",
+      "kind": "page",
+      "title": "Visit",
+      "bytes": 357375
+    },
+    {
+      "route": "/memberships",
+      "file": "memberships.html",
+      "page": "Memberships",
+      "kind": "page",
+      "title": "Memberships",
+      "bytes": 622431
+    },
+    {
+      "route": "/courts",
+      "file": "courts.html",
+      "page": "Courts",
+      "kind": "page",
+      "title": "Courts",
+      "bytes": 471835
+    },
+    {
+      "route": "/about",
+      "file": "about.html",
+      "page": "About",
+      "kind": "page",
+      "title": "About",
+      "bytes": 416494
+    },
+    {
+      "route": "/coaching",
+      "file": "coaching.html",
+      "page": "Coaching",
+      "kind": "page",
+      "title": "Coaching",
+      "bytes": 527385
+    },
+    {
+      "route": "/coach/marcus-reyes",
+      "file": "coach/marcus-reyes.html",
+      "page": "Coach Detail",
+      "kind": "detail",
+      "title": "Coach Detail — marcus-reyes",
+      "bytes": 270768
+    },
+    {
+      "route": "/coach/elena-brooks",
+      "file": "coach/elena-brooks.html",
+      "page": "Coach Detail",
+      "kind": "detail",
+      "title": "Coach Detail — elena-brooks",
+      "bytes": 270670
+    },
+    {
+      "route": "/coach/jordan-pierce",
+      "file": "coach/jordan-pierce.html",
+      "page": "Coach Detail",
+      "kind": "detail",
+      "title": "Coach Detail — jordan-pierce",
+      "bytes": 270473
+    },
+    {
+      "route": "/coach/patricia-holt",
+      "file": "coach/patricia-holt.html",
+      "page": "Coach Detail",
+      "kind": "detail",
+      "title": "Coach Detail — patricia-holt",
+      "bytes": 270481
+    },
+    {
+      "route": "/coach/maya-okafor",
+      "file": "coach/maya-okafor.html",
+      "page": "Coach Detail",
+      "kind": "detail",
+      "title": "Coach Detail — maya-okafor",
+      "bytes": 270340
+    },
+    {
+      "route": "/coach/hannah-cole",
+      "file": "coach/hannah-cole.html",
+      "page": "Coach Detail",
+      "kind": "detail",
+      "title": "Coach Detail — hannah-cole",
+      "bytes": 270340
+    },
+    {
+      "route": "/coach",
+      "file": "coach.html",
+      "page": "Coaches",
+      "kind": "page",
+      "title": "Coaches",
+      "bytes": 365448
+    },
+    {
+      "route": "/legal/privacy",
+      "file": "legal/privacy.html",
+      "page": "Legal Pages",
+      "kind": "detail",
+      "title": "Legal Pages — privacy",
+      "bytes": 188736
+    },
+    {
+      "route": "/legal/terms",
+      "file": "legal/terms.html",
+      "page": "Legal Pages",
+      "kind": "detail",
+      "title": "Legal Pages — terms",
+      "bytes": 187319
+    },
+    {
+      "route": "/legal/AxuLA4W8Z",
+      "file": "legal/AxuLA4W8Z.html",
+      "page": "Legal Pages",
+      "kind": "detail",
+      "title": "Legal Pages — AxuLA4W8Z",
+      "bytes": 174848
+    },
+    {
+      "route": "/event",
+      "file": "event.html",
+      "page": "Events",
+      "kind": "page",
+      "title": "Events",
+      "bytes": 334621
+    },
+    {
+      "route": "/event/spring-doubles-open",
+      "file": "event/spring-doubles-open.html",
+      "page": "Event Detail",
+      "kind": "detail",
+      "title": "Event Detail — spring-doubles-open",
+      "bytes": 332762
+    },
+    {
+      "route": "/event/sunday-social-mixer",
+      "file": "event/sunday-social-mixer.html",
+      "page": "Event Detail",
+      "kind": "detail",
+      "title": "Event Detail — sunday-social-mixer",
+      "bytes": 332381
+    },
+    {
+      "route": "/event/beginner-clinic-night",
+      "file": "event/beginner-clinic-night.html",
+      "page": "Event Detail",
+      "kind": "detail",
+      "title": "Event Detail — beginner-clinic-night",
+      "bytes": 332202
+    },
+    {
+      "route": "/event/ladies-night-social",
+      "file": "event/ladies-night-social.html",
+      "page": "Event Detail",
+      "kind": "detail",
+      "title": "Event Detail — ladies-night-social",
+      "bytes": 332110
+    },
+    {
+      "route": "/event/winter-americano",
+      "file": "event/winter-americano.html",
+      "page": "Event Detail",
+      "kind": "detail",
+      "title": "Event Detail — winter-americano",
+      "bytes": 332352
+    },
+    {
+      "route": "/event/junior-skills-camp",
+      "file": "event/junior-skills-camp.html",
+      "page": "Event Detail",
+      "kind": "detail",
+      "title": "Event Detail — junior-skills-camp",
+      "bytes": 332247
+    },
+    {
+      "route": "/event/corporate-team-day",
+      "file": "event/corporate-team-day.html",
+      "page": "Event Detail",
+      "kind": "detail",
+      "title": "Event Detail — corporate-team-day",
+      "bytes": 332167
+    },
+    {
+      "route": "/event/club-championship-finals",
+      "file": "event/club-championship-finals.html",
+      "page": "Event Detail",
+      "kind": "detail",
+      "title": "Event Detail — club-championship-finals",
+      "bytes": 332221
+    },
+    {
+      "route": "/404",
+      "file": "404.html",
+      "page": "404",
+      "kind": "page",
+      "title": "404",
+      "bytes": 202596
+    }
+  ],
+  "counts": {
+    "nodesSerialized": 8825,
+    "nodesRaw": 8825,
+    "inventoryNodes": 8825,
+    "pageCount": 12,
+    "pages": [
+      {
+        "id": "Gmtsu1x90",
+        "name": "404",
+        "kids": 3,
+        "path": "/404"
+      },
+      {
+        "id": "DFaLql4hs",
+        "name": "Event Detail",
+        "kids": 3,
+        "path": "/event/:WfcKeza5j"
+      },
+      {
+        "id": "XUlY67PFn",
+        "name": "Events",
+        "kids": 3,
+        "path": "/event"
+      },
+      {
+        "id": "quB9GcymE",
+        "name": "Legal Pages",
+        "kids": 3,
+        "path": "/legal/:lfnt3uRpv"
+      },
+      {
+        "id": "TglUiNPvw",
+        "name": "Coaches",
+        "kids": 3,
+        "path": "/coach"
+      },
+      {
+        "id": "RyDQUhTKB",
+        "name": "Coach Detail",
+        "kids": 3,
+        "path": "/coach/:hTTdfktn0"
+      },
+      {
+        "id": "uroIFW5MD",
+        "name": "Coaching",
+        "kids": 3,
+        "path": "/coaching"
+      },
+      {
+        "id": "TJbt9VXRP",
+        "name": "About",
+        "kids": 3,
+        "path": "/about"
+      },
+      {
+        "id": "yidiBhD4N",
+        "name": "Courts",
+        "kids": 3,
+        "path": "/courts"
+      },
+      {
+        "id": "YSUkFiTU9",
+        "name": "Memberships",
+        "kids": 3,
+        "path": "/memberships"
+      },
+      {
+        "id": "wH3KCARkU",
+        "name": "Visit",
+        "kids": 3,
+        "path": "/visit"
+      },
+      {
+        "id": "augiA20Il",
+        "name": "Home",
+        "kids": 3,
+        "path": "/"
+      }
+    ],
+    "designPageCount": 1,
+    "designPages": [
+      {
+        "id": "XSMS8JSfp",
+        "name": "Template Instructions",
+        "kids": 2
+      }
+    ],
+    "collectionCount": 3,
+    "collections": [
+      {
+        "id": "WfcKeza5j",
+        "name": "Event",
+        "kids": 8
+      },
+      {
+        "id": "lfnt3uRpv",
+        "name": "Legal Pages",
+        "kids": 3
+      },
+      {
+        "id": "hTTdfktn0",
+        "name": "Coach",
+        "kids": 6
+      }
+    ],
+    "collectionItemNodes": 17,
+    "componentCanvas": 34,
+    "componentCodeFiles": 6,
+    "externalModules": 4,
+    "codeFiles": 6,
+    "codeFileNodesInTree": 6,
+    "codeErrors": 0,
+    "assetRefsUnique": 99,
+    "assetRefsTotal": 762,
+    "assetDownloaded": 0,
+    "assetCached": 99,
+    "assetFailed": 0,
+    "externalUrlCount": 14,
+    "otherDataSchemes": {},
+    "inlineDataImages": 0,
+    "locales": 0,
+    "localizationGlossary": 0,
+    "redirects": 0,
+    "rewrites": 0,
+    "customCodeNodes": 0,
+    "headerNodes": 0,
+    "firewallRuleNodes": 0
+  },
+  "stats": {
+    "visited": 20717,
+    "rendered": 19999,
+    "byType": {},
+    "skippedHidden": 439,
+    "skippedEmptyRepeat": 0,
+    "overlays": 3,
+    "codeInstances": 99,
+    "externalInstances": 99,
+    "localInstances": 1816,
+    "unresolvedRefs": 0,
+    "unresolvedTokens": [],
+    "unknownTransforms": [],
+    "unknownTypes": {},
+    "warnings": [
+      "instance children (slots/overrides) not rendered on Navbar"
+    ],
+    "repeatItems": 0,
+    "iconsMissing": [],
+    "errors": [],
+    "overrideNodes": 0,
+    "placeholderNodes": 78,
+    "missingComponents": [
+      "Component (lRDHiNWNVWmE0lqtoVHP)",
+      "YouTube (NEd4VmDdsxM3StIUbddO)",
+      "Layout Jump Preventer (h8ioHyt4BUxuvVCE1Q10)",
+      "Smooth Scroll (Yppqt3Cs3Y8TZqvASnXl)",
+      "Embed (o1PI5S8YtkA5bP5g4dFz)"
+    ],
+    "byType.RichTextNode": 5395
+  },
+  "unresolvedRefs": [],
+  "fonts": {
+    "Boldonse": [
+      400
+    ],
+    "Permanent Marker": [
+      400
+    ],
+    "Stack Sans Headline": [
+      400,
+      500,
+      600
+    ],
+    "Geist": [
+      700
+    ]
+  },
+  "siteDir": "C:\\Users\\james\\projects\\software\\framer-templates-rebuilt\\padel-club\\site"
+}
