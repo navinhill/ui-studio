@@ -12,8 +12,10 @@ import {
   deleteBuild,
   listBuilds,
   listIconLibraries,
+  listTemplates,
   previewUrlForBuild,
   readBuild,
+  readRegistryItem,
   searchAsciiPieces,
   searchIcons,
   writeBuild,
@@ -61,4 +63,25 @@ test("MCP ASCII search covers all 267 pieces including upstream additions and la
   assert.ok(charts.length >= 5)
   const landmarks = await searchAsciiPieces("tokyo-rain", "scenes", 5)
   assert.ok(landmarks.some((p) => p.slug === "tokyo-rain"))
+})
+
+test("MCP template tools expose built-in templates from the Open-Code Registry", (t) => {
+  const templates = listTemplates()
+  if (templates.length === 0) return t.skip("Open-Code Registry not built - run pnpm build:registry")
+  assert.deepEqual(
+    templates.map((t) => t.slug).sort(),
+    ["hive", "morph", "morrow", "padel-club", "relay"],
+  )
+  const padel = templates.find((t) => t.slug === "padel-club")
+  assert.ok(padel, "padel-club template missing from registry index")
+  assert.equal(padel.name, "template-padel-club")
+  assert.ok(padel.pages.includes("home"))
+  assert.ok(padel.dependencies.includes("@navin_hill/ui-studio-templates"))
+  assert.equal(padel.suggestedPreset, "padel-club")
+  assert.equal(templates.find((t) => t.slug === "relay")?.suggestedPreset, "relay-saas")
+  assert.ok(listTemplates("padel").some((t) => t.slug === "padel-club"))
+  assert.equal(listTemplates("no-such-template-xyz").length, 0)
+  const item = readRegistryItem("template-padel-club")
+  assert.ok(item && item.name === "template-padel-club")
+  assert.equal(readRegistryItem("../package"), null)
 })

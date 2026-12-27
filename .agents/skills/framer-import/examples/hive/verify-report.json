@@ -1,0 +1,100 @@
+{
+ "project": "hive",
+ "verifiedAt": "2026-12-27T10:18:48.292Z",
+ "pages": 6,
+ "totals": {
+  "nodes": 5583,
+  "cc": 129,
+  "live": 129,
+  "ccErr": 0,
+  "fallbacks": 0,
+  "brokenImgs": 0,
+  "pageErrors": 0
+ },
+ "details": [
+  {
+   "file": "index.html",
+   "sh": 18550,
+   "sw": 1440,
+   "nodes": 1238,
+   "cc": 47,
+   "live": 47,
+   "ccErr": 0,
+   "ccErrMsg": [],
+   "fallbacks": 0,
+   "ext": 0,
+   "brokenImgs": 0,
+   "errors": []
+  },
+  {
+   "file": "404.html",
+   "sh": 2801,
+   "sw": 1440,
+   "nodes": 339,
+   "cc": 12,
+   "live": 12,
+   "ccErr": 0,
+   "ccErrMsg": [],
+   "fallbacks": 0,
+   "ext": 0,
+   "brokenImgs": 0,
+   "errors": []
+  },
+  {
+   "file": "about.html",
+   "sh": 8266,
+   "sw": 1440,
+   "nodes": 1008,
+   "cc": 15,
+   "live": 15,
+   "ccErr": 0,
+   "ccErrMsg": [],
+   "fallbacks": 0,
+   "ext": 0,
+   "brokenImgs": 0,
+   "errors": []
+  },
+  {
+   "file": "contact.html",
+   "sh": 4123,
+   "sw": 1440,
+   "nodes": 676,
+   "cc": 13,
+   "live": 13,
+   "ccErr": 0,
+   "ccErrMsg": [],
+   "fallbacks": 0,
+   "ext": 0,
+   "brokenImgs": 0,
+   "errors": []
+  },
+  {
+   "file": "legal.html",
+   "sh": 6901,
+   "sw": 1440,
+   "nodes": 712,
+   "cc": 16,
+   "live": 16,
+   "ccErr": 0,
+   "ccErrMsg": [],
+   "fallbacks": 0,
+   "ext": 0,
+   "brokenImgs": 0,
+   "errors": []
+  },
+  {
+   "file": "pricing.html",
+   "sh": 7594,
+   "sw": 1440,
+   "nodes": 1610,
+   "cc": 26,
+   "live": 26,
+   "ccErr": 0,
+   "ccErrMsg": [],
+   "fallbacks": 0,
+   "ext": 0,
+   "brokenImgs": 0,
+   "errors": []
+  }
+ ]
+}

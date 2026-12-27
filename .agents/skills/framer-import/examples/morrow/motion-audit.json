@@ -1,0 +1,4313 @@
+{
+ "generatedAt": "2026-12-27T11:02:37.528Z",
+ "archiveRoot": "C:\\Users\\james\\projects\\software\\framer-templates",
+ "projects": [
+  {
+   "dir": "- Orbital (copy) [ACuIefaDsPW9sKtyDY80]",
+   "title": "- Orbital",
+   "appearNodes": 432,
+   "appearClass": {
+    "reveal-up": 368,
+    "reveal-transform": 52,
+    "reveal-side": 12
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+24 | tween:1.1s [0.2,0.7,0.1,1]",
+     144
+    ],
+    [
+     "onInView | opacity0 y+40 | tween:1.1s [0.2,0.7,0.1,1]",
+     64
+    ],
+    [
+     "onInView | opacity0 y+16 | tween:1.1s [0.2,0.7,0.1,1]",
+     64
+    ],
+    [
+     "onInView | opacity0 y+44 | tween:1.1s [0.2,0.7,0.1,1]",
+     52
+    ],
+    [
+     "onInView | y+140 | tween:1.3s [0.2,0.7,0.1,1]",
+     52
+    ],
+    [
+     "onInView | opacity0 y+12 | tween:1.1s [0.2,0.7,0.1,1]",
+     24
+    ],
+    [
+     "onInView | opacity0 y+32 | tween:1.1s [0.2,0.7,0.1,1]",
+     12
+    ],
+    [
+     "onInView | opacity0 x+24 | tween:1.1s [0.2,0.7,0.1,1]",
+     12
+    ]
+   ],
+   "topHover": [],
+   "hoverSamples": {},
+   "textEffect": {},
+   "ticker": {},
+   "loop": {
+    "y:48 | loop | tween:2.2s [0.2,0.7,0.1,1]": 4
+   },
+   "codeComponents": {
+    "FilmToggle": 6,
+    "LiveReadout": 8,
+    "FilmSlate": 4,
+    "OrbitalStage": 4
+   }
+  },
+  {
+   "dir": "Adrian Cole (copy) [f1HD6DW1O0SoZGXq4nxZ]",
+   "title": "Adrian Cole",
+   "appearNodes": 6,
+   "appearClass": {
+    "reveal-up": 3,
+    "entrance-transform": 3
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+20 | tween:0.65s [0.22,1,0.36,1]",
+     3
+    ],
+    [
+     "onMount |  | none",
+     3
+    ]
+   ],
+   "topHover": [],
+   "hoverSamples": {},
+   "textEffect": {},
+   "ticker": {},
+   "loop": {},
+   "codeComponents": {}
+  },
+  {
+   "dir": "Akabane (copy) [OuB7fn9EXseGcbfGBGg2]",
+   "title": "Akabane",
+   "appearNodes": 24,
+   "appearClass": {
+    "entrance-rise": 24
+   },
+   "topAppear": [
+    [
+     "onMount | opacity0 y+50 | tween:1s [0.7,0.05,0.4,0.9]",
+     12
+    ],
+    [
+     "onMount | opacity0 y+50 | tween:0.8s [0.7,0.05,0.4,0.9]",
+     6
+    ],
+    [
+     "onMount | opacity0 y-50 | tween:0.8s [0.7,0.05,0.4,0.9]",
+     6
+    ]
+   ],
+   "topHover": [
+    [
+     "opacity:0.6 | tween:0.2s [0.44,0,0.56,1]",
+     2
+    ]
+   ],
+   "hoverSamples": {
+    "opacity:0.6 | tween:0.2s [0.44,0,0.56,1]": "Logo"
+   },
+   "textEffect": {
+    "trigger=onMount token=word delay=0.7s opacity:0 y:10 blur:10 | spring:0.8s,bounce=0": 6
+   },
+   "ticker": {},
+   "loop": {},
+   "codeComponents": {}
+  },
+  {
+   "dir": "Alba - Architecture Template (copy) [dpB7E5D61l4WvukKUMnM]",
+   "title": "Alba - Architecture Template",
+   "appearNodes": 688,
+   "appearClass": {
+    "reveal-up": 636,
+    "reveal-scale": 48,
+    "reveal-fade": 4
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+18 | tween:0.9s [0.22,1,0.36,1]",
+     136
+    ],
+    [
+     "onInView | opacity0 y+32 | tween:1s [0.22,1,0.36,1]",
+     104
+    ],
+    [
+     "onInView | opacity0 y+20 | tween:1s [0.22,1,0.36,1]",
+     64
+    ],
+    [
+     "onInView | opacity0 y+28 | tween:1s [0.22,1,0.36,1]",
+     52
+    ],
+    [
+     "onInView | opacity0 y+40 | tween:1s [0.22,1,0.36,1]",
+     48
+    ],
+    [
+     "onInView | scale1.12 | tween:0.9s [0.22,1,0.36,1]",
+     44
+    ],
+    [
+     "onInView | opacity0 y+60 | tween:0.9s [0.22,1,0.36,1]",
+     32
+    ],
+    [
+     "onInView | opacity0 y+40 | tween:0.8s [0.22,1,0.36,1]",
+     28
+    ]
+   ],
+   "topHover": [
+    [
+     " | tween:0.3s [0.22,1,0.36,1]",
+     68
+    ],
+    [
+     "opacity:0.55 | tween:0.3s [0.22,1,0.36,1]",
+     24
+    ],
+    [
+     "scale:1.02 | tween:0.6s [0.22,1,0.36,1]",
+     12
+    ],
+    [
+     "opacity:0.55 | tween:0.25s [0.22,1,0.36,1]",
+     8
+    ],
+    [
+     " | spring:0.3s,bounce=0",
+     4
+    ]
+   ],
+   "hoverSamples": {
+    " | tween:0.3s [0.22,1,0.36,1]": "Pill Button",
+    "scale:1.02 | tween:0.6s [0.22,1,0.36,1]": "Media",
+    "opacity:0.55 | tween:0.3s [0.22,1,0.36,1]": "Projects Link",
+    " | spring:0.3s,bounce=0": "Circle Button",
+    "opacity:0.55 | tween:0.25s [0.22,1,0.36,1]": "CTA"
+   },
+   "textEffect": {
+    "trigger=onMount token=word delay=0s opacity:0 y:30 blur:8 | tween:1s [0.22,1,0.36,1]": 4,
+    "trigger=onInView token=word delay=0.05s opacity:0 y:60 rotate:6 blur:4 | spring:1.2s,bounce=0": 56,
+    "trigger=onInView token=word delay=0s opacity:0 y:10 blur:4 | spring:1s,bounce=0": 184,
+    "trigger=onInView token=word delay=0.05s opacity:0 y:40 blur:8 | spring:1.1s,bounce=0": 36,
+    "trigger=onInView token=word delay=0.1s opacity:0 y:40 blur:8 | spring:1.1s,bounce=0": 16,
+    "trigger=onInView token=word delay=0.1s opacity:0 y:40 blur:8 | spring:1s,bounce=0": 36,
+    "trigger=onInView token=word delay=0.25s opacity:0 y:60 blur:10 | spring:1.1s,bounce=0": 4,
+    "trigger=onInView token=character delay=0.2s opacity:0 y:60 blur:8 | spring:1.1s,bounce=0": 4,
+    "trigger=onInView token=word delay=0s opacity:0 y:60 blur:8 | spring:1.1s,bounce=0": 4,
+    "trigger=onInView token=word delay=0.39s opacity:0 y:40 blur:8 | spring:1s,bounce=0": 4,
+    "trigger=onInView token=word delay=0.27s opacity:0 y:40 blur:8 | spring:1s,bounce=0": 4,
+    "trigger=onInView token=word delay=0.15s opacity:0 y:40 blur:8 | spring:1s,bounce=0": 4,
+    "trigger=onInView token=word delay=0s opacity:0 y:60 rotate:6 blur:4 | spring:1.2s,bounce=0": 4,
+    "trigger=onInView token=word delay=0s opacity:0 y:40 blur:8 | spring:1.1s,bounce=0": 4
+   },
+   "ticker": {
+    "velocity=45 dir=reverse": 4,
+    "velocity=45 dir=default": 4
+   },
+   "loop": {
+    "opacity:0.15 | mirror | tween:1.1s [0.44,0,0.56,1]": 4
+   },
+   "codeComponents": {
+    "AlbaLoader": 4,
+    "SmoothScroll": 4
+   }
+  },
+  {
+   "dir": "Amber - Minimal Videography Template (copy) [cOK3hwbTdQ7xEprJ8zfo]",
+   "title": "Amber - Minimal Videography Template",
+   "appearNodes": 75,
+   "appearClass": {
+    "reveal-fade": 51,
+    "entrance-fade": 6,
+    "reveal-scale": 9,
+    "entrance-rise": 9
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 | spring:1.5s,bounce=0",
+     27
+    ],
+    [
+     "onInView | opacity0 | tween:1.2s [0.59,0.01,0.33,1.02]",
+     21
+    ],
+    [
+     "onMount | opacity0 | tween:0.7s [0.44,0,0.56,1]",
+     6
+    ],
+    [
+     "onMount | opacity0 y+40 | spring:1.5s,bounce=0",
+     6
+    ],
+    [
+     "onInView | opacity0 scale1.3 | tween:1.2s [0.59,0.01,0.33,1.02]",
+     6
+    ],
+    [
+     "onInView | opacity0 scale0.8 | tween:0.5s [0.44,0,0.56,1]",
+     3
+    ],
+    [
+     "onMount | opacity0 y-34 | spring:1.5s,bounce=0",
+     3
+    ],
+    [
+     "onInView | opacity0 | spring:1.2s,bounce=0",
+     3
+    ]
+   ],
+   "topHover": [],
+   "hoverSamples": {},
+   "textEffect": {},
+   "ticker": {},
+   "loop": {
+    "rotate:360 | loop | tween:1s [0,0,1,1]": 5
+   },
+   "codeComponents": {}
+  },
+  {
+   "dir": "Arden Kell (copy) [b3c8N0piJF5xxuYqbtnJ]",
+   "title": "Arden Kell",
+   "appearNodes": 60,
+   "appearClass": {
+    "reveal-up": 57,
+    "reveal-scale": 3
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+40 | tween:0.9s [0.16,1,0.3,1]",
+     18
+    ],
+    [
+     "onInView | opacity0 y+36 | tween:1s [0.16,1,0.3,1]",
+     18
+    ],
+    [
+     "onInView | opacity0 y+24 | tween:0.9s [0.16,1,0.3,1]",
+     12
+    ],
+    [
+     "onInView | opacity0 y+12 | tween:0.9s [0.16,1,0.3,1]",
+     6
+    ],
+    [
+     "onInView | opacity0 y+80 | tween:0.8s [0.16,1,0.3,1]",
+     3
+    ],
+    [
+     "onInView | opacity0 scale0.95 | tween:1.2s [0.16,1,0.3,1]",
+     3
+    ]
+   ],
+   "topHover": [],
+   "hoverSamples": {},
+   "textEffect": {},
+   "ticker": {},
+   "loop": {
+    "scale:1.08 | mirror | tween:16s [0.45,0,0.55,1]": 3
+   },
+   "codeComponents": {
+    "CardVideo": 23,
+    "SmoothScroll": 3,
+    "MassingStack": 3,
+    "HeroSection": 3
+   }
+  },
+  {
+   "dir": "Atelier TEMPLATE (copy) [lzuytc69WL8LV4wcws2F]",
+   "title": "Atelier TEMPLATE",
+   "appearNodes": 154,
+   "appearClass": {
+    "reveal-up": 97,
+    "entrance-rise": 51,
+    "entrance-fade": 3,
+    "reveal-scale": 3
+   },
+   "topAppear": [
+    [
+     "onMount | opacity0 y+24 | tween:0.9s [0.22,1,0.36,1]",
+     42
+    ],
+    [
+     "onInView | opacity0 y+40 | tween:0.9s [0.22,1,0.36,1]",
+     40
+    ],
+    [
+     "onInView | opacity0 y+30 | tween:0.8s [0.22,1,0.36,1]",
+     18
+    ],
+    [
+     "onInView | opacity0 y+30 | tween:0.9s [0.22,1,0.36,1]",
+     18
+    ],
+    [
+     "onInView | opacity0 y+48 | tween:0.9s [0.22,1,0.36,1]",
+     18
+    ],
+    [
+     "onMount | opacity0 y+40 | tween:0.9s [0.22,1,0.36,1]",
+     6
+    ],
+    [
+     "onMount | opacity0 y-40 | tween:0.55s [0.22,1,0.36,1]",
+     3
+    ],
+    [
+     "onMount | opacity0 x+80 | tween:0.6s [0.22,1,0.36,1]",
+     3
+    ]
+   ],
+   "topHover": [
+    [
+     "scale:1.1 | tween:0.25s [0.22,1,0.36,1]",
+     24
+    ],
+    [
+     " | tween:0.5s [0.22,1,0.36,1]",
+     18
+    ],
+    [
+     "scale:1.04 | tween:0.9s [0.22,1,0.36,1]",
+     15
+    ],
+    [
+     "scale:1.1 | tween:0.3s [0.22,1,0.36,1]",
+     12
+    ],
+    [
+     "scale:1.03 | tween:0.9s [0.22,1,0.36,1]",
+     6
+    ]
+   ],
+   "hoverSamples": {
+    "scale:1.04 | tween:0.9s [0.22,1,0.36,1]": "Made to Last Photo",
+    "scale:1.03 | tween:0.9s [0.22,1,0.36,1]": "Tomas Reyes Portrait",
+    "scale:1.1 | tween:0.25s [0.22,1,0.36,1]": "Sofas",
+    " | tween:0.5s [0.22,1,0.36,1]": "Catalog Card",
+    "scale:1.1 | tween:0.3s [0.22,1,0.36,1]": "Wool"
+   },
+   "textEffect": {
+    "trigger=onInView token=word delay=0s opacity:0 y:60 blur:10 | spring:0.9s,bounce=0": 15
+   },
+   "ticker": {},
+   "loop": {},
+   "codeComponents": {
+    "ProductImage": 27,
+    "CollectionShowcase": 3,
+    "ChairScroll": 3
+   }
+  },
+  {
+   "dir": "Auraes (copy) [CCe8DcII9fxcvfbY33ai]",
+   "title": "Auraes",
+   "appearNodes": 42,
+   "appearClass": {
+    "reveal-up": 42
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+30 | tween:0.9s [0.22,1,0.36,1]",
+     12
+    ],
+    [
+     "onInView | opacity0 y+24 | tween:1s [0.22,1,0.36,1]",
+     9
+    ],
+    [
+     "onInView | opacity0 y+20 | tween:0.9s [0.22,1,0.36,1]",
+     6
+    ],
+    [
+     "onInView | opacity0 y+26 | tween:0.9s [0.22,1,0.36,1]",
+     6
+    ],
+    [
+     "onInView | opacity0 y+14 | tween:1s [0.22,1,0.36,1]",
+     3
+    ],
+    [
+     "onInView | opacity0 y+40 | tween:0.9s [0.22,1,0.36,1]",
+     3
+    ],
+    [
+     "onInView | opacity0 y+16 | tween:0.9s [0.22,1,0.36,1]",
+     3
+    ]
+   ],
+   "topHover": [
+    [
+     " | tween:0.25s [0.22,1,0.36,1]",
+     24
+    ],
+    [
+     "y:-4 | spring:,stiffness=300,damping=26",
+     12
+    ]
+   ],
+   "hoverSamples": {
+    " | tween:0.25s [0.22,1,0.36,1]": "Social — LinkedIn",
+    "y:-4 | spring:,stiffness=300,damping=26": "Info — Wholesale & events"
+   },
+   "textEffect": {},
+   "ticker": {
+    "velocity=40 dir=default": 3
+   },
+   "loop": {},
+   "codeComponents": {
+    "CartButton": 3,
+    "Wordmark": 9,
+    "FooterCan": 6,
+    "OrderPrefill": 3,
+    "OrderSummary": 3,
+    "FlavorShowcase": 3
+   }
+  },
+  {
+   "dir": "BATTITO - template DJ (copy) [8T9wnZNP0Fmi2GPjJalg]",
+   "title": "BATTITO - template DJ",
+   "appearNodes": 66,
+   "appearClass": {
+    "reveal-side": 27,
+    "entrance-transform": 3,
+    "reveal-up": 6,
+    "reveal-scale": 27,
+    "reveal-transform": 3
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+80 | tween:0.9s [0.76,0,0.24,1]",
+     6
+    ],
+    [
+     "onInView | opacity0 scale1.18 rotate4.5 | tween:0.55s [0.16,1,0.3,1]",
+     6
+    ],
+    [
+     "onMount | y+300 | tween:1.1s [0.76,0,0.24,1]",
+     3
+    ],
+    [
+     "onInView | opacity0 scale1.18 rotate-6 | tween:0.55s [0.16,1,0.3,1]",
+     3
+    ],
+    [
+     "onInView | opacity0 scale1.18 rotate3 | tween:0.55s [0.16,1,0.3,1]",
+     3
+    ],
+    [
+     "onInView | opacity0 scale1.18 rotate7.5 | tween:0.55s [0.16,1,0.3,1]",
+     3
+    ],
+    [
+     "onInView | opacity0 scale1.18 rotate-4.5 | tween:0.55s [0.16,1,0.3,1]",
+     3
+    ],
+    [
+     "onInView | opacity0 scale1.18 rotate6 | tween:0.55s [0.16,1,0.3,1]",
+     3
+    ]
+   ],
+   "topHover": [],
+   "hoverSamples": {},
+   "textEffect": {},
+   "ticker": {},
+   "loop": {},
+   "codeComponents": {
+    "TestoFoto": 48,
+    "FotoParallax": 21,
+    "Grana": 33,
+    "TestoPressato": 17,
+    "Scaletta": 9,
+    "TitoloTraccia": 6,
+    "Finestrini": 6,
+    "CaricamentoDisco": 6,
+    "ParolaFoto": 16,
+    "LogoNV": 6,
+    "Ritaglio": 27,
+    "Player": 24,
+    "Crossfader": 9,
+    "Preloader": 3
+   }
+  },
+  {
+   "dir": "Claura (copy) [JcyQLUEoa4x1TDiDxFKu]",
+   "title": "Claura",
+   "appearNodes": 313,
+   "appearClass": {
+    "entrance-fade": 6,
+    "entrance-rise": 76,
+    "reveal-up": 188,
+    "reveal-fade": 7,
+    "reveal-side": 31,
+    "reveal-scale": 1,
+    "entrance-scale": 4
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+80 | spring:,stiffness=121,damping=27",
+     175
+    ],
+    [
+     "onMount | opacity0 y+170 | spring:,stiffness=121,damping=27",
+     57
+    ],
+    [
+     "onMount | opacity0 y+80 | spring:0.6s,bounce=0",
+     15
+    ],
+    [
+     "onInView | opacity0 y+80 | spring:1.2s,bounce=0.1",
+     12
+    ],
+    [
+     "onInView | opacity0 x+30 | tween:1s [0.22,1,0.36,1]",
+     11
+    ],
+    [
+     "onInView | opacity0 x+30 | spring:,stiffness=121,damping=27",
+     9
+    ],
+    [
+     "onInView | opacity0 | spring:1.2s,bounce=0.1",
+     7
+    ],
+    [
+     "onInView | opacity0 x-30 | spring:,stiffness=121,damping=27",
+     6
+    ]
+   ],
+   "topHover": [],
+   "hoverSamples": {},
+   "textEffect": {
+    "trigger=onMount token=character delay=0.6s opacity:0 y:80 blur:10 | tween:0.8s [0.56,0.22,0.05,0.99]": 3,
+    "trigger=onInView token=word delay=0s opacity:0 y:20 | tween:0.9s [0.44,0,0.13,0.96]": 11,
+    "trigger=onInView token=line delay=0s opacity:0 y:20 | tween:0.9s [0.44,0,0.13,0.96]": 2,
+    "trigger=onInView token=character delay=0s opacity:0 y:7 | tween:0.9s [0.44,0,0.13,0.96]": 3,
+    "trigger=onMount token=word delay=2.3s opacity:0 y:10 blur:10 | spring:,stiffness=121,damping=27": 3
+   },
+   "ticker": {},
+   "loop": {
+    "rotate:360 | loop | tween:1s [0,0,1,1]": 9
+   },
+   "codeComponents": {}
+  },
+  {
+   "dir": "Dentao - Dental (copy) [juC8RFNbRtoXGuTMdS5B]",
+   "title": "Dentao - Dental",
+   "appearNodes": 482,
+   "appearClass": {
+    "reveal-up": 317,
+    "entrance-rise": 65,
+    "reveal-side": 63,
+    "entrance-fade": 37
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+60 scale0.9 | spring:1.2s,bounce=0",
+     195
+    ],
+    [
+     "onInView | opacity0 y+40 scale0.9 | spring:1.2s,bounce=0",
+     98
+    ],
+    [
+     "onMount | opacity0 y+60 scale0.9 | spring:1.2s,bounce=0",
+     48
+    ],
+    [
+     "onMount | opacity0 x-40 | spring:1.2s,bounce=0",
+     24
+    ],
+    [
+     "onInView | opacity0 x+60 scale0.9 | spring:1.2s,bounce=0",
+     21
+    ],
+    [
+     "onInView | opacity0 x-60 scale0.9 | spring:1.2s,bounce=0",
+     18
+    ],
+    [
+     "onInView | opacity0 x+60 | spring:1.2s,bounce=0",
+     15
+    ],
+    [
+     "onMount | opacity0 y+40 | spring:1s,bounce=0",
+     14
+    ]
+   ],
+   "topHover": [
+    [
+     "y:-4 scale:1.1 | spring:0.4s,bounce=0.2",
+     12
+    ],
+    [
+     " | tween:0.2s [0.44,0,0.56,1]",
+     9
+    ],
+    [
+     "opacity:0.85 | tween:0.2s [0.44,0,0.56,1]",
+     3
+    ]
+   ],
+   "hoverSamples": {
+    "opacity:0.85 | tween:0.2s [0.44,0,0.56,1]": "send-question",
+    " | tween:0.2s [0.44,0,0.56,1]": "suggested-q-3",
+    "y:-4 scale:1.1 | spring:0.4s,bounce=0.2": "ComponentInstanceNode"
+   },
+   "textEffect": {
+    "trigger=onMount token=character delay=0s opacity:0 y:240 blur:10 | spring:0.8s,bounce=0": 2
+   },
+   "ticker": {
+    "velocity=50 dir=default": 2
+   },
+   "loop": {
+    "rotate:360 | loop | tween:1s [0,0,1,1]": 14
+   },
+   "codeComponents": {
+    "SectionVideo": 3
+   }
+  },
+  {
+   "dir": "Elias Voss (copy) [t7d1xKj5OD1XDt133aVz]",
+   "title": "Elias Voss",
+   "appearNodes": 35,
+   "appearClass": {
+    "reveal-fade": 35
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 | tween:0.7s [0.25,0,0.25,1]",
+     33
+    ],
+    [
+     "onInView | opacity0 | tween:0.4s [0.44,0,0.56,1]",
+     2
+    ]
+   ],
+   "topHover": [],
+   "hoverSamples": {},
+   "textEffect": {},
+   "ticker": {},
+   "loop": {},
+   "codeComponents": {
+    "BookshelfSettings": 1,
+    "RevealSettings": 1,
+    "BehaviorSettings": 8,
+    "BookshelfProjectCount": 3
+   }
+  },
+  {
+   "dir": "Farveil (copy) [FBJ2DQtBOefH1CFbeQjA]",
+   "title": "Farveil",
+   "appearNodes": 173,
+   "appearClass": {
+    "reveal-transform": 68,
+    "entrance-rise": 72,
+    "entrance-scale": 28,
+    "reveal-scale": 1,
+    "entrance-fade": 4
+   },
+   "topAppear": [
+    [
+     "onInView | y+640 | tween:1.4s [0.65,0,0.35,1]",
+     60
+    ],
+    [
+     "onMount | opacity0 y+12 | tween:0.7s [0.22,1,0.36,1]",
+     52
+    ],
+    [
+     "onMount | opacity0 scale1.02 | tween:1s [0.22,1,0.36,1]",
+     28
+    ],
+    [
+     "onMount | opacity0 x+10 y+10 | tween:0.6s [0.22,1,0.36,1]",
+     4
+    ],
+    [
+     "onMount | opacity0 x-10 y+10 | tween:0.6s [0.22,1,0.36,1]",
+     4
+    ],
+    [
+     "onMount | opacity0 x+10 y-10 | tween:0.6s [0.22,1,0.36,1]",
+     4
+    ],
+    [
+     "onMount | opacity0 x-10 y-10 | tween:0.6s [0.22,1,0.36,1]",
+     4
+    ],
+    [
+     "onScrollDirection | y-80 | spring:,stiffness=250,damping=50",
+     4
+    ]
+   ],
+   "topHover": [
+    [
+     " | tween:0.2s [0.22,1,0.36,1]",
+     11
+    ],
+    [
+     "x:5 | tween:0.26s [0.22,1,0.36,1]",
+     2
+    ],
+    [
+     "opacity:0.92 x:2 | tween:0.22s [0.2,0,0.2,1]",
+     2
+    ]
+   ],
+   "hoverSamples": {
+    "x:5 | tween:0.26s [0.22,1,0.36,1]": "Item",
+    "opacity:0.92 x:2 | tween:0.22s [0.2,0,0.2,1]": "Item",
+    " | tween:0.2s [0.22,1,0.36,1]": "Enlarge marker"
+   },
+   "textEffect": {
+    "trigger=onMount token=line delay=0s opacity:0 y:36 | tween:0.9s [0.22,1,0.36,1]": 16
+   },
+   "ticker": {
+    "velocity=[object Object] dir=default": 4
+   },
+   "loop": {},
+   "codeComponents": {
+    "ContactPrintNavigation": 9,
+    "FilmLoopControls": 4,
+    "FARVEILFocusIndicator": 4,
+    "ExposureTextContrast": 4
+   }
+  },
+  {
+   "dir": "Fin (copy) [fYJFwV9HAeG34owZldEE]",
+   "title": "Fin",
+   "appearNodes": 330,
+   "appearClass": {
+    "reveal-up": 231,
+    "reveal-side": 18,
+    "reveal-fade": 18,
+    "reveal-scale": 39,
+    "entrance-rise": 18,
+    "entrance-scale": 3,
+    "entrance-fade": 3
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+24 | tween:0.9s [0.22,1,0.36,1]",
+     108
+    ],
+    [
+     "onInView | opacity0 y+40 | tween:0.9s [0.22,1,0.36,1]",
+     48
+    ],
+    [
+     "onInView | opacity0 y+16 | tween:0.9s [0.22,1,0.36,1]",
+     42
+    ],
+    [
+     "onInView | opacity0 scale0.4 | spring:,stiffness=260,damping=18",
+     39
+    ],
+    [
+     "onInView | opacity0 x-32 | tween:0.9s [0.22,1,0.36,1]",
+     18
+    ],
+    [
+     "onInView | opacity0 | tween:0.9s [0.22,1,0.36,1]",
+     18
+    ],
+    [
+     "onInView | opacity0 y+10 | tween:0.9s [0.22,1,0.36,1]",
+     15
+    ],
+    [
+     "onMount | opacity0 y+16 | tween:0.9s [0.22,1,0.36,1]",
+     12
+    ]
+   ],
+   "topHover": [
+    [
+     "x:4 | spring:0.3s,bounce=0.2",
+     66
+    ],
+    [
+     "scale:1.04 | spring:0.4s,bounce=0.2",
+     42
+    ],
+    [
+     "y:-3 scale:1.05 | spring:0.3s,bounce=0.3",
+     15
+    ],
+    [
+     "y:-6 | spring:0.4s,bounce=0.2",
+     6
+    ]
+   ],
+   "hoverSamples": {
+    "y:-3 scale:1.05 | spring:0.3s,bounce=0.3": "Globe",
+    "x:4 | spring:0.3s,bounce=0.2": "Newsletter",
+    "y:-6 | spring:0.4s,bounce=0.2": "Enterprise Plan",
+    "scale:1.04 | spring:0.4s,bounce=0.2": "BuildingBlocks"
+   },
+   "textEffect": {
+    "trigger=onMount token=word delay=0.25s opacity:0 y:12 blur:8 | tween:0.8s [0.22,1,0.36,1]": 3
+   },
+   "ticker": {
+    "velocity=40 dir=default": 6,
+    "velocity=30 dir=default": 3
+   },
+   "loop": {
+    "y:-8 | mirror | tween:2.4s [0.45,0,0.55,1]": 18,
+    "rotate:90 | loop | spring:0.8s,bounce=0.3": 3,
+    "rotate:360 | loop | tween:12s [0,0,1,1]": 3,
+    "opacity:0.55 | mirror | tween:1.2s [0.45,0,0.55,1]": 3,
+    "y:-6 | mirror | tween:3s [0.45,0,0.55,1]": 3
+   },
+   "codeComponents": {}
+  },
+  {
+   "dir": "First Apps [8Xd9Lcmdfe6DnAvFgoSc]",
+   "title": "First Apps [8Xd9Lcmdfe6DnAvFgoSc]",
+   "appearNodes": 0,
+   "appearClass": {},
+   "topAppear": [],
+   "topHover": [],
+   "hoverSamples": {},
+   "textEffect": {},
+   "ticker": {},
+   "loop": {},
+   "codeComponents": {
+    "InteractiveBook": 3
+   }
+  },
+  {
+   "dir": "Focale (copy) [5itOBori4OyHqdt4ojHF]",
+   "title": "Focale",
+   "appearNodes": 0,
+   "appearClass": {},
+   "topAppear": [],
+   "topHover": [],
+   "hoverSamples": {},
+   "textEffect": {},
+   "ticker": {},
+   "loop": {},
+   "codeComponents": {
+    "SeriesCard": 15,
+    "PageTint": 9,
+    "SeriesView": 3,
+    "Loader": 6,
+    "PageTransition": 6,
+    "SmoothScroll": 6,
+    "Dropdown": 3,
+    "Accordion": 3,
+    "PrintLine": 3
+   }
+  },
+  {
+   "dir": "Forma - UX UI Designer Portfolio Template (copy) [Pdrfm93LGjlAXzHHKhDa]",
+   "title": "Forma - UX UI Designer Portfolio Template",
+   "appearNodes": 160,
+   "appearClass": {
+    "reveal-up": 158,
+    "entrance-rise": 2
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+24 | tween:0.8s [0.2,0.8,0.2,1]",
+     81
+    ],
+    [
+     "onInView | opacity0 y+24 | tween:0.65s [0.22,1,0.36,1]",
+     35
+    ],
+    [
+     "onInView | opacity0 y+32 scale0.97 | tween:0.9s [0.2,0.8,0.2,1]",
+     30
+    ],
+    [
+     "onInView | opacity0 y+16 | tween:0.65s [0.22,1,0.36,1]",
+     6
+    ],
+    [
+     "onInView | opacity0 y+16 | tween:0.8s [0.2,0.8,0.2,1]",
+     3
+    ],
+    [
+     "onInView | opacity0 y+28 | tween:0.65s [0.22,1,0.36,1]",
+     3
+    ],
+    [
+     "onMount | opacity0 y+90 | tween:0.8s [0.22,1,0.36,1]",
+     2
+    ]
+   ],
+   "topHover": [
+    [
+     "y:-1 | tween:0.25s [0.2,0.8,0.2,1]",
+     7
+    ]
+   ],
+   "hoverSamples": {
+    "y:-1 | tween:0.25s [0.2,0.8,0.2,1]": "Menu Button"
+   },
+   "textEffect": {},
+   "ticker": {},
+   "loop": {
+    "opacity:0.35 scale:1.35 | mirror | tween:0.9s [0.44,0,0.56,1]": 2
+   },
+   "codeComponents": {
+    "ProjectIllustration": 32,
+    "ReadingProgress": 3,
+    "AboutHeading": 3,
+    "ScrollMarquee": 3
+   }
+  },
+  {
+   "dir": "Gemel (copy) [MnhcNoN6kHJNumMNKyQa]",
+   "title": "Gemel",
+   "appearNodes": 16,
+   "appearClass": {
+    "entrance-rise": 6,
+    "reveal-side": 10
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 x-40 | tween:1.1s [0.2,0.7,0.2,1]",
+     10
+    ],
+    [
+     "onMount | opacity0 y+24 | tween:0.45s [0.2,0.7,0.2,1]",
+     5
+    ],
+    [
+     "onMount | opacity0 y-24 | tween:0.35s [0.2,0.7,0.2,1]",
+     1
+    ]
+   ],
+   "topHover": [
+    [
+     "opacity:0.85 | tween:0.4s [0.2,0.7,0.2,1]",
+     60
+    ],
+    [
+     " | tween:0.2s [0.2,0.7,0.2,1]",
+     36
+    ],
+    [
+     " | tween:0.4s [0.2,0.7,0.2,1]",
+     15
+    ]
+   ],
+   "hoverSamples": {
+    " | tween:0.2s [0.2,0.7,0.2,1]": "Text",
+    " | tween:0.4s [0.2,0.7,0.2,1]": "Picture",
+    "opacity:0.85 | tween:0.4s [0.2,0.7,0.2,1]": "Picture"
+   },
+   "textEffect": {},
+   "ticker": {},
+   "loop": {
+    "opacity:0 | loop | tween:1s [0.35,0,0.5,1]": 6,
+    "opacity:0.44 x:-49 y:-116 | mirror | tween:20s [0.45,0,0.55,1]": 1,
+    "opacity:0.35 x:-71 y:-198 | mirror | tween:19s [0.45,0,0.55,1]": 1,
+    "opacity:0.44 x:17 y:-163 | mirror | tween:21s [0.45,0,0.55,1]": 1,
+    "opacity:0.49 x:-66 y:-123 | mirror | tween:37s [0.45,0,0.55,1]": 1,
+    "opacity:0.4 x:52 y:-160 | mirror | tween:18s [0.45,0,0.55,1]": 1,
+    "rotate:125 | mirror | tween:1.4s [0.7,0,0.2,1]": 10,
+    "rotate:-160 | mirror | tween:1.4s [0.7,0,0.2,1]": 10,
+    "rotate:360 | loop | tween:30s [0,0,1,1]": 10,
+    "opacity:0 scale:7 | loop | tween:1.1s [0.2,0.7,0.2,1]": 5,
+    "opacity:0 scale:4.5 | loop | tween:0.8s [0.2,0.7,0.2,1]": 5
+   },
+   "codeComponents": {
+    "TwinObject": 12,
+    "Network": 12,
+    "Bead Touch": 75,
+    "ButtonDots": 27,
+    "Field Dots": 3
+   }
+  },
+  {
+   "dir": "Halvor (copy) [eJtlsrz01xvKygv9a52d]",
+   "title": "Halvor",
+   "appearNodes": 114,
+   "appearClass": {
+    "reveal-up": 96,
+    "reveal-scale": 9,
+    "reveal-fade": 9
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+24 | tween:0.9s [0.16,1,0.3,1]",
+     45
+    ],
+    [
+     "onInView | opacity0 y+20 | tween:0.9s [0.16,1,0.3,1]",
+     18
+    ],
+    [
+     "onInView | opacity0 y+16 | tween:0.7s [0.16,1,0.3,1]",
+     15
+    ],
+    [
+     "onInView | opacity0 y+40 | tween:1.1s [0.16,1,0.3,1]",
+     6
+    ],
+    [
+     "onInView | opacity0 scale1.08 | tween:1.6s [0.16,1,0.3,1]",
+     6
+    ],
+    [
+     "onInView | opacity0 | tween:0.9s [0.16,1,0.3,1]",
+     6
+    ],
+    [
+     "onInView | opacity0 y+16 | tween:0.9s [0.16,1,0.3,1]",
+     3
+    ],
+    [
+     "onInView | opacity0 y+40 | tween:1s [0.16,1,0.3,1]",
+     3
+    ]
+   ],
+   "topHover": [
+    [
+     " | tween:0.2s [0.4,0,0.2,1]",
+     3
+    ]
+   ],
+   "hoverSamples": {
+    " | tween:0.2s [0.4,0,0.2,1]": "Remix Button"
+   },
+   "textEffect": {
+    "trigger=onInView token=character delay=0s opacity:0 y:60 | tween:0.9s [0.16,1,0.3,1]": 21
+   },
+   "ticker": {},
+   "loop": {
+    "x:11 | mirror | tween:1.3s [0.42,0,0.58,1]": 3
+   },
+   "codeComponents": {
+    "CursorPreview": 3,
+    "Preloader": 3,
+    "Sphere Gallery": 3
+   }
+  },
+  {
+   "dir": "Hive (copy) [hT8oP5eWr7AxBxZm8jkA]",
+   "title": "Hive",
+   "appearNodes": 645,
+   "appearClass": {
+    "reveal-up": 495,
+    "reveal-fade": 96,
+    "entrance-transform": 45,
+    "entrance-fade": 3,
+    "entrance-rise": 6
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+16 | tween:0.5s [0.16,1,0.3,1]",
+     495
+    ],
+    [
+     "onInView | opacity0 | tween:0.01s [0.16,1,0.3,1]",
+     39
+    ],
+    [
+     "onInView | opacity0 | tween:0.01s [0.65,0,0.35,1]",
+     39
+    ],
+    [
+     "onMount | y+60 | tween:0.5s [0.16,1,0.3,1]",
+     36
+    ],
+    [
+     "onInView | opacity0 | tween:0.01s [0.44,0,0.56,1]",
+     18
+    ],
+    [
+     "onMount | opacity0 y+16 | tween:0.5s [0.16,1,0.3,1]",
+     6
+    ],
+    [
+     "onMount | y-640 | tween:0.45s [0.16,1,0.3,1]",
+     3
+    ],
+    [
+     "onMount | y+104 | tween:0.5s [0.16,1,0.3,1]",
+     3
+    ]
+   ],
+   "topHover": [],
+   "hoverSamples": {},
+   "textEffect": {
+    "trigger=onInView token=line delay=0.08s opacity:0 y:40 | tween:0.7s [0.16,1,0.3,1]": 75,
+    "trigger=onInView token=line delay=0.36s opacity:0 y:40 | tween:0.7s [0.16,1,0.3,1]": 6,
+    "trigger=onInView token=line delay=0.2s opacity:0 y:80 | tween:0.7s [0.16,1,0.3,1]": 3,
+    "trigger=onInView token=line delay=0s opacity:0 y:40 | tween:0.7s [0.16,1,0.3,1]": 3,
+    "trigger=onMount token=line delay=0.5s opacity:0 y:90 | tween:0.7s [0.16,1,0.3,1]": 3
+   },
+   "ticker": {},
+   "loop": {},
+   "codeComponents": {
+    "PixelFill": 26,
+    "DitherBG": 45,
+    "Falling404": 3,
+    "LegalContents": 9,
+    "LegalTabs": 3,
+    "TopicChoice": 3,
+    "TicketShape": 13,
+    "SplitBox": 3,
+    "SquaresSlider": 3,
+    "Counter": 3,
+    "ApprovalCard": 3,
+    "Receipt": 3,
+    "SplitFlow": 3,
+    "TimeTally": 3,
+    "OverviewStory": 3,
+    "BriefPanel": 3,
+    "Preloader": 3
+   }
+  },
+  {
+   "dir": "Kaivra (copy) [jR8J0dLEkcRFJP9F7s8E]",
+   "title": "Kaivra",
+   "appearNodes": 207,
+   "appearClass": {
+    "reveal-up": 174,
+    "entrance-rise": 33
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+40 | tween:0.9s [0.22,1,0.36,1]",
+     159
+    ],
+    [
+     "onInView | opacity0 y+60 | spring:,stiffness=140,damping=26",
+     15
+    ],
+    [
+     "onMount | opacity0 y+200 | tween:1.2s [0.22,1,0.36,1]",
+     9
+    ],
+    [
+     "onMount | opacity0 y+50 | tween:0.9s [0.22,1,0.36,1]",
+     6
+    ],
+    [
+     "onMount | opacity0 y+20 | tween:0.9s [0.22,1,0.36,1]",
+     6
+    ],
+    [
+     "onMount | opacity0 y+30 | tween:0.9s [0.22,1,0.36,1]",
+     6
+    ],
+    [
+     "onMount | opacity0 y+60 | tween:1s [0.22,1,0.36,1]",
+     3
+    ],
+    [
+     "onMount | opacity0 y+20 | tween:0.8s [0.22,1,0.36,1]",
+     3
+    ]
+   ],
+   "topHover": [
+    [
+     " | tween:0.3s [0.44,0,0.56,1]",
+     18
+    ],
+    [
+     "scale:1.05 | tween:0.7s [0.22,1,0.36,1]",
+     6
+    ],
+    [
+     " | tween:0.25s [0.44,0,0.56,1]",
+     3
+    ]
+   ],
+   "hoverSamples": {
+    " | tween:0.25s [0.44,0,0.56,1]": "cta-btn",
+    "scale:1.05 | tween:0.7s [0.22,1,0.36,1]": "wp-img",
+    " | tween:0.3s [0.44,0,0.56,1]": "svc-5"
+   },
+   "textEffect": {
+    "trigger=onInView token=word delay=0.05s opacity:0 y:50 blur:10 | spring:,stiffness=180,damping=28": 30,
+    "trigger=onMount token=word delay=0.1s opacity:0 y:60 blur:12 | spring:,stiffness=200,damping=30": 3
+   },
+   "ticker": {
+    "velocity=60 dir=default": 3
+   },
+   "loop": {
+    "x:-42 y:30 rotate:-57 | mirror | tween:9.5s [0.45,0,0.55,1]": 6,
+    "x:39 y:72 rotate:53 | mirror | tween:8s [0.45,0,0.55,1]": 6,
+    "x:-36 y:58 rotate:-49 | mirror | tween:6.5s [0.45,0,0.55,1]": 6,
+    "x:33 y:44 rotate:45 | mirror | tween:5s [0.45,0,0.55,1]": 6,
+    "x:-30 y:30 rotate:-41 | mirror | tween:11s [0.45,0,0.55,1]": 12,
+    "x:27 y:72 rotate:37 | mirror | tween:9.5s [0.45,0,0.55,1]": 12,
+    "x:-24 y:58 rotate:-33 | mirror | tween:8s [0.45,0,0.55,1]": 12,
+    "x:21 y:44 rotate:29 | mirror | tween:6.5s [0.45,0,0.55,1]": 12,
+    "x:-18 y:30 rotate:-25 | mirror | tween:5s [0.45,0,0.55,1]": 12,
+    "rotate:360 | mirror | tween:18s [0,0,1,1]": 3,
+    "y:-14 | mirror | tween:3.8s [0.45,0,0.55,1]": 3,
+    "y:-22 | mirror | tween:4.5s [0.45,0,0.55,1]": 3,
+    "y:-14 | mirror | tween:3.5s [0.45,0,0.55,1]": 3,
+    "x:65 y:72 rotate:85 | mirror | tween:5s [0.45,0,0.55,1]": 3,
+    "x:-62 y:58 rotate:-81 | mirror | tween:11s [0.45,0,0.55,1]": 3,
+    "x:59 y:44 rotate:77 | mirror | tween:9.5s [0.45,0,0.55,1]": 3,
+    "x:-56 y:30 rotate:-73 | mirror | tween:8s [0.45,0,0.55,1]": 3,
+    "x:53 y:72 rotate:69 | mirror | tween:6.5s [0.45,0,0.55,1]": 3,
+    "x:-50 y:58 rotate:-65 | mirror | tween:5s [0.45,0,0.55,1]": 3,
+    "x:47 y:44 rotate:61 | mirror | tween:11s [0.45,0,0.55,1]": 3,
+    "x:-44 y:30 rotate:-57 | mirror | tween:9.5s [0.45,0,0.55,1]": 3,
+    "x:41 y:72 rotate:53 | mirror | tween:8s [0.45,0,0.55,1]": 3,
+    "x:-38 y:58 rotate:-49 | mirror | tween:6.5s [0.45,0,0.55,1]": 3,
+    "x:35 y:44 rotate:45 | mirror | tween:5s [0.45,0,0.55,1]": 3,
+    "x:-32 y:30 rotate:-41 | mirror | tween:11s [0.45,0,0.55,1]": 3,
+    "x:29 y:72 rotate:37 | mirror | tween:9.5s [0.45,0,0.55,1]": 3,
+    "x:-26 y:58 rotate:-33 | mirror | tween:8s [0.45,0,0.55,1]": 3,
+    "x:23 y:44 rotate:29 | mirror | tween:6.5s [0.45,0,0.55,1]": 3,
+    "x:-20 y:30 rotate:-25 | mirror | tween:5s [0.45,0,0.55,1]": 3
+   },
+   "codeComponents": {
+    "SiteEffects": 3,
+    "KaivraPreloader": 3,
+    "MobileMenu": 3,
+    "ThemeToggle": 3,
+    "CountUp": 21,
+    "TestimonialTabs": 3
+   }
+  },
+  {
+   "dir": "Kalmo - Furniture Store (copy) [tTlSDQSfEmnlWzwDmVAy]",
+   "title": "Kalmo - Furniture Store",
+   "appearNodes": 479,
+   "appearClass": {
+    "reveal-up": 474,
+    "entrance-fade": 5
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+28 scale0.98 | spring:0.8s,bounce=0",
+     72
+    ],
+    [
+     "onInView | opacity0 y+40 | spring:1s,bounce=0",
+     72
+    ],
+    [
+     "onInView | opacity0 y+32 | spring:1s,bounce=0",
+     60
+    ],
+    [
+     "onInView | opacity0 y+24 | spring:1s,bounce=0",
+     45
+    ],
+    [
+     "onInView | opacity0 y+48 | spring:0.9s,bounce=0",
+     33
+    ],
+    [
+     "onInView | opacity0 y+28 | spring:1s,bounce=0",
+     30
+    ],
+    [
+     "onInView | opacity0 y+48 | spring:1s,bounce=0",
+     27
+    ],
+    [
+     "onInView | opacity0 y+12 | spring:0.8s,bounce=0",
+     27
+    ]
+   ],
+   "topHover": [
+    [
+     "opacity:0.55 | tween:0.25s [0.44,0,0.56,1]",
+     35
+    ]
+   ],
+   "hoverSamples": {
+    "opacity:0.55 | tween:0.25s [0.44,0,0.56,1]": "RichTextNode"
+   },
+   "textEffect": {},
+   "ticker": {},
+   "loop": {},
+   "codeComponents": {
+    "Cart Drawer": 6,
+    "SmoothScroll": 6,
+    "Add To Cart": 11,
+    "Hero Gallery": 3
+   }
+  },
+  {
+   "dir": "Listening Room - Music Template by Ali Musa (copy) [Nn4nC9qQiNx8uFWrO1LB]",
+   "title": "Listening Room - Music Template by Ali Musa",
+   "appearNodes": 9,
+   "appearClass": {
+    "entrance-fade": 9
+   },
+   "topAppear": [
+    [
+     "onMount | opacity0 x+56 | spring:0.5s,bounce=0.12",
+     9
+    ]
+   ],
+   "topHover": [
+    [
+     "y:-2 | spring:,stiffness=320,damping=30",
+     3
+    ]
+   ],
+   "hoverSamples": {
+    "y:-2 | spring:,stiffness=320,damping=30": "Show Row"
+   },
+   "textEffect": {},
+   "ticker": {},
+   "loop": {},
+   "codeComponents": {
+    "MenuDock": 3,
+    "PreviewPlayer": 3,
+    "ListeningRoom": 3
+   }
+  },
+  {
+   "dir": "Ludovica Moretti (copy) [ggyLvgTlxjOQ2B3ROItb]",
+   "title": "Ludovica Moretti",
+   "appearNodes": 0,
+   "appearClass": {},
+   "topAppear": [],
+   "topHover": [],
+   "hoverSamples": {},
+   "textEffect": {},
+   "ticker": {},
+   "loop": {},
+   "codeComponents": {}
+  },
+  {
+   "dir": "MAAR Lite - Film Portfolio (copy) [3bB5dXyiIJWS89BpTXci]",
+   "title": "MAAR Lite - Film Portfolio",
+   "appearNodes": 0,
+   "appearClass": {},
+   "topAppear": [],
+   "topHover": [
+    [
+     "opacity:0.66 | spring:0.4s,bounce=0.2",
+     9
+    ],
+    [
+     "opacity:0.92 | spring:0.4s,bounce=0.2",
+     3
+    ]
+   ],
+   "hoverSamples": {
+    "opacity:0.66 | spring:0.4s,bounce=0.2": "Back to work link",
+    "opacity:0.92 | spring:0.4s,bounce=0.2": "Film entry"
+   },
+   "textEffect": {},
+   "ticker": {},
+   "loop": {},
+   "codeComponents": {
+    "DirectLinks": 3,
+    "FilmPlayer": 3,
+    "Projection": 3
+   }
+  },
+  {
+   "dir": "Maelle - Minimal Portfolio Framer Template (copy) [KBZ8PLWXJVB9NkQQ6mgb]",
+   "title": "Maelle - Minimal Portfolio Framer Template",
+   "appearNodes": 154,
+   "appearClass": {
+    "reveal-fade": 151,
+    "entrance-fade": 3
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 | tween:0.8s [0.44,0,0.56,1]",
+     151
+    ],
+    [
+     "onMount | opacity0 | tween:0.8s [0.44,0,0.56,1]",
+     3
+    ]
+   ],
+   "topHover": [],
+   "hoverSamples": {},
+   "textEffect": {
+    "trigger=onInView token=word delay=0s opacity:0 y:10 blur:5 | spring:0.6s,bounce=0": 37,
+    "trigger=onInView token=word delay=0.2s opacity:0 y:10 blur:5 | spring:0.6s,bounce=0": 4,
+    "trigger=onInView token=word delay=0.3s opacity:0 y:10 blur:5 | spring:0.6s,bounce=0": 1
+   },
+   "ticker": {},
+   "loop": {
+    "rotate:360 | loop | tween:1s [0,0,1,1]": 6
+   },
+   "codeComponents": {}
+  },
+  {
+   "dir": "Mandate (Main) (copy) [1YBdww2FCuU1IN5s4yIv]",
+   "title": "Mandate (Main)",
+   "appearNodes": 0,
+   "appearClass": {},
+   "topAppear": [],
+   "topHover": [
+    [
+     " | tween:0.2s [0.22,1,0.36,1]",
+     60
+    ]
+   ],
+   "hoverSamples": {
+    " | tween:0.2s [0.22,1,0.36,1]": "Notes"
+   },
+   "textEffect": {},
+   "ticker": {},
+   "loop": {},
+   "codeComponents": {
+    "Pixel Bar": 6,
+    "Nova Sprite": 3,
+    "Agent Portrait": 8,
+    "Step In": 102,
+    "Traceback404": 3,
+    "LegalBody": 3,
+    "Path Bar": 18,
+    "Fit Wordmark": 3,
+    "Goal Prompt": 3,
+    "Footer Nova": 3,
+    "CTA Slot": 3,
+    "Nova Boot Preloader": 3,
+    "SitemapMenu": 6,
+    "Local Time": 6,
+    "Pixel Map": 6,
+    "ContactTerminal": 3,
+    "ChangelogRoadmap": 3,
+    "ChangelogRelease": 3,
+    "Pricing One": 3,
+    "Ask Slider": 3,
+    "Studio Paint": 3,
+    "Studio Inspector": 3,
+    "Nova": 6,
+    "Agents Profile": 3,
+    "Agents Directory": 3,
+    "Team Portrait": 3,
+    "About Timeline": 3,
+    "Story Year": 3,
+    "About Manifesto": 3,
+    "FAQ Thread": 3,
+    "Price Team": 3,
+    "Year Grid": 3,
+    "Tool Finder": 3,
+    "Yes Board": 3,
+    "Live Squares": 3,
+    "Code Plan": 3,
+    "How It Works Stages": 3,
+    "Goal Ticker": 3,
+    "Goal Hero": 3
+   }
+  },
+  {
+   "dir": "Morph (copy) [zivT082eYliiZYNDFE6s]",
+   "title": "Morph",
+   "appearNodes": 0,
+   "appearClass": {},
+   "topAppear": [],
+   "topHover": [
+    [
+     "y:-8 | spring:0.4s,bounce=0.2",
+     6
+    ],
+    [
+     "scale:1.04 | spring:0.4s,bounce=0.2",
+     3
+    ]
+   ],
+   "hoverSamples": {
+    "scale:1.04 | spring:0.4s,bounce=0.2": "Button",
+    "y:-8 | spring:0.4s,bounce=0.2": "Project — Yours next"
+   },
+   "textEffect": {},
+   "ticker": {
+    "velocity=70 dir=default": 3
+   },
+   "loop": {},
+   "codeComponents": {
+    "GlassStory": 19,
+    "MockupScreen": 16,
+    "PixelWipe": 3,
+    "SmoothScroll": 3,
+    "CursorDot": 3,
+    "GrainOverlay": 3,
+    "GravityPlayground": 3,
+    "PixelStairEdge": 3,
+    "ThemeToggle": 2,
+    "PixelNavLink": 6,
+    "ScrollWordRoll": 6,
+    "LiveClockTicker": 12,
+    "PixelCycler": 6,
+    "PixelHoverTrail": 3,
+    "PixelLoader": 3
+   }
+  },
+  {
+   "dir": "Morrow - Consultant Website Template (copy) [jrx14Q26o9sxQasIR4lE]",
+   "title": "Morrow - Consultant Website Template",
+   "appearNodes": 639,
+   "appearClass": {
+    "reveal-up": 558,
+    "entrance-rise": 78,
+    "entrance-fade": 3
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+20 | tween:0.8s [0.2,0,0,1]",
+     210
+    ],
+    [
+     "onInView | opacity0 y+20 | tween:0.7s [0.2,0,0,1]",
+     189
+    ],
+    [
+     "onInView | opacity0 y+18 | tween:0.7s [0.2,0,0,1]",
+     129
+    ],
+    [
+     "onMount | opacity0 y+20 | tween:0.7s [0.2,0,0,1]",
+     63
+    ],
+    [
+     "onInView | opacity0 y+32 | tween:0.9s [0.2,0,0,1]",
+     30
+    ],
+    [
+     "onMount | opacity0 y+18 | tween:0.7s [0.2,0,0,1]",
+     15
+    ],
+    [
+     "onMount | opacity0 | tween:0.9s [0.2,0,0,1]",
+     3
+    ]
+   ],
+   "topHover": [
+    [
+     "scale:1.04 | tween:0.7s [0.2,0,0,1]",
+     9
+    ],
+    [
+     " | tween:0.3s [0.2,0,0,1]",
+     3
+    ]
+   ],
+   "hoverSamples": {
+    " | tween:0.3s [0.2,0,0,1]": "Use Template Button",
+    "scale:1.04 | tween:0.7s [0.2,0,0,1]": "Photo Zoom"
+   },
+   "textEffect": {
+    "trigger=onMount token=element delay=0s opacity:0 y:14 blur:6 | tween:0.6s [0.2,0,0,1]": 42,
+    "trigger=onInView token=element delay=0s opacity:0 y:14 blur:6 | tween:0.6s [0.2,0,0,1]": 78
+   },
+   "ticker": {
+    "velocity=20 dir=reverse": 9,
+    "velocity=24 dir=default": 9,
+    "velocity=22 dir=default": 3
+   },
+   "loop": {},
+   "codeComponents": {
+    "ColourOnHover": 3,
+    "ThemeToggle": 5,
+    "SpectrumLines": 33,
+    "TierSwitch": 9,
+    "DrawLine": 6,
+    "ChromaRing": 15,
+    "TextFill": 3,
+    "CountUp": 9,
+    "ResultsTimeline": 3
+   }
+  },
+  {
+   "dir": "Mucho Mexican Restaurant Template (copy) [BXIrmW0XFmvS1RLkDhdf]",
+   "title": "Mucho Mexican Restaurant Template",
+   "appearNodes": 94,
+   "appearClass": {
+    "reveal-down": 3,
+    "entrance-rise": 16,
+    "reveal-up": 60,
+    "entrance-scale": 15
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+75 | spring:,stiffness=220,damping=60",
+     60
+    ],
+    [
+     "onMount | opacity0 scale0.8 | tween:1s [0.44,0,0.56,1]",
+     15
+    ],
+    [
+     "onMount | opacity0 y+28 | tween:0.65s [0.22,1,0.36,1]",
+     12
+    ],
+    [
+     "onMount | opacity0 y-150 | tween:1s [0.44,0,0.56,1]",
+     4
+    ],
+    [
+     "onScrollDirection | opacity0 y-150 | tween:0.7s [0.44,0,0.56,1]",
+     3
+    ]
+   ],
+   "topHover": [
+    [
+     "y:-4 | spring:0.35s,bounce=0.15",
+     2
+    ],
+    [
+     "y:-5 | spring:0.35s,bounce=0.15",
+     2
+    ]
+   ],
+   "hoverSamples": {
+    "y:-4 | spring:0.35s,bounce=0.15": "Location card",
+    "y:-5 | spring:0.35s,bounce=0.15": "Menu item card"
+   },
+   "textEffect": {},
+   "ticker": {
+    "velocity=50 dir=[object Object]": 3
+   },
+   "loop": {
+    "y:-10 | mirror | tween:2s [0.44,0,0.56,1]": 6,
+    "y:10 | mirror | tween:2s [0.44,0,0.56,1]": 6
+   },
+   "codeComponents": {}
+  },
+  {
+   "dir": "Nimbus - Living Sky Template Main (copy) [h1rHJeJjQmwEOUrqgCwy]",
+   "title": "Nimbus - Living Sky Template Main",
+   "appearNodes": 0,
+   "appearClass": {},
+   "topAppear": [],
+   "topHover": [],
+   "hoverSamples": {},
+   "textEffect": {},
+   "ticker": {},
+   "loop": {},
+   "codeComponents": {
+    "NimbusNav": 4,
+    "NimbusClouds": 5,
+    "NimbusSlides": 3,
+    "NimbusWork": 3,
+    "NimbusPlane": 3,
+    "NimbusBirds": 3
+   }
+  },
+  {
+   "dir": "Nuance 2.0 UX Portfolio (copy) [MHqCAgKzYPAgQo00FrVD]",
+   "title": "Nuance 2.0 UX Portfolio",
+   "appearNodes": 201,
+   "appearClass": {
+    "entrance-rise": 9,
+    "reveal-fade": 30,
+    "entrance-fade": 15,
+    "reveal-up": 138,
+    "entrance-transform": 3,
+    "reveal-transform": 3,
+    "reveal-scale": 3
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+32 | spring:1s,bounce=0.2",
+     57
+    ],
+    [
+     "onScrollTarget | opacity0 y+32 | tween:0.3s [0.44,0,0.56,1]",
+     24
+    ],
+    [
+     "onInView | opacity0 y+32 | spring:0.8s,bounce=0.2",
+     15
+    ],
+    [
+     "onScrollTarget | opacity0.05 | tween:0.3s [0.44,0,0.56,1]",
+     12
+    ],
+    [
+     "onScrollTarget | opacity0 | tween:0.1s [0.44,0,0.56,1]",
+     9
+    ],
+    [
+     "onInView | opacity0 y+24 | tween:0.7s [0.44,0,0.56,1]",
+     9
+    ],
+    [
+     "onInView | opacity0 y+30 | tween:0.4s [0.44,0,0.56,1]",
+     9
+    ],
+    [
+     "onMount | opacity0 | spring:0.4s,bounce=0.2",
+     6
+    ]
+   ],
+   "topHover": [
+    [
+     "scale:1.05 | tween:0.6s [0.44,0,0.56,1]",
+     12
+    ]
+   ],
+   "hoverSamples": {
+    "scale:1.05 | tween:0.6s [0.44,0,0.56,1]": "Testimonial Card 4"
+   },
+   "textEffect": {
+    "trigger=onMount token=word delay=0s opacity:0 y:10 blur:10 | spring:0.4s,bounce=0": 3,
+    "trigger=onInView token=character delay=0s opacity:0 y:10 blur:10 | spring:0.4s,bounce=0": 18,
+    "trigger=onMount token=character delay=0.2s opacity:0 y:10 blur:10 | spring:0.4s,bounce=0": 6,
+    "trigger=onMount token=word delay=0.1s opacity:0 y:10 blur:10 | spring:0.4s,bounce=0": 3,
+    "trigger=onMount token=character delay=0s opacity:0 y:10 blur:10 | spring:0.4s,bounce=0": 9,
+    "trigger=onInView token=word delay=0s opacity:0 y:10 | spring:0.4s,bounce=0": 15,
+    "trigger=onMount token=word delay=0.6s opacity:0 y:10 blur:10 | spring:0.4s,bounce=0": 3,
+    "trigger=onMount token=word delay=0s opacity:0 y:10 blur:10 | tween:0.5s [0.44,0,0.56,1]": 3,
+    "trigger=onInView token=word delay=0s opacity:0 y:10 blur:10 | spring:0.4s,bounce=0": 3,
+    "trigger=onInView token=character delay=0.2s opacity:0 y:10 blur:10 | spring:0.3s,bounce=0": 3,
+    "trigger=onInView token=character delay=0.3s opacity:0 y:10 blur:10 | spring:0.4s,bounce=0": 3,
+    "trigger=onMount token=word delay=0.5s opacity:0 y:10 | spring:0.4s,bounce=0": 3,
+    "trigger=onInView token=line delay=0s opacity:0 y:20 blur:10 | tween:0.6s [0.44,0,0.56,1]": 6
+   },
+   "ticker": {
+    "velocity=40 dir=default": 3,
+    "velocity=80 dir=default": 1,
+    "velocity=50 dir=reverse": 1,
+    "velocity=50 dir=default": 14,
+    "velocity=40 dir=reverse": 3,
+    "velocity=30 dir=default": 1
+   },
+   "loop": {
+    "rotateY:360 | loop | tween:30s [0,0,1,1]": 1,
+    "rotate:360 | loop | tween:15s [0,0,1,1]": 4,
+    "scale:0.7 | mirror | tween:1.5s [0.44,0,0.56,1]": 3,
+    "rotate:360 | loop | tween:2s [0,0,1,1]": 1,
+    "x:14 y:-9 | mirror | tween:1.6s [0.7,-0.35,0.3,1.35]": 3,
+    "x:7 y:10 | mirror | tween:1.3s [0.7,-0.35,0.3,1.35]": 3,
+    "x:-2 y:-9 | mirror | tween:1.5s [0.7,-0.35,0.3,1.35]": 3,
+    "x:42 y:13 | mirror | tween:1.8s [0.7,-0.35,0.3,1.35]": 3,
+    "x:-23 y:65 | mirror | tween:2s [0.7,-0.35,0.3,1.35]": 6,
+    "x:63 y:25 | mirror | tween:2.8s [0.7,-0.35,0.3,1.35]": 3,
+    "opacity:0.2 scale:1.1 | mirror | tween:1s [0,0,1,1]": 15,
+    "rotate:360 | loop | tween:5s [0,0,1,1]": 3
+   },
+   "codeComponents": {
+    "FollowEyes": 1,
+    "DigitalTypewriter": 3,
+    "MediaLoop": 1,
+    "Counter": 18,
+    "ImageGridReveal": 3,
+    "SplitImageCompare": 3
+   }
+  },
+  {
+   "dir": "Oculo (copy) [4JpvV8M72klPw5qSfwlb]",
+   "title": "Oculo",
+   "appearNodes": 54,
+   "appearClass": {
+    "reveal-up": 48,
+    "entrance-rise": 6
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+40 | tween:1s [0.22,1,0.36,1]",
+     48
+    ],
+    [
+     "onMount | opacity0 y+18 | tween:1s [0.22,1,0.36,1]",
+     6
+    ]
+   ],
+   "topHover": [
+    [
+     "scale:1.04 | spring:,stiffness=400,damping=30",
+     5
+    ]
+   ],
+   "hoverSamples": {
+    "scale:1.04 | spring:,stiffness=400,damping=30": "Back Home"
+   },
+   "textEffect": {},
+   "ticker": {},
+   "loop": {},
+   "codeComponents": {
+    "Oculo Case Piece": 9,
+    "OculoLost": 3,
+    "OculoFooter": 3,
+    "OculoMenu": 2,
+    "OculoStudio": 3,
+    "OculoWork": 3,
+    "VitreoHero": 3
+   }
+  },
+  {
+   "dir": "Orven (copy) [dp8TFUk7gxvNDTMDeYME]",
+   "title": "Orven",
+   "appearNodes": 881,
+   "appearClass": {
+    "reveal-up": 528,
+    "entrance-rise": 240,
+    "reveal-scale": 3,
+    "reveal-side": 15,
+    "entrance-fade": 92,
+    "entrance-scale": 3
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+24 | tween:0.9s [0.22,1,0.36,1]",
+     261
+    ],
+    [
+     "onMount | opacity0 y+16 | tween:0.8s [0.22,1,0.36,1]",
+     231
+    ],
+    [
+     "onInView | opacity0 y+16 | tween:0.8s [0.22,1,0.36,1]",
+     228
+    ],
+    [
+     "onMount | opacity0 | tween:0.3s [0.12,0.23,0.5,1]",
+     90
+    ],
+    [
+     "onInView | opacity0 y+8 | tween:0.5s [0.22,1,0.36,1]",
+     30
+    ],
+    [
+     "onInView | opacity0 x-24 | tween:0.9s [0.22,1,0.36,1]",
+     10
+    ],
+    [
+     "onInView | opacity0 y+12 | tween:0.8s [0.22,1,0.36,1]",
+     9
+    ],
+    [
+     "onMount | opacity0 y+12 | tween:1s [0.22,1,0.36,1]",
+     5
+    ]
+   ],
+   "topHover": [
+    [
+     " | tween:0.3s [0.12,0.23,0.5,1]",
+     44
+    ],
+    [
+     "opacity:0.8 | tween:0.3s [0.12,0.23,0.5,1]",
+     24
+    ],
+    [
+     " | spring:0.3s,bounce=0.2",
+     20
+    ],
+    [
+     " | tween:0.15s [0.12,0.23,0.5,1]",
+     8
+    ],
+    [
+     "opacity:0.9 | tween:0.3s [0.12,0.23,0.5,1]",
+     6
+    ]
+   ],
+   "hoverSamples": {
+    " | spring:0.3s,bounce=0.2": "Search Bar",
+    " | tween:0.3s [0.12,0.23,0.5,1]": "Implementation Card",
+    "opacity:0.8 | tween:0.3s [0.12,0.23,0.5,1]": "Integrations",
+    " | tween:0.15s [0.12,0.23,0.5,1]": "Support Card",
+    "opacity:0.9 | tween:0.3s [0.12,0.23,0.5,1]": "X (Twitter)"
+   },
+   "textEffect": {},
+   "ticker": {
+    "velocity=10 dir=reverse": 18
+   },
+   "loop": {},
+   "codeComponents": {
+    "PromptCard": 31,
+    "SyntaxHighlighter": 8,
+    "TimelineRail": 5,
+    "EnterpriseSetup": 3,
+    "EnterpriseIdentityResolution": 3,
+    "EnterpriseSignIn": 3,
+    "Authorization": 6,
+    "TeamStructure": 3,
+    "OrganizationContext": 6,
+    "MembershipChanges": 3,
+    "OrganizationSetup": 3,
+    "OrganizationContextHero": 3,
+    "SessionManagement": 6,
+    "MFAVerification": 6,
+    "AuthenticationResolutionHero": 6,
+    "AuthForm": 6,
+    "DocsToC": 9,
+    "CLICommand": 3,
+    "LegalContents": 3,
+    "IdentityGrowthSystem": 3,
+    "UsageEstimator": 3,
+    "IdentityPlatformSurface": 10,
+    "EnterpriseIdentity": 3,
+    "SocialSignOn": 3,
+    "SystemTopology": 3
+   }
+  },
+  {
+   "dir": "Ostra Architecture (copy) [JVzxSIEpBz849vwnwQyy]",
+   "title": "Ostra Architecture",
+   "appearNodes": 24,
+   "appearClass": {
+    "entrance-rise": 12,
+    "entrance-transform": 12
+   },
+   "topAppear": [
+    [
+     "onMount | opacity0 y+32 | tween:1s [0.22,1,0.36,1]",
+     12
+    ],
+    [
+     "onMount | scale1.12 | tween:2.2s [0.22,1,0.36,1]",
+     12
+    ]
+   ],
+   "topHover": [],
+   "hoverSamples": {},
+   "textEffect": {},
+   "ticker": {},
+   "loop": {},
+   "codeComponents": {
+    "Counter": 18,
+    "TestimonialArrows": 6,
+    "TestimonialAuthor": 3,
+    "TestimonialText": 3,
+    "TestimonialCounter": 3,
+    "TestimonialImage": 3,
+    "TestimonialProgress": 3
+   }
+  },
+  {
+   "dir": "Overcast (copy) [xyrDRyzRTVP2EGGyDxUx]",
+   "title": "Overcast",
+   "appearNodes": 15,
+   "appearClass": {
+    "reveal-up": 15
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+40 | tween:0.8s [0.22,1,0.36,1]",
+     15
+    ]
+   ],
+   "topHover": [
+    [
+     " | tween:0.2s [0.4,0,0.2,1]",
+     3
+    ],
+    [
+     "opacity:0.6 | tween:0.15s [0.22,1,0.36,1]",
+     3
+    ]
+   ],
+   "hoverSamples": {
+    " | tween:0.2s [0.4,0,0.2,1]": "Remix Button",
+    "opacity:0.6 | tween:0.15s [0.22,1,0.36,1]": "Home"
+   },
+   "textEffect": {},
+   "ticker": {},
+   "loop": {},
+   "codeComponents": {
+    "ThemeSwitch": 6,
+    "PixelNumber": 3,
+    "PhotoStage": 6,
+    "FocusText": 3,
+    "LiquidGlass": 6,
+    "MusicSwitch": 3,
+    "LocalTime": 3,
+    "InfiniteSheet": 3,
+    "GlobeIntro": 3,
+    "PixelGround": 3
+   }
+  },
+  {
+   "dir": "Padel Club (copy) [hIhJtGOaMpRgO9EkLtU5]",
+   "title": "Padel Club",
+   "appearNodes": 630,
+   "appearClass": {
+    "entrance-rise": 96,
+    "reveal-up": 525,
+    "entrance-fade": 9
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+20 | spring:1.5s,bounce=0",
+     525
+    ],
+    [
+     "onMount | opacity0 y+20 | spring:1.5s,bounce=0",
+     93
+    ],
+    [
+     "onMount | opacity0 | tween:0.4s [0.44,0,0.56,1]",
+     9
+    ],
+    [
+     "onMount | opacity0 y-1500 | tween:0.4s [0.44,0,0.56,1]",
+     3
+    ]
+   ],
+   "topHover": [
+    [
+     "scale:1.1 rotate:90 | tween:0.4s [0.44,0,0.56,1]",
+     3
+    ],
+    [
+     "scale:1.1 rotate:3 | spring:0.45s,bounce=0.25",
+     1
+    ]
+   ],
+   "hoverSamples": {
+    "scale:1.1 rotate:3 | spring:0.45s,bounce=0.25": "Brand Icon",
+    "scale:1.1 rotate:90 | tween:0.4s [0.44,0,0.56,1]": "Close Button"
+   },
+   "textEffect": {},
+   "ticker": {
+    "velocity=15 dir=reverse": 6,
+    "velocity=15 dir=default": 6
+   },
+   "loop": {
+    "rotate:360 | loop | tween:1s [0,0,1,1]": 14
+   },
+   "codeComponents": {
+    "ScanlineGlitch": 3,
+    "ProgressAnimation": 3,
+    "ProgerssAnimationRounded": 3,
+    "Ball Pile": 3,
+    "Circular Text": 6,
+    "Ticker": 3
+   }
+  },
+  {
+   "dir": "Perpend - Studio Template (copy) [U2wB68noUTErhbsnJYnP]",
+   "title": "Perpend - Studio Template",
+   "appearNodes": 94,
+   "appearClass": {
+    "reveal-up": 87,
+    "reveal-transform": 7
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+40 | tween:0.8s [0.22,1,0.36,1]",
+     87
+    ],
+    [
+     "onInView | rotate24 | spring:,stiffness=70,damping=4",
+     7
+    ]
+   ],
+   "topHover": [
+    [
+     "x:16 | tween:0.4s [0.22,1,0.36,1]",
+     18
+    ]
+   ],
+   "hoverSamples": {
+    "x:16 | tween:0.4s [0.22,1,0.36,1]": "Client – Offcut"
+   },
+   "textEffect": {
+    "trigger=onMount token=line delay=0.08s opacity:0 y:40 | tween:0.9s [0.22,1,0.36,1]": 3
+   },
+   "ticker": {},
+   "loop": {},
+   "codeComponents": {
+    "Grain": 21,
+    "ScrollReveal": 9,
+    "Crosshair": 9,
+    "SettlingWords": 3
+   }
+  },
+  {
+   "dir": "Plinth (copy) [RiR3qahIRxkGjwyOpain]",
+   "title": "Plinth",
+   "appearNodes": 96,
+   "appearClass": {
+    "reveal-up": 63,
+    "reveal-side": 15,
+    "entrance-fade": 9,
+    "entrance-rise": 9
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+24 | spring:0.9s,bounce=0",
+     42
+    ],
+    [
+     "onInView | opacity0 x-20 scale0.6 | spring:0.8s,bounce=0",
+     15
+    ],
+    [
+     "onInView | opacity0 y+20 scale0.96 | spring:0.9s,bounce=0",
+     9
+    ],
+    [
+     "onMount | opacity0 x-40 | spring:0.9s,bounce=0",
+     9
+    ],
+    [
+     "onInView | opacity0 y+40 | spring:1.2s,bounce=0",
+     3
+    ],
+    [
+     "onInView | opacity0 y+60 | spring:1.1s,bounce=0",
+     3
+    ],
+    [
+     "onInView | opacity0 y+40 | spring:1.1s,bounce=0",
+     3
+    ],
+    [
+     "onInView | opacity0 y+40 | spring:1s,bounce=0",
+     3
+    ]
+   ],
+   "topHover": [],
+   "hoverSamples": {},
+   "textEffect": {},
+   "ticker": {},
+   "loop": {},
+   "codeComponents": {}
+  },
+  {
+   "dir": "Portfolio · Decal (copy) [0RwAEAbK67YBgbUOTqJE]",
+   "title": "Portfolio · Decal",
+   "appearNodes": 288,
+   "appearClass": {
+    "reveal-scale": 116,
+    "reveal-up": 88,
+    "reveal-fade": 44,
+    "reveal-down": 32,
+    "reveal-side": 8
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+48 | spring:,stiffness=260,damping=28",
+     52
+    ],
+    [
+     "onInView | opacity0 | tween:0.8s [0.44,0,0.56,1]",
+     44
+    ],
+    [
+     "onInView | opacity0 y+160 rotate-12 | spring:,stiffness=300,damping=18",
+     20
+    ],
+    [
+     "onInView | opacity0 scale1.2 rotate-10 | spring:,stiffness=400,damping=22",
+     16
+    ],
+    [
+     "onInView | opacity0 y+160 rotate18 | spring:,stiffness=300,damping=18",
+     16
+    ],
+    [
+     "onInView | opacity0 scale1.15 rotate-14 | spring:,stiffness=400,damping=22",
+     12
+    ],
+    [
+     "onInView | opacity0 scale1.15 rotate-10 | spring:,stiffness=400,damping=22",
+     12
+    ],
+    [
+     "onInView | opacity0 scale1.2 | spring:,stiffness=400,damping=22",
+     8
+    ]
+   ],
+   "topHover": [
+    [
+     "y:-6 | spring:0.5s,bounce=0.5",
+     32
+    ],
+    [
+     "x:8 | spring:,stiffness=400,damping=20",
+     28
+    ],
+    [
+     " | spring:0.4s,bounce=0.3",
+     28
+    ],
+    [
+     " | spring:0.2s,bounce=0",
+     26
+    ],
+    [
+     " | spring:0.4s,bounce=0.2",
+     24
+    ],
+    [
+     "y:-28 rotate:-6 | spring:,stiffness=400,damping=20",
+     20
+    ]
+   ],
+   "hoverSamples": {
+    "y:-6 | spring:,stiffness=400,damping=20": "Up Link",
+    "scale:1.3 | spring:,stiffness=400,damping=20": "Spin Sparkle",
+    "y:-8 rotate:4 | spring:,stiffness=400,damping=20": "Sticker — Seattle, WA",
+    "y:-8 rotate:-4 | spring:,stiffness=400,damping=20": "Sticker — Booking 2027",
+    "y:-28 rotate:9 | spring:,stiffness=400,damping=20": "Letter A",
+    "y:-28 rotate:-6 | spring:,stiffness=400,damping=20": "Letter T",
+    "x:8 | spring:,stiffness=400,damping=20": "Instagram",
+    "y:-4 rotate:3 | spring:,stiffness=400,damping=20": "Email Sticker",
+    " | spring:0.3s,bounce=0.2": "Contact Sticker",
+    " | spring:0.2s,bounce=0": "Link Chip",
+    " | spring:0.4s,bounce=0.2": "Jump · Patterns",
+    " | spring:0.4s,bounce=0.3": "Back Home Button",
+    " | spring:0.5s,bounce=0": "Email Link",
+    "rotate:-10 | spring:0.5s,bounce=0.45": "Core",
+    "y:-6 | spring:0.5s,bounce=0.5": "Letter O",
+    "scale:1.2 | spring:0.5s,bounce=0.5": "Shape Sticker",
+    "scale:1.18 rotate:4 | spring:0.5s,bounce=0.5": "Inline Sticker",
+    "scale:1.18 rotate:-5 | spring:0.5s,bounce=0.5": "Inline Sticker",
+    "rotate:-10 | spring:0.5s,bounce=0.5": "City Sticker",
+    "scale:1.18 rotate:6 | spring:0.5s,bounce=0.5": "Inline Sticker",
+    "y:-12 | spring:0.5s,bounce=0.45": "Service Card 04"
+   },
+   "textEffect": {},
+   "ticker": {
+    "velocity=40 dir=default": 8,
+    "velocity=60 dir=reverse": 4,
+    "velocity=60 dir=default": 4,
+    "velocity=50 dir=default": 4
+   },
+   "loop": {
+    "rotate:360 | loop | tween:10s [0,0,1,1]": 8,
+    "rotate:360 | loop | tween:8s [0,0,1,1]": 4,
+    "rotate:-8 | mirror | tween:1.9s [0.44,0,0.56,1]": 4,
+    "rotate:8 | mirror | tween:1.6s [0.44,0,0.56,1]": 4,
+    "rotate:360 | loop | tween:4s [0,0,1,1]": 1,
+    "y:-8 rotate:6 | mirror | tween:3s [0.44,0,0.56,1]": 4,
+    "rotate:360 | loop | tween:18s [0,0,1,1]": 4,
+    "rotate:360 | loop | tween:14s [0,0,1,1]": 4,
+    "opacity:0.2 | mirror | tween:0.8s [0.44,0,0.56,1]": 4
+   },
+   "codeComponents": {}
+  },
+  {
+   "dir": "Real Estate (copy) [feJRpy0scg8hGTn9MvWG]",
+   "title": "Real Estate",
+   "appearNodes": 399,
+   "appearClass": {
+    "reveal-up": 303,
+    "entrance-rise": 90,
+    "entrance-fade": 6
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+12 | tween:1.1s [0.22,1,0.36,1]",
+     199
+    ],
+    [
+     "onInView | opacity0 y+20 | tween:1.1s [0.22,1,0.36,1]",
+     54
+    ],
+    [
+     "onMount | opacity0 y+10 | tween:1.1s [0.22,1,0.36,1]",
+     33
+    ],
+    [
+     "onMount | opacity0 y+8 | tween:1.1s [0.22,1,0.36,1]",
+     33
+    ],
+    [
+     "onInView | opacity0 y+16 | tween:1.1s [0.22,1,0.36,1]",
+     24
+    ],
+    [
+     "onInView | opacity0 y+40 | tween:1.1s [0.22,1,0.36,1]",
+     14
+    ],
+    [
+     "onMount | opacity0 y+40 | tween:1.2s [0.22,1,0.36,1]",
+     9
+    ],
+    [
+     "onInView | opacity0 y+14 | tween:1.1s [0.22,1,0.36,1]",
+     9
+    ]
+   ],
+   "topHover": [
+    [
+     "y:-6 | tween:0.5s [0.22,1,0.36,1]",
+     45
+    ],
+    [
+     "scale:1.03 | tween:0.4s [0.22,1,0.36,1]",
+     23
+    ],
+    [
+     " | tween:0.2s [0.44,0,0.56,1]",
+     8
+    ],
+    [
+     "y:-4 | tween:0.5s [0.22,1,0.36,1]",
+     6
+    ],
+    [
+     "scale:1.02 | tween:0.4s [0.22,1,0.36,1]",
+     6
+    ],
+    [
+     "x:-3 | tween:0.4s [0.22,1,0.36,1]",
+     3
+    ]
+   ],
+   "hoverSamples": {
+    "scale:1.03 | tween:0.4s [0.22,1,0.36,1]": "Button",
+    "y:-6 | tween:0.5s [0.22,1,0.36,1]": "Story Card",
+    "x:-3 | tween:0.4s [0.22,1,0.36,1]": "Back",
+    "y:-4 | tween:0.5s [0.22,1,0.36,1]": "Corner Pill",
+    "scale:1.02 | tween:0.4s [0.22,1,0.36,1]": "Button Ghost",
+    "scale:1.03 | spring:,stiffness=400,damping=30": "Book Button",
+    "scale:1.03 | tween:0.2s [0.44,0,0.56,1]": "Book Button",
+    " | tween:0.2s [0.44,0,0.56,1]": "Contact"
+   },
+   "textEffect": {
+    "trigger=onInView token=word delay=0s opacity:0 y:18 blur:10 | tween:1s [0.22,1,0.36,1]": 138,
+    "trigger=onMount token=word delay=1.2s opacity:0 y:18 blur:14 | tween:1.1s [0.22,1,0.36,1]": 6,
+    "trigger=onMount token=word delay=0.6s opacity:0 y:18 blur:10 | tween:1s [0.22,1,0.36,1]": 3,
+    "trigger=onMount token=word delay=0.8s opacity:0 y:18 blur:10 | tween:1s [0.22,1,0.36,1]": 30
+   },
+   "ticker": {},
+   "loop": {},
+   "codeComponents": {
+    "Card Arrow": 18,
+    "ListingCard": 9,
+    "LivingPainting": 48,
+    "SocialCarousel": 6,
+    "HeroWorld": 6,
+    "AgentCards": 4,
+    "ValleyMap": 5,
+    "ValueEstimate": 7,
+    "PlaceLine": 4,
+    "ReadingProgress": 3,
+    "DayInPlace": 3,
+    "ViewingPlanner": 6,
+    "MortgageCalc": 6,
+    "FaqList": 9,
+    "StoryYears": 3,
+    "FeeCompare": 3,
+    "PlaceMatch": 3,
+    "HomeStories": 3,
+    "StepPath": 3
+   }
+  },
+  {
+   "dir": "Relay - SaaS Landing Page (copy) [FqIANqjLkAUIvxWRApdY]",
+   "title": "Relay - SaaS Landing Page",
+   "appearNodes": 156,
+   "appearClass": {
+    "reveal-up": 123,
+    "reveal-side": 15,
+    "entrance-rise": 18
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+18 | tween:0.64s [0.16,1,0.3,1]",
+     36
+    ],
+    [
+     "onInView | opacity0 y+18 | tween:0.56s [0.16,1,0.3,1]",
+     18
+    ],
+    [
+     "onInView | opacity0 y+14 | tween:0.5s [0.16,1,0.3,1]",
+     12
+    ],
+    [
+     "onInView | opacity0 x-30 | tween:0.76s [0.16,1,0.3,1]",
+     12
+    ],
+    [
+     "onInView | opacity0 y+26 | tween:0.7s [0.16,1,0.3,1]",
+     9
+    ],
+    [
+     "onInView | opacity0 y+26 scale0.97 | tween:0.8s [0.16,1,0.3,1]",
+     9
+    ],
+    [
+     "onInView | opacity0 y+12 | tween:0.5s [0.16,1,0.3,1]",
+     9
+    ],
+    [
+     "onInView | opacity0 y+20 | tween:0.72s [0.16,1,0.3,1]",
+     9
+    ]
+   ],
+   "topHover": [
+    [
+     " | tween:0.28s [0.2,0.8,0.2,1]",
+     114
+    ],
+    [
+     " | tween:0.25s [0.2,0.8,0.2,1]",
+     36
+    ],
+    [
+     "opacity:0.75 | tween:0.28s [0.2,0.8,0.2,1]",
+     30
+    ],
+    [
+     "opacity:0.86 | tween:0.28s [0.2,0.8,0.2,1]",
+     24
+    ],
+    [
+     "opacity:0.72 | tween:0.2s [0.2,0.8,0.2,1]",
+     24
+    ],
+    [
+     "opacity:0.68 | tween:0.28s [0.2,0.8,0.2,1]",
+     15
+    ]
+   ],
+   "hoverSamples": {
+    "opacity:0.75 | tween:0.28s [0.2,0.8,0.2,1]": "Duration / Launch",
+    " | tween:0.28s [0.2,0.8,0.2,1]": "List row / Define success metrics",
+    " | tween:0.25s [0.2,0.8,0.2,1]": "Task / Define success metrics",
+    "opacity:0.72 | tween:0.28s [0.2,0.8,0.2,1]": "Toggle answer",
+    "opacity:0.68 | tween:0.28s [0.2,0.8,0.2,1]": "Footer link / Back to top",
+    "opacity:0.86 | tween:0.28s [0.2,0.8,0.2,1]": "Button / Find your plan",
+    "opacity:0.72 | tween:0.2s [0.2,0.8,0.2,1]": "Arrow Up Right"
+   },
+   "textEffect": {},
+   "ticker": {},
+   "loop": {
+    "opacity:0.42 scale:0.84 | mirror | tween:1.1s [0.45,0,0.55,1]": 3
+   },
+   "codeComponents": {}
+  },
+  {
+   "dir": "RURI (copy) [8NbkJ15z3sP4qXSrWZ7G]",
+   "title": "RURI",
+   "appearNodes": 253,
+   "appearClass": {
+    "reveal-transform": 246,
+    "reveal-down": 3,
+    "entrance-rise": 4
+   },
+   "topAppear": [
+    [
+     "onInView | y+32 | tween:0.76s [0.22,0.85,0.25,1]",
+     62
+    ],
+    [
+     "onInView | y+20 | tween:0.62s [0.22,0.85,0.25,1]",
+     41
+    ],
+    [
+     "onInView | y+18 | tween:0.76s [0.22,0.85,0.25,1]",
+     30
+    ],
+    [
+     "onInView | y+120 | tween:0.58s [0.22,0.85,0.25,1]",
+     22
+    ],
+    [
+     "onInView | y+12 | tween:0.62s [0.22,0.85,0.25,1]",
+     19
+    ],
+    [
+     "onInView | y+100 | tween:0.58s [0.22,0.85,0.25,1]",
+     16
+    ],
+    [
+     "onInView | y+72 | tween:0.48s [0.22,0.85,0.25,1]",
+     15
+    ],
+    [
+     "onInView | y+64 | tween:0.48s [0.22,0.85,0.25,1]",
+     12
+    ]
+   ],
+   "topHover": [
+    [
+     "scale:1.02 | tween:0.55s [0.22,0.85,0.25,1]",
+     16
+    ]
+   ],
+   "hoverSamples": {
+    "scale:1.02 | tween:0.55s [0.22,0.85,0.25,1]": "Cover Fallback"
+   },
+   "textEffect": {},
+   "ticker": {},
+   "loop": {},
+   "codeComponents": {
+    "ProjectDetailStyles": 3
+   }
+  },
+  {
+   "dir": "So Basic Portfolio (copy) [4kbgdneJHtxLVqZM8KtK]",
+   "title": "So Basic Portfolio",
+   "appearNodes": 96,
+   "appearClass": {
+    "reveal-up": 69,
+    "entrance-rise": 27
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+20 | spring:0.7s,bounce=0",
+     63
+    ],
+    [
+     "onMount | opacity0 y+20 | spring:0.7s,bounce=0",
+     27
+    ],
+    [
+     "onInView | opacity0 y+24 | spring:0.7s,bounce=0",
+     6
+    ]
+   ],
+   "topHover": [
+    [
+     "y:-4 | spring:0.4s,bounce=0.15",
+     6
+    ],
+    [
+     "scale:1.03 | tween:0.35s [0.44,0,0.56,1]",
+     6
+    ],
+    [
+     "scale:1.03 | tween:0.6s [0.22,1,0.36,1]",
+     6
+    ],
+    [
+     "opacity:0.8 | spring:0.4s,bounce=0.2",
+     3
+    ],
+    [
+     "opacity:0.85 | tween:0.2s [0.44,0,0.56,1]",
+     3
+    ]
+   ],
+   "hoverSamples": {
+    "opacity:0.8 | spring:0.4s,bounce=0.2": "Next Link",
+    "y:-4 | spring:0.4s,bounce=0.15": "Note Row",
+    "scale:1.03 | tween:0.35s [0.44,0,0.56,1]": "Hover Image",
+    "scale:1.03 | tween:0.6s [0.22,1,0.36,1]": "Cover Image",
+    "opacity:0.85 | tween:0.2s [0.44,0,0.56,1]": "See Work Button"
+   },
+   "textEffect": {},
+   "ticker": {},
+   "loop": {},
+   "codeComponents": {
+    "KeyboardNav": 3,
+    "Availability": 3,
+    "LocalTime": 3,
+    "CopyEmail": 3,
+    "BackToTop": 3,
+    "ThemeToggle": 6
+   }
+  },
+  {
+   "dir": "Sorrel (copy) [na9jD0ZW0ChUofhAA99X]",
+   "title": "Sorrel",
+   "appearNodes": 282,
+   "appearClass": {
+    "reveal-up": 206,
+    "entrance-rise": 55,
+    "reveal-scale": 12,
+    "entrance-fade": 6,
+    "entrance-transform": 3
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+28 | tween:1.2s [0.22,1,0.36,1]",
+     197
+    ],
+    [
+     "onMount | opacity0 y+12 | tween:0.6s [0.22,1,0.36,1]",
+     27
+    ],
+    [
+     "onMount | opacity0 y+20 | tween:0.7s [0.22,1,0.36,1]",
+     25
+    ],
+    [
+     "onInView | opacity0 scale1.08 | tween:1.6s [0.22,1,0.36,1]",
+     12
+    ],
+    [
+     "onInView | opacity0 y+24 | tween:1.1s [0.22,1,0.36,1]",
+     9
+    ],
+    [
+     "onMount | opacity0 | tween:1s [0.22,1,0.36,1]",
+     6
+    ],
+    [
+     "onMount | opacity0 y+20 | tween:1.2s [0.22,1,0.36,1]",
+     3
+    ],
+    [
+     "onMount | scale1.1 | tween:1.8s [0.22,1,0.36,1]",
+     3
+    ]
+   ],
+   "topHover": [
+    [
+     " | tween:0.25s [0.22,1,0.36,1]",
+     25
+    ],
+    [
+     "scale:1.03 | tween:1.4s [0.22,1,0.36,1]",
+     15
+    ],
+    [
+     "opacity:0.7 | spring:0.4s,bounce=0.2",
+     15
+    ],
+    [
+     " | spring:0.4s,bounce=0.2",
+     9
+    ],
+    [
+     "scale:1.03 | tween:0.8s [0.22,1,0.36,1]",
+     7
+    ],
+    [
+     "scale:1.02 | tween:1.4s [0.22,1,0.36,1]",
+     6
+    ]
+   ],
+   "hoverSamples": {
+    "scale:1.03 | tween:1.4s [0.22,1,0.36,1]": "Photo Image",
+    " | spring:0.4s,bounce=0.2": "Index Item",
+    "scale:1.02 | tween:1.4s [0.22,1,0.36,1]": "Photo Image",
+    "scale:1.03 | tween:0.8s [0.22,1,0.36,1]": "Second Room",
+    "opacity:0.7 | spring:0.4s,bounce=0.2": "Contact",
+    " | tween:0.25s [0.22,1,0.36,1]": "Contact"
+   },
+   "textEffect": {
+    "trigger=onMount token=character delay=0.1s opacity:0 y:200 | tween:1.3s [0.22,1,0.36,1]": 3,
+    "trigger=onMount token=character delay=0.2s opacity:0 y:160 | tween:1.6s [0.22,1,0.36,1]": 2
+   },
+   "ticker": {},
+   "loop": {},
+   "codeComponents": {
+    "Page Transition": 3
+   }
+  },
+  {
+   "dir": "Staddle (copy) [AIVI3EbZAv0pOTsSAO2M]",
+   "title": "Staddle",
+   "appearNodes": 0,
+   "appearClass": {},
+   "topAppear": [],
+   "topHover": [],
+   "hoverSamples": {},
+   "textEffect": {},
+   "ticker": {},
+   "loop": {},
+   "codeComponents": {
+    "Grain": 82,
+    "SackPricing": 3,
+    "PaperEdge": 90,
+    "RowField": 3
+   }
+  },
+  {
+   "dir": "Sterling (copy) [OUe8mUKOsPLF0SsRIAoN]",
+   "title": "Sterling",
+   "appearNodes": 305,
+   "appearClass": {
+    "reveal-up": 231,
+    "reveal-transform": 6,
+    "reveal-side": 6,
+    "reveal-fade": 5,
+    "entrance-rise": 24,
+    "entrance-fade": 23,
+    "entrance-transform": 9,
+    "reveal-scale": 1
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+20 | tween:0.9s [0.22,1,0.36,1]",
+     60
+    ],
+    [
+     "onInView | opacity0 y+15 | spring:,stiffness=210,damping=70",
+     50
+    ],
+    [
+     "onInView | opacity0 y+24 | tween:0.9s [0.22,1,0.36,1]",
+     31
+    ],
+    [
+     "onInView | opacity0 y+36 | tween:0.8s [0.22,1,0.36,1]",
+     30
+    ],
+    [
+     "onInView | opacity0 y+48 | tween:0.9s [0.22,1,0.36,1]",
+     27
+    ],
+    [
+     "onInView | opacity0 y+20 | spring:,stiffness=200,damping=80",
+     18
+    ],
+    [
+     "onMount | opacity0 | tween:0.6s [0.7,0.01,0.21,0.92]",
+     15
+    ],
+    [
+     "onMount | opacity0 y+30 | spring:,stiffness=351,damping=76",
+     9
+    ]
+   ],
+   "topHover": [
+    [
+     "opacity:0.95 scale:1.01 | spring:0.4s,bounce=0.2",
+     3
+    ]
+   ],
+   "hoverSamples": {
+    "opacity:0.95 scale:1.01 | spring:0.4s,bounce=0.2": "Case Card"
+   },
+   "textEffect": {
+    "trigger=onInView token=word delay=0.1s opacity:0 y:16 blur:6 | tween:0.7s [0.22,1,0.36,1]": 60,
+    "trigger=onInView token=word delay=0s opacity:0 y:20 blur:8 | spring:,stiffness=200,damping=80": 9,
+    "trigger=onMount token=word delay=0.2s opacity:0 y:5 | spring:1s,bounce=0": 9,
+    "trigger=onInView token=word delay=0s opacity:0 y:20 blur:4 | spring:,stiffness=200,damping=80": 2,
+    "trigger=onMount token=word delay=0s opacity:0 y:10 blur:10 | spring:0.4s,bounce=0": 3
+   },
+   "ticker": {
+    "velocity=40 dir=default": 2
+   },
+   "loop": {
+    "scale:0.75 | mirror | tween:2s [0,0,1,1]": 8,
+    "rotate:360 | loop | tween:1s [0,0,1,1]": 6,
+    "opacity:0 | mirror | tween:0.4s [0,0,1,1]": 2,
+    "opacity:0.35 scale:0.8 | mirror | tween:1s [0.44,0,0.56,1]": 3
+   },
+   "codeComponents": {}
+  },
+  {
+   "dir": "Stubwork (copy) [Lb1lrgPyh2kK2SBkMGsJ]",
+   "title": "Stubwork",
+   "appearNodes": 47,
+   "appearClass": {
+    "reveal-scale": 20,
+    "entrance-scale": 3,
+    "reveal-up": 21,
+    "entrance-rise": 3
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+24 | tween:0.9s [0.16,1,0.3,1]",
+     21
+    ],
+    [
+     "onInView | opacity0 scale1.1 | tween:1.4s [0.16,1,0.3,1]",
+     12
+    ],
+    [
+     "onInView | opacity0 scale1.6 | spring:0.55s,bounce=0.35",
+     8
+    ],
+    [
+     "onMount | opacity0 scale1.6 | spring:0.55s,bounce=0.35",
+     3
+    ],
+    [
+     "onMount | opacity0 y+38 | tween:1s [0.16,1,0.3,1]",
+     1
+    ],
+    [
+     "onMount | opacity0 y+64 | tween:1s [0.16,1,0.3,1]",
+     1
+    ],
+    [
+     "onMount | opacity0 y+92 | tween:1s [0.16,1,0.3,1]",
+     1
+    ]
+   ],
+   "topHover": [
+    [
+     "scale:1.05 | tween:0.7s [0.16,1,0.3,1]",
+     1
+    ]
+   ],
+   "hoverSamples": {
+    "scale:1.05 | tween:0.7s [0.16,1,0.3,1]": "Image"
+   },
+   "textEffect": {
+    "trigger=onInView token=word delay=0s opacity:0 y:12 blur:10 | tween:0.9s [0.16,1,0.3,1]": 3,
+    "trigger=onInView token=word delay=0s opacity:0 y:15 blur:10 | tween:0.9s [0.16,1,0.3,1]": 3,
+    "trigger=onInView token=word delay=0s opacity:0 y:20 blur:10 | tween:0.9s [0.16,1,0.3,1]": 3
+   },
+   "ticker": {},
+   "loop": {},
+   "codeComponents": {
+    "DemoButton": 3,
+    "CaseStack": 9,
+    "TileField": 6
+   }
+  },
+  {
+   "dir": "Taxon (copy) [sshxZ1HR1ChUSEGyRHLb]",
+   "title": "Taxon",
+   "appearNodes": 311,
+   "appearClass": {
+    "reveal-up": 159,
+    "reveal-scale": 66,
+    "entrance-rise": 33,
+    "entrance-fade": 38,
+    "entrance-transform": 12,
+    "entrance-scale": 3
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+80 | spring:1s,bounce=0",
+     99
+    ],
+    [
+     "onScrollTarget | opacity0 y+100 | spring:1s,bounce=0",
+     48
+    ],
+    [
+     "onScrollTarget | scale0 | spring:1s,bounce=0.6",
+     36
+    ],
+    [
+     "onMount | opacity0 x-100 | spring:1s,bounce=0",
+     32
+    ],
+    [
+     "onMount | opacity0 y+100 | spring:1s,bounce=0",
+     20
+    ],
+    [
+     "onInView | opacity0 scale0.8 | spring:1s,bounce=0",
+     18
+    ],
+    [
+     "onMount | scale1.2 | spring:,stiffness=100,damping=40",
+     12
+    ],
+    [
+     "onScrollTarget | opacity0 y+40 | spring:1s,bounce=0",
+     12
+    ]
+   ],
+   "topHover": [],
+   "hoverSamples": {},
+   "textEffect": {
+    "trigger=onInView token=character delay=0s opacity:0 | spring:0.4s,bounce=0": 8,
+    "trigger=onMount token=character delay=0s opacity:0 | spring:0.4s,bounce=0": 31
+   },
+   "ticker": {},
+   "loop": {
+    "rotate:360 | loop | tween:1s [0,0,1,1]": 10
+   },
+   "codeComponents": {
+    "Reveal": 4
+   }
+  },
+  {
+   "dir": "Terminal (copy) [O9GOA9fUZbkvlXCr9aRQ]",
+   "title": "Terminal",
+   "appearNodes": 0,
+   "appearClass": {},
+   "topAppear": [],
+   "topHover": [],
+   "hoverSamples": {},
+   "textEffect": {},
+   "ticker": {},
+   "loop": {},
+   "codeComponents": {
+    "ArticleFeed": 6,
+    "WritingDesk": 3,
+    "DesktopHome": 3,
+    "NotFoundTerminal": 3
+   }
+  },
+  {
+   "dir": "Theluxz (copy) [jm7m72qub8Cre24H4Y2D]",
+   "title": "Theluxz",
+   "appearNodes": 573,
+   "appearClass": {
+    "reveal-up": 521,
+    "reveal-fade": 36,
+    "entrance-rise": 16
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+16 | tween:0.9s [0.22,1,0.36,1]",
+     370
+    ],
+    [
+     "onInView | opacity0 y+24 | tween:1s [0.22,1,0.36,1]",
+     92
+    ],
+    [
+     "onInView | opacity0 y+12 | tween:0.9s [0.22,1,0.36,1]",
+     48
+    ],
+    [
+     "onInView | opacity0 | tween:0.9s [0.22,1,0.36,1]",
+     36
+    ],
+    [
+     "onMount | opacity0 y+10 | tween:0.6s [0.22,1,0.36,1]",
+     16
+    ],
+    [
+     "onInView | opacity0 y+10 | tween:0.9s [0.22,1,0.36,1]",
+     9
+    ],
+    [
+     "onInView | opacity0 y+10 | tween:0.7s [0.22,1,0.36,1]",
+     2
+    ]
+   ],
+   "topHover": [],
+   "hoverSamples": {},
+   "textEffect": {},
+   "ticker": {},
+   "loop": {
+    "rotate:360 | loop | tween:1s [0,0,1,1]": 14
+   },
+   "codeComponents": {
+    "PhotoCurtain": 15,
+    "Smooth Scroll": 9,
+    "Edge Blur": 9
+   }
+  },
+  {
+   "dir": "Trendup (copy) [V0ZU6F2vIlxjXtkg0NGD]",
+   "title": "Trendup",
+   "appearNodes": 115,
+   "appearClass": {
+    "entrance-fade": 42,
+    "reveal-up": 72,
+    "entrance-rise": 1
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+24 | spring:,stiffness=400,damping=58",
+     60
+    ],
+    [
+     "onMount | opacity0 | spring:,stiffness=340,damping=53",
+     27
+    ],
+    [
+     "onMount | opacity0 | spring:,stiffness=340,damping=52",
+     15
+    ],
+    [
+     "onInView | opacity0 y+18 scale0.95 | spring:,stiffness=400,damping=58",
+     12
+    ],
+    [
+     "onMount | opacity0 y-20 | spring:,stiffness=320,damping=52",
+     1
+    ]
+   ],
+   "topHover": [],
+   "hoverSamples": {},
+   "textEffect": {
+    "trigger=onMount token=line delay=0.2s opacity:0 y:10 | spring:,stiffness=340,damping=52": 15,
+    "trigger=onMount token=word delay=0.1s opacity:0 y:10 | spring:,stiffness=340,damping=52": 15
+   },
+   "ticker": {
+    "velocity=50 dir=default": 5
+   },
+   "loop": {
+    "rotate:360 | loop | tween:1s [0,0,1,1]": 7,
+    "rotate:360 | loop | tween:5s [0,0,1,1]": 2
+   },
+   "codeComponents": {}
+  },
+  {
+   "dir": "Valerina - Template (copy) [Qi7cM1lwAvBOZbEkOaNG]",
+   "title": "Valerina - Template",
+   "appearNodes": 223,
+   "appearClass": {
+    "entrance-rise": 115,
+    "reveal-up": 102,
+    "entrance-scale": 6
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+20 | tween:0.5s [0.44,0,0.56,1]",
+     66
+    ],
+    [
+     "onMount | opacity0 y+20 | tween:0.5s [0.44,0,0.56,1]",
+     57
+    ],
+    [
+     "onInView | opacity0 y+40 | tween:0.5s [0.44,0,0.56,1]",
+     36
+    ],
+    [
+     "onMount | opacity0 y+200 | tween:1.5s [0.6,0.2,0,1]",
+     16
+    ],
+    [
+     "onMount | opacity0 y+40 | tween:0.5s [0.44,0,0.56,1]",
+     12
+    ],
+    [
+     "onMount | opacity0 y+50 | tween:0.5s [0.44,0,0.56,1]",
+     9
+    ],
+    [
+     "onMount | opacity0 scale1.1 | tween:0.5s [0.44,0,0.56,1]",
+     6
+    ],
+    [
+     "onMount | opacity0 y+21 | spring:0.4s,bounce=0.2",
+     6
+    ]
+   ],
+   "topHover": [],
+   "hoverSamples": {},
+   "textEffect": {},
+   "ticker": {},
+   "loop": {
+    "rotate:360 | loop | tween:1s [0,0,1,1]": 6
+   },
+   "codeComponents": {
+    "Counter": 3,
+    "SmoothImageCursor": 3,
+    "ParallaxMedia": 24,
+    "ScrollbarHider": 6
+   }
+  },
+  {
+   "dir": "Viralect (copy) [dGKgH7qCMtRbtFI19PmB]",
+   "title": "Viralect",
+   "appearNodes": 135,
+   "appearClass": {
+    "reveal-fade": 99,
+    "reveal-up": 15,
+    "entrance-fade": 12,
+    "entrance-rise": 9
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 | spring:,stiffness=340,damping=58",
+     63
+    ],
+    [
+     "onInView | opacity0 | spring:1.5s,bounce=0",
+     36
+    ],
+    [
+     "onMount | opacity0 | spring:,stiffness=340,damping=58",
+     9
+    ],
+    [
+     "onInView | opacity0 y+16 scale0.98 | tween:0.8s [0.22,1,0.36,1]",
+     3
+    ],
+    [
+     "onInView | opacity0 y+28 | tween:0.8s [0.22,1,0.36,1]",
+     3
+    ],
+    [
+     "onInView | opacity0 y+24 | tween:0.8s [0.22,1,0.36,1]",
+     3
+    ],
+    [
+     "onInView | opacity0 y+14 | tween:0.8s [0.22,1,0.36,1]",
+     3
+    ],
+    [
+     "onInView | opacity0 y+22 | tween:0.8s [0.22,1,0.36,1]",
+     3
+    ]
+   ],
+   "topHover": [
+    [
+     "y:-5 scale:1.08 | spring:0.35s,bounce=0.4",
+     6
+    ]
+   ],
+   "hoverSamples": {
+    "y:-5 scale:1.08 | spring:0.35s,bounce=0.4": "FrameNode"
+   },
+   "textEffect": {
+    "trigger=onMount token=line delay=0.2s opacity:0 y:7 | spring:,stiffness=400,damping=48": 3,
+    "trigger=onMount token=word delay=0.1s opacity:0 y:7 | spring:,stiffness=400,damping=48": 3
+   },
+   "ticker": {},
+   "loop": {
+    "rotate:360 | loop | tween:12s [0,0,1,1]": 1,
+    "rotate:360 | loop | tween:0.9s [0,0,1,1]": 1,
+    "scale:1.1 | mirror | tween:5.5s [0.44,0,0.56,1]": 2,
+    "scale:1.1 | mirror | tween:4.5s [0.44,0,0.56,1]": 2
+   },
+   "codeComponents": {
+    "TwoStyleReveal": 53,
+    "ArcFanGallery": 3,
+    "ReelTicker": 3
+   }
+  },
+  {
+   "dir": "Volta Furniture & Lighting (copy) [BqNvrVRtXUhGWefKXh0n]",
+   "title": "Volta Furniture & Lighting",
+   "appearNodes": 1120,
+   "appearClass": {
+    "entrance-fade": 35,
+    "reveal-up": 270,
+    "reveal-side": 231,
+    "reveal-scale": 87,
+    "reveal-fade": 2,
+    "entrance-rise": 210,
+    "entrance-transform": 135,
+    "entrance-scale": 120,
+    "reveal-transform": 30
+   },
+   "topAppear": [
+    [
+     "onMount | opacity0.34 scale0.01 | tween:0.76s [0.52,0.02,0.16,1]",
+     102
+    ],
+    [
+     "onInView | opacity0 x+44 | tween:0.72s [0.18,0.88,0.2,1]",
+     72
+    ],
+    [
+     "onInView | opacity0 scale0.18 rotate-28 | tween:0.65s [0.18,0.88,0.2,1]",
+     72
+    ],
+    [
+     "onInView | opacity0 x-18 | tween:0.61s [0.18,0.88,0.2,1]",
+     57
+    ],
+    [
+     "onInView | opacity0 y+21 | tween:0.67s [0.18,0.88,0.2,1]",
+     54
+    ],
+    [
+     "onMount | opacity0 y+24 | tween:0.66s [0.18,0.88,0.2,1]",
+     45
+    ],
+    [
+     "onInView | opacity0 x+24 | tween:0.63s [0.18,0.88,0.2,1]",
+     42
+    ],
+    [
+     "onMount | y+1012 | tween:0.89s [0.63,0.04,0.16,1]",
+     40
+    ]
+   ],
+   "topHover": [
+    [
+     "opacity:0.85 x:3 | tween:0.24s [0.2,0.85,0.28,1]",
+     129
+    ],
+    [
+     "opacity:0.96 x:7 | tween:0.38s [0.18,0.88,0.2,1]",
+     72
+    ],
+    [
+     "rotate:90 | tween:0.24s [0.2,0.85,0.28,1]",
+     24
+    ],
+    [
+     "y:-4 | tween:0.38s [0.18,0.88,0.2,1]",
+     24
+    ],
+    [
+     "scale:1.05 | tween:0.62s [0.23,0.7,0.19,1]",
+     24
+    ],
+    [
+     "opacity:0.94 | tween:0.42s [0.2,0.85,0.28,1]",
+     18
+    ]
+   ],
+   "hoverSamples": {
+    "opacity:0.85 x:3 | tween:0.24s [0.2,0.85,0.28,1]": "Materials & care",
+    "opacity:0.96 x:7 | tween:0.38s [0.18,0.88,0.2,1]": "Lacquer",
+    "opacity:0.94 | tween:0.42s [0.2,0.85,0.28,1]": "Material photograph",
+    "opacity:0.94 x:-4 y:-1 | tween:0.32s [0.18,0.88,0.2,1]": "Switch room",
+    "opacity:0.82 x:-2 | tween:0.24s [0.2,0.85,0.28,1]": "Arrange in 3D",
+    "opacity:0.94 y:-1 | tween:0.24s [0.2,0.85,0.28,1]": "Change light",
+    "rotate:90 | tween:0.24s [0.2,0.85,0.28,1]": "Lamp · product",
+    "opacity:0.8 | tween:0.24s [0.2,0.85,0.28,1]": "Volta home",
+    "y:-4 | tween:0.38s [0.18,0.88,0.2,1]": "Entry",
+    "scale:1.05 | tween:0.62s [0.23,0.7,0.19,1]": "Second photograph",
+    "opacity:0.95 y:-1 | tween:0.24s [0.2,0.85,0.28,1]": "Send enquiry · show when connected",
+    " | tween:0.89s [0.4,0.01,0.21,1]": "Dusk on hover",
+    "opacity:0.78 x:3 | tween:0.22s [0.18,0.88,0.2,1]": "View product",
+    "opacity:0.9 x:3 | tween:0.24s [0.2,0.85,0.28,1]": "Related product",
+    "opacity:0.94 y:-3 | tween:0.42s [0.2,0.85,0.28,1]": "Volta living room layout"
+   },
+   "textEffect": {
+    "trigger=onMount token=word delay=0.42s opacity:0 y:54 rotate:1 blur:5 | tween:0.84s [0.25,0.88,0.2,1]": 8,
+    "trigger=onMount token=word delay=0.13s opacity:0 y:47 rotate:1.5 blur:4 | tween:0.77s [0.23,0.88,0.22,1]": 3,
+    "trigger=onMount token=word delay=0.05s opacity:0 y:47 rotate:1.5 blur:4 | tween:0.77s [0.23,0.88,0.22,1]": 36,
+    "trigger=onMount token=character delay=0.05s opacity:0 y:47 rotate:1.5 blur:4 | tween:0.77s [0.23,0.88,0.22,1]": 9,
+    "trigger=onInView token=word delay=0.05s opacity:0 y:32 rotate:1.5 blur:4 | tween:0.77s [0.23,0.88,0.22,1]": 9,
+    "trigger=onInView token=word delay=0.07s opacity:0 y:28 rotate:1 blur:5 | tween:0.74s [0.18,0.88,0.2,1]": 21,
+    "trigger=onMount token=word delay=0.29s opacity:0 y:47 rotate:1.5 blur:4 | tween:0.77s [0.23,0.88,0.22,1]": 3,
+    "trigger=onInView token=word delay=0.04s opacity:0 y:32 rotate:1.5 blur:4 | tween:0.77s [0.23,0.88,0.22,1]": 3,
+    "trigger=onMount token=word delay=0.14s opacity:0 y:47 rotate:1.5 blur:4 | tween:0.77s [0.23,0.88,0.22,1]": 3,
+    "trigger=onMount token=word delay=0.12s opacity:0 y:47 rotate:1.5 blur:4 | tween:0.77s [0.23,0.88,0.22,1]": 3
+   },
+   "ticker": {},
+   "loop": {},
+   "codeComponents": {
+    "RoomPlanner": 12
+   }
+  },
+  {
+   "dir": "wedding (copy) [jcNgkGPmAIBZURb82Gae]",
+   "title": "wedding",
+   "appearNodes": 342,
+   "appearClass": {
+    "entrance-rise": 24,
+    "reveal-up": 55,
+    "reveal-fade": 15,
+    "reveal-scale": 31,
+    "reveal-side": 33,
+    "reveal-transform": 175,
+    "entrance-transform": 9
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 x-3 y-4 | tween:0.32s [0.22,1,0.36,1]",
+     75
+    ],
+    [
+     "onInView | opacity0 x+3 y-4 | tween:0.32s [0.22,1,0.36,1]",
+     75
+    ],
+    [
+     "onInView | opacity0 x+18 y+24 | tween:0.78s [0.22,1,0.36,1]",
+     12
+    ],
+    [
+     "onInView | opacity0 x-32 y+36 scale0.81 rotate-6 | tween:0.95s [0.22,1,0.36,1]",
+     12
+    ],
+    [
+     "onInView | opacity0 y+16 | tween:0.78s [0.22,1,0.36,1]",
+     11
+    ],
+    [
+     "onInView | opacity0 x+32 y+36 scale0.81 rotate6 | tween:0.95s [0.22,1,0.36,1]",
+     10
+    ],
+    [
+     "onInView | opacity0 x-18 y+24 | tween:0.78s [0.22,1,0.36,1]",
+     10
+    ],
+    [
+     "onInView | opacity0 y+15 | tween:0.95s [0.22,1,0.36,1]",
+     6
+    ]
+   ],
+   "topHover": [
+    [
+     "opacity:0.68 y:-2 | tween:0.28s [0.22,1,0.36,1]",
+     33
+    ],
+    [
+     " | tween:0.28s [0.22,1,0.36,1]",
+     15
+    ],
+    [
+     "scale:1.1 | tween:0.18s [0.22,1,0.36,1]",
+     6
+    ],
+    [
+     "y:-6 scale:1.02 | tween:0.28s [0.22,1,0.36,1]",
+     5
+    ],
+    [
+     "opacity:0.88 | spring:0.4s,bounce=0.2",
+     3
+    ],
+    [
+     "x:6 | tween:0.4s [0.22,1,0.36,1]",
+     3
+    ]
+   ],
+   "hoverSamples": {
+    "opacity:0.88 | spring:0.4s,bounce=0.2": "Return home →",
+    "opacity:0.68 y:-2 | tween:0.28s [0.22,1,0.36,1]": "RSVP",
+    " | tween:0.28s [0.22,1,0.36,1]": "Desktop · Hover underline",
+    "scale:1.1 | tween:0.18s [0.22,1,0.36,1]": "Pause or play hero images",
+    "x:6 | tween:0.4s [0.22,1,0.36,1]": "Desktop · R.S.V.P.",
+    "x:-6 | tween:0.4s [0.22,1,0.36,1]": "Desktop · Our story",
+    "y:-5 | tween:0.36s [0.22,1,0.36,1]": "Desktop · Return to the top",
+    "y:-33 rotate:4 | tween:0.6s [0.22,1,0.36,1]": "Enclosure",
+    "scale:1.05 | tween:0.62s [0.22,1,0.36,1]": "Desktop · Enlarge · Lake Como · western shore",
+    "scale:1.06 rotate:6 | tween:0.6s [0.22,1,0.36,1]": "Lake Como · postmark",
+    "y:-6 scale:1.02 | tween:0.28s [0.22,1,0.36,1]": "Ivory",
+    "scale:1.13 rotate:-1.5 | tween:1.1s [0.22,1,0.36,1]": "Ring detail · Lightbox",
+    "scale:1.09 rotate:1 | tween:1.1s [0.22,1,0.36,1]": "Café portrait · Lightbox"
+   },
+   "textEffect": {},
+   "ticker": {},
+   "loop": {},
+   "codeComponents": {}
+  },
+  {
+   "dir": "Workshop (copy) [pDj7A1tXkg7EeM6oXWat]",
+   "title": "Workshop",
+   "appearNodes": 94,
+   "appearClass": {
+    "entrance-rise": 9,
+    "reveal-up": 82,
+    "reveal-down": 3
+   },
+   "topAppear": [
+    [
+     "onInView | opacity0 y+40 | tween:0.7s [0.12,0.23,0.17,0.99]",
+     47
+    ],
+    [
+     "onInView | opacity0 y+30 scale0.9 | spring:1.5s,bounce=0.2",
+     15
+    ],
+    [
+     "onScrollTarget | opacity0 y+20 | tween:0.6s [0.12,0.23,0.17,0.99]",
+     12
+    ],
+    [
+     "onMount | opacity0 y+20 | tween:1s [0.12,0.23,0.17,0.99]",
+     6
+    ],
+    [
+     "onScrollTarget | opacity0 y+40 | tween:0.7s [0.12,0.23,0.17,0.99]",
+     6
+    ],
+    [
+     "onMount | opacity0 y+24 | tween:1.5s [0.12,0.23,0.17,0.99]",
+     3
+    ],
+    [
+     "onScrollDirection | opacity0 y-150 | spring:0.4s,bounce=0.2",
+     3
+    ],
+    [
+     "onInView | opacity0 y+20 | spring:,stiffness=300,damping=40",
+     2
+    ]
+   ],
+   "topHover": [],
+   "hoverSamples": {},
+   "textEffect": {
+    "trigger=onMount token=line delay=0.2s opacity:0 y:20 blur:10 | tween:0.7s [0.12,0.23,0.17,0.98]": 3,
+    "trigger=onMount token=word delay=0s opacity:0 y:12 blur:4 | tween:0.8s [0.12,0.23,0.17,0.98]": 3,
+    "trigger=onMount token=line delay=0.4s opacity:0 y:10 blur:10 | tween:1s [0.12,0.23,0.17,0.99]": 3,
+    "trigger=onMount token=word delay=0.3s opacity:0 y:10 blur:10 | tween:1s [0.12,0.23,0.17,0.99]": 3
+   },
+   "ticker": {
+    "velocity=60 dir=default": 6,
+    "velocity=60 dir=reverse": 3
+   },
+   "loop": {
+    "rotate:360 | loop | tween:1s [0,0,1,1]": 7
+   },
+   "codeComponents": {}
+  }
+ ],
+ "aggregate": {
+  "projects": 57,
+  "keys": {
+   "appearEffect": 12131,
+   "loopEffect": 460,
+   "textEffect": 1274,
+   "hoverEffect": 1979,
+   "flowEffect": 94,
+   "tickerEffect": 145,
+   "tapEffect": 519
+  },
+  "appearClasses": [
+   {
+    "key": "reveal-up",
+    "count": 7681
+   },
+   {
+    "key": "entrance-rise",
+    "count": 1466
+   },
+   {
+    "key": "reveal-fade",
+    "count": 602
+   },
+   {
+    "key": "reveal-transform",
+    "count": 590
+   },
+   {
+    "key": "reveal-side",
+    "count": 484
+   },
+   {
+    "key": "reveal-scale",
+    "count": 479
+   },
+   {
+    "key": "entrance-fade",
+    "count": 369
+   },
+   {
+    "key": "entrance-transform",
+    "count": 234
+   },
+   {
+    "key": "entrance-scale",
+    "count": 185
+   },
+   {
+    "key": "reveal-down",
+    "count": 41
+   }
+  ],
+  "appearTop": [
+   {
+    "key": "onInView | opacity0 y+20 | spring:1.5s,bounce=0",
+    "count": 525
+   },
+   {
+    "key": "onInView | opacity0 y+16 | tween:0.5s [0.16,1,0.3,1]",
+    "count": 495
+   },
+   {
+    "key": "onInView | opacity0 y+16 | tween:0.9s [0.22,1,0.36,1]",
+    "count": 415
+   },
+   {
+    "key": "onInView | opacity0 y+24 | tween:0.9s [0.22,1,0.36,1]",
+    "count": 412
+   },
+   {
+    "key": "onInView | opacity0 y+40 | tween:0.9s [0.22,1,0.36,1]",
+    "count": 276
+   },
+   {
+    "key": "onMount | opacity0 y+16 | tween:0.8s [0.22,1,0.36,1]",
+    "count": 231
+   },
+   {
+    "key": "onInView | opacity0 y+16 | tween:0.8s [0.22,1,0.36,1]",
+    "count": 228
+   },
+   {
+    "key": "onInView | opacity0 y+20 | tween:0.8s [0.2,0,0,1]",
+    "count": 210
+   },
+   {
+    "key": "onInView | opacity0 y+12 | tween:1.1s [0.22,1,0.36,1]",
+    "count": 199
+   },
+   {
+    "key": "onInView | opacity0 y+28 | tween:1.2s [0.22,1,0.36,1]",
+    "count": 197
+   },
+   {
+    "key": "onInView | opacity0 y+60 scale0.9 | spring:1.2s,bounce=0",
+    "count": 195
+   },
+   {
+    "key": "onInView | opacity0 | tween:0.8s [0.44,0,0.56,1]",
+    "count": 195
+   },
+   {
+    "key": "onInView | opacity0 y+20 | tween:0.7s [0.2,0,0,1]",
+    "count": 189
+   },
+   {
+    "key": "onInView | opacity0 y+80 | spring:,stiffness=121,damping=27",
+    "count": 175
+   },
+   {
+    "key": "onInView | opacity0 y+24 | tween:1.1s [0.2,0.7,0.1,1]",
+    "count": 144
+   },
+   {
+    "key": "onInView | opacity0 y+18 | tween:0.9s [0.22,1,0.36,1]",
+    "count": 136
+   },
+   {
+    "key": "onInView | opacity0 y+40 | tween:0.8s [0.22,1,0.36,1]",
+    "count": 130
+   },
+   {
+    "key": "onInView | opacity0 y+18 | tween:0.7s [0.2,0,0,1]",
+    "count": 129
+   },
+   {
+    "key": "onInView | opacity0 y+32 | tween:1s [0.22,1,0.36,1]",
+    "count": 104
+   },
+   {
+    "key": "onMount | opacity0.34 scale0.01 | tween:0.76s [0.52,0.02,0.16,1]",
+    "count": 102
+   },
+   {
+    "key": "onInView | opacity0 y+24 | tween:1s [0.22,1,0.36,1]",
+    "count": 101
+   },
+   {
+    "key": "onInView | opacity0 y+80 | spring:1s,bounce=0",
+    "count": 99
+   },
+   {
+    "key": "onInView | opacity0 y+40 scale0.9 | spring:1.2s,bounce=0",
+    "count": 98
+   },
+   {
+    "key": "onInView | opacity0 y+40 | tween:1s [0.22,1,0.36,1]",
+    "count": 96
+   },
+   {
+    "key": "onMount | opacity0 y+20 | spring:1.5s,bounce=0",
+    "count": 93
+   },
+   {
+    "key": "onMount | opacity0 | tween:0.3s [0.12,0.23,0.5,1]",
+    "count": 90
+   },
+   {
+    "key": "onInView | opacity0 y+24 | tween:0.8s [0.2,0.8,0.2,1]",
+    "count": 81
+   },
+   {
+    "key": "onInView | opacity0 y+24 | tween:0.9s [0.16,1,0.3,1]",
+    "count": 78
+   },
+   {
+    "key": "onInView | opacity0 y+40 | spring:1s,bounce=0",
+    "count": 75
+   },
+   {
+    "key": "onInView | opacity0 x-3 y-4 | tween:0.32s [0.22,1,0.36,1]",
+    "count": 75
+   },
+   {
+    "key": "onInView | opacity0 x+3 y-4 | tween:0.32s [0.22,1,0.36,1]",
+    "count": 75
+   },
+   {
+    "key": "onInView | opacity0 y+28 scale0.98 | spring:0.8s,bounce=0",
+    "count": 72
+   },
+   {
+    "key": "onInView | opacity0 x+44 | tween:0.72s [0.18,0.88,0.2,1]",
+    "count": 72
+   },
+   {
+    "key": "onInView | opacity0 scale0.18 rotate-28 | tween:0.65s [0.18,0.88,0.2,1]",
+    "count": 72
+   },
+   {
+    "key": "onInView | opacity0 y+20 | tween:0.9s [0.22,1,0.36,1]",
+    "count": 66
+   },
+   {
+    "key": "onInView | opacity0 y+20 | tween:0.5s [0.44,0,0.56,1]",
+    "count": 66
+   },
+   {
+    "key": "onInView | opacity0 y+40 | tween:1.1s [0.2,0.7,0.1,1]",
+    "count": 64
+   },
+   {
+    "key": "onInView | opacity0 y+16 | tween:1.1s [0.2,0.7,0.1,1]",
+    "count": 64
+   },
+   {
+    "key": "onInView | opacity0 y+20 | tween:1s [0.22,1,0.36,1]",
+    "count": 64
+   },
+   {
+    "key": "onInView | opacity0 | spring:1.5s,bounce=0",
+    "count": 63
+   }
+  ],
+  "transitions": [
+   {
+    "key": "spring:0.4s,bounce=0.2",
+    "count": 2081
+   },
+   {
+    "key": "spring:,stiffness=500,damping=60",
+    "count": 320
+   },
+   {
+    "key": "tween:0.6s [0.22,1,0.36,1]",
+    "count": 182
+   },
+   {
+    "key": "tween:0.3s [0.12,0.23,0.5,1]",
+    "count": 169
+   },
+   {
+    "key": "tween:0.4s [0.44,0,0.56,1]",
+    "count": 118
+   },
+   {
+    "key": "tween:0.08s [0,0,1,1]",
+    "count": 88
+   },
+   {
+    "key": "instant",
+    "count": 86
+   },
+   {
+    "key": "spring:0.6s,bounce=0",
+    "count": 84
+   },
+   {
+    "key": "spring:0.5s,bounce=0",
+    "count": 79
+   },
+   {
+    "key": "tween:0.2s [0.44,0,0.56,1]",
+    "count": 79
+   },
+   {
+    "key": "tween:0.3s [0.2,0,0,1]",
+    "count": 53
+   },
+   {
+    "key": "tween:0.2s [0.22,1,0.36,1]",
+    "count": 45
+   },
+   {
+    "key": "tween:0.3s [0.22,1,0.36,1]",
+    "count": 44
+   },
+   {
+    "key": "tween:0.25s [0.2,0.7,0.2,1]",
+    "count": 41
+   },
+   {
+    "key": "tween:0.4s [0.2,0.7,0.2,1]",
+    "count": 39
+   }
+  ],
+  "textEffects": [
+   {
+    "key": "trigger=onInView token=word delay=0s opacity:0 y:10 blur:4 | spring:1s,bounce=0",
+    "count": 184
+   },
+   {
+    "key": "trigger=onInView token=word delay=0s opacity:0 y:18 blur:10 | tween:1s [0.22,1,0.36,1]",
+    "count": 138
+   },
+   {
+    "key": "trigger=onInView token=element delay=0s opacity:0 y:14 blur:6 | tween:0.6s [0.2,0,0,1]",
+    "count": 78
+   },
+   {
+    "key": "trigger=onInView token=line delay=0.08s opacity:0 y:40 | tween:0.7s [0.16,1,0.3,1]",
+    "count": 75
+   },
+   {
+    "key": "trigger=onInView token=word delay=0.1s opacity:0 y:16 blur:6 | tween:0.7s [0.22,1,0.36,1]",
+    "count": 60
+   },
+   {
+    "key": "trigger=onInView token=word delay=0.05s opacity:0 y:60 rotate:6 blur:4 | spring:1.2s,bounce=0",
+    "count": 56
+   },
+   {
+    "key": "trigger=onMount token=element delay=0s opacity:0 y:14 blur:6 | tween:0.6s [0.2,0,0,1]",
+    "count": 42
+   },
+   {
+    "key": "trigger=onInView token=word delay=0s opacity:0 y:10 blur:5 | spring:0.6s,bounce=0",
+    "count": 37
+   },
+   {
+    "key": "trigger=onInView token=word delay=0.05s opacity:0 y:40 blur:8 | spring:1.1s,bounce=0",
+    "count": 36
+   },
+   {
+    "key": "trigger=onInView token=word delay=0.1s opacity:0 y:40 blur:8 | spring:1s,bounce=0",
+    "count": 36
+   },
+   {
+    "key": "trigger=onMount token=word delay=0.05s opacity:0 y:47 rotate:1.5 blur:4 | tween:0.77s [0.23,0.88,0.22,1]",
+    "count": 36
+   },
+   {
+    "key": "trigger=onMount token=character delay=0s opacity:0 | spring:0.4s,bounce=0",
+    "count": 31
+   },
+   {
+    "key": "trigger=onInView token=word delay=0.05s opacity:0 y:50 blur:10 | spring:,stiffness=180,damping=28",
+    "count": 30
+   },
+   {
+    "key": "trigger=onMount token=word delay=0.8s opacity:0 y:18 blur:10 | tween:1s [0.22,1,0.36,1]",
+    "count": 30
+   },
+   {
+    "key": "trigger=onInView token=character delay=0s opacity:0 y:60 | tween:0.9s [0.16,1,0.3,1]",
+    "count": 21
+   },
+   {
+    "key": "trigger=onInView token=word delay=0.07s opacity:0 y:28 rotate:1 blur:5 | tween:0.74s [0.18,0.88,0.2,1]",
+    "count": 21
+   },
+   {
+    "key": "trigger=onInView token=character delay=0s opacity:0 y:10 blur:10 | spring:0.4s,bounce=0",
+    "count": 18
+   },
+   {
+    "key": "trigger=onInView token=word delay=0.1s opacity:0 y:40 blur:8 | spring:1.1s,bounce=0",
+    "count": 16
+   },
+   {
+    "key": "trigger=onMount token=line delay=0s opacity:0 y:36 | tween:0.9s [0.22,1,0.36,1]",
+    "count": 16
+   },
+   {
+    "key": "trigger=onInView token=word delay=0s opacity:0 y:60 blur:10 | spring:0.9s,bounce=0",
+    "count": 15
+   }
+  ],
+  "hover": [
+   {
+    "key": "opacity:0.85 x:3 | tween:0.24s [0.2,0.85,0.28,1]",
+    "count": 129
+   },
+   {
+    "key": " | tween:0.28s [0.2,0.8,0.2,1]",
+    "count": 114
+   },
+   {
+    "key": "opacity:0.96 x:7 | tween:0.38s [0.18,0.88,0.2,1]",
+    "count": 72
+   },
+   {
+    "key": " | tween:0.2s [0.22,1,0.36,1]",
+    "count": 71
+   },
+   {
+    "key": " | tween:0.3s [0.22,1,0.36,1]",
+    "count": 68
+   },
+   {
+    "key": "x:4 | spring:0.3s,bounce=0.2",
+    "count": 66
+   },
+   {
+    "key": "opacity:0.85 | tween:0.4s [0.2,0.7,0.2,1]",
+    "count": 60
+   },
+   {
+    "key": " | tween:0.25s [0.22,1,0.36,1]",
+    "count": 49
+   },
+   {
+    "key": "scale:1.04 | spring:0.4s,bounce=0.2",
+    "count": 45
+   },
+   {
+    "key": "y:-6 | tween:0.5s [0.22,1,0.36,1]",
+    "count": 45
+   },
+   {
+    "key": " | tween:0.3s [0.12,0.23,0.5,1]",
+    "count": 44
+   },
+   {
+    "key": " | tween:0.2s [0.2,0.7,0.2,1]",
+    "count": 36
+   },
+   {
+    "key": " | tween:0.25s [0.2,0.8,0.2,1]",
+    "count": 36
+   },
+   {
+    "key": "opacity:0.55 | tween:0.25s [0.44,0,0.56,1]",
+    "count": 35
+   },
+   {
+    "key": " | spring:0.4s,bounce=0.2",
+    "count": 33
+   },
+   {
+    "key": "opacity:0.68 y:-2 | tween:0.28s [0.22,1,0.36,1]",
+    "count": 33
+   },
+   {
+    "key": "y:-6 | spring:0.5s,bounce=0.5",
+    "count": 32
+   },
+   {
+    "key": "opacity:0.75 | tween:0.28s [0.2,0.8,0.2,1]",
+    "count": 30
+   },
+   {
+    "key": "x:8 | spring:,stiffness=400,damping=20",
+    "count": 28
+   },
+   {
+    "key": " | spring:0.4s,bounce=0.3",
+    "count": 28
+   },
+   {
+    "key": " | spring:0.3s,bounce=0.2",
+    "count": 26
+   },
+   {
+    "key": " | spring:0.2s,bounce=0",
+    "count": 26
+   },
+   {
+    "key": "opacity:0.55 | tween:0.3s [0.22,1,0.36,1]",
+    "count": 24
+   },
+   {
+    "key": "scale:1.1 | tween:0.25s [0.22,1,0.36,1]",
+    "count": 24
+   },
+   {
+    "key": "opacity:0.8 | tween:0.3s [0.12,0.23,0.5,1]",
+    "count": 24
+   }
+  ],
+  "tickers": [
+   {
+    "key": "ticker velocity=50 dir=default",
+    "count": 25
+   },
+   {
+    "key": "ticker velocity=40 dir=default",
+    "count": 22
+   },
+   {
+    "key": "ticker velocity=10 dir=reverse",
+    "count": 18
+   },
+   {
+    "key": "ticker velocity=60 dir=default",
+    "count": 13
+   },
+   {
+    "key": "ticker velocity=20 dir=reverse",
+    "count": 9
+   },
+   {
+    "key": "ticker velocity=24 dir=default",
+    "count": 9
+   },
+   {
+    "key": "ticker velocity=60 dir=reverse",
+    "count": 7
+   },
+   {
+    "key": "ticker velocity=15 dir=reverse",
+    "count": 6
+   },
+   {
+    "key": "ticker velocity=15 dir=default",
+    "count": 6
+   },
+   {
+    "key": "ticker velocity=45 dir=reverse",
+    "count": 4
+   },
+   {
+    "key": "ticker velocity=45 dir=default",
+    "count": 4
+   },
+   {
+    "key": "ticker velocity=[object Object] dir=default",
+    "count": 4
+   }
+  ],
+  "loops": [
+   {
+    "key": "rotate:360 | loop | tween:1s [0,0,1,1]",
+    "count": 98
+   },
+   {
+    "key": "y:-8 | mirror | tween:2.4s [0.45,0,0.55,1]",
+    "count": 18
+   },
+   {
+    "key": "opacity:0.2 scale:1.1 | mirror | tween:1s [0,0,1,1]",
+    "count": 15
+   },
+   {
+    "key": "x:-30 y:30 rotate:-41 | mirror | tween:11s [0.45,0,0.55,1]",
+    "count": 12
+   },
+   {
+    "key": "x:27 y:72 rotate:37 | mirror | tween:9.5s [0.45,0,0.55,1]",
+    "count": 12
+   },
+   {
+    "key": "x:-24 y:58 rotate:-33 | mirror | tween:8s [0.45,0,0.55,1]",
+    "count": 12
+   },
+   {
+    "key": "x:21 y:44 rotate:29 | mirror | tween:6.5s [0.45,0,0.55,1]",
+    "count": 12
+   },
+   {
+    "key": "x:-18 y:30 rotate:-25 | mirror | tween:5s [0.45,0,0.55,1]",
+    "count": 12
+   },
+   {
+    "key": "rotate:125 | mirror | tween:1.4s [0.7,0,0.2,1]",
+    "count": 10
+   },
+   {
+    "key": "rotate:-160 | mirror | tween:1.4s [0.7,0,0.2,1]",
+    "count": 10
+   },
+   {
+    "key": "rotate:360 | loop | tween:30s [0,0,1,1]",
+    "count": 10
+   },
+   {
+    "key": "rotate:360 | loop | tween:10s [0,0,1,1]",
+    "count": 8
+   },
+   {
+    "key": "scale:0.75 | mirror | tween:2s [0,0,1,1]",
+    "count": 8
+   },
+   {
+    "key": "opacity:0 | loop | tween:1s [0.35,0,0.5,1]",
+    "count": 6
+   },
+   {
+    "key": "x:-42 y:30 rotate:-57 | mirror | tween:9.5s [0.45,0,0.55,1]",
+    "count": 6
+   }
+  ],
+  "codeComponents": [
+   {
+    "key": "Grain",
+    "count": 103
+   },
+   {
+    "key": "Step In",
+    "count": 102
+   },
+   {
+    "key": "PaperEdge",
+    "count": 90
+   },
+   {
+    "key": "Bead Touch",
+    "count": 75
+   },
+   {
+    "key": "TwoStyleReveal",
+    "count": 53
+   },
+   {
+    "key": "TestoFoto",
+    "count": 48
+   },
+   {
+    "key": "LivingPainting",
+    "count": 48
+   },
+   {
+    "key": "DitherBG",
+    "count": 45
+   },
+   {
+    "key": "Counter",
+    "count": 42
+   },
+   {
+    "key": "Grana",
+    "count": 33
+   },
+   {
+    "key": "SpectrumLines",
+    "count": 33
+   },
+   {
+    "key": "ProjectIllustration",
+    "count": 32
+   },
+   {
+    "key": "PromptCard",
+    "count": 31
+   },
+   {
+    "key": "CountUp",
+    "count": 30
+   },
+   {
+    "key": "ProductImage",
+    "count": 27
+   },
+   {
+    "key": "Ritaglio",
+    "count": 27
+   },
+   {
+    "key": "ButtonDots",
+    "count": 27
+   },
+   {
+    "key": "PixelFill",
+    "count": 26
+   },
+   {
+    "key": "Player",
+    "count": 24
+   },
+   {
+    "key": "ParallaxMedia",
+    "count": 24
+   },
+   {
+    "key": "CardVideo",
+    "count": 23
+   },
+   {
+    "key": "SmoothScroll",
+    "count": 22
+   },
+   {
+    "key": "FotoParallax",
+    "count": 21
+   },
+   {
+    "key": "GlassStory",
+    "count": 19
+   },
+   {
+    "key": "Path Bar",
+    "count": 18
+   },
+   {
+    "key": "Card Arrow",
+    "count": 18
+   },
+   {
+    "key": "TestoPressato",
+    "count": 17
+   },
+   {
+    "key": "ParolaFoto",
+    "count": 16
+   },
+   {
+    "key": "ThemeToggle",
+    "count": 16
+   },
+   {
+    "key": "MockupScreen",
+    "count": 16
+   },
+   {
+    "key": "SeriesCard",
+    "count": 15
+   },
+   {
+    "key": "ChromaRing",
+    "count": 15
+   },
+   {
+    "key": "PhotoCurtain",
+    "count": 15
+   },
+   {
+    "key": "TicketShape",
+    "count": 13
+   },
+   {
+    "key": "TwinObject",
+    "count": 12
+   },
+   {
+    "key": "Network",
+    "count": 12
+   },
+   {
+    "key": "LegalContents",
+    "count": 12
+   },
+   {
+    "key": "LiveClockTicker",
+    "count": 12
+   },
+   {
+    "key": "RoomPlanner",
+    "count": 12
+   },
+   {
+    "key": "Add To Cart",
+    "count": 11
+   },
+   {
+    "key": "IdentityPlatformSurface",
+    "count": 10
+   },
+   {
+    "key": "Wordmark",
+    "count": 9
+   },
+   {
+    "key": "Scaletta",
+    "count": 9
+   },
+   {
+    "key": "Crossfader",
+    "count": 9
+   },
+   {
+    "key": "Preloader",
+    "count": 9
+   },
+   {
+    "key": "ContactPrintNavigation",
+    "count": 9
+   },
+   {
+    "key": "PageTint",
+    "count": 9
+   },
+   {
+    "key": "TierSwitch",
+    "count": 9
+   },
+   {
+    "key": "Oculo Case Piece",
+    "count": 9
+   },
+   {
+    "key": "DocsToC",
+    "count": 9
+   },
+   {
+    "key": "ScrollReveal",
+    "count": 9
+   },
+   {
+    "key": "Crosshair",
+    "count": 9
+   },
+   {
+    "key": "ListingCard",
+    "count": 9
+   },
+   {
+    "key": "FaqList",
+    "count": 9
+   },
+   {
+    "key": "CaseStack",
+    "count": 9
+   },
+   {
+    "key": "Smooth Scroll",
+    "count": 9
+   },
+   {
+    "key": "Edge Blur",
+    "count": 9
+   },
+   {
+    "key": "LiveReadout",
+    "count": 8
+   },
+   {
+    "key": "BehaviorSettings",
+    "count": 8
+   },
+   {
+    "key": "Agent Portrait",
+    "count": 8
+   },
+   {
+    "key": "SyntaxHighlighter",
+    "count": 8
+   },
+   {
+    "key": "ValueEstimate",
+    "count": 7
+   },
+   {
+    "key": "FilmToggle",
+    "count": 6
+   },
+   {
+    "key": "FooterCan",
+    "count": 6
+   },
+   {
+    "key": "TitoloTraccia",
+    "count": 6
+   },
+   {
+    "key": "Finestrini",
+    "count": 6
+   },
+   {
+    "key": "CaricamentoDisco",
+    "count": 6
+   },
+   {
+    "key": "LogoNV",
+    "count": 6
+   },
+   {
+    "key": "Loader",
+    "count": 6
+   },
+   {
+    "key": "PageTransition",
+    "count": 6
+   },
+   {
+    "key": "ReadingProgress",
+    "count": 6
+   },
+   {
+    "key": "Cart Drawer",
+    "count": 6
+   },
+   {
+    "key": "Pixel Bar",
+    "count": 6
+   },
+   {
+    "key": "SitemapMenu",
+    "count": 6
+   },
+   {
+    "key": "Local Time",
+    "count": 6
+   },
+   {
+    "key": "Pixel Map",
+    "count": 6
+   },
+   {
+    "key": "Nova",
+    "count": 6
+   },
+   {
+    "key": "PixelNavLink",
+    "count": 6
+   },
+   {
+    "key": "ScrollWordRoll",
+    "count": 6
+   },
+   {
+    "key": "PixelCycler",
+    "count": 6
+   }
+  ]
+ }
+}

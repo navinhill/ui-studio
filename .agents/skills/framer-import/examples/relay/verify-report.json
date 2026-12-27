@@ -1,0 +1,44 @@
+{
+ "project": "relay",
+ "verifiedAt": "2026-12-27T10:20:29.538Z",
+ "pages": 2,
+ "totals": {
+  "nodes": 1378,
+  "cc": 0,
+  "live": 0,
+  "ccErr": 0,
+  "fallbacks": 0,
+  "brokenImgs": 0,
+  "pageErrors": 0
+ },
+ "details": [
+  {
+   "file": "index.html",
+   "sh": 5430,
+   "sw": 1440,
+   "nodes": 1357,
+   "cc": 0,
+   "live": 0,
+   "ccErr": 0,
+   "ccErrMsg": [],
+   "fallbacks": 0,
+   "ext": 0,
+   "brokenImgs": 0,
+   "errors": []
+  },
+  {
+   "file": "404.html",
+   "sh": 900,
+   "sw": 1440,
+   "nodes": 21,
+   "cc": 0,
+   "live": 0,
+   "ccErr": 0,
+   "ccErrMsg": [],
+   "fallbacks": 0,
+   "ext": 0,
+   "brokenImgs": 0,
+   "errors": []
+  }
+ ]
+}

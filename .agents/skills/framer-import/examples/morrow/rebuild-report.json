@@ -1,0 +1,509 @@
+{
+  "project": {
+    "id": "jrx14Q26o9sxQasIR4lE",
+    "title": "Morrow - Consultant Website Template (copy)",
+    "treeTitle": "Morrow - Consultant Website Template (copy)",
+    "url": "https://framer.com/projects/jrx14Q26o9sxQasIR4lE",
+    "createdAt": "2026-12-24T04:56:51.366Z",
+    "updatedAt": "2026-12-24T04:56:51.366Z",
+    "workspace": null
+  },
+  "builtAt": "2026-12-27T10:15:51.198Z",
+  "pages": [
+    {
+      "route": "/",
+      "file": "index.html",
+      "page": "Home",
+      "kind": "page",
+      "title": "Home",
+      "bytes": 1403850
+    },
+    {
+      "route": "/about",
+      "file": "about.html",
+      "page": "About",
+      "kind": "page",
+      "title": "About",
+      "bytes": 833439
+    },
+    {
+      "route": "/services",
+      "file": "services.html",
+      "page": "Services",
+      "kind": "page",
+      "title": "Services",
+      "bytes": 681504
+    },
+    {
+      "route": "/services/growth-strategy",
+      "file": "services/growth-strategy.html",
+      "page": "Service",
+      "kind": "detail",
+      "title": "Service — growth-strategy",
+      "bytes": 422947
+    },
+    {
+      "route": "/services/pricing-and-packaging",
+      "file": "services/pricing-and-packaging.html",
+      "page": "Service",
+      "kind": "detail",
+      "title": "Service — pricing-and-packaging",
+      "bytes": 422891
+    },
+    {
+      "route": "/services/operating-model",
+      "file": "services/operating-model.html",
+      "page": "Service",
+      "kind": "detail",
+      "title": "Service — operating-model",
+      "bytes": 423023
+    },
+    {
+      "route": "/services/go-to-market",
+      "file": "services/go-to-market.html",
+      "page": "Service",
+      "kind": "detail",
+      "title": "Service — go-to-market",
+      "bytes": 422941
+    },
+    {
+      "route": "/services/due-diligence",
+      "file": "services/due-diligence.html",
+      "page": "Service",
+      "kind": "detail",
+      "title": "Service — due-diligence",
+      "bytes": 422852
+    },
+    {
+      "route": "/services/leadership-advisory",
+      "file": "services/leadership-advisory.html",
+      "page": "Service",
+      "kind": "detail",
+      "title": "Service — leadership-advisory",
+      "bytes": 422904
+    },
+    {
+      "route": "/work",
+      "file": "work.html",
+      "page": "Work",
+      "kind": "page",
+      "title": "Work",
+      "bytes": 784384
+    },
+    {
+      "route": "/work/norrbrook",
+      "file": "work/norrbrook.html",
+      "page": "Case Study",
+      "kind": "detail",
+      "title": "Case Study — norrbrook",
+      "bytes": 389712
+    },
+    {
+      "route": "/work/velda-foods",
+      "file": "work/velda-foods.html",
+      "page": "Case Study",
+      "kind": "detail",
+      "title": "Case Study — velda-foods",
+      "bytes": 389332
+    },
+    {
+      "route": "/work/ardent-engineering",
+      "file": "work/ardent-engineering.html",
+      "page": "Case Study",
+      "kind": "detail",
+      "title": "Case Study — ardent-engineering",
+      "bytes": 389165
+    },
+    {
+      "route": "/work/lowmoor-capital",
+      "file": "work/lowmoor-capital.html",
+      "page": "Case Study",
+      "kind": "detail",
+      "title": "Case Study — lowmoor-capital",
+      "bytes": 389159
+    },
+    {
+      "route": "/work/fennick-home",
+      "file": "work/fennick-home.html",
+      "page": "Case Study",
+      "kind": "detail",
+      "title": "Case Study — fennick-home",
+      "bytes": 389014
+    },
+    {
+      "route": "/work/saltmarsh-architects",
+      "file": "work/saltmarsh-architects.html",
+      "page": "Case Study",
+      "kind": "detail",
+      "title": "Case Study — saltmarsh-architects",
+      "bytes": 389256
+    },
+    {
+      "route": "/pricing",
+      "file": "pricing.html",
+      "page": "Pricing",
+      "kind": "page",
+      "title": "Pricing",
+      "bytes": 600185
+    },
+    {
+      "route": "/insights",
+      "file": "insights.html",
+      "page": "Insights",
+      "kind": "page",
+      "title": "Insights",
+      "bytes": 389001
+    },
+    {
+      "route": "/insights/how-to-raise-prices-without-losing-your-best-customers",
+      "file": "insights/how-to-raise-prices-without-losing-your-best-customers.html",
+      "page": "Post",
+      "kind": "detail",
+      "title": "Post — how-to-raise-prices-without-losing-your-best-customers",
+      "bytes": 348001
+    },
+    {
+      "route": "/insights/why-operating-model-projects-stall-in-month-three",
+      "file": "insights/why-operating-model-projects-stall-in-month-three.html",
+      "page": "Post",
+      "kind": "detail",
+      "title": "Post — why-operating-model-projects-stall-in-month-three",
+      "bytes": 347418
+    },
+    {
+      "route": "/insights/what-a-board-wants-from-a-strategy-review",
+      "file": "insights/what-a-board-wants-from-a-strategy-review.html",
+      "page": "Post",
+      "kind": "detail",
+      "title": "Post — what-a-board-wants-from-a-strategy-review",
+      "bytes": 346999
+    },
+    {
+      "route": "/insights/five-numbers-to-check-before-you-buy-a-company",
+      "file": "insights/five-numbers-to-check-before-you-buy-a-company.html",
+      "page": "Post",
+      "kind": "detail",
+      "title": "Post — five-numbers-to-check-before-you-buy-a-company",
+      "bytes": 346429
+    },
+    {
+      "route": "/insights/moving-sales-off-the-founders-desk",
+      "file": "insights/moving-sales-off-the-founders-desk.html",
+      "page": "Post",
+      "kind": "detail",
+      "title": "Post — moving-sales-off-the-founders-desk",
+      "bytes": 347029
+    },
+    {
+      "route": "/insights/running-a-leadership-offsite-that-ends-with-decisions",
+      "file": "insights/running-a-leadership-offsite-that-ends-with-decisions.html",
+      "page": "Post",
+      "kind": "detail",
+      "title": "Post — running-a-leadership-offsite-that-ends-with-decisions",
+      "bytes": 346533
+    },
+    {
+      "route": "/insights/what-to-fix-first-after-a-funding-round",
+      "file": "insights/what-to-fix-first-after-a-funding-round.html",
+      "page": "Post",
+      "kind": "detail",
+      "title": "Post — what-to-fix-first-after-a-funding-round",
+      "bytes": 345961
+    },
+    {
+      "route": "/insights/how-to-stop-discounting-without-losing-deals",
+      "file": "insights/how-to-stop-discounting-without-losing-deals.html",
+      "page": "Post",
+      "kind": "detail",
+      "title": "Post — how-to-stop-discounting-without-losing-deals",
+      "bytes": 344837
+    },
+    {
+      "route": "/insights/pricing-a-new-product-before-you-have-data",
+      "file": "insights/pricing-a-new-product-before-you-have-data.html",
+      "page": "Post",
+      "kind": "detail",
+      "title": "Post — pricing-a-new-product-before-you-have-data",
+      "bytes": 344521
+    },
+    {
+      "route": "/careers",
+      "file": "careers.html",
+      "page": "Careers",
+      "kind": "page",
+      "title": "Careers",
+      "bytes": 350726
+    },
+    {
+      "route": "/careers/senior-consultant-pricing",
+      "file": "careers/senior-consultant-pricing.html",
+      "page": "Role",
+      "kind": "detail",
+      "title": "Role — senior-consultant-pricing",
+      "bytes": 312610
+    },
+    {
+      "route": "/careers/consultant-operations",
+      "file": "careers/consultant-operations.html",
+      "page": "Role",
+      "kind": "detail",
+      "title": "Role — consultant-operations",
+      "bytes": 312589
+    },
+    {
+      "route": "/careers/research-analyst",
+      "file": "careers/research-analyst.html",
+      "page": "Role",
+      "kind": "detail",
+      "title": "Role — research-analyst",
+      "bytes": 312593
+    },
+    {
+      "route": "/careers/office-and-operations-lead",
+      "file": "careers/office-and-operations-lead.html",
+      "page": "Role",
+      "kind": "detail",
+      "title": "Role — office-and-operations-lead",
+      "bytes": 312606
+    },
+    {
+      "route": "/contact",
+      "file": "contact.html",
+      "page": "Contact",
+      "kind": "page",
+      "title": "Contact",
+      "bytes": 388171
+    },
+    {
+      "route": "/404",
+      "file": "404.html",
+      "page": "404",
+      "kind": "page",
+      "title": "404",
+      "bytes": 221788
+    },
+    {
+      "route": "/privacy",
+      "file": "privacy.html",
+      "page": "Privacy",
+      "kind": "page",
+      "title": "Privacy",
+      "bytes": 242989
+    },
+    {
+      "route": "/terms",
+      "file": "terms.html",
+      "page": "Terms",
+      "kind": "page",
+      "title": "Terms",
+      "bytes": 249143
+    }
+  ],
+  "counts": {
+    "nodesSerialized": 9640,
+    "nodesRaw": 9640,
+    "inventoryNodes": 9640,
+    "pageCount": 15,
+    "pages": [
+      {
+        "id": "Bmyq3orkh",
+        "name": "Terms",
+        "kids": 3,
+        "path": "/terms"
+      },
+      {
+        "id": "hwU9uwNXi",
+        "name": "Privacy",
+        "kids": 3,
+        "path": "/privacy"
+      },
+      {
+        "id": "BN1qP2oPl",
+        "name": "404",
+        "kids": 3,
+        "path": "/404"
+      },
+      {
+        "id": "W3lQxqMz7",
+        "name": "Contact",
+        "kids": 3,
+        "path": "/contact"
+      },
+      {
+        "id": "g64dcYgxm",
+        "name": "Role",
+        "kids": 3,
+        "path": "/careers/:tkENGDZp8"
+      },
+      {
+        "id": "X_gUofWc6",
+        "name": "Careers",
+        "kids": 3,
+        "path": "/careers"
+      },
+      {
+        "id": "CV74L4HJb",
+        "name": "Post",
+        "kids": 3,
+        "path": "/insights/:rA8_cDi4i"
+      },
+      {
+        "id": "XfMzAopi8",
+        "name": "Insights",
+        "kids": 3,
+        "path": "/insights"
+      },
+      {
+        "id": "KFT0qZfv9",
+        "name": "Pricing",
+        "kids": 3,
+        "path": "/pricing"
+      },
+      {
+        "id": "L5tCFzbaq",
+        "name": "Case Study",
+        "kids": 3,
+        "path": "/work/:Dw0xABUbd"
+      },
+      {
+        "id": "ZgnoFp0ku",
+        "name": "Work",
+        "kids": 3,
+        "path": "/work"
+      },
+      {
+        "id": "ZUqQQ6ihP",
+        "name": "Service",
+        "kids": 3,
+        "path": "/services/:gTNX91F1T"
+      },
+      {
+        "id": "C4HsuI8Rp",
+        "name": "Services",
+        "kids": 3,
+        "path": "/services"
+      },
+      {
+        "id": "hk_h4ifYo",
+        "name": "About",
+        "kids": 3,
+        "path": "/about"
+      },
+      {
+        "id": "augiA20Il",
+        "name": "Home",
+        "kids": 3,
+        "path": "/"
+      }
+    ],
+    "designPageCount": 0,
+    "designPages": [],
+    "collectionCount": 9,
+    "collections": [
+      {
+        "id": "yl8F5d3GE",
+        "name": "Topics",
+        "kids": 4
+      },
+      {
+        "id": "L1JfSSOKU",
+        "name": "Clients",
+        "kids": 8
+      },
+      {
+        "id": "SQm2RWGxG",
+        "name": "Questions",
+        "kids": 12
+      },
+      {
+        "id": "W4tk2XIDm",
+        "name": "Reviews",
+        "kids": 10
+      },
+      {
+        "id": "tkENGDZp8",
+        "name": "Roles",
+        "kids": 4
+      },
+      {
+        "id": "QLBJvkoIJ",
+        "name": "Team",
+        "kids": 8
+      },
+      {
+        "id": "rA8_cDi4i",
+        "name": "Posts",
+        "kids": 9
+      },
+      {
+        "id": "gTNX91F1T",
+        "name": "Services",
+        "kids": 6
+      },
+      {
+        "id": "Dw0xABUbd",
+        "name": "Cases",
+        "kids": 6
+      }
+    ],
+    "collectionItemNodes": 67,
+    "componentCanvas": 10,
+    "componentCodeFiles": 10,
+    "externalModules": 1,
+    "codeFiles": 10,
+    "codeFileNodesInTree": 10,
+    "codeErrors": 0,
+    "assetRefsUnique": 87,
+    "assetRefsTotal": 980,
+    "assetDownloaded": 87,
+    "assetCached": 0,
+    "assetFailed": 0,
+    "externalUrlCount": 4,
+    "otherDataSchemes": {},
+    "inlineDataImages": 0,
+    "locales": 1,
+    "localizationGlossary": 0,
+    "redirects": 0,
+    "rewrites": 0,
+    "customCodeNodes": 1,
+    "headerNodes": 0,
+    "firewallRuleNodes": 0,
+    "translationsNodes": 6992,
+    "translationsWithEs": 6992,
+    "translationSettingsNodes": 1
+  },
+  "stats": {
+    "visited": 35887,
+    "rendered": 34357,
+    "byType": {},
+    "skippedHidden": 754,
+    "skippedEmptyRepeat": 0,
+    "overlays": 0,
+    "codeInstances": 632,
+    "externalInstances": 36,
+    "localInstances": 3300,
+    "unresolvedRefs": 0,
+    "unresolvedTokens": [],
+    "unknownTransforms": [],
+    "unknownTypes": {},
+    "warnings": [],
+    "repeatItems": 0,
+    "iconsMissing": [],
+    "errors": [],
+    "overrideNodes": 0,
+    "placeholderNodes": 108,
+    "missingComponents": [
+      "Locale Selector (57FhkldN9P7x88MqAEaR)"
+    ],
+    "byType.RichTextNode": 9340
+  },
+  "unresolvedRefs": [],
+  "fonts": {
+    "Instrument Sans": [
+      400,
+      500,
+      600
+    ]
+  },
+  "siteDir": "C:\\Users\\james\\projects\\software\\framer-templates-rebuilt\\morrow\\site"
+}

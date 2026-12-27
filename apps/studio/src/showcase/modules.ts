@@ -34,6 +34,10 @@ const loadAsciiShowcase = () => import("./ascii/AsciiShowcase")
 // Motion & Backgrounds
 const loadMotionPrimitives = () => import("./motion/motion-primitives")
 const loadPadelTemplate = () => import("./templates/padel-club")
+const loadHiveTemplate = () => import("./templates/hive")
+const loadRelayTemplate = () => import("./templates/relay")
+const loadMorphTemplate = () => import("./templates/morph")
+const loadMorrowTemplate = () => import("./templates/morrow")
 const loadBackgrounds = () => import("./backgrounds/backgrounds-suite")
 
 // Forms, Hooks, Examples, Alerts, UI Effects, Galleries, Missing Demos
@@ -203,6 +207,10 @@ const curatedComponents: Record<string, Loader> = {
 
   // Templates
   "showcase/templates#padel-club": pickExport(loadPadelTemplate, "PadelClubTemplateDemo"),
+  "showcase/templates#hive": pickExport(loadHiveTemplate, "HiveTemplateDemo"),
+  "showcase/templates#relay": pickExport(loadRelayTemplate, "RelayTemplateDemo"),
+  "showcase/templates#morph": pickExport(loadMorphTemplate, "MorphTemplateDemo"),
+  "showcase/templates#morrow": pickExport(loadMorrowTemplate, "MorrowTemplateDemo"),
 
   // Backgrounds
   "showcase/backgrounds#background-canvas": pickExport(loadBackgrounds, "BackgroundCanvasDemo"),
@@ -1105,6 +1113,34 @@ const templatesSubgroups: CatalogSubgroup[] = [
         "Sports-club site template converted from a Framer archive project, covering all 26 source routes in 12 pages: home, courts and pricing, coaching and juniors, coaches list with CMS coach profiles, memberships with plan comparison, CMS events list and event detail, about and timeline, visit form, legal pages and 404. Copy and media live in replaceable content slots; motion comes from @navin_hill/ui-studio-motion.",
         "packages/templates/src/templates/padel-club/index.tsx",
         [mkDemo("template-padel-club", "showcase/templates#padel-club")],
+      ),
+      mkItem(
+        "hive",
+        "Hive",
+        "Editorial product site template converted from a Framer archive project, covering all 6 source routes: home, about, pricing, contact, legal (tabbed documents) and a pixel 404. Brief-splitting hero, scroll-driven dashboard story, interactive brief-to-jobs diagram, pricing comparison, contact form and live numbers - all copy, media and navigation in replaceable content slots, with motion from @navin_hill/ui-studio-motion.",
+        "packages/templates/src/templates/hive/index.tsx",
+        [mkDemo("template-hive", "showcase/templates#hive")],
+      ),
+      mkItem(
+        "relay",
+        "Relay",
+        "One-page SaaS landing template converted from a Framer archive project, covering its 2 source routes (home and 404): split hero with an interactive Board / List / Timeline workspace preview, pastel value cards, feature spotlights, workflow tiles, pricing tiers and an accessible FAQ accordion. Copy, media and navigation live in replaceable content slots; motion comes from @navin_hill/ui-studio-motion.",
+        "packages/templates/src/templates/relay/index.tsx",
+        [mkDemo("template-relay", "showcase/templates#relay")],
+      ),
+      mkItem(
+        "morph",
+        "Morph",
+        "Designer portfolio template converted from a Framer archive project, covering all 10 source routes in 7 pages: home with live clock hero and sticky project cycler, work collection, CMS case studies with seven editorial chapters, about, long-form guide, contact and 404. Grain, pixel wipe, parallax, marquee and text reveals come from @navin_hill/ui-studio-motion; copy, media and navigation live in replaceable content slots.",
+        "packages/templates/src/templates/morph/index.tsx",
+        [mkDemo("template-morph", "showcase/templates#morph")],
+      ),
+      mkItem(
+        "morrow",
+        "Morrow",
+        "Strategy and operations consultancy template converted from a Framer archive project, covering all 36 source routes in 15 pages: home, about, services with CMS service detail, work with CMS case studies, company-size pricing, insights with article pages, careers with open roles, contact form, privacy and terms, and 404. Copy, media and navigation live in replaceable content slots; motion comes from @navin_hill/ui-studio-motion.",
+        "packages/templates/src/templates/morrow/index.tsx",
+        [mkDemo("template-morrow", "showcase/templates#morrow")],
       ),
     ],
   },

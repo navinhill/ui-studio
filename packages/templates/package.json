@@ -15,7 +15,11 @@
   "exports": {
     ".": "./src/index.ts",
     "./react": "./src/react.tsx",
-    "./padel-club": "./src/templates/padel-club/index.tsx"
+    "./padel-club": "./src/templates/padel-club/index.tsx",
+    "./hive": "./src/templates/hive/index.tsx",
+    "./relay": "./src/templates/relay/index.tsx",
+    "./morph": "./src/templates/morph/index.tsx",
+    "./morrow": "./src/templates/morrow/index.tsx"
   },
   "publishConfig": {
     "access": "public",
@@ -33,6 +37,22 @@
       "./padel-club": {
         "types": "./dist/templates/padel-club/index.d.ts",
         "import": "./dist/templates/padel-club/index.js"
+      },
+      "./hive": {
+        "types": "./dist/templates/hive/index.d.ts",
+        "import": "./dist/templates/hive/index.js"
+      },
+      "./relay": {
+        "types": "./dist/templates/relay/index.d.ts",
+        "import": "./dist/templates/relay/index.js"
+      },
+      "./morph": {
+        "types": "./dist/templates/morph/index.d.ts",
+        "import": "./dist/templates/morph/index.js"
+      },
+      "./morrow": {
+        "types": "./dist/templates/morrow/index.d.ts",
+        "import": "./dist/templates/morrow/index.js"
       }
     }
   },

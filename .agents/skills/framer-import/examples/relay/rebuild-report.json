@@ -1,0 +1,120 @@
+{
+  "project": {
+    "id": "FqIANqjLkAUIvxWRApdY",
+    "title": "Relay — SaaS Landing Page (copy)",
+    "treeTitle": "Relay — SaaS Landing Page (copy)",
+    "url": "https://framer.com/projects/FqIANqjLkAUIvxWRApdY",
+    "createdAt": "2026-12-24T05:00:08.357Z",
+    "updatedAt": "2026-12-24T05:00:08.357Z",
+    "workspace": null
+  },
+  "builtAt": "2026-12-27T10:15:48.914Z",
+  "pages": [
+    {
+      "route": "/",
+      "file": "index.html",
+      "page": "Home",
+      "kind": "page",
+      "title": "Home",
+      "bytes": 729310
+    },
+    {
+      "route": "/404",
+      "file": "404.html",
+      "page": "404",
+      "kind": "page",
+      "title": "404",
+      "bytes": 14027
+    }
+  ],
+  "counts": {
+    "nodesSerialized": 6464,
+    "nodesRaw": 6464,
+    "inventoryNodes": 6464,
+    "pageCount": 2,
+    "pages": [
+      {
+        "id": "GlwW6Uqkm",
+        "name": "404",
+        "kids": 3,
+        "path": "/404"
+      },
+      {
+        "id": "augiA20Il",
+        "name": "Home",
+        "kids": 3,
+        "path": "/"
+      }
+    ],
+    "designPageCount": 1,
+    "designPages": [
+      {
+        "id": "vSKoWH8ld",
+        "name": "Start here · Marketplace kit",
+        "kids": 3
+      }
+    ],
+    "collectionCount": 0,
+    "collections": [],
+    "collectionItemNodes": 0,
+    "componentCanvas": 2,
+    "componentCodeFiles": 0,
+    "externalModules": 0,
+    "codeFiles": 0,
+    "codeFileNodesInTree": 0,
+    "codeErrors": 0,
+    "assetRefsUnique": 4,
+    "assetRefsTotal": 12,
+    "assetDownloaded": 4,
+    "assetCached": 0,
+    "assetFailed": 0,
+    "externalUrlCount": 0,
+    "otherDataSchemes": {},
+    "inlineDataImages": 0,
+    "locales": 0,
+    "localizationGlossary": 0,
+    "redirects": 0,
+    "rewrites": 0,
+    "customCodeNodes": 0,
+    "headerNodes": 0,
+    "firewallRuleNodes": 0
+  },
+  "stats": {
+    "visited": 1402,
+    "rendered": 1378,
+    "byType": {},
+    "skippedHidden": 24,
+    "skippedEmptyRepeat": 0,
+    "overlays": 0,
+    "codeInstances": 0,
+    "externalInstances": 0,
+    "localInstances": 15,
+    "unresolvedRefs": 0,
+    "unresolvedTokens": [],
+    "unknownTransforms": [],
+    "unknownTypes": {},
+    "warnings": [],
+    "repeatItems": 0,
+    "iconsMissing": [],
+    "errors": [],
+    "overrideNodes": 0,
+    "placeholderNodes": 0,
+    "missingComponents": [],
+    "byType.RichTextNode": 499
+  },
+  "unresolvedRefs": [],
+  "fonts": {
+    "Manrope": [
+      800,
+      700,
+      500
+    ],
+    "Geist": [
+      500,
+      600,
+      700,
+      800
+    ]
+  },
+  "siteDir": "C:\\Users\\james\\projects\\software\\framer-templates-rebuilt\\relay\\site"
+}

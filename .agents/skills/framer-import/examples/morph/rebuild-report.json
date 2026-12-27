@@ -1,0 +1,215 @@
+{
+  "project": {
+    "id": "zivT082eYliiZYNDFE6s",
+    "title": "Morph (copy)",
+    "treeTitle": "Morph (copy)",
+    "url": "https://framer.com/projects/zivT082eYliiZYNDFE6s",
+    "createdAt": "2026-12-24T05:03:56.388Z",
+    "updatedAt": "2026-12-24T05:03:56.388Z",
+    "workspace": null
+  },
+  "builtAt": "2026-12-27T10:15:52.156Z",
+  "pages": [
+    {
+      "route": "/",
+      "file": "index.html",
+      "page": "Home",
+      "kind": "page",
+      "title": "Home",
+      "bytes": 161285
+    },
+    {
+      "route": "/contact",
+      "file": "contact.html",
+      "page": "Contact",
+      "kind": "page",
+      "title": "Contact",
+      "bytes": 204448
+    },
+    {
+      "route": "/work",
+      "file": "work.html",
+      "page": "Work",
+      "kind": "page",
+      "title": "Work",
+      "bytes": 237393
+    },
+    {
+      "route": "/about",
+      "file": "about.html",
+      "page": "About",
+      "kind": "page",
+      "title": "About",
+      "bytes": 231946
+    },
+    {
+      "route": "/work/agent-on-shift",
+      "file": "work/agent-on-shift.html",
+      "page": "Work detail",
+      "kind": "detail",
+      "title": "Work detail — agent-on-shift",
+      "bytes": 312479
+    },
+    {
+      "route": "/work/three-tap-claim",
+      "file": "work/three-tap-claim.html",
+      "page": "Work detail",
+      "kind": "detail",
+      "title": "Work detail — three-tap-claim",
+      "bytes": 313003
+    },
+    {
+      "route": "/work/safe-to-spend",
+      "file": "work/safe-to-spend.html",
+      "page": "Work detail",
+      "kind": "detail",
+      "title": "Work detail — safe-to-spend",
+      "bytes": 312522
+    },
+    {
+      "route": "/work/calm-queue",
+      "file": "work/calm-queue.html",
+      "page": "Work detail",
+      "kind": "detail",
+      "title": "Work detail — calm-queue",
+      "bytes": 312505
+    },
+    {
+      "route": "/404",
+      "file": "404.html",
+      "page": "404",
+      "kind": "page",
+      "title": "404",
+      "bytes": 122742
+    },
+    {
+      "route": "/guide",
+      "file": "guide.html",
+      "page": "Guide",
+      "kind": "page",
+      "title": "Guide",
+      "bytes": 294540
+    }
+  ],
+  "counts": {
+    "nodesSerialized": 2616,
+    "nodesRaw": 2616,
+    "inventoryNodes": 2616,
+    "pageCount": 7,
+    "pages": [
+      {
+        "id": "YS7ME1VJW",
+        "name": "Guide",
+        "kids": 3,
+        "path": "/guide"
+      },
+      {
+        "id": "zb2Ztzlhb",
+        "name": "404",
+        "kids": 3,
+        "path": "/404"
+      },
+      {
+        "id": "ultOYoOKC",
+        "name": "Work detail",
+        "kids": 3,
+        "path": "/work/:pjeDjdUFD"
+      },
+      {
+        "id": "qRO8PTwnV",
+        "name": "About",
+        "kids": 3,
+        "path": "/about"
+      },
+      {
+        "id": "UkNoM2e7I",
+        "name": "Work",
+        "kids": 3,
+        "path": "/work"
+      },
+      {
+        "id": "rHRcoWncb",
+        "name": "Contact",
+        "kids": 3,
+        "path": "/contact"
+      },
+      {
+        "id": "augiA20Il",
+        "name": "Home",
+        "kids": 3,
+        "path": "/"
+      }
+    ],
+    "designPageCount": 1,
+    "designPages": [
+      {
+        "id": "AOb7U7jeq",
+        "name": "Mockup studio",
+        "kids": 26
+      }
+    ],
+    "collectionCount": 1,
+    "collections": [
+      {
+        "id": "pjeDjdUFD",
+        "name": "Work",
+        "kids": 4
+      }
+    ],
+    "collectionItemNodes": 4,
+    "componentCanvas": 3,
+    "componentCodeFiles": 16,
+    "externalModules": 0,
+    "codeFiles": 16,
+    "codeFileNodesInTree": 16,
+    "codeErrors": 0,
+    "assetRefsUnique": 51,
+    "assetRefsTotal": 170,
+    "assetDownloaded": 51,
+    "assetCached": 0,
+    "assetFailed": 0,
+    "externalUrlCount": 4,
+    "otherDataSchemes": {},
+    "inlineDataImages": 0,
+    "locales": 0,
+    "localizationGlossary": 0,
+    "redirects": 0,
+    "rewrites": 0,
+    "customCodeNodes": 1,
+    "headerNodes": 0,
+    "firewallRuleNodes": 0
+  },
+  "stats": {
+    "visited": 3825,
+    "rendered": 3366,
+    "byType": {},
+    "skippedHidden": 12,
+    "skippedEmptyRepeat": 0,
+    "overlays": 0,
+    "codeInstances": 357,
+    "externalInstances": 0,
+    "localInstances": 75,
+    "unresolvedRefs": 0,
+    "unresolvedTokens": [],
+    "unknownTransforms": [],
+    "unknownTypes": {},
+    "warnings": [],
+    "repeatItems": 156,
+    "iconsMissing": [],
+    "errors": [],
+    "overrideNodes": 30,
+    "placeholderNodes": 30,
+    "missingComponents": [],
+    "byType.RichTextNode": 1530
+  },
+  "unresolvedRefs": [],
+  "fonts": {
+    "BBH Bartle": [
+      400
+    ],
+    "Didact Gothic": [
+      400
+    ]
+  },
+  "siteDir": "C:\\Users\\james\\projects\\software\\framer-templates-rebuilt\\morph\\site"
+}

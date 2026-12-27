@@ -1,0 +1,96 @@
+import type { TemplateManifest } from "../../schema.ts"
+
+/** Hive — AI-brief workspace template converted from the Framer archive project `Hive (copy) [hT8oP5eWr7AxBxZm8jkA]`. */
+export const HIVE_MANIFEST: TemplateManifest = {
+  schemaVersion: 1,
+  slug: "hive",
+  name: "Hive",
+  version: "0.1.0",
+  description:
+    "Editorial product site for Hive, one chat for every AI. Six pages with a brief-splitting hero, a scroll-driven dashboard story, an interactive brief-to-jobs diagram, AI roster, receipt record, approval flow, live-numbers counter, briefs-per-month slider, pricing plans and comparison table, contact form with status board, tabbed legal documents and a pixel 404.",
+  tags: ["saas", "ai", "landing", "editorial", "interactive", "forms", "legal"],
+  assetBase: "/templates/hive",
+  pages: [
+    {
+      id: "home",
+      route: "/",
+      title: "Home",
+      kind: "page",
+      sections: [
+        "nav",
+        "hero",
+        "overview",
+        "problem",
+        "how-it-works",
+        "ais",
+        "record",
+        "your-say",
+        "numbers",
+        "pricing-slider",
+        "faqs",
+        "cta",
+        "footer",
+      ],
+    },
+    {
+      id: "about",
+      route: "/about",
+      title: "About",
+      kind: "page",
+      sections: ["nav", "hero", "why-we-exist", "story", "beliefs", "people", "voices", "cta", "footer"],
+    },
+    {
+      id: "pricing",
+      route: "/pricing",
+      title: "Pricing",
+      kind: "page",
+      sections: ["nav", "hero", "plans", "compare", "included", "faqs", "free-start", "cta", "footer"],
+    },
+    {
+      id: "contact",
+      route: "/contact",
+      title: "Contact",
+      kind: "page",
+      sections: ["nav", "hero", "contact-form", "other-ways", "cta", "footer"],
+    },
+    {
+      id: "legal",
+      route: "/legal",
+      title: "Legal",
+      kind: "page",
+      sections: ["nav", "hero", "legal-documents", "cta", "footer"],
+    },
+    {
+      id: "not-found",
+      route: "/404",
+      title: "404",
+      kind: "page",
+      sections: ["nav", "not-found", "cta", "footer"],
+    },
+  ],
+  nav: [
+    { label: "Home", href: "/" },
+    { label: "About", href: "/about" },
+    { label: "Pricing", href: "/pricing" },
+    { label: "Contact", href: "/contact" },
+    { label: "Legal", href: "/legal" },
+  ],
+  motion: [
+    "reveal-rise",
+    "reveal-up",
+    "reveal-fade",
+    "reveal-scale",
+    "stagger",
+    "text-split",
+    "counter",
+    "scroll-progress",
+  ],
+  suggestedPreset: "hive",
+  provenance: {
+    origin: "framer-archive",
+    archive: "framer-templates/Hive (copy) [hT8oP5eWr7AxBxZm8jkA]",
+    rebuilt: "framer-templates-rebuilt/hive",
+    notes:
+      "Six source routes become six template pages; the archive has no CMS collections. Legal is one page with three tabbed documents (Terms, Privacy, Cookies). Motion recipes replace the Framer appear/text effects and the DitherBG, Preloader, SplitBox, BriefPanel, OverviewStory, TimeTally, SplitFlow, ApprovalCard, Receipt, Counter, SquaresSlider, Falling404, Legal, TopicChoice and Pixel code components.",
+  },
+}

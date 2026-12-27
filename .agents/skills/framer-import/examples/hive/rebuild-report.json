@@ -1,0 +1,189 @@
+{
+  "project": {
+    "id": "hT8oP5eWr7AxBxZm8jkA",
+    "title": "Hive (copy)",
+    "treeTitle": "Hive (copy)",
+    "url": "https://framer.com/projects/hT8oP5eWr7AxBxZm8jkA",
+    "createdAt": "2026-12-24T05:03:33.959Z",
+    "updatedAt": "2026-12-24T05:03:33.959Z",
+    "workspace": null
+  },
+  "builtAt": "2026-12-27T10:15:51.675Z",
+  "pages": [
+    {
+      "route": "/",
+      "file": "index.html",
+      "page": "Home",
+      "kind": "page",
+      "title": "Home",
+      "bytes": 571871
+    },
+    {
+      "route": "/about",
+      "file": "about.html",
+      "page": "About",
+      "kind": "page",
+      "title": "About",
+      "bytes": 421738
+    },
+    {
+      "route": "/pricing",
+      "file": "pricing.html",
+      "page": "Pricing",
+      "kind": "page",
+      "title": "Pricing",
+      "bytes": 649062
+    },
+    {
+      "route": "/contact",
+      "file": "contact.html",
+      "page": "Contact",
+      "kind": "page",
+      "title": "Contact",
+      "bytes": 285404
+    },
+    {
+      "route": "/legal",
+      "file": "legal.html",
+      "page": "Legal",
+      "kind": "page",
+      "title": "Legal",
+      "bytes": 365191
+    },
+    {
+      "route": "/404",
+      "file": "404.html",
+      "page": "404",
+      "kind": "page",
+      "title": "404",
+      "bytes": 145619
+    }
+  ],
+  "counts": {
+    "nodesSerialized": 8367,
+    "nodesRaw": 8367,
+    "inventoryNodes": 8367,
+    "pageCount": 6,
+    "pages": [
+      {
+        "id": "TasSKIAnm",
+        "name": "404",
+        "kids": 3,
+        "path": "/404"
+      },
+      {
+        "id": "k09MXHRp2",
+        "name": "Legal",
+        "kids": 3,
+        "path": "/legal"
+      },
+      {
+        "id": "VP7UTosLO",
+        "name": "Contact",
+        "kids": 3,
+        "path": "/contact"
+      },
+      {
+        "id": "V30npvO9Q",
+        "name": "Pricing",
+        "kids": 3,
+        "path": "/pricing"
+      },
+      {
+        "id": "iuNXCGSV2",
+        "name": "About",
+        "kids": 3,
+        "path": "/about"
+      },
+      {
+        "id": "augiA20Il",
+        "name": "Home",
+        "kids": 3,
+        "path": "/"
+      }
+    ],
+    "designPageCount": 4,
+    "designPages": [
+      {
+        "id": "hv6_7fbnV",
+        "name": "Brand assets",
+        "kids": 1
+      },
+      {
+        "id": "ixIb4cBql",
+        "name": "03 - Design System",
+        "kids": 1
+      },
+      {
+        "id": "MXpuvo0Iu",
+        "name": "02 - Customize with Agent",
+        "kids": 1
+      },
+      {
+        "id": "rVb9xV6Wn",
+        "name": "01 - User Guide",
+        "kids": 1
+      }
+    ],
+    "collectionCount": 0,
+    "collections": [],
+    "collectionItemNodes": 0,
+    "componentCanvas": 24,
+    "componentCodeFiles": 20,
+    "externalModules": 0,
+    "codeFiles": 20,
+    "codeFileNodesInTree": 20,
+    "codeErrors": 0,
+    "assetRefsUnique": 45,
+    "assetRefsTotal": 142,
+    "assetDownloaded": 45,
+    "assetCached": 0,
+    "assetFailed": 0,
+    "externalUrlCount": 7,
+    "otherDataSchemes": {},
+    "inlineDataImages": 0,
+    "locales": 0,
+    "localizationGlossary": 0,
+    "redirects": 0,
+    "rewrites": 0,
+    "customCodeNodes": 2,
+    "headerNodes": 0,
+    "firewallRuleNodes": 0
+  },
+  "stats": {
+    "visited": 5805,
+    "rendered": 5274,
+    "byType": {},
+    "skippedHidden": 384,
+    "skippedEmptyRepeat": 0,
+    "overlays": 0,
+    "codeInstances": 129,
+    "externalInstances": 0,
+    "localInstances": 565,
+    "unresolvedRefs": 0,
+    "unresolvedTokens": [],
+    "unknownTransforms": [],
+    "unknownTypes": {},
+    "warnings": [
+      "instance children (slots/overrides) not rendered on Nav bar"
+    ],
+    "repeatItems": 0,
+    "iconsMissing": [],
+    "errors": [],
+    "overrideNodes": 463,
+    "placeholderNodes": 18,
+    "missingComponents": [],
+    "byType.RichTextNode": 1825
+  },
+  "unresolvedRefs": [],
+  "fonts": {
+    "Space Grotesk": [
+      700,
+      500
+    ],
+    "IBM Plex Mono": [
+      400
+    ]
+  },
+  "siteDir": "C:\\Users\\james\\projects\\software\\framer-templates-rebuilt\\hive\\site"
+}
