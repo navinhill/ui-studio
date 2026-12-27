@@ -32,10 +32,11 @@ vendor/{shadcn,evilcharts,base-ui} (verbatim MIT copies)
 packages/theme   ──►  schema.ts → defaults.ts → presets (108) / styles (8) / fonts (261) → resolve.ts → themeCss() + standalone CSS
         ▲             synced with .agents/skills/hue/examples/ via hue-to-preset.mjs --sync
         │
-packages/builder ──►  StudioDocument v1, Zod/graph validators, layout/Bento/overlay/flow/history ops, 31 blocks, 8 presets, 5 exporters
+packages/builder ──►  StudioDocument v1, Zod/graph validators, layout/Bento/overlay/flow/history ops, 32 blocks, 8 presets, 5 exporters
+packages/ascii   ──►  246 animated ASCII pieces, 200×100 Scene Studio, browser /make/ SVG/image synthesizer, 57 swatch maps, Banner, OKLCH theme-bridge
         ▲
-        ├── packages/mcp  ──►  12 MCP tools (catalog, themes, 34,201 icons across 13 libs, live Studio builds, export) + Sentry/PostHog
-        └── apps/studio   ──►  4-layer showcase + Theme Workbench + Unified Visual Builder + Backgrounds Builder + 144-item /r/ registry
+        ├── packages/mcp  ──►  13 MCP tools (catalog, themes, 34,201 icons across 13 libs, 246 ASCII pieces, live Studio builds, export) + Sentry/PostHog
+        └── apps/studio   ──►  4-layer showcase + dedicated ASCII section + Theme Workbench + 3 Builders (Visual, Backgrounds, ASCII Studio) + 148-item /r/ registry
 ```
 
 ### Single sources of truth
@@ -43,7 +44,7 @@ packages/builder ──►  StudioDocument v1, Zod/graph validators, layout/Bent
 | Concern | Owner | Generated / consumed |
 | --- | --- | --- |
 | Editable theme model | `packages/theme/src/schema.ts` | imported by studio, builder, MCP, and theme engine |
-| Defaults + control derivation | `packages/theme/src/defaults.ts` (+ `src/default-overrides.json`) | `createDefaultTheme()` (Ivory & Sage + dev source overrides), `deriveControls()`, `deriveGraphs()` |
+| Defaults + control derivation | `packages/theme/src/defaults.ts` (+ `src/default-overrides.json`) | `createDefaultTheme()` (`navin_hill` Navin Teal + dev source overrides), `deriveControls()`, `deriveGraphs()` |
 | Slider bounds, steps, units | `packages/theme/src/control-map.ts` | workbench sliders + `validateThemeRanges()` |
 | Presets (108 across 5 groups) | `packages/theme/scripts/build-preset-data.mjs` (`sources/hue-presets.json` + Atelier/TweakCN/DaisyUI + `sources/preset-overrides.json`) → `src/preset-data.json` | `THEME_PRESETS`, `THEME_PRESET_GROUPS`; Hue models sync via `.agents/skills/hue/scripts/hue-to-preset.mjs --sync`; live dev edits write back via `studio-bridge-plugin.mjs` |
 | Style profiles (8) | `packages/theme/src/styles.ts` | `THEME_STYLES`, `applyStyle()` |
@@ -54,9 +55,9 @@ packages/builder ──►  StudioDocument v1, Zod/graph validators, layout/Bent
 | Background engines & color mix | `apps/studio/src/styles/ShaderBackground.tsx` + `workbench/BackgroundColorMix.tsx` | 4 CSS patterns + 6 WebGL shaders (`dithering`, `image-dithering`, `mesh-gradient`, `grain-gradient`, `warp`, `god-rays`) with 1/2/3-color mix, angle, X/Y offset, and scale |
 | Workbench editors | `apps/studio/src/workbench/` | `Workbench` (header, 70/30 Themes/Styles row, tabs), `ThemePicker` (grouped, live preview), `ThemeTab`, `TypeTab`, `ShellTab`, `PrefsTab` + `ExportTab`, `ColorPicker`, `BackgroundColorMix`, `controls` |
 | Palette font pairing | `packages/theme/src/font-pairing.ts` | `detectFontPairing()` used by `App.updateTheme` when colours change with auto pairing on |
-| Visual Builder & Backgrounds Studio | `packages/builder/src/` + `apps/studio/src/builder/` (`grid-dnd.ts`, `BuilderWorkspace.tsx`, `BackgroundsBuilder.tsx`) | `StudioDocument` v1 (free 1–24 cols, explicit `colStart`/`rowStart`), `@dnd-kit/core` 2D cell projection, 3-edge tile resize, 100% tile container fill, 31 blocks, 8 presets, 7 shell variants, Bezier flows, share links, 5 exporters (see [builder-dnd-architecture.md](./builder-dnd-architecture.md)) |
-| MCP server & icon index | `packages/mcp/src/` | 12 MCP tools, 34,201-icon search across 13 libraries, live Studio build sync (`store.ts`) |
-| Open-Code Registry (144 items) | `scripts/build-registry.mjs` | `apps/studio/public/r/{index,<name>}.json` across 14 categories |
+| Visual, Backgrounds & ASCII Builders | `packages/builder/src/`, `packages/ascii/src/`, `apps/studio/src/builder/` (`BuilderWorkspace.tsx`, `BackgroundsBuilder.tsx`, `AsciiBuilder.tsx`) | `StudioDocument` v1 (free 1–24 cols, explicit `colStart`/`rowStart`), `@dnd-kit/core` 2D cell projection, 32 blocks (including `ascii-surface`), 8 presets, 7 shell variants, Bezier flows, share links, 5 exporters, plus layered WebGL Backgrounds Studio and ASCII Studio |
+| MCP server & icon/ASCII index | `packages/mcp/src/` | 13 MCP tools, 34,201-icon search across 13 libraries, 246-piece ASCII search (`search_ascii`), live Studio build sync (`store.ts`) |
+| Open-Code Registry (148 items) | `scripts/build-registry.mjs` | `apps/studio/public/r/{index,<name>}.json` across 15 categories (including `ascii`) |
 | Observability | `apps/studio/src/observability/` + `packages/mcp/src/observability.ts` | Cross-linked Sentry + PostHog configured from workspace-root `.env` (`docs/observability.md`) |
 | Shell showcase config | `apps/studio/src/showcase/shells/shell-config.tsx` | `SHELL_DEFINITIONS`, `ShellConfigContext`, per-app persistence (`ui-studio-shell-config-v1`) |
 | Catalog | `apps/studio/scripts/build-catalog.mjs` | `src/catalog/generated.json`, `src/showcase/generated-modules.ts`, `src/styles/fonts.css` |

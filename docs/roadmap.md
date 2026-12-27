@@ -10,7 +10,7 @@ Everything below is built, tested, and verified on `main`:
 
 - **Parametric OKLCH Theme Engine (`@navin_hill/ui-studio-theme`)**:
   - Single `ThemeParams` v1 model with **108 curated presets** across 5 groups (`navin_hill` 3, `Brands` 5, `Atelier` 35, `TweakCN` 38, `DaisyUI` 27), **8 style profiles**, and **261 font families** (47 bundled + 457 self-hosted assets) with hue-driven automatic font pairing.
-  - **Built-in WCAG AA Accessibility**: 11-check live audit, one-click `Fix Contrast`, contrast-aware ink (`pickInk`), Automatic font color (`autoInk`), AA-passing default **Ivory & Sage** light/dark palette, focus-visible rings, and `prefers-reduced-motion` support.
+  - **Built-in WCAG AA Accessibility**: 11-check live audit, one-click `Fix Contrast`, contrast-aware ink (`pickInk`), Automatic font color (`autoInk`), AA-passing default **`navin_hill` Navin Teal** light/dark palette (`Navin Teal`, `Navin Rose`, `Navin Amber` ordered first with no `"Default"` picker label), focus-visible rings, and `prefers-reduced-motion` support.
   - **4-tier Semantic Radius System**: Shell / Panel / Control / 999px Pill with verbatim-vendor token + `[data-slot]` bridge ([radius-system.md](./radius-system.md)).
   - **10 Background Engines**: 4 CSS patterns + **6 WebGL shaders** (`dithering`, `image-dithering`, `mesh-gradient`, `grain-gradient`, `warp`, `god-rays`) with **unified 1/2/3-color mix**, rotation angle, X/Y offset, and scale.
   - **Shell & Chrome Model**: Side/Top Rail, Icons/Hidden collapse, Sheet/Dialogue overlays, Seamed/Floating regions, drag-resizing switches, hidden-by-default stable-gutter scrollbars, header/footer chrome, builder pane settings, and standalone CSS (`default.css`, `tokens.css`, `shell.css`).
@@ -21,12 +21,13 @@ Everything below is built, tested, and verified on `main`:
   - **Layer 2 Blocks**: 9 composed blocks (Pro Data Table CRUD, Media Gallery, Changelog, AI Chat Workspace, Node Workflow, Network Graph, Kanban Board, Auth Screens, Marketing Sections).
   - **Layer 3 Shells**: 7 content-agnostic structural shells wired directly into the Visual Builder shell switcher.
   - **Layer 4 Apps**: 23 complete apps (8 generic SaaS/IDE/Mail/Messages/Kanban/Invoice/CRM/Finance/Graph apps + 15 wedding-planning apps with per-app configurators).
-  - **Open-Code Registry**: `pnpm build:registry` emits **144 framework-agnostic JSON payloads** under `apps/studio/public/r/`.
-- **Unified Spatial Visual Builder & Backgrounds Builder (`@navin_hill/ui-studio-builder` + Studio)**:
-  - Unified normalized `StudioDocument` v1 with Zod/graph validators, multi-screen apps, 12-column Bento grids, bottom-up x/y rows & stacks, wrap, backdrops, overlays, action triggers, Bezier flows, tidy layout, share links, coalesced undo/redo, 31 blocks, 8 starter presets, 7 shell variants, and **5 deterministic exporters** (React TSX, zero-JS static HTML+CSS, CLI/Registry, `AppManifest`, JSON).
+  - **Open-Code Registry**: `pnpm build:registry` emits **148 framework-agnostic JSON payloads** across 15 categories under `apps/studio/public/r/`.
+- **Unified Visual Builder, Backgrounds Builder & ASCII Studio (`@navin_hill/ui-studio-builder`, `@navin_hill/ascii` + Studio)**:
+  - Unified normalized `StudioDocument` v1 with Zod/graph validators, multi-screen apps, 12-column Bento grids, bottom-up x/y rows & stacks, wrap, backdrops, overlays, action triggers, Bezier flows, tidy layout, share links, coalesced undo/redo, 32 blocks (including `ascii-surface`), 8 starter presets, 7 shell variants, and **5 deterministic exporters** (React TSX, zero-JS static HTML+CSS, CLI/Registry, `AppManifest`, JSON).
   - Dedicated **Backgrounds Builder** (`#/builders/backgrounds`) for multi-layer shader/gradient/pattern/atmospheric compositions with one-click theme sync.
+  - Dedicated **ASCII Studio** (`#/builders/ascii`) and **ASCII Catalog** (`#/ascii/ascii-*`, 5 subgroups, 246 animated pieces, browser-native `/make/` SVG/image synthesizer, 57 swatch maps, Banner composer, OKLCH `theme-bridge`).
 - **AI-Native MCP Server (`@navin_hill/ui-studio-mcp`)**:
-  - **12 MCP tools** for catalog/theme inspection, **34,201-icon search across 13 bundled open-source libraries** with SVG output, live App & Bento build creation/editing pushed directly into Studio's preview, live theming/shell switching, and 5-format code export.
+  - **13 MCP tools** for catalog/theme inspection, **34,201-icon search across 13 bundled open-source libraries** with SVG output, **246-piece ASCII search (`search_ascii`)**, live App & Bento build creation/editing pushed directly into Studio's preview, live theming/shell switching, and 5-format code export.
 - **Hue Brand-System Meta-Skill (`.agents/skills/hue`)**:
   - Generates complete design language skills, brand guidelines sheets, and OKLCH theme presets from a URL, brand name, codebase, screenshot, or brief — with **26 reference design models** and direct `hue-to-preset.mjs --sync` integration into `@navin_hill/ui-studio-theme`.
 - **Full-Stack Observability (`docs/observability.md`)**:
@@ -54,10 +55,9 @@ Everything below is built, tested, and verified on `main`:
 
 ## Next Milestones
 
-1. **Publish `@navin_hill/ui-studio-theme`, `@navin_hill/ui-studio-builder`, and `@navin_hill/ui-studio-mcp`** to npm via Changesets + OIDC trusted publishing (zero breaking impact on `v0.1.6` consumers).
+1. **Install Flows, Staged Capabilities, Domain Studios & Mission Control** (blueprint locked in [install-flows.md](./install-flows.md)): implement the 3-state capability lifecycle (`absent | staged | enabled`), `extends` + `profiles` vs shared control plane in `@navin_hill/cli` (`navin init` / `navin add --staged` / `navin enable`), Studio GUI Installer, and the `#/apps/mission-control` command center.
 2. **`v1.0.0` Umbrella Consolidation**: Consolidate `@navin_hill/ui-studio` with tree-shakeable subpath exports (`/theme`, `/css`, `/ui/*`, `/charts`, `/forms`, `/shell`) while carrying forward all `studio-admin` modules from `packages/shell` (see [publishing.md](./publishing.md)).
 3. **Catalog & Icon Breadth**: Surface remaining upstream shadcn blocks (`dashboard-01`, `login-01..05`, `signup-01..05`, `sidebar-01..16`), expand marketing/motion blocks, and wire the 34,201-icon search index directly into Studio's Icon pages.
-4. **End-to-End Publish & Scaffold Flow**: One-click project scaffold and deployment adapters directly from the Visual Builder and MCP server (while keeping local-first portability).
 
 ## Explicitly Out of Scope for Now
 

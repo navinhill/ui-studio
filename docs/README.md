@@ -15,6 +15,7 @@ Documentation for **ui-studio**: the OKLCH parametric theme engine, 4-layer UI c
 | [publishing.md](./publishing.md) | Framework-agnostic distribution: standalone CSS, compiled theme & builder packages, 144-item open-code registry (`/r/*.json`), MCP server, and preserving `packages/ui` & `packages/shell` for `studio-admin`. |
 | [observability.md](./observability.md) | Cross-linked Sentry + PostHog instrumentation across Studio (`@sentry/react`, `posthog-js`, source maps, replay, tracing, logs, metrics) and MCP (`@sentry/node`, `posthog-node`, `wrapMcpServerWithSentry`) from root `.env`. |
 | [platform.md](./platform.md) | Platform package family (43 publishable packages: foundation, features, adapters) + example app: tenancy/RBAC, sharing, policies, billing, notifications, agents/MCP, OAuth, content/SEO, commerce, admin, CLI, modes, HTTP API, verification, publication. |
+| [install-flows.md](./install-flows.md) | Canonical install flows: 6 project archetypes, 3-state capability lifecycle (`absent \| staged \| enabled`), per-client `profiles` vs shared control plane, 16 package ports, Domain Studios + Authoring Suite toggle, 3-tier progressive non-disclosure UX, and Mission Control blueprint. |
 | [roadmap.md](./roadmap.md) | Shipped platform milestones, architectural guardrails, and upcoming phases. |
 | [../packages/theme/MAPPING.md](../packages/theme/MAPPING.md) | Exact `ThemeParams` → CSS variable contract for the theme engine, preset, and font adapters. |
 | [../packages/builder/README.md](../packages/builder/README.md) | Pure-TS `StudioDocument` model, operations, history, presets, share links, and 5 exporters. |
@@ -23,10 +24,10 @@ Documentation for **ui-studio**: the OKLCH parametric theme engine, 4-layer UI c
 
 ## Status (2026-12-27)
 
-- `apps/studio`, `packages/theme`, `packages/builder`, `packages/mcp`, and `vendor/` live on `main` as local workspace packages.
+- Studio engine & ASCII packages published publicly on npm: `@navin_hill/ui-studio-theme@0.1.0`, `@navin_hill/ui-studio-builder@0.1.0`, `@navin_hill/ascii@0.1.1`, and `@navin_hill/ui-studio-mcp@0.1.0` (compiled `dist/` ESM + `.d.ts` + standalone CSS/binaries).
 - `packages/ui` (`@navin_hill/ui-studio@0.1.6`) and `packages/shell` (`@navin_hill/ui-studio-shell@0.1.6`) remain published and untouched for existing consumers (`studio-admin`).
 - Platform family: 43 publishable packages — `packages/foundation/*` (contracts, db, core, cli, testing), `packages/features/*` (access, auth, organizations, projects, billing, notifications, agents, audit, content, commerce, admin) and `packages/adapters/*` (27 provider adapters) — published on npm at `0.2.1` (`@navin_hill/sharing-openfga` 0.2.2; compiled `dist/` ESM + `.d.ts`), with the reference app `apps/example` deployed from one shared `server/app.ts` composition root to Cloudflare Workers (<https://navin-example.navin-hill.workers.dev>), Cloudflare Pages (<https://navin-example-pages.pages.dev>), Vercel (<https://navin-example-vercel.vercel.app>) and Netlify (<https://navin-example-netlify.netlify.app>), all on Neon HTTP + Resend + R2. See [platform.md](./platform.md).
-- Default theme uses the **Ivory & Sage** palette with floating regions, hidden scrollbars, and WCAG AA compliance across both light and dark modes.
+- Default theme uses the **`navin_hill` Navin Teal** palette (`navin-teal`, with `Navin Teal`, `Navin Rose`, `Navin Amber` ordered first in the Theme Picker and no `"Default"` label), floating regions, hidden scrollbars, and WCAG AA compliance across both light and dark modes.
 
 ## Checks at a glance
 
@@ -34,8 +35,9 @@ Run from `ui-studio/`:
 
 ```sh
 pnpm --filter @navin_hill/ui-studio-theme test    # 25/25 unit tests
+pnpm --filter @navin_hill/ascii test              # 17/17 unit tests
 pnpm --filter @navin_hill/ui-studio-builder test  # 7/7 unit tests
-pnpm --filter @navin_hill/ui-studio-mcp test      # 3/3 unit tests
+pnpm --filter @navin_hill/ui-studio-mcp test      # 4/4 unit tests
 pnpm --filter "./packages/foundation/*" --filter "./packages/adapters/*" --filter "./packages/features/*" test   # platform unit + integration suites
 pnpm build:platform                              # compile all 43 platform packages to dist/
 pnpm --filter @navin_hill/example build:http      # example app wired to the HTTP API
@@ -56,4 +58,4 @@ pnpm --filter @navin_hill/studio test:e2e         # library + 15 workbench check
 pnpm --filter @navin_hill/studio walk             # full showcase walk
 ```
 
-Verified baseline: **108 presets** across 5 groups, **8 style profiles**, **261 font families** (47 bundled + 457 self-hosted assets), **10 background engines** (4 CSS + 6 WebGL shaders), **67 upstream components + 9 MIT Studio primitives**, **70 shadcn + 18 EvilCharts + 5 TanStack charts**, **5 forms & hooks pages**, **9 blocks**, **7 structural shells**, **23 apps**, **2 builders** (Visual Builder + Backgrounds Builder), **4 Studio icon galleries + 34,201 MCP icons across 13 libraries**, **145 open-code registry items**, and **601 upstream demos (524 mountable, 77 listed blockers; all 499 documented previews catalogued)**.
+Verified baseline: **108 presets** across 5 groups (`navin_hill` first with `Navin Teal` default), **8 style profiles**, **261 font families** (47 bundled + 457 self-hosted assets), **10 background engines** (4 CSS + 6 WebGL shaders), **67 upstream components + 9 MIT Studio primitives**, **70 shadcn + 18 EvilCharts + 5 TanStack charts**, **5 forms & hooks pages**, **9 blocks**, **7 structural shells**, **23 apps**, **3 builders** (Visual Builder + Backgrounds Builder + ASCII Studio), **dedicated ASCII catalog** (246 animated pieces across 5 subgroups via `@navin_hill/ascii`), **4 Studio icon galleries + 34,201 MCP icons across 13 libraries**, **13 MCP tools**, **148 open-code registry items across 15 categories**, **49 publishable npm packages**, and **601 upstream demos (524 mountable, 77 listed blockers; all 499 documented previews catalogued)**.
