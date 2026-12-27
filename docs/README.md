@@ -21,11 +21,11 @@ Documentation for **ui-studio**: the OKLCH parametric theme engine, 4-layer UI c
 | [../packages/mcp/README.md](../packages/mcp/README.md) | Connecting AI coding agents to the 12-tool MCP server and 34,201-icon search. |
 | [../apps/studio/README.md](../apps/studio/README.md) | How to run, navigate, and verify the Studio app. |
 
-## Status (2026-12-26)
+## Status (2026-12-27)
 
 - `apps/studio`, `packages/theme`, `packages/builder`, `packages/mcp`, and `vendor/` live on `main` as local workspace packages.
 - `packages/ui` (`@navin_hill/ui-studio@0.1.6`) and `packages/shell` (`@navin_hill/ui-studio-shell@0.1.6`) remain published and untouched for existing consumers (`studio-admin`).
-- Platform family: 43 publishable packages — `packages/foundation/*` (contracts, db, core, cli, testing), `packages/features/*` (access, auth, organizations, projects, billing, notifications, agents, audit, content, commerce, admin) and `packages/adapters/*` (27 provider adapters) — published on npm at `0.2.1` (`@navin_hill/sharing-openfga` 0.2.2; compiled `dist/` ESM + `.d.ts`), with the reference app `apps/example` live at <https://navin-example.navin-hill.workers.dev> (Cloudflare Workers + Neon + Resend + R2) and <https://navin-example-vercel.vercel.app> (Vercel prebuilt Function + Neon HTTP). See [platform.md](./platform.md).
+- Platform family: 43 publishable packages — `packages/foundation/*` (contracts, db, core, cli, testing), `packages/features/*` (access, auth, organizations, projects, billing, notifications, agents, audit, content, commerce, admin) and `packages/adapters/*` (27 provider adapters) — published on npm at `0.2.1` (`@navin_hill/sharing-openfga` 0.2.2; compiled `dist/` ESM + `.d.ts`), with the reference app `apps/example` deployed from one shared `server/app.ts` composition root to Cloudflare Workers (<https://navin-example.navin-hill.workers.dev>), Cloudflare Pages (<https://navin-example-pages.pages.dev>), Vercel (<https://navin-example-vercel.vercel.app>) and Netlify (<https://navin-example-netlify.netlify.app>), all on Neon HTTP + Resend + R2. See [platform.md](./platform.md).
 - Default theme uses the **Ivory & Sage** palette with floating regions, hidden scrollbars, and WCAG AA compliance across both light and dark modes.
 
 ## Checks at a glance
@@ -40,6 +40,9 @@ pnpm --filter "./packages/foundation/*" --filter "./packages/adapters/*" --filte
 pnpm build:platform                              # compile all 43 platform packages to dist/
 pnpm --filter @navin_hill/example build:http      # example app wired to the HTTP API
 pnpm --filter @navin_hill/example worker:dry-run  # Cloudflare Worker bundle check
+pnpm --filter @navin_hill/example pages:build    # Cloudflare Pages dist-pages/ (_worker.js + _routes.json)
+pnpm --filter @navin_hill/example netlify:build  # Netlify dist-netlify/ (publish/ + functions/api.mjs)
+pnpm --filter @navin_hill/example vercel:build   # Vercel .vercel/output (prebuilt Build Output)
 pnpm --filter @navin_hill/studio test:library     # 108 presets, 8 styles, 261 fonts, catalog integrity
 pnpm typecheck
 pnpm --filter @navin_hill/studio build

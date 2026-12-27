@@ -80,6 +80,9 @@ importers:
       '@navin_hill/http-hono':
         specifier: workspace:*
         version: link:../../packages/adapters/http-hono
+      '@navin_hill/mail-cloudflare':
+        specifier: workspace:*
+        version: link:../../packages/adapters/mail-cloudflare
       '@navin_hill/mail-console':
         specifier: workspace:*
         version: link:../../packages/adapters/mail-console
@@ -104,6 +107,9 @@ importers:
       '@navin_hill/runtime-cloudflare':
         specifier: workspace:*
         version: link:../../packages/adapters/runtime-cloudflare
+      '@navin_hill/runtime-netlify':
+        specifier: workspace:*
+        version: link:../../packages/adapters/runtime-netlify
       '@navin_hill/runtime-node':
         specifier: workspace:*
         version: link:../../packages/adapters/runtime-node

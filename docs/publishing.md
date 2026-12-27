@@ -114,4 +114,5 @@ pnpm build:platform                                    # compile all 43 platform
 node scripts/release-packages.mjs                      # 45 publishable packages, dependency order
 pnpm --filter @navin_hill/example build && pnpm --filter @navin_hill/example build:http
 pnpm --filter @navin_hill/example worker:dry-run
+pnpm --filter @navin_hill/example pages:build && pnpm --filter @navin_hill/example netlify:build && pnpm --filter @navin_hill/example vercel:build
 ```

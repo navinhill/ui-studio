@@ -14,6 +14,9 @@
     "typecheck": "tsc --noEmit",
     "worker:dry-run": "wrangler deploy --dry-run --outdir .wrangler-dry --config wrangler.toml",
     "deploy": "wrangler deploy --config wrangler.toml",
+    "deploy:pages": "wrangler pages deploy dist-pages --project-name navin-example-pages --branch main --no-bundle --commit-dirty=true",
+    "pages:build": "node scripts/build-pages.mjs",
+    "netlify:build": "node scripts/build-netlify.mjs",
     "vercel:build": "node scripts/build-vercel.mjs"
   },
   "dependencies": {
@@ -37,6 +40,7 @@
     "@navin_hill/db-neon": "workspace:*",
     "@navin_hill/db-pglite": "workspace:*",
     "@navin_hill/http-hono": "workspace:*",
+    "@navin_hill/mail-cloudflare": "workspace:*",
     "@navin_hill/mail-console": "workspace:*",
     "@navin_hill/mail-resend": "workspace:*",
     "@navin_hill/mcp": "workspace:*",
@@ -45,6 +49,7 @@
     "@navin_hill/organizations": "workspace:*",
     "@navin_hill/projects": "workspace:*",
     "@navin_hill/runtime-cloudflare": "workspace:*",
+    "@navin_hill/runtime-netlify": "workspace:*",
     "@navin_hill/runtime-node": "workspace:*",
     "@navin_hill/runtime-vercel": "workspace:*",
     "@navin_hill/ui-studio": "workspace:*",

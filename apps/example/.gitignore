@@ -5,3 +5,6 @@ dist-http
 .wrangler
 .wrangler-dry
 .vercel
+dist-pages
+dist-netlify
+.netlify
