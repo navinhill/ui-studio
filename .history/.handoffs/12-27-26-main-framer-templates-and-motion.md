@@ -1,0 +1,134 @@
+# Session Handoff — Framer Templates (Padel Club, Morrow, Hive, Morph, Relay), Motion Library, Template Presets & Builder/MCP Integration
+
+- **Date:** 2026-12-27
+- **Repo & Commits (`navinhill/ui-studio`, `main`):**
+  - `0c3a709` — `feat(motion): add curated Framer-audited motion library package` (`@navin_hill/ui-studio-motion`)
+  - `5b5d321` — `feat(templates): add template runtime and Padel Club site template` (`@navin_hill/ui-studio-templates`, manifest + slot model + `TemplateProvider`/`Slot`/`Media`/`TemplateLink`)
+  - `7085e4b` — `docs(skills): package framer-import workflow skill` (`.agents/skills/framer-import/`)
+  - `63ba3ac` — `feat(templates): complete Padel Club template (12 pages, CMS detail routing)`
+  - `4943711` — `feat(theme,motion,builder,mcp): template presets, highlight role, new motion recipes, builder motion export, template MCP tools`
+  - `85adca0` — `feat(templates): port Morrow, Hive, Morph and Relay templates`
+  - `1647669` — `docs(templates,mcp,theme,skills): document the 5 template presets, highlight role, registry and MCP tools`
+  - release-integration commit — `chore(release): publish ui-studio-motion and ui-studio-templates` (`scripts/release-packages.mjs` + CHANGELOGs)
+  - this handoff commit
+  - Interleaved with another agent's `3840571` (`fix(release,ascii): serialize release tag pushes…`) — not part of this work.
+
+---
+
+## 1. User Intent & Locked-In Decisions
+
+1. **Templates as real ui-studio code** (user: "make them proper ui-studio code templates (all pages, replaceable media, refreshable copy/content/navigation, motion)… industry standard, solid, adaptable").
+   - The 5 rebuilt Framer designs (oracle sites in `framer-templates-rebuilt/`, audit in `framer-templates/`) became packages, not static copies. Three separable artifacts:
+     - **Structure + motion** — React sections built on semantic theme tokens and `@navin_hill/ui-studio-motion`.
+     - **Content** — `TemplateContent = { nav, slots }` flat dotted slot map (copy, lists, structured objects, `MediaRef`s), one `content.ts` per template.
+     - **Identity** — the active `@navin_hill/ui-studio-theme` preset; each manifest declares `suggestedPreset`.
+   - Every page of every source route is covered. Detail routes are `:slug` with a `<slug>DefaultSlug(page, content)` helper and a `slug` prop on `<XTemplate>` (default first item; unknown explicit slug → not-found page component).
+2. **Theme `highlight` role (new, optional).**
+   - `ModeColors.highlight?: Tone` → `--highlight`, `--highlight-foreground` (AA ink), `--ui-highlight`; falls back to `accent` (→ `--primary`) when a preset omits it.
+   - **Templates use `bg-highlight / text-highlight / highlight-foreground` for bold brand pop colours — NEVER `bg-accent`** (in ui-studio `--accent` is the subtle control-hover tint; `--primary` is the preset `accent` brand colour).
+   - Pastel surfaces in templates: `bg-secondary text-secondary-foreground` (mode-aware tinted surface: pale lime in light, dark panel in dark) or `bg-chart-1..4 text-highlight-foreground` (chart colours in template presets stay pastel in both modes; `--highlight-foreground` is dark ink in both modes → AA). Neutral = `bg-muted`.
+3. **Hue presets.** 5 new `Templates` group presets from `.agents/skills/hue/examples/{padel-club,morrow,hive,morph,relay-saas}/design-model.yaml` (`ui_studio.id` = preset id; `relay-saas` avoids the existing `relay` hue example). `hue-to-preset.mjs` now emits optional `highlight`, pins contrast-repaired `controls` (so `applyPreset()` reproduces the audited theme; this also updated 4 existing presets: `navin-amber`, `brand-stripe`, `brand-raycast`, `brand-notion`), and syncs highlight.
+4. **Motion library additions** (`@navin_hill/ui-studio-motion`, archive-backed): `Float`, `Grain` (canvas noise from Morph `GrainOverlay`), `PixelWipe` (controlled overlay `active/onCovered/onCleared`), recipes `float`, `grain`, `pixel-wipe`, categories `ambient`/`transition`, CSS zero-JS utilities `reveal-left/right`, `[data-loop="float"]`, `[data-grain]`.
+5. **Builder motion presets.** `MOTION_PRESET_RECIPES = { none: null, "fade-up": "reveal-up", "scale-in": "reveal-scale", "slide-in": "reveal-left" }`; HTML/TSX exporters wrap nodes with `data-motion` + delay + inline motion CSS. Builder stays React-free and adds no dependency.
+6. **MCP template tools.** `list_templates` + `get_template` read the Open-Code Registry index (`uiStudio.category === "templates"`, `uiStudio.template`) and `apps/studio/public/r/<name>.json` via `listTemplates()` / `readRegistryItem(name)` in `packages/mcp/src/store.ts`. MCP now exposes **15 tools**.
+7. **Registry auto-discovery.** `scripts/build-registry.mjs` scans `packages/templates/src/templates/*` for `manifest.ts` + `index.tsx`, dynamic-imports the manifest (Node ≥ 24 native TS), and emits `template-<slug>` with `uiStudio.template = { slug, package, component, assetBase, pages, routes, motion, suggestedPreset, manifest }`. No manual registry edits.
+8. **Packaged skill.** `.agents/skills/framer-import/` (SKILL.md, references, scripts, examples for all 5 templates) so the next agent can repeat the pipeline.
+
+---
+
+## 2. What Shipped
+
+### Templates — `packages/templates` (`@navin_hill/ui-studio-templates`)
+
+| Slug | Pages | Source routes | Preset | Assets | Motion recipes |
+|---|---|---|---|---|---|
+| `padel-club` | 12: Home · Courts · Coaching · Coaches (6) · Coach detail · Memberships · Events (8) · Event detail · About · Visit · Legal (privacy/terms) · 404 | 26 | `padel-club` | 49 files / 15.6 MB | reveal-rise/up/fade/scale/left/blur, stagger, text-split, marquee, circular-text, counter, scroll-progress |
+| `morrow` | 15: Home · About · Services (6) · Service detail · Work (6) · Case study · Pricing · Insights (9) · Article · Careers (4) · Open role · Contact · Privacy policy · Terms · 404 | 36 | `morrow` | 66 files / 8.58 MB | scroll-progress, reveal-rise/up/fade/scale/left, stagger, text-split, marquee, counter, scroll-parallax |
+| `hive` | 6: Home · About · Pricing · Contact · Legal (Terms/Privacy/Cookies tabs) · 404 | 6 | `hive` | 16 files / 12 KB | reveal-rise/up/fade/scale, stagger, text-split, counter, scroll-progress |
+| `morph` | 7: Home · Work (4) · Work detail (7 chapters) · About · Guide · Contact · 404 | 10 | `morph` | 32 files / 3.91 MB | reveal-rise/up/fade/scale/blur, stagger, text-split, marquee, counter, scroll-parallax, float, grain, pixel-wipe, scroll-progress |
+| `relay` | 2: Home (one page, anchors top/product/features/pricing/faq) · 404 | 2 | `relay-saas` | 4 files / 0.2 MB | scroll-progress, reveal-rise/up/left, stagger, text-split, counter |
+
+- Registration: `src/templates.tsx` (`TEMPLATE_COMPONENTS` keyed by slug + named exports + route helpers), `src/index.ts` (pure entry: `*_MANIFEST`, `*_CONTENT`, types), `package.json` subpath exports `./padel-club`, `./morrow`, `./hive`, `./morph`, `./relay` (+ `publishConfig.exports`).
+- Media: source of truth `packages/templates/assets/<slug>/`, served copy `apps/studio/public/templates/<slug>/` (byte-identical; `assetBase: "/templates/<slug>"`).
+- Studio showcase: `apps/studio/src/showcase/templates/{padel-club,morrow,hive,morph,relay}.tsx` + `showcase/modules.ts` (loader, `curatedComponents`, `templatesSubgroups` → **Templates → Site Templates (5)**).
+- Tests: `src/templates.test.ts` — **29 tests**: Padel detail tests + a generic contract loop for all 5 (manifest schema, every page has a route, section lists non-empty, nav entries never resolve to 404, `content.nav === manifest.nav`, slot id shape, `validateTemplate` zero errors, every `MediaRef.src` exists in `assets/<slug>`, `suggestedPreset` declared) + per-template route/CMS tests.
+- Generated ESM + d.ts builds all 5 subpaths (`pnpm --filter @navin_hill/ui-studio-templates build`).
+
+### Theme — `packages/theme`
+
+- `schema.ts` / `resolve.ts` / `validate.ts` / `accessibility.ts`: optional `highlight` colour role → `--highlight`, `--highlight-foreground`, `--ui-highlight` (falls back to accent). Tests 26/26.
+- `packages/theme/scripts/sources/hue-presets.json` + `src/preset-data.json`: **113 presets in 6 groups** (`navin_hill` 3, `Templates` 5, `Brands` 5, `Atelier` 35, `TweakCN` 38, `DaisyUI` 27).
+- `.agents/skills/hue/scripts/hue-to-preset.mjs` (highlight, pinned controls) + docs in `SKILL.md`, `packages/theme/MAPPING.md`, `packages/theme/README.md`.
+- Studio bridge `apps/studio/src/styles/index.css`: `--color-highlight`, `--color-highlight-foreground`, fallback vars.
+
+### Motion — `packages/motion` (`@navin_hill/ui-studio-motion`)
+
+- `catalog.ts`, `css.ts`, `react.tsx`: `Float`, `Grain`, `PixelWipe`, recipes `float` / `grain` / `pixel-wipe`, `reveal-left/right` CSS, `[data-loop="float"]`, `[data-grain]`. Tests 7/7, typecheck + build clean.
+
+### Builder — `packages/builder`
+
+- `schema.ts`, `export.ts`, `index.ts`: `MOTION_PRESET_RECIPES`, `data-motion` emission + inline motion CSS in HTML/TSX exporters. Tests 8/8.
+
+### MCP — `packages/mcp`
+
+- `store.ts`: `listTemplates(query?)`, `readRegistryItem(name)`; `index.ts`: `list_templates`, `get_template` tools, `list_catalog` category hint adds `templates, ascii`. Tests 5/5 (template test skips cleanly when the gitignored registry has not been built; asserts all 5 slugs when built).
+
+### Registry & docs
+
+- `pnpm build:registry` → **154 items across 16 categories** (`templates: 5`, `ascii: 3`, `motion: 3`, …). `apps/studio/public/r/` is gitignored (generated); each `template-*.json` carries `uiStudio.template`.
+- Counts updated everywhere: 113 presets, 15 MCP tools, 154 registry items (root `README.md`, `AGENTS.MD`, `docs/{README,architecture,publishing,roadmap}.md`, `packages/mcp/README.md`).
+- `.agents/skills/framer-import/`: SKILL.md (palette-mapping rules, 5 worked examples, acceptance checklist), `README.md`, `references/ui-studio-integration.md`, `examples/<slug>/{rebuild-report.json,verify-report.json,motion-audit.json,motion-audit.md}`.
+- `.agents/skills/hue/SKILL.md` + 5 new `examples/<preset>/design-model.yaml`.
+
+---
+
+## 3. Verification Record
+
+- **Package tests:** theme **26/26**, motion **7/7**, builder **8/8**, mcp **5/5**, templates **29/29**; `pnpm --filter @navin_hill/studio test:library` PASS (113 presets, 8 styles, 261 fonts, 67 components, 70 charts, 601 demos).
+- **Builds:** `@navin_hill/ui-studio-theme`, `-motion`, `-templates` (all 5 subpaths) build clean. `pnpm build:registry` → 154 items (templates 5).
+- **Studio browser verification** (headless Chrome via `framer-templates-rebuilt/tools/.build/verify-templates-studio.mjs <slug> <presetId> [labelsCsv]` with `DARK=1` for dark mode; preset CSS injected from `preset-css.json` scoped to `.studio-workspace-main .min-h-screen` because the Studio theme is global, not per-template):
+  - `padel-club` (preset `padel-club`): 12 tabs Home + Coaching reviewed with preset — blue/lime/cream/ink palette confirmed (earlier full 12-page + slug pass: 0 console errors, 0 broken images).
+  - `hive` (preset `hive`): all 6 tabs + Terms/Privacy/Cookies detail rows, 0 broken images, 0 console errors; dark spot-check Home + 404 clean.
+  - `relay` (preset `relay-saas`): Home + 404 light and dark, 0 errors — acid-lime hero frame + CTA, pastel lime/peach/sky value/feature panels, ink footer.
+  - `morph` (preset `morph`): 7 tabs + 3 case-study slugs, 0 errors; dark Home/Guide/404 reviewed — pink footer, mint sticker pills, pink statement text.
+  - `morrow` (preset `morrow`): all 15 tabs + detail switches, 0 broken images, 0 console errors; dark Pricing/404 reviewed; re-verified Home/About/Work/Contact/Privacy/Terms/404 after the port's final edit.
+  - Screenshots: `C:\Users\james\AppData\Local\Temp\opencode\shots\tpl-<slug>-*.png` (+ `-dark-` variants), reports `report-<slug>.json`.
+- **Palette bug caught in review and fixed:** early Relay/Morph ports mapped Framer's pink/pastel "accent" to Tailwind `bg-accent` (subtle hover tint) → muted render; both were reworked to `bg-highlight` / `bg-secondary` / `bg-chart-*` with `text-highlight-foreground`.
+- **Typecheck at HEAD:** clean for theme, motion, templates, studio (other than errors caused by another agent's *uncommitted* zod 4 install — see below). Release workflow runs `pnpm install --frozen-lockfile` + `pnpm typecheck` on the pushed commits (zod 3 lockfile at HEAD).
+
+---
+
+## 4. Uncommitted Work From Another Agent (preserve, do not revert)
+
+Left untouched in the working tree (zod 4 migration in progress):
+
+- `apps/studio/package.json`, `packages/builder/package.json`, `packages/mcp/package.json`, `packages/templates/package.json` (only the `zod ^3.25.76 → ^4.6.7` line remains unstaged there), `pnpm-lock.yaml`.
+- `packages/mcp/src/mcp.test.ts` (only the ASCII test rename/extra assertions remain unstaged).
+- Pre-existing untracked `_ops/references/`, `vendor/daisyui/`.
+
+While their zod 4 install is present in `node_modules/`, local `pnpm typecheck` reports: `packages/builder/src/validate.ts` lines 155–157, 163–164, 244, 260–261 (`z.record()` now needs 2 args) and `apps/studio/src/showcase/forms/hooks.ts` lines 19–21 (`input<TSchema>` vs `FieldValues`). These files are unmodified at HEAD, so the committed tree typechecks under the committed zod 3 lockfile.
+
+---
+
+## 5. Follow-Ups / Next Steps
+
+1. **Template theme preview affordance:** Studio's theme is global, so opening `#/templates/<slug>` does not automatically apply `manifest.suggestedPreset`. Consider a one-click "Apply suggested preset" button in the template showcase toolbar (or auto-applying on first visit) so the template looks like its oracle out of the box.
+2. **Publish:** `@navin_hill/ui-studio-motion@0.1.0` and `@navin_hill/ui-studio-templates@0.1.0` are now listed in `scripts/release-packages.mjs` (with CHANGELOGs) — the Release workflow publishes unpublished versions on push to `main` and tags them from CHANGELOG (changesets can bump later versions). Run `pnpm build:registry` after pulling on a fresh checkout (registry output is gitignored).
+3. **Relay/Morph dark-mode nuance:** Relay's `secondary` (pale lime) becomes a dark panel in dark mode — a few places use `dark:bg-highlight` to keep bars/tabs visible on `bg-muted`; check contrast if the `relay-saas` dark tokens change. Morph's `accent→highlight` rename touched only JSX class names and the PixelWipe colour (`var(--highlight)`).
+4. **Morrow subagent noted** `team.bio` / archive-only review fields stay in content but are not rendered (oracle parity); `ThemeToggle`/`GlowField` omitted by design.
+5. **Possible future recipe:** Morph's `GlassStory` (WebGL2 raymarched glass) is rendered as a token SVG motif; a real WebGL glass component would belong in `packages/motion` or a background engine, not in a template.
+
+---
+
+## 6. Key Files
+
+- Templates: `packages/templates/src/templates/<slug>/{manifest,content,routes,index}.ts(x)`, `chrome.tsx`, page files; assets in `packages/templates/assets/<slug>/`; served copies `apps/studio/public/templates/<slug>/`.
+- Runtime: `packages/templates/src/{schema.ts,slots.ts,react.tsx,templates.tsx,index.ts,templates.test.ts}`.
+- Theme: `packages/theme/src/{schema,resolve,validate,accessibility,theme.test}.ts`, `scripts/sources/hue-presets.json`, `src/preset-data.json`.
+- Hue: `.agents/skills/hue/scripts/hue-to-preset.mjs`, `.agents/skills/hue/examples/{padel-club,morrow,hive,morph,relay-saas}/design-model.yaml`.
+- Motion: `packages/motion/src/{catalog,css,react,motion.test}.ts(x)`.
+- Builder: `packages/builder/src/{schema,export,index,builder.test}.ts`.
+- MCP: `packages/mcp/src/{store,index,mcp.test}.ts`.
+- Showcase: `apps/studio/src/showcase/templates/<slug>.tsx`, `apps/studio/src/showcase/modules.ts`, `apps/studio/src/styles/index.css`.
+- Skills: `.agents/skills/framer-import/{SKILL.md,README.md,references/,scripts/,examples/}`.
+- Verification harness (outside repo): `framer-templates-rebuilt/tools/.build/verify-templates-studio.mjs`, `gen-preset-css.mjs`, `preset-css.json`; oracle sites `framer-templates-rebuilt/<slug>/{site,shots}/`.
