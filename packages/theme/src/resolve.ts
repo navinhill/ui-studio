@@ -56,10 +56,12 @@ interface ResolveOptions {
 
 /** Resolves one mode's source values to CSS variables. Keys omit the leading dashes. */
 export function resolveMode(colors: ModeColors, graphsFallback: string, options: ResolveOptions = {}): Record<string, string> {
-  const { ink, accent, secondary, status, graphs, background, surfaces, controls, shade, fills, inkMuted, dividers, shadow } = colors
+  const { ink, accent, highlight: highlightSource, secondary, status, graphs, background, surfaces, controls, shade, fills, inkMuted, dividers, shadow } = colors
   const surfaceOpacity = Math.max(0, options.surfaceOpacity ?? 1)
   const surfaceColor = (layer: Layer) => cssColor({ ...layer, opacity: clamp(layer.opacity * surfaceOpacity) })
+  const highlight = highlightSource ?? accent
   const onAccent = inkOn(accent, accent.hue)
+  const onHighlight = inkOn(highlight, highlight.hue)
   const onSecondary = inkOn(secondary, accent.hue)
   const onError = inkOn(status.error, accent.hue)
   const onButton = inkOn(controls.button, accent.hue)
@@ -112,6 +114,7 @@ export function resolveMode(colors: ModeColors, graphsFallback: string, options:
     "--shadow-xl": shadowValue(4), "--shadow-2xl": shadowValue(6),
 
     "--primary": cssColor(accent), "--primary-foreground": onAccent,
+    "--highlight": cssColor(highlight), "--highlight-foreground": onHighlight, "--ui-highlight": cssColor(highlight),
     "--secondary": cssColor(secondary), "--secondary-foreground": onSecondary,
     "--destructive": cssColor(status.error), "--destructive-foreground": onError,
     "--ring": "var(--primary)", "--ui-info": cssColor(status.info),

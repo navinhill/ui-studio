@@ -426,3 +426,23 @@ test("background color mix count and shader placement/angle ranges validate clea
   theme.colors.light.background.shaderScale = 5
   assert.ok(validateThemeRanges(theme).some((f) => f.includes("shaderScale")))
 })
+
+test("highlight role: optional brand pop colour, accent fallback, AA-checked ink and template presets", () => {
+  const base = resolveTheme(createDefaultTheme())
+  assert.equal(base.root["--highlight"], base.root["--primary"])
+  assert.equal(base.root["--highlight-foreground"], base.root["--primary-foreground"])
+  assert.equal(base.root["--ui-highlight"], base.root["--highlight"])
+  for (const id of ["padel-club", "morrow", "hive", "morph", "relay-saas"]) {
+    const preset = THEME_PRESETS.find((entry) => entry.id === id)
+    assert.ok(preset, `missing template preset ${id}`)
+    assert.equal(preset.badge, "Templates")
+    const theme = applyPreset(id)
+    assert.ok(theme.colors.light.highlight, `${id} light highlight missing`)
+    assert.ok(theme.colors.dark.highlight, `${id} dark highlight missing`)
+    assert.ok(auditMode(theme, "light").every((check) => check.passes), `${id} light contrast`)
+    assert.ok(auditMode(theme, "dark").every((check) => check.passes), `${id} dark contrast`)
+  }
+  const padel = resolveTheme(applyPreset("padel-club"))
+  assert.notEqual(padel.root["--highlight"], padel.root["--primary"])
+  assert.ok(padel.root["--highlight-foreground"] && padel.root["--highlight-foreground"] !== padel.root["--highlight"])
+})

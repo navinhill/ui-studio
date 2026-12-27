@@ -713,3 +713,275 @@ export function Parallax({ speed = 0.2, children, className, style, ...rest }: P
     </motion.div>
   )
 }
+
+/* ------------------------------------------------------------------ Float */
+
+export interface FloatProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
+  /** Peak travel in px (archive default: 8px upward). */
+  amplitude?: number
+  /** Seconds for one leg of the mirrored loop (one direction). */
+  duration?: number
+  /** Optional gentle rotation in degrees at the peak. */
+  rotate?: number
+  children?: React.ReactNode
+}
+
+/** Ambient mirrored loop — ported from the archive's dominant loopEffect (y -8px mirror, 2.4s in-out-sine). */
+export function Float({ amplitude = 8, duration = 2.4, rotate = 0, children, className, style, ...rest }: FloatProps) {
+  const reduce = useReducedMotion()
+  if (reduce) {
+    return (
+      <div {...rest} className={className} style={style}>
+        {children}
+      </div>
+    )
+  }
+  return (
+    <motion.div
+      {...(rest as React.ComponentProps<typeof motion.div>)}
+      className={className}
+      style={style}
+      animate={{ y: [0, -Math.abs(amplitude), 0], ...(rotate ? { rotate: [0, rotate, 0] } : {}) }}
+      transition={{ duration: Math.max(0.4, duration) * 2, ease: [0.45, 0, 0.55, 1], repeat: Infinity }}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+/* ------------------------------------------------------------------ Grain */
+
+export interface GrainProps extends Omit<React.CanvasHTMLAttributes<HTMLCanvasElement>, "children"> {
+  /** Overlay opacity (0–1). */
+  opacity?: number
+  /** Share of dark pixels per noise tile (0–1). */
+  density?: number
+  /** Tile swaps per second while animating. */
+  fps?: number
+  /** Pixel scale of the noise (1–4). */
+  scale?: number
+  /** Number of noise tiles cycled through. */
+  frames?: number
+  /** Blend mode against the page. */
+  blend?: React.CSSProperties["mixBlendMode"]
+  /** Pin to the viewport (`fixed`) instead of the positioned parent (`absolute`). */
+  fixed?: boolean
+}
+
+/**
+ * Ambient film grain — animated noise tiles over the page at low opacity (Morph `GrainOverlay`).
+ * Draws one static frame and stops when the user prefers reduced motion.
+ */
+export function Grain({ opacity = 0.05, density = 0.14, fps = 12, scale = 1.4, frames = 6, blend = "multiply", fixed = false, className, style, ...rest }: GrainProps) {
+  const reduce = useReducedMotion()
+  const ref = React.useRef<HTMLCanvasElement>(null)
+  React.useEffect(() => {
+    const canvas = ref.current
+    if (!canvas) return
+    const ctx = canvas.getContext("2d")
+    if (!ctx) return
+    let patterns: CanvasPattern[] = []
+    let frame = 0
+    let timer = 0
+    let resizeTimer = 0
+    const tileSize = 256
+    const build = () => {
+      patterns = []
+      const count = Math.max(1, Math.min(12, Math.round(frames)))
+      for (let f = 0; f < count; f++) {
+        const tile = document.createElement("canvas")
+        tile.width = tile.height = tileSize
+        const tctx = tile.getContext("2d")
+        if (!tctx) continue
+        const img = tctx.createImageData(tileSize, tileSize)
+        const px = new Uint32Array(img.data.buffer)
+        px.fill(0xffffffff)
+        for (let i = 0; i < px.length; i++) {
+          if (Math.random() < density) px[i] = 0xff000000
+          else if (Math.random() < density * 0.25) px[i] = 0xff888888
+        }
+        tctx.putImageData(img, 0, 0)
+        const pattern = ctx.createPattern(tile, "repeat")
+        if (pattern) patterns.push(pattern)
+      }
+    }
+    const draw = () => {
+      if (!patterns.length) return
+      ctx.save()
+      ctx.scale(scale, scale)
+      ctx.fillStyle = patterns[frame % patterns.length]!
+      ctx.fillRect(0, 0, canvas.width / scale, canvas.height / scale)
+      ctx.restore()
+      if (reduce) return
+      frame += 1
+      timer = window.setTimeout(draw, 1000 / Math.max(1, fps))
+    }
+    const resize = () => {
+      window.clearTimeout(timer)
+      const dpr = Math.min(2, window.devicePixelRatio || 1)
+      const rect = canvas.getBoundingClientRect()
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr))
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr))
+      build()
+      draw()
+    }
+    const onResize = () => {
+      window.clearTimeout(resizeTimer)
+      resizeTimer = window.setTimeout(resize, 160)
+    }
+    const onVisibility = () => {
+      window.clearTimeout(timer)
+      if (document.visibilityState !== "hidden") draw()
+    }
+    resize()
+    window.addEventListener("resize", onResize)
+    document.addEventListener("visibilitychange", onVisibility)
+    return () => {
+      window.clearTimeout(timer)
+      window.clearTimeout(resizeTimer)
+      window.removeEventListener("resize", onResize)
+      document.removeEventListener("visibilitychange", onVisibility)
+    }
+  }, [density, fps, scale, frames, reduce])
+  return (
+    <canvas
+      ref={ref}
+      aria-hidden
+      {...rest}
+      className={className}
+      style={{
+        position: fixed ? "fixed" : "absolute",
+        inset: 0,
+        width: "100%",
+        height: "100%",
+        pointerEvents: "none",
+        opacity,
+        mixBlendMode: blend,
+        ...style,
+      }}
+    />
+  )
+}
+
+/* -------------------------------------------------------------- PixelWipe */
+
+type PixelWipePhase = "idle" | "opening" | "covered" | "closing"
+
+export interface PixelWipeProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children" | "color"> {
+  /** When true the cells cover the viewport; flip to false to clear them. */
+  active: boolean
+  /** Column count; rows follow the viewport aspect ratio. */
+  cols?: number
+  /** Seconds for the bottom-to-top sweep. */
+  spread?: number
+  /** Seconds to wait after the sweep before signalling `onCovered`. */
+  hold?: number
+  /** Cell colour (CSS colour or theme token, e.g. `var(--highlight)`). */
+  color?: string
+  /** Fires once the viewport is fully covered. */
+  onCovered?: () => void
+  /** Fires once the overlay has fully cleared. */
+  onCleared?: () => void
+  /** Stacking order of the fixed overlay. */
+  zIndex?: number
+}
+
+/**
+ * Pixel-block page-transition curtain (Morph `PixelWipe`): cells fill bottom-to-top with jitter, hold while the
+ * host navigates, then clear. Controlled through `active`; skipped entirely under reduced motion.
+ */
+export function PixelWipe({ active, cols = 14, spread = 0.6, hold = 0.05, color = "var(--highlight)", onCovered, onCleared, zIndex = 80, className, style, ...rest }: PixelWipeProps) {
+  const reduce = useReducedMotion()
+  const [rows, setRows] = React.useState(8)
+  const [phase, setPhase] = React.useState<PixelWipePhase>("idle")
+  const [shown, setShown] = React.useState(false)
+  const coveredRef = React.useRef(onCovered)
+  const clearedRef = React.useRef(onCleared)
+  coveredRef.current = onCovered
+  clearedRef.current = onCleared
+
+  React.useEffect(() => {
+    const measure = () => setRows(Math.max(3, Math.round((window.innerHeight / Math.max(1, window.innerWidth)) * cols)))
+    measure()
+    window.addEventListener("resize", measure)
+    return () => window.removeEventListener("resize", measure)
+  }, [cols])
+
+  const delays = React.useMemo(() => {
+    const out: number[] = []
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const fromBottom = (rows - 1 - r) / Math.max(rows - 1, 1)
+        const jitter = (((r + 1) * 29 + (c + 1) * 13) % 10) / 10
+        out.push(fromBottom * spread * 0.75 + jitter * spread * 0.25)
+      }
+    }
+    return out
+  }, [rows, cols, spread])
+  const clearDelays = React.useMemo(() => {
+    const out: number[] = []
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const fromTop = r / Math.max(rows - 1, 1)
+        const jitter = (((r + 3) * 17 + (c + 1) * 11) % 10) / 10
+        out.push(fromTop * spread * 0.75 + jitter * spread * 0.25)
+      }
+    }
+    return out
+  }, [rows, cols, spread])
+
+  React.useEffect(() => {
+    if (reduce) {
+      setPhase("idle")
+      if (active) coveredRef.current?.()
+      return
+    }
+    if (active) {
+      setPhase("opening")
+      setShown(false)
+      const raf = requestAnimationFrame(() => setShown(true))
+      const coveredTimer = window.setTimeout(() => {
+        setPhase("covered")
+        coveredRef.current?.()
+      }, (spread + hold) * 1000 + 60)
+      return () => {
+        cancelAnimationFrame(raf)
+        window.clearTimeout(coveredTimer)
+      }
+    }
+    if (phase === "idle") return
+    setPhase("closing")
+    setShown(false)
+    const clearedTimer = window.setTimeout(() => {
+      setPhase("idle")
+      clearedRef.current?.()
+    }, spread * 1000 + 80)
+    return () => window.clearTimeout(clearedTimer)
+    // `phase` is intentionally read at the moment `active` changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active, reduce, spread, hold])
+
+  if (reduce || phase === "idle") return null
+  return (
+    <div
+      aria-hidden
+      {...rest}
+      className={className}
+      style={{ position: "fixed", inset: 0, zIndex, display: "grid", gridTemplateColumns: `repeat(${cols}, 1fr)`, pointerEvents: "none", ...style }}
+    >
+      {Array.from({ length: rows * cols }).map((_, index) => (
+        <span
+          key={index}
+          style={{
+            display: "block",
+            background: color,
+            opacity: shown ? 1 : 0,
+            transform: shown ? "scale(1)" : "scale(0.72)",
+            transition: `opacity 200ms linear, transform 260ms cubic-bezier(0.16, 1, 0.3, 1)`,
+            transitionDelay: `${(shown ? delays[index] : clearDelays[index]) ?? 0}s`,
+          }}
+        />
+      ))}
+    </div>
+  )
+}

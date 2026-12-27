@@ -26,15 +26,22 @@ export function motionUtilitiesCss(): string {
   [data-motion="reveal-up"] { animation-name: ui-reveal-up; }
   [data-motion="reveal-scale"] { animation-name: ui-reveal-scale; }
   [data-motion="reveal-blur"] { animation-name: ui-reveal-blur; }
+  [data-motion="reveal-left"] { animation-name: ui-reveal-left; }
+  [data-motion="reveal-right"] { animation-name: ui-reveal-right; }
   [data-motion-delay="1"] { animation-delay: 80ms; }
   [data-motion-delay="2"] { animation-delay: 160ms; }
   [data-motion-delay="3"] { animation-delay: 240ms; }
   [data-motion-delay="4"] { animation-delay: 320ms; }
   [data-motion-delay="5"] { animation-delay: 400ms; }
+  [data-loop="float"] { animation: ui-float 4.8s ease-in-out infinite; }
+  [data-grain]::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.05; mix-blend-mode: multiply; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   @supports (animation-timeline: view()) {
     [data-motion] { animation-timeline: view(); animation-range: entry 0% cover 32%; animation-delay: 0ms; }
   }
   @keyframes ui-reveal-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes ui-reveal-left { from { opacity: 0; transform: translateX(calc(var(--motion-distance-lg) * -1)); } to { opacity: 1; transform: none; } }
+  @keyframes ui-reveal-right { from { opacity: 0; transform: translateX(var(--motion-distance-lg)); } to { opacity: 1; transform: none; } }
+  @keyframes ui-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(var(--motion-distance-xs, 8px) * -1)); } }
   @keyframes ui-reveal-up { from { opacity: 0; transform: translateY(var(--motion-distance-md)); } to { opacity: 1; transform: none; } }
   @keyframes ui-reveal-scale { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
   @keyframes ui-reveal-blur { from { opacity: 0; filter: blur(10px); transform: translateY(var(--motion-distance-sm)); } to { opacity: 1; filter: blur(0); transform: none; } }

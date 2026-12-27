@@ -1,0 +1,98 @@
+name: "Morph"
+description: "Product-design studio template palette from the Morph Framer archive project: off-white paper, ink-black primary, bubblegum pink highlight and mint secondary fills."
+philosophy: "UI you can feel. Black ink type on warm paper, with pink and mint acting as physical blocks that press into the page."
+
+ui_studio:
+  id: "morph"
+  title: "Morph"
+  group: "Templates"
+  order: 4
+  inherit_defaults: false
+  fonts:
+    ui: "jost"
+    display: "the-neue-black"
+    label: "jost"
+    mono: "geist-mono"
+
+primitives:
+  colors:
+    paper: "#F7F7F5"
+    white: "#FFFFFF"
+    grey: "#EFEFEC"
+    grey_2: "#E5E5E1"
+    line: "#D6D5CF"
+    ink: "#12100E"
+    ink_soft: "#4A4642"
+    ink_muted: "#77726C"
+    pink: "#FF6FB5"
+    mint: "#9BF2C9"
+    night: "#12100E"
+    night_panel: "#1C1916"
+    night_surface: "#26221E"
+    night_raised: "#322C27"
+    night_line: "#3E3832"
+    night_text: "#F7F7F5"
+    night_soft: "#C4BEB6"
+    night_muted: "#958E86"
+
+tokens:
+  colors:
+    light:
+      background: "{paper}"
+      surface1: "{white}"
+      surface2: "{grey}"
+      surface3: "{grey_2}"
+      border: "{line}"
+      text1: "{ink}"
+      text2: "{ink_soft}"
+      text3: "{ink_muted}"
+      text4: "{ink_muted}"
+      accent: "{ink}"
+      highlight: "{pink}"
+      secondary: "{mint}"
+      accent_hover: "{pink}"
+      info: "{mint}"
+      success: "#1E9E57"
+      warning: "#E0864A"
+      error: "#E0453C"
+    dark:
+      background: "{night}"
+      surface1: "{night_panel}"
+      surface2: "{night_surface}"
+      surface3: "{night_raised}"
+      border: "{night_line}"
+      text1: "{night_text}"
+      text2: "{night_soft}"
+      text3: "{night_muted}"
+      text4: "{night_muted}"
+      accent: "{night_text}"
+      highlight: "{pink}"
+      secondary: "{mint}"
+      accent_hover: "{pink}"
+      info: "{mint}"
+      success: "#3CCF7F"
+      warning: "#F2B84B"
+      error: "#FF7A6B"
+
+  radii:
+    element: 8
+    control: 10
+    component: 18
+    container: 24
+    pill: 999
+
+  typography:
+    display:
+      family: "the-neue-black"
+      weight: 800
+      line_height: 0.9
+      letter_spacing: "-0.02em"
+    body:
+      family: "jost"
+      size: "16px"
+      weight: 400
+      line_height: 1.5
+    mono:
+      family: "geist-mono"
+      size: "13px"
+      weight: 500

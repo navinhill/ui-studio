@@ -26,7 +26,7 @@ export function PadelNotFoundPage() {
             <span aria-hidden className="block text-[clamp(5rem,13vw,9rem)]">
               {slotString(content, "notFound.code", "404")}
             </span>
-            <span aria-hidden className="block text-[clamp(2.5rem,5.6vw,4.25rem)] text-accent">
+            <span aria-hidden className="block text-[clamp(2.5rem,5.6vw,4.25rem)] text-highlight">
               {slotString(content, "notFound.titleAccent")}
             </span>
             <span aria-hidden className="mt-1 block text-[clamp(1.75rem,3.2vw,2.75rem)]">

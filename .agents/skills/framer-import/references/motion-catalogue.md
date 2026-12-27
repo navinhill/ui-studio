@@ -39,8 +39,11 @@ The curated vocabulary lives in `packages/motion`:
 | `counter` | `<Counter value prefix suffix decimals duration easing />` | `CountUp` / `Counter` code components |
 | `scroll-progress` | `<ScrollProgress />` | `ReadingProgress` code components |
 | `scroll-parallax` | `<Parallax speed={0.2}>` | `ParallaxMedia` / `FotoParallax` code components |
+| `float` | `<Float amplitude={8} duration={2.4} rotate={0}>` (mirrored loop, one leg = duration) | loopEffect mirror y -8 tween 2.4s in-out-sine ×18 |
+| `grain` | `<Grain opacity={0.05} density={0.14} fps={12} scale={1.4} frames={6} blend="multiply" fixed?>` (canvas noise overlay, static frame under reduced motion) | Morph `GrainOverlay`; archive `Grain` ×103 + `Grana` ×33 |
+| `pixel-wipe` | `<PixelWipe active={covering} color="var(--highlight)" cols={14} spread={0.6} hold={0.05} onCovered={…} onCleared={…}>` (controlled full-viewport cover/clear) | Morph `PixelWipe`; archive Pixel* family |
 
-All components are `"use client"`, import from `motion/react`, and return plain markup when `useReducedMotion()` is true.
+All components are `"use client"`, import from `motion/react`, and return plain markup (or a static frame / no overlay) when `useReducedMotion()` is true. Zero-JS CSS in `motionUtilitiesCss()` covers `[data-motion="reveal-up|reveal-fade|reveal-scale|reveal-blur|reveal-left|reveal-right"]`, `[data-loop="float"]` and `[data-grain]`.
 
 ## Using motion in a template
 
@@ -50,7 +53,7 @@ All components are `"use client"`, import from `motion/react`, and return plain 
 
 ## Adding a recipe (only when the audit shows a recurring gap)
 
-1. Add the recipe to `MOTION_RECIPES` + `MOTION_RECIPE_IDS` in `packages/motion/src/catalog.ts` (id, component, trigger, summary, provenance, defaults) and document it in `packages/motion/README.md`.
+1. Add the recipe to `MOTION_RECIPES` + `MOTION_RECIPE_IDS` in `packages/motion/src/catalog.ts` (id, component, trigger, summary, provenance, defaults; add the component name to `MotionRecipe["component"]` and, if new, the category to `MOTION_CATEGORIES`) and document it in `packages/motion/README.md` and here.
 2. Implement it in `packages/motion/src/react.tsx` (honour `useReducedMotion()`), export it.
 3. Add tests if the recipe changes token/CSS output; run `pnpm --filter @navin_hill/ui-studio-motion test typecheck build`.
 4. If it must emit zero-JS CSS, add it to `motionUtilitiesCss()` in `src/css.ts`.

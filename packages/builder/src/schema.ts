@@ -33,6 +33,18 @@ export type PaddingScale = (typeof PADDING_SCALES)[number]
 export const MOTION_PRESETS = ["none", "fade-up", "scale-in", "slide-in"] as const
 export type MotionPreset = (typeof MOTION_PRESETS)[number]
 
+/**
+ * Curated recipe ids in `@navin_hill/ui-studio-motion` for each Builder motion preset.
+ * Both exporters emit them as zero-JS `[data-motion="…"]` hooks matching `motionUtilitiesCss()`.
+ */
+export const MOTION_PRESET_RECIPES = {
+  none: null,
+  "fade-up": "reveal-up",
+  "scale-in": "reveal-scale",
+  "slide-in": "reveal-left",
+} as const satisfies Record<MotionPreset, string | null>
+export type MotionRecipeIdForPreset = NonNullable<(typeof MOTION_PRESET_RECIPES)[MotionPreset]>
+
 export const SURFACE_OVERRIDES = ["transparent", "shell", "rail", "panel", "surface"] as const
 export type SurfaceOverride = (typeof SURFACE_OVERRIDES)[number]
 

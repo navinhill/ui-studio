@@ -216,3 +216,83 @@ export function readRegistrySummary() {
     return null
   }
 }
+
+export interface TemplateRegistryEntry {
+  name: string
+  slug: string
+  title: string
+  description: string
+  package: string
+  component?: string
+  assetBase: string
+  pages: string[]
+  routes?: Array<{ id: string; route: string; kind: string }>
+  motion?: string[]
+  suggestedPreset?: string
+  manifest: string
+  dependencies: string[]
+  registryDependencies: string[]
+}
+
+interface RegistryTemplateMeta {
+  slug?: string
+  package?: string
+  component?: string
+  assetBase?: string
+  pages?: string[]
+  routes?: Array<{ id: string; route: string; kind: string }>
+  motion?: string[]
+  suggestedPreset?: string
+  manifest?: string
+}
+
+type RegistryIndexWithTemplates = {
+  items: Array<{
+    name: string
+    title: string
+    description: string
+    dependencies?: string[]
+    registryDependencies?: string[]
+    uiStudio?: { category?: string; template?: RegistryTemplateMeta }
+  }>
+}
+
+/** Built-in site templates declared in the Open-Code Registry (`uiStudio.category === "templates"`). */
+export function listTemplates(query = ""): TemplateRegistryEntry[] {
+  const registry = readRegistrySummary() as RegistryIndexWithTemplates | null
+  const q = query.trim().toLowerCase()
+  return (registry?.items ?? [])
+    .filter((item) => item.uiStudio?.category === "templates" && item.uiStudio.template)
+    .map((item) => {
+      const tpl = item.uiStudio!.template!
+      return {
+        name: item.name,
+        slug: tpl.slug ?? item.name.replace(/^template-/, ""),
+        title: item.title,
+        description: item.description,
+        package: tpl.package ?? "",
+        component: tpl.component,
+        assetBase: tpl.assetBase ?? "",
+        pages: tpl.pages ?? [],
+        routes: tpl.routes,
+        motion: tpl.motion,
+        suggestedPreset: tpl.suggestedPreset,
+        manifest: tpl.manifest ?? "",
+        dependencies: item.dependencies ?? [],
+        registryDependencies: item.registryDependencies ?? [],
+      }
+    })
+    .filter((t) => !q || `${t.slug} ${t.title} ${t.description} ${t.pages.join(" ")}`.toLowerCase().includes(q))
+}
+
+/** Read a single Open-Code Registry payload by item name (guards against path traversal). */
+export function readRegistryItem(name: string): Record<string, unknown> | null {
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(name)) return null
+  const file = path.join(STUDIO_ROOT, "public/r", `${name}.json`)
+  if (!fs.existsSync(file)) return null
+  try {
+    return JSON.parse(fs.readFileSync(file, "utf8")) as Record<string, unknown>
+  } catch {
+    return null
+  }
+}

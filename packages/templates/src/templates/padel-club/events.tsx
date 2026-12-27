@@ -49,7 +49,7 @@ export function PageHero({
           <Reveal variant="rise" delay={0.3} className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold">
             {meta.filter(Boolean).map((item) => (
               <span key={item} className="flex items-center gap-2">
-                <span aria-hidden className="size-1.5 rounded-full bg-accent" />
+                <span aria-hidden className="size-1.5 rounded-full bg-highlight" />
                 {item}
               </span>
             ))}
@@ -71,7 +71,7 @@ export function PadelEventsPage() {
         kicker={slotString(content, "events.hero.kicker")}
         title={slotString(content, "events.hero.title")}
         body={slotString(content, "events.hero.body")}
-        titleClassName="text-accent"
+        titleClassName="text-highlight"
       />
       <section className="bg-background py-16 text-foreground lg:py-24">
         <div className="mx-auto w-full max-w-[1200px] px-5 lg:px-8">
@@ -129,7 +129,7 @@ export function PadelEventDetailPage({ slug }: { slug?: string } = {}) {
         kicker={detail.category}
         title={detail.title}
         meta={[detail.date, detail.time]}
-        titleClassName="text-accent"
+        titleClassName="text-highlight"
       />
       <section className="bg-background py-16 text-foreground lg:py-24">
         <div className="mx-auto grid w-full max-w-[1200px] gap-10 px-5 lg:grid-cols-[1.3fr_1fr] lg:items-start lg:px-8">
@@ -258,7 +258,7 @@ export function PadelVisitPage() {
             <Reveal variant="rise" as="span" delay={0.05} className="block text-[clamp(3rem,8vw,7rem)]">
               <Slot id="visit.hero.titleTop" />
             </Reveal>
-            <Reveal variant="rise" as="span" delay={0.2} className="block text-[clamp(3rem,8vw,7rem)] text-accent">
+            <Reveal variant="rise" as="span" delay={0.2} className="block text-[clamp(3rem,8vw,7rem)] text-highlight">
               <Slot id="visit.hero.titleAccent" />
             </Reveal>
           </h1>
@@ -298,7 +298,7 @@ export function PadelVisitPage() {
                     key={social.label}
                     href={social.href}
                     aria-label={social.label}
-                    className="inline-flex size-9 items-center justify-center rounded-sm bg-primary-foreground text-primary transition-colors hover:bg-accent hover:text-accent-foreground"
+                    className="inline-flex size-9 items-center justify-center rounded-sm bg-primary-foreground text-primary transition-colors hover:bg-highlight hover:text-highlight-foreground"
                   >
                     <svg aria-hidden viewBox="0 0 24 24" className="size-4" fill="currentColor">
                       <path d={SOCIAL_PATHS[social.label] ?? SOCIAL_PATHS.X ?? ""} />

@@ -39,7 +39,7 @@ export function HeroSection() {
             <Reveal variant="rise" as="span" delay={0.05} className="block text-[clamp(3rem,9vw,8.25rem)]">
               <Slot id="home.hero.titleTop" />
             </Reveal>
-            <Reveal variant="rise" as="span" delay={0.2} className="block text-[clamp(3rem,9vw,8.25rem)] text-accent">
+            <Reveal variant="rise" as="span" delay={0.2} className="block text-[clamp(3rem,9vw,8.25rem)] text-highlight">
               <Slot id="home.hero.titleAccent" />
             </Reveal>
           </h1>
@@ -163,12 +163,12 @@ export function ClubSection() {
       <div className="relative mx-auto w-full max-w-[1200px] px-5 py-20 lg:px-8 lg:py-28">
         <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-end">
           <Reveal variant="up">
-            <DisplayTitle top={slotString(content, "home.club.titleTop")} accent={slotString(content, "home.club.titleAccent")} className="text-5xl sm:text-6xl lg:text-7xl" accentClassName="text-accent" />
+            <DisplayTitle top={slotString(content, "home.club.titleTop")} accent={slotString(content, "home.club.titleAccent")} className="text-5xl sm:text-6xl lg:text-7xl" accentClassName="text-highlight" />
           </Reveal>
           <Stagger className="grid grid-cols-2 gap-x-6 gap-y-3" stagger={0.05}>
             {amenities.map((item) => (
               <StaggerItem key={item} variant="up" className="flex items-center gap-3 border-b border-primary-foreground/20 pb-3 text-sm">
-                <span aria-hidden className="size-2 shrink-0 rounded-full bg-accent" />
+                <span aria-hidden className="size-2 shrink-0 rounded-full bg-highlight" />
                 {item}
               </StaggerItem>
             ))}
@@ -249,7 +249,7 @@ export function LearnSection() {
         </div>
       </div>
       <div className="mt-16">
-        <Marquee speed={55} gap={20} className="border-y border-accent-foreground/15 bg-accent py-4 text-accent-foreground">
+        <Marquee speed={55} gap={20} className="border-y border-highlight-foreground/15 bg-highlight py-4 text-highlight-foreground">
           {Array.from({ length: 4 }).map((_, index) => (
             <span key={index} className="flex items-center gap-6 font-heading text-3xl uppercase tracking-tight sm:text-4xl">
               {band}
@@ -347,14 +347,14 @@ export function WeekSection() {
       <div className="relative mx-auto w-full max-w-[1200px] px-5 py-20 lg:px-8 lg:py-28">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <Reveal variant="up">
-            <DisplayTitle top={slotString(content, "home.week.titleTop")} accent={slotString(content, "home.week.titleAccent")} className="text-5xl sm:text-6xl lg:text-7xl" accentClassName="text-accent" />
+            <DisplayTitle top={slotString(content, "home.week.titleTop")} accent={slotString(content, "home.week.titleAccent")} className="text-5xl sm:text-6xl lg:text-7xl" accentClassName="text-highlight" />
           </Reveal>
           {cta ? <PadelButton link={cta} variant="lime" /> : null}
         </div>
         <Stagger as="ol" className="mt-10 divide-y divide-background/15 border-y border-background/15" stagger={0.04}>
           {days.map((day) => (
             <StaggerItem key={day.day} as="li" variant="left" distance={16} className="grid grid-cols-[64px_1fr] items-baseline gap-4 py-4 sm:grid-cols-[96px_1fr]">
-              <span className="font-heading text-2xl uppercase text-accent">{day.day}</span>
+              <span className="font-heading text-2xl uppercase text-highlight">{day.day}</span>
               <div className="flex flex-wrap gap-x-8 gap-y-1">
                 {day.items.map((item) => (
                   <span key={item.name} className="flex items-baseline gap-2 text-sm">
@@ -379,7 +379,7 @@ export function MembershipSection() {
   const marquee = slotString(content, "home.membership.marquee", "Memberships")
   return (
     <section className="bg-background text-foreground">
-      <Marquee speed={60} gap={24} className="border-y border-border bg-accent py-5 text-accent-foreground">
+      <Marquee speed={60} gap={24} className="border-y border-border bg-highlight py-5 text-highlight-foreground">
         {Array.from({ length: 6 }).map((_, index) => (
           <span key={index} className="flex items-center gap-6 font-heading text-4xl uppercase tracking-tight sm:text-5xl">
             {marquee}
@@ -400,7 +400,7 @@ export function MembershipSection() {
                 <ul className="mt-7 space-y-3 border-t border-current/15 pt-6 text-sm">
                   {tier.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-3">
-                      <span aria-hidden className={cx("mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold", tier.featured ? "bg-accent text-accent-foreground" : "bg-primary text-primary-foreground")}>
+                      <span aria-hidden className={cx("mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold", tier.featured ? "bg-highlight text-highlight-foreground" : "bg-primary text-primary-foreground")}>
                         ✓
                       </span>
                       {feature}
@@ -434,7 +434,7 @@ export function TestimonialsSection() {
         {first ? (
           <div className="mt-10 grid gap-5 lg:grid-cols-[1.15fr_1fr]">
             <Reveal variant="up" className="flex h-full flex-col justify-between rounded-[var(--ui-radius-panel)] bg-primary p-8 text-primary-foreground sm:p-10">
-              <span aria-hidden className="font-heading text-7xl leading-none text-accent">
+              <span aria-hidden className="font-heading text-7xl leading-none text-highlight">
                 “
               </span>
               <TextReveal text={first.quote} as="p" by="word" y={12} blur={4} stagger={0.02} duration={0.5} className="mt-4 font-heading text-2xl uppercase leading-tight sm:text-3xl" />

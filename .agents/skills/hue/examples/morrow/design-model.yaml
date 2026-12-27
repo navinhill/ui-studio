@@ -1,0 +1,107 @@
+name: "Morrow"
+description: "Consulting-firm template palette from the Morrow Framer archive project: white paper, black ink buttons, soft grey surfaces, an indigo highlight and a five-colour spectrum for data lines."
+philosophy: "Strategy and operations consulting: quiet confidence, editorial type, hairline rules, and colour reserved for the evidence."
+
+ui_studio:
+  id: "morrow"
+  title: "Morrow"
+  group: "Templates"
+  order: 2
+  inherit_defaults: false
+  fonts:
+    ui: "instrument-sans"
+    display: "instrument-sans"
+    label: "instrument-sans"
+    mono: "geist-mono"
+
+primitives:
+  colors:
+    white: "#FFFFFF"
+    paper: "#FAFAF9"
+    grey: "#F5F5F3"
+    grey_2: "#E9E9E6"
+    line: "#E2E2DE"
+    ink: "#0B0B0C"
+    ink_soft: "#3E3E43"
+    ink_muted: "#6A6A70"
+    ink_faint: "#8A8A90"
+    indigo: "#6A57E8"
+    indigo_dark: "#9A8CFF"
+    coral: "#FF5A5F"
+    amber: "#FFB547"
+    green: "#7BDB6A"
+    cyan: "#38C6F4"
+    magenta: "#E25BD6"
+    success: "#1E9E57"
+    night: "#0B0B0C"
+    night_panel: "#141418"
+    night_surface: "#1C1C21"
+    night_raised: "#24242A"
+    night_line: "#2E2E35"
+    night_text: "#F5F5F3"
+    night_soft: "#B8B8BE"
+    night_muted: "#8E8E96"
+
+tokens:
+  colors:
+    light:
+      background: "{white}"
+      surface1: "{white}"
+      surface2: "{grey}"
+      surface3: "{grey_2}"
+      border: "{line}"
+      text1: "{ink}"
+      text2: "{ink_soft}"
+      text3: "{ink_muted}"
+      text4: "{ink_faint}"
+      accent: "{ink}"
+      highlight: "{indigo}"
+      secondary: "{grey}"
+      accent_hover: "{indigo}"
+      graphs: ["{indigo}", "{coral}", "{amber}", "{green}", "{cyan}"]
+      info: "{cyan}"
+      success: "{success}"
+      warning: "{amber}"
+      error: "{coral}"
+    dark:
+      background: "{night}"
+      surface1: "{night_panel}"
+      surface2: "{night_surface}"
+      surface3: "{night_raised}"
+      border: "{night_line}"
+      text1: "{night_text}"
+      text2: "{night_soft}"
+      text3: "{night_muted}"
+      text4: "{night_muted}"
+      accent: "{night_text}"
+      highlight: "{indigo_dark}"
+      secondary: "{night_surface}"
+      accent_hover: "{indigo_dark}"
+      graphs: ["{indigo_dark}", "{coral}", "{amber}", "{green}", "{cyan}"]
+      info: "{cyan}"
+      success: "#3CCF7F"
+      warning: "{amber}"
+      error: "{coral}"
+
+  radii:
+    element: 8
+    control: 10
+    component: 20
+    container: 28
+    pill: 999
+
+  typography:
+    display:
+      family: "instrument-sans"
+      weight: 600
+      line_height: 0.98
+      letter_spacing: "-0.03em"
+    body:
+      family: "instrument-sans"
+      size: "16px"
+      weight: 400
+      line_height: 1.55
+    mono:
+      family: "geist-mono"
+      size: "13px"
+      weight: 500

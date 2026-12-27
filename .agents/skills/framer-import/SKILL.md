@@ -17,9 +17,10 @@ Framer archive dir ──► framer-rebuild.mjs ──► static oracle site (pe
                          motion-audit.mjs ──► motion vocabulary actually used (recipes to reference)
                                               │
                     port pages (this skill)   ▼
-packages/templates/src/templates/<slug>/  manifest.ts · content.ts · chrome.tsx · <page>.tsx · index.tsx
+packages/templates/src/templates/<slug>/  manifest.ts · content.ts · routes.ts · chrome.tsx · <page>.tsx · index.tsx
 packages/templates/assets/<slug>/*        replaceable media store (mirrored to apps/studio/public/templates/<slug>/)
-                                       ──►  register (package exports, showcase, registry) → verify in Studio
+.agents/skills/hue/examples/<preset>/     design-model.yaml → hue preset (suggestedPreset on the manifest)
+                                       ──►  register (package exports, showcase; registry auto-discovers) → verify in Studio
 ```
 
 ## Prerequisites
@@ -71,7 +72,7 @@ Acceptance: every page crawled, **code live == code total**, `ccErr == 0`, `page
 node "$S/motion-audit.mjs" "<archive>" --out "<out>/motion-audit.json" --md "<out>/MOTION-AUDIT.md"
 ```
 
-Read the project's cluster of appear signatures, text effects, tickers and code components, then choose **existing recipe ids** from `@navin_hill/ui-studio-motion` (see `references/motion-catalogue.md`): `reveal-up`, `reveal-fade`, `reveal-scale`, `reveal-left/right`, `reveal-blur`, `reveal-rise` (onMount), `stagger`, `text-split`, `marquee`, `circular-text`, `counter`, `scroll-progress`, `scroll-parallax`. Only add a new recipe to `packages/motion` when the audit shows a repeating pattern with no equivalent.
+Read the project's cluster of appear signatures, text effects, tickers and code components, then choose **existing recipe ids** from `@navin_hill/ui-studio-motion` (see `references/motion-catalogue.md`): `reveal-up`, `reveal-fade`, `reveal-scale`, `reveal-left/right`, `reveal-blur`, `reveal-rise` (onMount), `stagger`, `text-split`, `marquee`, `circular-text`, `counter`, `scroll-progress`, `scroll-parallax`, `float`, `grain`, `pixel-wipe`. Only add a new recipe to `packages/motion` when the audit shows a repeating pattern with no equivalent.
 
 ## Stage 5 — Port pages into a ui-studio template
 
@@ -84,15 +85,17 @@ Work page by page, section by section. `references/template-spec.md` has the ful
    - CMS collections: read `CollectionNode` children in `tree.serialized.json` (`$control__<varId>` per item); bake rendered values (e.g. formatted dates as shown in the oracle) into content slots.
    - Nav + footer: from the layout template instance / footer component.
 2. **Create the template folder** `packages/templates/src/templates/<slug>/`:
-   - `manifest.ts` — `TemplateManifest` (slug, name, tags, `assetBase: "/templates/<slug>"`, pages with `kind: page|collection|item`, nav, `motion` recipe ids, `provenance`).
+   - `manifest.ts` — `TemplateManifest` (slug, name, tags, `assetBase: "/templates/<slug>"`, pages with `kind: page|collection|item` and route patterns (`/coach/:slug`), nav, `motion` recipe ids, `suggestedPreset`, `provenance`).
    - `content.ts` — typed slot shapes + `CONTENT: TemplateContent` (flat `slots` map keyed `"<page>.<section>.<name>"`, plus `common.*`, `footer.*`; media as `{ media: "image" | "video", src, alt }`).
    - `chrome.tsx` — nav, footer, button, FAQ accordion, CTA band, shared cards.
    - `<page>.tsx` — section components per page, then a `<Slug>HomePage`-style composition.
-   - `index.tsx` — `<Slug>Template { page, content, assetBase, onNavigate }` wrapping `<TemplateProvider>`, `PadelNav`-style chrome, page switch.
+   - `routes.ts` — pure (no React) routing: `<SLUG>_PAGE_ROUTES`, `<SLUG>_PAGE_TITLES`, `resolve<Slug>Route(href, content)`, `<slug>DefaultSlug(page, content)` — static routes, `/section/:slug` detail routes, `#anchors` stripped, unknown → `not-found`.
+   - `index.tsx` — `<Slug>Template { page, slug?, content, assetBase, onNavigate }` wrapping `<TemplateProvider>`, chrome, and a page switch; detail pages select their item by `slug` (default first item, unknown → not-found page); internal state switches pages when `onNavigate` is omitted, otherwise the host owns navigation.
 3. **Write sections with the rules below.**
 4. **Copy media** to `packages/templates/assets/<slug>/` (source of truth) and `apps/studio/public/templates/<slug>/` (served store). Every `MediaRef.src` must exist in both.
-5. **Register** (see `references/ui-studio-integration.md`): package exports, `packages/templates/src/templates.tsx`, root `index.ts`, showcase page `apps/studio/src/showcase/templates/<slug>.tsx`, `showcase/modules.ts` (loader + `curatedComponents` entry + `templatesSubgroups` + `groups`), `@source` already covers `packages/templates/src`, registry item in `scripts/build-registry.mjs`, `@navin_hill/ui-studio-templates` dependency in `apps/studio/package.json` (already present).
-6. **Verify**:
+5. **Theme preset** (identity, optional but expected): add `.agents/skills/hue/examples/<preset-id>/design-model.yaml` using the template's palette (`accent` = primary brand, `highlight` = second pop colour, `secondary` = tinted surface, light + dark), run `node --experimental-strip-types .agents/skills/hue/scripts/hue-to-preset.mjs --sync` then `node --experimental-strip-types packages/theme/scripts/build-preset-data.mjs`, and set `suggestedPreset: "<preset-id>"` on the manifest.
+6. **Register** (see `references/ui-studio-integration.md`): package exports, `packages/templates/src/templates.tsx`, root `index.ts`, showcase page `apps/studio/src/showcase/templates/<slug>.tsx`, `showcase/modules.ts` (loader + `curatedComponents` entry + `templatesSubgroups` + `groups`), `@source` already covers `packages/templates/src`, `@navin_hill/ui-studio-templates` dependency in `apps/studio/package.json` (already present). The registry item `template-<slug>` is generated automatically by `scripts/build-registry.mjs` from `manifest.ts` + `index.tsx` (no manual registry edit).
+7. **Verify**:
    - `pnpm --filter @navin_hill/ui-studio-motion test && pnpm --filter @navin_hill/ui-studio-templates test`
    - `pnpm --filter @navin_hill/ui-studio-templates typecheck && pnpm --filter @navin_hill/ui-studio-motion typecheck`
    - `pnpm --filter @navin_hill/studio typecheck`
@@ -101,7 +104,7 @@ Work page by page, section by section. `references/template-spec.md` has the ful
 
 ## Rules (do not break)
 
-- **Tokens only.** Colour, radius, font and border utilities come from semantic tokens: `bg-background`, `bg-card`, `bg-primary text-primary-foreground`, `bg-secondary text-secondary-foreground`, `bg-accent text-accent-foreground`, `text-muted-foreground`, `border-border`, `bg-foreground text-background` (inverse band), `rounded-sm` (control), `rounded-[var(--ui-radius-panel)]`, `rounded-full`, `font-heading`, `font-sans`, `font-mono`. Never hex/rgb values, never Framer's raw palette.
+- **Tokens only.** Colour, radius, font and border utilities come from semantic tokens: `bg-background`, `bg-card`, `bg-primary text-primary-foreground` (brand), `bg-highlight text-highlight-foreground` (bold brand pop colour, e.g. lime on blue — `highlight` falls back to the primary brand colour when a preset has none), `bg-secondary text-secondary-foreground` (tinted surface), `text-muted-foreground`, `border-border`, `bg-foreground text-background` (inverse band), `rounded-sm` (control), `rounded-[var(--ui-radius-panel)]`, `rounded-full`, `font-heading`, `font-sans`, `font-mono`. Never use `bg-accent` for a bold brand colour (the theme's `--accent` is the subtle hover tint); never hex/rgb values, never Framer's raw palette.
 - **No raw copy or media in section markup.** Strings come from slots (`<Slot id="…"/>` or `slotString/slotList/slotObject`); images/videos through `<Media id="…"/>` or `media={…}`; links through `<TemplateLink href={…}>`.
 - **Motion only through `@navin_hill/ui-studio-motion/react`.** No hand-written keyframes in templates. Reveal in-view content with `Reveal` / `Stagger` / `StaggerItem` / `TextReveal`; tickers with `Marquee`; rings with `CircularText`; numbers with `Counter`. Every recipe already honours `prefers-reduced-motion`.
 - **Navigation is data.** `content.nav` (mirrors manifest `nav`) drives the nav drawer and footer; `TemplateLink` handles external links, `mailto:`/`tel:`/`#` and optional host routing.

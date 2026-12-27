@@ -20,7 +20,7 @@ export type PadelButtonSize = "md" | "lg"
 const BUTTON_VARIANTS: Record<PadelButtonVariant, string> = {
   primary: "border-2 border-primary-foreground/75 bg-primary text-primary-foreground hover:bg-primary/90",
   ink: "border-2 border-transparent bg-foreground text-background hover:bg-foreground/90",
-  lime: "border-2 border-accent-foreground/10 bg-accent text-accent-foreground hover:bg-accent/85",
+  lime: "border-2 border-highlight-foreground/10 bg-highlight text-highlight-foreground hover:bg-highlight/85",
   cream: "border-2 border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/85",
   ghost: "border-2 border-current bg-transparent text-current hover:bg-current/10",
 }
@@ -82,7 +82,7 @@ export function DisplayTitle({
   return (
     <Tag className={cx("font-heading uppercase leading-[0.9] tracking-tight", className)}>
       <span className="block">{top}</span>
-      {accent ? <span className={cx("block", accentClassName ?? "text-accent")}>{accent}</span> : null}
+      {accent ? <span className={cx("block", accentClassName ?? "text-highlight")}>{accent}</span> : null}
     </Tag>
   )
 }
@@ -105,7 +105,7 @@ export function PadelNav() {
           aria-expanded={open}
           aria-controls="padel-menu"
           onClick={() => setOpen((value) => !value)}
-          className="inline-flex h-12 items-center gap-3 rounded-sm border-2 border-primary-foreground/80 bg-primary px-4 text-xs font-semibold uppercase tracking-[0.14em] transition-colors hover:bg-primary-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="inline-flex h-12 items-center gap-3 rounded-sm border-2 border-primary-foreground/80 bg-primary px-4 text-xs font-semibold uppercase tracking-[0.14em] transition-colors hover:bg-primary-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight"
         >
           <span aria-hidden className="grid grid-cols-3 gap-[3px]">
             {Array.from({ length: 6 }).map((_, index) => (
@@ -126,7 +126,7 @@ export function PadelNav() {
                   <TemplateLink
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="group flex items-center justify-between border-b border-primary-foreground/15 py-3 font-heading text-2xl uppercase tracking-tight transition-colors hover:text-accent"
+                    className="group flex items-center justify-between border-b border-primary-foreground/15 py-3 font-heading text-2xl uppercase tracking-tight transition-colors hover:text-highlight"
                   >
                     {item.label}
                     <span aria-hidden className="text-sm opacity-0 transition-opacity group-hover:opacity-100">→</span>
@@ -211,7 +211,7 @@ export function PadelCtaBand({ slotId = "home.cta", bgSlotId }: { slotId?: strin
   const cta = slotObject<PadelCta>(content, slotId)
   if (!cta) return null
   return (
-    <section className="relative overflow-hidden bg-accent text-accent-foreground">
+    <section className="relative overflow-hidden bg-highlight text-highlight-foreground">
       {bgSlotId ? <Media id={bgSlotId} decorative className="absolute inset-0 size-full object-cover opacity-15" /> : null}
       <div className="relative mx-auto w-full max-w-[1200px] px-5 py-20 lg:px-8 lg:py-24">
         <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-end">
@@ -227,7 +227,7 @@ export function PadelCtaBand({ slotId = "home.cta", bgSlotId }: { slotId?: strin
         {cta.steps && cta.steps.length > 0 ? (
           <div className="mt-12 grid gap-6 sm:grid-cols-3">
             {cta.steps.map((step, index) => (
-              <Reveal key={step.n} variant="up" delay={0.15 + index * 0.08} className="border-t-2 border-accent-foreground/25 pt-4">
+              <Reveal key={step.n} variant="up" delay={0.15 + index * 0.08} className="border-t-2 border-highlight-foreground/25 pt-4">
                 <span className="text-xs font-semibold tracking-[0.2em] opacity-70">{step.n}</span>
                 <p className="mt-1 font-heading text-2xl uppercase leading-tight">{step.title}</p>
                 <p className="mt-1 text-sm opacity-80">{step.body}</p>
@@ -286,7 +286,7 @@ export function PadelFooter() {
                 />
                 <button
                   type="submit"
-                  className="h-12 shrink-0 rounded-r-sm bg-accent px-5 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="h-12 shrink-0 rounded-r-sm bg-highlight px-5 text-sm font-semibold text-highlight-foreground transition-colors hover:bg-highlight/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {newsletter.cta}
                 </button>
@@ -370,7 +370,7 @@ export function PadelEventCard({ event, href, delay = 0 }: { event: { category: 
     <Reveal variant="up" delay={delay} className="h-full">
       <TemplateLink
         href={href}
-        className="group flex h-full flex-col overflow-hidden rounded-[var(--ui-radius-panel)] border border-border bg-accent text-accent-foreground transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="group flex h-full flex-col overflow-hidden rounded-[var(--ui-radius-panel)] border border-border bg-highlight text-highlight-foreground transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <div className="relative aspect-[4/3] overflow-hidden bg-primary">
           <Media media={event.image} className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
@@ -400,7 +400,7 @@ export type PadelTone = "primary" | "ink" | "accent" | "card" | "secondary"
 export const PADEL_TONE_PANEL: Record<PadelTone, string> = {
   primary: "border-primary bg-primary text-primary-foreground",
   ink: "border-foreground bg-foreground text-background",
-  accent: "border-accent bg-accent text-accent-foreground",
+  accent: "border-highlight bg-highlight text-highlight-foreground",
   card: "border-border bg-card text-card-foreground",
   secondary: "border-border bg-secondary text-secondary-foreground",
 }
@@ -460,7 +460,7 @@ export function PadelHero({
           {titleTop}
         </Reveal>
         {titleAccent ? (
-          <Reveal variant="rise" as="span" delay={0.18} className={cx("block text-accent", sizes[titleSize].accent)}>
+          <Reveal variant="rise" as="span" delay={0.18} className={cx("block text-highlight", sizes[titleSize].accent)}>
             {titleAccent}
           </Reveal>
         ) : null}
@@ -526,7 +526,7 @@ export function PadelCtaDark({ slotId, titleSize = "xl" }: { slotId: string; tit
             top={cta.titleTop}
             accent={cta.titleAccent}
             className={cx(titleSize === "xl" ? "text-[clamp(2.75rem,8vw,8.75rem)]" : "text-[clamp(2.5rem,6.5vw,6.5rem)]")}
-            accentClassName="text-accent"
+            accentClassName="text-highlight"
           />
         </Reveal>
         {cta.body ? (

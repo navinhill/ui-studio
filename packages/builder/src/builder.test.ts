@@ -26,6 +26,8 @@ import {
   flushHistoryGroup,
   insertBesideNode,
   insertStackedNode,
+  MOTION_PRESET_RECIPES,
+  MOTION_PRESETS,
   moveNode,
   parseDocumentJson,
   redoHistory,
@@ -40,6 +42,7 @@ import {
   shuffleChildren,
   tidyScreen,
   undoHistory,
+  updateNode,
   updateNodeProps,
   validateDocument,
   wrapNodeInContainer,
@@ -315,4 +318,30 @@ test("bottom-up composition: insertBesideNode (x-axis), insertStackedNode (y-axi
   assert.ok(decoded)
   assert.equal(decoded!.id, doc.id)
   assert.equal(decoded!.screens.length, doc.screens.length)
+})
+
+test("motion presets map to curated recipes and export zero-JS data-motion hooks", () => {
+  assert.deepEqual([...MOTION_PRESETS], ["none", "fade-up", "scale-in", "slide-in"])
+  assert.equal(MOTION_PRESET_RECIPES.none, null)
+  assert.equal(MOTION_PRESET_RECIPES["fade-up"], "reveal-up")
+  assert.equal(MOTION_PRESET_RECIPES["scale-in"], "reveal-scale")
+  assert.equal(MOTION_PRESET_RECIPES["slide-in"], "reveal-left")
+
+  let doc = createPresetDocument("bento-product-12")
+  const rootId = doc.screens[0]!.rootIds[0]!
+  doc = updateNode(doc, rootId, (node) => ({ ...node, motion: { preset: "fade-up", delayMs: 120 } }))
+  assert.deepEqual(validateDocument(doc), [])
+
+  const html = exportStaticHtml(doc)
+  assert.ok(html.includes('data-motion="reveal-up"'), "static HTML should carry the recipe id")
+  assert.ok(html.includes("animation-delay:120ms"), "static HTML should carry the delay")
+  assert.ok(html.includes("@keyframes us-motion-reveal-up"))
+  assert.ok(html.includes("prefers-reduced-motion: no-preference"))
+
+  const tsx = exportScreenTsx(doc)
+  assert.ok(tsx.includes('data-motion="reveal-up"'))
+  assert.ok(tsx.includes('animationDelay: "120ms"'))
+
+  const unmoved = updateNode(doc, rootId, (node) => ({ ...node, motion: { preset: "none" } }))
+  assert.ok(!exportStaticHtml(unmoved).includes('data-motion="reveal-up" style='))
 })

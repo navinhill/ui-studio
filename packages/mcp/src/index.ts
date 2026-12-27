@@ -45,8 +45,10 @@ import {
   deleteBuild,
   listBuilds,
   listIconLibraries,
+  listTemplates,
   previewUrlForBuild,
   readBuild,
+  readRegistryItem,
   readRegistrySummary,
   resolveBuildsDir,
   searchIcons,
@@ -525,6 +527,48 @@ export function createUiStudioMcpServer(options: CreateServerOptions = {}) {
     async ({ query, category, limit }) => {
       const results = await searchAsciiPieces(query ?? "", category, limit)
       return jsonResult({ totalPieces: asciiNames.length, count: results.length, pieces: results })
+    },
+  )
+
+  // 14. Built-in site templates (metadata comes from the Open-Code Registry)
+  server.tool(
+    "list_templates",
+    "List built-in ui-studio site templates (slug, pages, routes, motion recipes, suggested theme preset, npm package, registry item).",
+    {
+      query: z.string().optional().describe("Optional keyword filter"),
+    },
+    async ({ query }) => {
+      const templates = listTemplates(query ?? "")
+      return jsonResult({ count: templates.length, templates })
+    },
+  )
+
+  server.tool(
+    "get_template",
+    "Get one ui-studio site template: pages/routes, motion recipes, suggested theme preset, registry payload, install and usage instructions.",
+    {
+      slug: z.string().min(1).describe("Template slug or registry name, e.g. padel-club or template-padel-club"),
+    },
+    async ({ slug }) => {
+      const key = slug.trim().replace(/^template-/, "")
+      const template = listTemplates().find((t) => t.slug === key || t.name === slug.trim())
+      if (!template) {
+        return jsonResult({ error: `Unknown template: ${slug}`, available: listTemplates().map((t) => t.slug) })
+      }
+      const component = template.component ?? "Template"
+      const registryItem = readRegistryItem(template.name)
+      return jsonResult({
+        template,
+        registryItem,
+        install: {
+          packages: template.dependencies,
+          command: `pnpm add ${template.dependencies.join(" ")}`,
+          registry: `npx shadcn@latest add ${template.name}`,
+        },
+        usage: `import { ${component} } from "${template.package}"\n\n<${component} page="${template.pages[0] ?? "home"}" />`,
+        notes:
+          "Copy, media and navigation are replaceable through the template content slots; detail pages take a slug. The suggested theme preset carries the original palette.",
+      })
     },
   )
 

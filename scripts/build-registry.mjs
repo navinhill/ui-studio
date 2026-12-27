@@ -8,6 +8,7 @@
  */
 import fs from "node:fs"
 import path from "node:path"
+import { pathToFileURL } from "node:url"
 
 const repo = path.resolve(import.meta.dirname, "..")
 const outDir = path.join(repo, "apps/studio/public/r")
@@ -413,30 +414,49 @@ if (fs.existsSync(path.join(repo, motionLibraryRel))) {
   })
 }
 
-const templatePadelRel = "packages/templates/src/templates/padel-club/index.tsx"
-if (fs.existsSync(path.join(repo, templatePadelRel))) {
-  registerItem({
-    name: "template-padel-club",
-    type: "registry:block",
-    title: "Padel Club Site Template",
-    description:
-      "Sports-club site template (Home, Events CMS list, Event detail, Visit) with replaceable content slots, a media store, and motion from @navin_hill/ui-studio-motion. Source ships in @navin_hill/ui-studio-templates/padel-club.",
-    dependencies: ["@navin_hill/ui-studio-templates", "@navin_hill/ui-studio-motion"],
-    registryDependencies: ["motion-library"],
-    uiStudio: {
-      framework: "react",
-      runtime: "motion",
-      category: "templates",
-      license: "MIT",
-      template: {
-        slug: "padel-club",
-        package: "@navin_hill/ui-studio-templates/padel-club",
-        assetBase: "/templates/padel-club",
-        pages: ["home", "events", "event-detail", "visit"],
-        manifest: "packages/templates/src/templates/padel-club/manifest.ts",
+// --- Templates: every folder in packages/templates/src/templates with a manifest.ts becomes a registry item ---
+const templatesSrcDir = path.join(repo, "packages/templates/src/templates")
+if (fs.existsSync(templatesSrcDir)) {
+  for (const dirent of fs.readdirSync(templatesSrcDir, { withFileTypes: true })) {
+    if (!dirent.isDirectory()) continue
+    const slug = dirent.name
+    const dir = path.join(templatesSrcDir, slug)
+    const manifestPath = path.join(dir, "manifest.ts")
+    const templateIndexPath = path.join(dir, "index.tsx")
+    if (!fs.existsSync(manifestPath) || !fs.existsSync(templateIndexPath)) continue
+    const mod = await import(pathToFileURL(manifestPath).href)
+    const manifest = Object.values(mod).find(
+      (value) => value && typeof value === "object" && typeof value.slug === "string" && Array.isArray(value.pages),
+    )
+    if (!manifest) continue
+    const indexSrc = fs.readFileSync(templateIndexPath, "utf8")
+    const component = /export function ([A-Za-z0-9_]+Template)\b/.exec(indexSrc)?.[1]
+    registerItem({
+      name: `template-${slug}`,
+      type: "registry:block",
+      title: `${manifest.name} Site Template`,
+      description: `${manifest.description} Source ships in @navin_hill/ui-studio-templates/${slug}.`,
+      dependencies: ["@navin_hill/ui-studio-templates", "@navin_hill/ui-studio-motion"],
+      registryDependencies: ["motion-library"],
+      uiStudio: {
+        framework: "react",
+        runtime: "motion",
+        category: "templates",
+        license: "MIT",
+        template: {
+          slug: manifest.slug,
+          package: `@navin_hill/ui-studio-templates/${slug}`,
+          ...(component ? { component } : {}),
+          assetBase: manifest.assetBase,
+          pages: manifest.pages.map((page) => page.id),
+          routes: manifest.pages.map((page) => ({ id: page.id, route: page.route, kind: page.kind ?? "page" })),
+          motion: manifest.motion,
+          ...(manifest.suggestedPreset ? { suggestedPreset: manifest.suggestedPreset } : {}),
+          manifest: `packages/templates/src/templates/${slug}/manifest.ts`,
+        },
       },
-    },
-  })
+    })
+  }
 }
 
 const index = {

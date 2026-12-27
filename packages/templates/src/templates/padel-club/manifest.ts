@@ -125,6 +125,7 @@ export const PADEL_CLUB_MANIFEST: TemplateManifest = {
     "counter",
     "scroll-progress",
   ],
+  suggestedPreset: "padel-club",
   provenance: {
     origin: "framer-archive",
     archive: "framer-templates/Padel Club (copy) [hIhJtGOaMpRgO9EkLtU5]",

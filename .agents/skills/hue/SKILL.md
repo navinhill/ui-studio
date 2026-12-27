@@ -371,7 +371,8 @@ tokens:
       text2: "{neutral.600}"
       text3: "{neutral.500}"
       text4: "{neutral.400}"
-      accent: "{brand.500}"
+      accent: "{brand.500}"          # primary brand → --primary
+      highlight: "{lime.400}"      # optional second brand pop colour → --highlight (falls back to accent when omitted)
       accent_subtle: "{brand.50}"
     dark:
       background: "{neutral.950}"
@@ -385,6 +386,7 @@ tokens:
       text3: "{neutral.500}"
       text4: "{neutral.600}"
       accent: "{brand.400}"
+      highlight: "{lime.400}"
       accent_subtle: "{brand.950}"
     success: "{green.500}"
     warning: "{amber.500}"
@@ -565,7 +567,7 @@ Create the directory structure:
 
 ### Phase 9b: ui-studio Theme Preset Export (when inside `ui-studio`)
 When capturing a brand for `ui-studio`'s template picker, Branding Builder, or `@navin_hill/ui-studio-mcp`:
-1. Keep the brand's canonical `design-model.yaml` under `.agents/skills/hue/examples/{brand}/` (optionally setting `ui_studio.group`, `ui_studio.id`, `ui_studio.title`, and `ui_studio.inherit_defaults: true` when the theme should inherit `createDefaultTheme()` typography/radii/layout).
+1. Keep the brand's canonical `design-model.yaml` under `.agents/skills/hue/examples/{brand}/` (optionally setting `ui_studio.group`, `ui_studio.id`, `ui_studio.title`, and `ui_studio.inherit_defaults: true` when the theme should inherit `createDefaultTheme()` typography/radii/layout). Template presets use `ui_studio.group: "Templates"`, `inherit_defaults: false` with explicit font ids, and optionally `tokens.colors.light/dark.highlight` for the second brand pop colour (`--highlight` / `bg-highlight`). `hue-to-preset` pins contrast-repaired controls so `applyPreset()` reproduces the audited theme.
 2. Run the OKLCH preset bridge to convert and WCAG-audit all models into `packages/theme/scripts/sources/hue-presets.json`, then rebuild `preset-data.json`:
    ```
    node .agents/skills/hue/scripts/hue-to-preset.mjs --sync

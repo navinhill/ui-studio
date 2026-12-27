@@ -137,6 +137,7 @@ function buildModeColors(mode, model, primitives) {
   const s3 = get("surface3") ?? tone(bg.hue, clamp(bg.lightness + (isDark ? 0.095 : -0.07), 0.06, 0.985), bg.chroma)
   const ink = get("text1") ?? (isDark ? tone(bg.hue, 0.94, 0.01) : tone(bg.hue, 0.2, 0.015))
   const accent = get("accent") ?? (isDark ? tone(260, 0.68, 0.14) : tone(260, 0.5, 0.16))
+  const highlight = get("highlight")
   const secondary = get("secondary") ?? get("accent_subtle") ?? s2
   const border = get("border") ?? (isDark ? tone(bg.hue, 0.28, bg.chroma) : tone(bg.hue, 0.86, bg.chroma))
 
@@ -180,6 +181,7 @@ function buildModeColors(mode, model, primitives) {
   return {
     ink,
     accent,
+    ...(highlight ? { highlight: opaque(highlight) } : {}),
     secondary,
     status,
     graphs,
@@ -250,6 +252,9 @@ export function convertDesignModelToPreset(yamlPath) {
       patch.colors[mode].ink = theme.colors[mode].ink
       patch.colors[mode].inkMuted = theme.colors[mode].inkMuted
       patch.colors[mode].accent = theme.colors[mode].accent
+      if (theme.colors[mode].highlight) patch.colors[mode].highlight = theme.colors[mode].highlight
+      // Pin the contrast-repaired controls so applyPreset() reproduces this audited theme exactly.
+      patch.colors[mode].controls = structuredClone(theme.colors[mode].controls)
       patch.colors[mode].secondary = theme.colors[mode].secondary
       patch.colors[mode].status = theme.colors[mode].status
     }

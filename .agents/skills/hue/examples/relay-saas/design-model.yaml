@@ -1,0 +1,105 @@
+name: "Relay SaaS"
+description: "SaaS landing-page template palette from the Relay Framer archive project: white canvas, deep green-black ink, acid lime highlight, soft pastel support cards, rounded 14px panels."
+philosophy: "Make work move. A calm white workspace with one acid-lime move-forward colour, pastel evidence cards, and terse, confident type."
+
+ui_studio:
+  id: "relay-saas"
+  title: "Relay SaaS"
+  group: "Templates"
+  order: 5
+  inherit_defaults: false
+  fonts:
+    ui: "geist"
+    display: "geist"
+    label: "geist"
+    mono: "geist-mono"
+
+primitives:
+  colors:
+    white: "#FFFFFF"
+    paper: "#FAFAF6"
+    mist: "#F1F3ED"
+    sage: "#E8EAE3"
+    line: "#DFE3D9"
+    ink: "#171B16"
+    ink_soft: "#4F564E"
+    ink_muted: "#62685F"
+    ink_faint: "#8A9486"
+    lime: "#C5F657"
+    lime_soft: "#E8F5C7"
+    lime_deep: "#568029"
+    peach: "#FBC994"
+    sky: "#CCDDF9"
+    blush: "#F7D0DF"
+    night: "#171B16"
+    night_panel: "#1E241D"
+    night_surface: "#262D25"
+    night_raised: "#2E372C"
+    night_line: "#3A4438"
+    night_text: "#F2F5EC"
+    night_soft: "#B7C0B2"
+    night_muted: "#8C9686"
+
+tokens:
+  colors:
+    light:
+      background: "{white}"
+      surface1: "{white}"
+      surface2: "{mist}"
+      surface3: "{sage}"
+      border: "{line}"
+      text1: "{ink}"
+      text2: "{ink_soft}"
+      text3: "{ink_muted}"
+      text4: "{ink_faint}"
+      accent: "{ink}"
+      highlight: "{lime}"
+      secondary: "{lime_soft}"
+      accent_hover: "{lime}"
+      graphs: ["{lime}", "{peach}", "{sky}", "{blush}", "{lime_deep}"]
+      info: "{sky}"
+      success: "{lime_deep}"
+      warning: "{peach}"
+      error: "#D9534F"
+    dark:
+      background: "{night}"
+      surface1: "{night_panel}"
+      surface2: "{night_surface}"
+      surface3: "{night_raised}"
+      border: "{night_line}"
+      text1: "{night_text}"
+      text2: "{night_soft}"
+      text3: "{night_muted}"
+      text4: "{night_muted}"
+      accent: "{night_text}"
+      highlight: "{lime}"
+      secondary: "{night_surface}"
+      accent_hover: "{lime}"
+      graphs: ["{lime}", "{peach}", "{sky}", "{blush}", "{lime_deep}"]
+      info: "{sky}"
+      success: "{lime}"
+      warning: "{peach}"
+      error: "#FF7A6B"
+
+  radii:
+    element: 8
+    control: 8
+    component: 14
+    container: 20
+    pill: 999
+
+  typography:
+    display:
+      family: "geist"
+      weight: 700
+      line_height: 0.95
+      letter_spacing: "-0.035em"
+    body:
+      family: "geist"
+      size: "16px"
+      weight: 400
+      line_height: 1.5
+    mono:
+      family: "geist-mono"
+      size: "13px"
+      weight: 500

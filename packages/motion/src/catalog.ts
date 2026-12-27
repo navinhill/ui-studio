@@ -43,7 +43,7 @@ export const MOTION_DISTANCES = { xs: 8, sm: 16, md: 20, lg: 24, xl: 40 } as con
 /** Stagger steps in milliseconds (audit: text-effect delays 0.08s–0.12s). */
 export const MOTION_STAGGERS = { tight: 40, base: 80, loose: 120, wide: 160 } as const
 
-export const MOTION_CATEGORIES = ["reveal", "text", "marquee", "scroll", "indicator"] as const
+export const MOTION_CATEGORIES = ["reveal", "text", "marquee", "scroll", "indicator", "ambient", "transition"] as const
 export type MotionCategory = (typeof MOTION_CATEGORIES)[number]
 
 export interface MotionRecipe {
@@ -53,7 +53,7 @@ export interface MotionRecipe {
   /** What starts the motion. */
   trigger: "inView" | "mount" | "hover" | "scroll" | "always"
   /** The component in `@navin_hill/ui-studio-motion/react` that implements it. */
-  component: "Reveal" | "Stagger" | "TextReveal" | "Marquee" | "CircularText" | "Counter" | "ScrollProgress" | "Parallax"
+  component: "Reveal" | "Stagger" | "TextReveal" | "Marquee" | "CircularText" | "Counter" | "ScrollProgress" | "Parallax" | "Float" | "Grain" | "PixelWipe"
   /** Short description of the movement. */
   summary: string
   /** Where the recipe comes from. */
@@ -133,11 +133,30 @@ export const MOTION_RECIPES: readonly MotionRecipe[] = [
     summary: "Element drifts at a different speed than the scroll.",
     provenance: "Archive code components ParallaxMedia (24) + FotoParallax (21)", defaults: { speed: 0.2 },
   },
+  {
+    id: "float", name: "Ambient float", category: "ambient", trigger: "always", component: "Float",
+    summary: "Gentle looping drift (mirror loop) for decorative cards, badges and orbs.",
+    provenance: "Framer loopEffect mirror: y -8px, tween 2.4s cubic-bezier(0.45,0,0.55,1) (18 nodes; 460 loop effects total)",
+    defaults: { amplitude: 8, duration: 2.4, rotate: 0 },
+  },
+  {
+    id: "grain", name: "Ambient grain", category: "ambient", trigger: "always", component: "Grain",
+    summary: "Animated film-grain overlay drawn from cycling noise tiles — never blocks pointer events.",
+    provenance: "Morph code component GrainOverlay + archive code components Grain (103) + Grana (33)",
+    defaults: { opacity: 0.05, density: 0.14, fps: 12, scale: 1.4, frames: 6, blend: "multiply" },
+  },
+  {
+    id: "pixel-wipe", name: "Pixel wipe", category: "transition", trigger: "always", component: "PixelWipe",
+    summary: "Full-viewport pixel-cell curtain that covers bottom-to-top, then clears after navigation.",
+    provenance: "Morph code component PixelWipe (page transitions); archive Pixel* family (PixelCycler, PixelFill, PixelNavLink)",
+    defaults: { cols: 14, spread: 0.6, hold: 0.05 },
+  },
 ] as const
 
 export const MOTION_RECIPE_IDS = [
   "reveal-up", "reveal-fade", "reveal-scale", "reveal-left", "reveal-right", "reveal-blur", "reveal-rise",
   "stagger", "text-split", "marquee", "circular-text", "counter", "scroll-progress", "scroll-parallax",
+  "float", "grain", "pixel-wipe",
 ] as const
 
 export type MotionRecipeId = (typeof MOTION_RECIPE_IDS)[number]

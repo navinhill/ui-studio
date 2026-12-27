@@ -97,6 +97,8 @@ export interface StatusColors { info: Tone; success: Tone; warning: Tone; error:
 export interface ModeColors {
   ink: Tone
   accent: Tone
+  /** Optional brand pop colour used for highlights on brand surfaces (falls back to `accent` when omitted). */
+  highlight?: Tone
   secondary: Tone
   status: StatusColors
   graphs: Layer[]

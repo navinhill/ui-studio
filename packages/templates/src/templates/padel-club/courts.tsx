@@ -96,7 +96,7 @@ export function PadelCourtsPage() {
                     top={slotString(content, "courts.pricing.titleTop")}
                     accent={slotString(content, "courts.pricing.titleAccent")}
                     className="text-5xl sm:text-6xl lg:text-7xl"
-                    accentClassName="text-accent"
+                    accentClassName="text-highlight"
                   />
                 </Reveal>
                 <Reveal variant="up" delay={0.1} as="p" className="mt-5 max-w-sm text-base leading-relaxed text-primary-foreground/75">

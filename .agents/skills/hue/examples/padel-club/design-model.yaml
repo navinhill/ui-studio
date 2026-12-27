@@ -1,0 +1,97 @@
+name: "Padel Club"
+description: "Sports-club template palette from the Padel Club Framer archive project: electric blue brand, lime highlight, cream panels, deep navy dark mode, white paper."
+philosophy: "Book, play, repeat. Court-blue and optic-lime on warm cream — sporty, loud, and friendly enough for first-timers."
+
+ui_studio:
+  id: "padel-club"
+  title: "Padel Club"
+  group: "Templates"
+  order: 1
+  inherit_defaults: false
+  fonts:
+    ui: "stack-sans"
+    display: "the-neue-black"
+    label: "stack-sans"
+    mono: "geist-mono"
+
+primitives:
+  colors:
+    paper: "#FFFFFF"
+    blue: "#1438FF"
+    lime: "#E4FF3A"
+    cream: "#F5F0E3"
+    cream_deep: "#EFE9D8"
+    navy: "#052E62"
+    navy_panel: "#0A3A75"
+    navy_surface: "#0E4487"
+    navy_raised: "#124E99"
+    ink: "#26241F"
+    ink_soft: "#5C574E"
+    ink_muted: "#7D776C"
+    line: "#D9D3C2"
+    line_dark: "#2B5EA6"
+    blue_dark: "#8FA3FF"
+    text_dark: "#F5F0E3"
+    text_dark_soft: "#C7D3E8"
+    text_dark_muted: "#9FB3D4"
+
+tokens:
+  colors:
+    light:
+      background: "{paper}"
+      surface1: "{paper}"
+      surface2: "{cream}"
+      surface3: "{cream_deep}"
+      border: "{line}"
+      text1: "{ink}"
+      text2: "{ink_soft}"
+      text3: "{ink_muted}"
+      text4: "{ink_muted}"
+      accent: "{blue}"
+      highlight: "{lime}"
+      secondary: "{cream}"
+      accent_hover: "{navy}"
+      info: "#1438FF"
+      success: "#1E9E57"
+      warning: "#C68A12"
+      error: "#D33A2C"
+    dark:
+      background: "{navy}"
+      surface1: "{navy_panel}"
+      surface2: "{navy_surface}"
+      surface3: "{navy_raised}"
+      border: "{line_dark}"
+      text1: "{text_dark}"
+      text2: "{text_dark_soft}"
+      text3: "{text_dark_muted}"
+      text4: "{text_dark_muted}"
+      accent: "{blue_dark}"
+      highlight: "{lime}"
+      secondary: "{cream}"
+      accent_hover: "{lime}"
+      info: "{blue_dark}"
+      success: "#3CCF7F"
+      warning: "#F2B84B"
+      error: "#FF7A6B"
+
+  radii:
+    element: 8
+    control: 8
+    component: 20
+    container: 24
+    pill: 999
+
+  typography:
+    display:
+      family: "the-neue-black"
+      weight: 800
+      line_height: 0.9
+    body:
+      family: "stack-sans"
+      size: "16px"
+      weight: 400
+      line_height: 1.55
+    mono:
+      family: "geist-mono"
+      size: "13px"
+      weight: 500

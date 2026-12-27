@@ -1,0 +1,100 @@
+name: "Hive"
+description: "AI-workspace template palette from the Hive Framer archive project: cream paper, near-black ink, one electric blue, zero border radius, sharp editorial grid."
+philosophy: "One brief, many hands. Cream paper under an electric blue field, ink-black type, and square corners everywhere — a printed brief that happens to be software."
+
+ui_studio:
+  id: "hive"
+  title: "Hive"
+  group: "Templates"
+  order: 3
+  inherit_defaults: false
+  fonts:
+    ui: "space-grotesk"
+    display: "space-grotesk"
+    label: "space-grotesk"
+    mono: "ibm-plex-mono"
+
+primitives:
+  colors:
+    cream: "#F1EEE7"
+    paper: "#FBFAF6"
+    cream_deep: "#E7E2D8"
+    cream_line: "#D8D4CA"
+    ink: "#101014"
+    ink_soft: "#3A3A3E"
+    ink_muted: "#6E6C66"
+    ink_faint: "#85827A"
+    blue: "#2430FF"
+    blue_dark: "#6670FF"
+    amber: "#C68A12"
+    night: "#101014"
+    night_panel: "#17171C"
+    night_surface: "#1F1F26"
+    night_raised: "#2A2A33"
+    night_line: "#34343E"
+    night_text: "#F1EEE7"
+    night_soft: "#B9B6AE"
+    night_muted: "#8E8B84"
+
+tokens:
+  colors:
+    light:
+      background: "{cream}"
+      surface1: "{paper}"
+      surface2: "{cream_deep}"
+      surface3: "{cream_line}"
+      border: "{cream_line}"
+      text1: "{ink}"
+      text2: "{ink_soft}"
+      text3: "{ink_muted}"
+      text4: "{ink_faint}"
+      accent: "{blue}"
+      highlight: "{cream}"
+      secondary: "{paper}"
+      accent_hover: "{ink}"
+      info: "{blue}"
+      success: "#1E9E57"
+      warning: "{amber}"
+      error: "#D33A2C"
+    dark:
+      background: "{night}"
+      surface1: "{night_panel}"
+      surface2: "{night_surface}"
+      surface3: "{night_raised}"
+      border: "{night_line}"
+      text1: "{night_text}"
+      text2: "{night_soft}"
+      text3: "{night_muted}"
+      text4: "{night_muted}"
+      accent: "{blue_dark}"
+      highlight: "{cream}"
+      secondary: "{night_surface}"
+      accent_hover: "{cream}"
+      info: "{blue_dark}"
+      success: "#3CCF7F"
+      warning: "{amber}"
+      error: "#FF7A6B"
+
+  radii:
+    element: 0
+    control: 0
+    component: 0
+    container: 0
+    pill: 0
+
+  typography:
+    display:
+      family: "space-grotesk"
+      weight: 500
+      line_height: 0.92
+      letter_spacing: "-0.04em"
+    body:
+      family: "space-grotesk"
+      size: "16px"
+      weight: 400
+      line_height: 1.5
+    mono:
+      family: "ibm-plex-mono"
+      size: "12px"
+      weight: 500
+      letter_spacing: "0.04em"

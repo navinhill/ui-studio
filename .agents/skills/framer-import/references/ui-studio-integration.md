@@ -24,7 +24,8 @@ Both are pnpm workspace packages and are declared in `apps/studio/package.json` 
    - `curatedComponents`: `"showcase/templates#<slug>": pickExport(loadXTemplate, "<Slug>TemplateDemo"),`
    - `templatesSubgroups[0].items` — `mkItem("<slug>", "Title", "Description…", "packages/templates/src/templates/<slug>/index.tsx", [mkDemo("template-<slug>", "showcase/templates#<slug>")])`
    - `templatesGroup` is already in `groups`.
-10. `scripts/build-registry.mjs` — add a `template-<slug>` `registerItem` next to `template-padel-club` (dependencies `["@navin_hill/ui-studio-templates", "@navin_hill/ui-studio-motion"]`, registryDependency `motion-library`, `uiStudio.template` meta).
+10. `scripts/build-registry.mjs` — nothing to edit: it scans `packages/templates/src/templates/*` and registers `template-<slug>` automatically from each `manifest.ts` (pages, routes, motion, `suggestedPreset`, asset base) and the exported `<Name>Template` component in `index.tsx`.
+10b. Theme preset — add `.agents/skills/hue/examples/<preset-id>/design-model.yaml` (`group: "Templates"`, `inherit_defaults: false`, explicit font ids, `highlight` colour), run `hue-to-preset.mjs --sync` + `packages/theme/scripts/build-preset-data.mjs`, then set `suggestedPreset` in the manifest.
 11. Tailwind: `apps/studio/src/styles/index.css` already has `@source "../../../../packages/motion/src";` and `@source "../../../../packages/templates/src";` — nothing to add for new templates.
 
 ## Commands
@@ -45,7 +46,8 @@ pnpm --filter @navin_hill/studio dev                     # http://127.0.0.1:4330
 - Studio routes are hash based: `#/<group>/<item-name>` → `http://127.0.0.1:4330/#/templates/padel-club`.
 - The workspace scrolls inside `.studio-workspace-main` (not `window`); scroll that element in steps so `whileInView` reveals fire before screenshotting.
 - Template page tabs are `<button aria-pressed>` elements (Home / Events / Event detail / Visit).
-- Token-only check: override `--primary`, `--accent`, `--secondary`, `--background`, `--foreground`, `--border`, `--card`, `--muted-foreground`, `--ring` on the template root (`.studio-workspace-main .min-h-screen`) with a brand palette — every colour in the template must follow. (The Padel palette: primary `oklch(0.48 0.29 265)`, accent `oklch(0.93 0.21 118)`, secondary `oklch(0.95 0.02 90)`, foreground `oklch(0.22 0.05 255)`.)
+- Token-only check: override `--primary`, `--highlight`, `--highlight-foreground`, `--accent`, `--secondary`, `--background`, `--foreground`, `--border`, `--card`, `--muted-foreground`, `--ring` on the template root (`.studio-workspace-main .min-h-screen`) with a brand palette — every colour in the template must follow. (The Padel palette: primary `oklch(0.48 0.29 265)`, highlight `oklch(0.93 0.21 118)`, highlight-foreground `oklch(0.22 0.05 255)`, secondary `oklch(0.95 0.02 90)`, foreground `oklch(0.22 0.05 255)`.)
+- Preset check: apply the template's `suggestedPreset` (e.g. `padel-club`, `morrow`, `hive`, `morph`, `relay-saas`) in Studio / `applyPreset(id)` — the template should read like its oracle without token overrides.
 - Check the browser console is empty (`console.error` / `pageerror`) for every page tab.
 
 ## Package scaffolding conventions (copy from `packages/builder` / `packages/motion`)
@@ -59,5 +61,5 @@ pnpm --filter @navin_hill/studio dev                     # http://127.0.0.1:4330
 
 ## Token bridge (apps/studio/src/styles/index.css)
 
-`@theme inline` maps `--color-background/foreground/card/primary/secondary/muted/accent/destructive/border/input/ring/surface/chart-*`, `--radius-sm|md|lg` → control, `--radius-xl|2xl` → panel, `--radius-3xl|4xl` → shell, `--radius-full` → pill, `--font-sans/heading/serif/mono`.
-Use only: `bg-background`, `bg-card`, `text-card-foreground`, `bg-secondary`, `text-secondary-foreground`, `bg-muted`, `text-muted-foreground`, `bg-primary`, `text-primary-foreground`, `bg-accent`, `text-accent-foreground`, `bg-foreground`, `text-background`, `border-border`, `ring-ring`, `font-heading`, `font-sans`, `font-mono`, `rounded-sm`, `rounded-[var(--ui-radius-panel)]`, `rounded-full`.
+`@theme inline` maps `--color-background/foreground/card/primary/secondary/muted/accent/highlight/destructive/border/input/ring/surface/chart-*`, `--radius-sm|md|lg` → control, `--radius-xl|2xl` → panel, `--radius-3xl|4xl` → shell, `--radius-full` → pill, `--font-sans/heading/serif/mono`. Theme CSS variables from `resolveTheme`: `--primary` (= preset `accent`), `--primary-foreground`, `--highlight` (preset `highlight`, falls back to `accent`), `--highlight-foreground`, `--secondary`, `--secondary-foreground`, `--accent` (subtle control hover tint — not a brand colour).
+Use only: `bg-background`, `bg-card`, `text-card-foreground`, `bg-secondary`, `text-secondary-foreground`, `bg-muted`, `text-muted-foreground`, `bg-primary`, `text-primary-foreground`, `bg-highlight`, `text-highlight`, `text-highlight-foreground`, `bg-foreground`, `text-background`, `border-border`, `ring-ring`, `font-heading`, `font-sans`, `font-mono`, `rounded-sm`, `rounded-[var(--ui-radius-panel)]`, `rounded-full`. Do not use `bg-accent`/`text-accent` for bold brand colour — it is the theme's subtle hover tint.

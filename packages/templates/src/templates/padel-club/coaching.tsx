@@ -109,7 +109,7 @@ export function PadelCoachingPage() {
                     top={slotString(content, "coaching.expect.titleTop")}
                     accent={slotString(content, "coaching.expect.titleAccent")}
                     className="text-5xl sm:text-6xl"
-                    accentClassName="text-accent"
+                    accentClassName="text-highlight"
                   />
                 </Reveal>
                 <Reveal variant="up" delay={0.08} as="p" className="mt-5 max-w-md text-base leading-relaxed text-primary-foreground/75">
@@ -341,7 +341,7 @@ export function PadelCoachDetailPage({ slug }: { slug?: string }) {
             <div className="flex flex-wrap items-center gap-4">
               <span className="inline-flex items-stretch overflow-hidden rounded-sm border border-primary-foreground/30 text-xs font-medium">
                 <span className="px-3 py-1.5 text-primary-foreground/70">{slotString(content, "coachDetail.experienceLabel")}</span>
-                <span className="bg-primary-foreground/10 px-3 py-1.5 font-semibold text-accent">{coach.experience}</span>
+                <span className="bg-primary-foreground/10 px-3 py-1.5 font-semibold text-highlight">{coach.experience}</span>
               </span>
               <span className="text-sm text-primary-foreground/75">{coach.role}</span>
             </div>
@@ -359,7 +359,7 @@ export function PadelCoachDetailPage({ slug }: { slug?: string }) {
               </Reveal>
             ) : null}
           </div>
-          <Reveal variant="scale" delay={0.1} className="overflow-hidden rounded-[var(--ui-radius-panel)] border-4 border-accent shadow-2xl">
+          <Reveal variant="scale" delay={0.1} className="overflow-hidden rounded-[var(--ui-radius-panel)] border-4 border-highlight shadow-2xl">
             <Media media={coach.image} className="aspect-square w-full object-cover" />
           </Reveal>
         </div>
@@ -368,7 +368,7 @@ export function PadelCoachDetailPage({ slug }: { slug?: string }) {
       <section className="bg-background py-16 text-foreground lg:py-24">
         <div className="mx-auto w-full max-w-[1200px] px-5 lg:px-8">
           <Reveal variant="up" className="grid gap-4 sm:grid-cols-[40px_1fr] sm:gap-6">
-            <span className="inline-flex size-9 items-center justify-center self-start rounded-full bg-accent text-sm font-bold text-accent-foreground">01</span>
+            <span className="inline-flex size-9 items-center justify-center self-start rounded-full bg-highlight text-sm font-bold text-highlight-foreground">01</span>
             <div>
               <h2 className="text-xl font-semibold">{labels?.about ?? "About"}</h2>
               <div className="mt-5 max-w-3xl space-y-4 text-base leading-relaxed">
@@ -384,7 +384,7 @@ export function PadelCoachDetailPage({ slug }: { slug?: string }) {
           <div className="mt-12 grid gap-8 border-t border-border pt-8 sm:grid-cols-3">
             {details.map((item, index) => (
               <Reveal key={item.label} variant="up" delay={index * 0.07} className="grid gap-3">
-                <span className="inline-flex size-8 items-center justify-center rounded-full bg-accent text-xs font-bold text-accent-foreground">{item.n}</span>
+                <span className="inline-flex size-8 items-center justify-center rounded-full bg-highlight text-xs font-bold text-highlight-foreground">{item.n}</span>
                 <div>
                   <p className="text-base font-semibold">{item.label}</p>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.value}</p>

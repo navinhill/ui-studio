@@ -15,7 +15,7 @@ Curated motion library for ui-studio. It holds the vocabulary that templates, bl
 | Staggers (ms) | `tight` 40 · `base` 80 · `loose` 120 · `wide` 160 |
 
 `motionTokensCss()` emits `--motion-duration-*`, `--motion-ease-*`, `--motion-stagger`, `--motion-distance-*` on `:root`.
-`motionUtilitiesCss()` emits zero-JS `[data-motion="reveal-up|reveal-fade|reveal-scale|reveal-blur"]` utilities (with `animation-timeline: view()` where supported) and a reduced-motion guard.
+`motionUtilitiesCss()` emits zero-JS `[data-motion="reveal-up|reveal-fade|reveal-scale|reveal-blur"]` utilities (with `animation-timeline: view()` where supported), a `[data-loop="float"]` ambient loop, a `[data-grain]` SVG-noise overlay, and a reduced-motion guard.
 
 ## Recipes
 
@@ -34,11 +34,14 @@ Curated motion library for ui-studio. It holds the vocabulary that templates, bl
 | `counter` | `Counter` | inView | count-up number, tabular figures | `CountUp` ×30, `Counter` ×42 |
 | `scroll-progress` | `ScrollProgress` | scroll | fixed top progress bar | `ReadingProgress` ×6 |
 | `scroll-parallax` | `Parallax` | scroll | drift on scroll | `ParallaxMedia` ×24, `FotoParallax` ×21 |
+| `float` | `Float` | always | gentle mirrored drift (y ±8px, 2.4s per leg, in-out-sine) | loopEffect mirror y -8 ×18 (460 loops total) |
+| `grain` | `Grain` | always | canvas film-grain overlay cycling noise tiles (opacity, density, fps, scale) | Morph `GrainOverlay`; archive `Grain` ×103 + `Grana` ×33 |
+| `pixel-wipe` | `PixelWipe` | controlled (`active`) | full-viewport pixel-cell curtain, bottom-to-top cover then clear | Morph `PixelWipe`; archive Pixel* family |
 
 ## Usage
 
 ```tsx
-import { Reveal, Stagger, StaggerItem, TextReveal, Marquee, CircularText, Counter, ScrollProgress, Parallax } from "@navin_hill/ui-studio-motion/react"
+import { Reveal, Stagger, StaggerItem, TextReveal, Marquee, CircularText, Counter, ScrollProgress, Parallax, Float, Grain, PixelWipe } from "@navin_hill/ui-studio-motion/react"
 
 <Reveal variant="rise" delay={0.3}><h1>Padel loves rookies</h1></Reveal>
 <TextReveal text="Built only for padel." as="h2" by="word" y={16} blur={8} />
@@ -49,6 +52,9 @@ import { Reveal, Stagger, StaggerItem, TextReveal, Marquee, CircularText, Counte
 <Marquee speed={45} gap={28}>…ticker items…</Marquee>
 <CircularText text="Book · Play · Repeat ·" repeat={2} duration={18}>…centre…</CircularText>
 <Counter value={45000} prefix="$" duration={1.6} />
+<Float amplitude={8} duration={2.4}><Badge /></Float>
+<Grain opacity={0.05} density={0.14} fps={12} />                       // absolute inside a relative section
+<PixelWipe active={covering} onCovered={() => navigate(next)} color="var(--highlight)" />
 ```
 
 Templates reference recipes by id (`template.motion: ["reveal-rise", "marquee", …]`) and only import from this package — never hand-written keyframes.

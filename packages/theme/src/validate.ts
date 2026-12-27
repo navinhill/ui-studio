@@ -20,6 +20,7 @@ export function validateThemeRanges(theme: ThemeParams): string[] {
     tone(path + ".ink", colors.ink)
     tone(path + ".accent", colors.accent)
     tone(path + ".secondary", colors.secondary)
+    if (colors.highlight) tone(path + ".highlight", colors.highlight)
     Object.entries(colors.status).forEach(([key, value]) => tone(path + ".status." + key, value))
     colors.graphs.forEach((graph, index) => tone(path + ".graphs." + index, graph))
     tone(path + ".background", colors.background)

@@ -35,7 +35,7 @@ import type {
 
 const HERO_STAT_TONES = [
   "border-border bg-card text-card-foreground [&_.value]:text-foreground",
-  "border-primary bg-primary text-primary-foreground [&_.value]:text-accent",
+  "border-primary bg-primary text-primary-foreground [&_.value]:text-highlight",
   "border-border bg-card text-card-foreground [&_.value]:text-primary",
 ]
 
@@ -132,7 +132,7 @@ export function PadelMembershipsPage() {
                     Plan
                   </th>
                   {columns.map((column, index) => (
-                    <th key={column} scope="col" className={cx("px-5 py-4 font-heading text-xl uppercase leading-none", index === 1 && "text-accent")}>
+                    <th key={column} scope="col" className={cx("px-5 py-4 font-heading text-xl uppercase leading-none", index === 1 && "text-highlight")}>
                       {column}
                     </th>
                   ))}
@@ -155,7 +155,7 @@ export function PadelMembershipsPage() {
             </table>
           </Reveal>
           {group ? (
-            <Reveal variant="up" delay={0.1} className="mt-6 flex flex-col gap-4 rounded-[var(--ui-radius-panel)] bg-accent p-6 text-accent-foreground sm:flex-row sm:items-center sm:justify-between sm:p-8">
+            <Reveal variant="up" delay={0.1} className="mt-6 flex flex-col gap-4 rounded-[var(--ui-radius-panel)] bg-highlight p-6 text-highlight-foreground sm:flex-row sm:items-center sm:justify-between sm:p-8">
               <div>
                 <p className="font-heading text-2xl uppercase leading-tight">{group.title}</p>
                 <p className="mt-1 text-sm opacity-80">{group.body}</p>
@@ -179,7 +179,7 @@ export function PadelMembershipsPage() {
                     top={slotString(content, "memberships.steps.titleTop")}
                     accent={slotString(content, "memberships.steps.titleAccent")}
                     className="text-5xl sm:text-6xl"
-                    accentClassName="text-accent"
+                    accentClassName="text-highlight"
                   />
                 </Reveal>
                 {stepsCta ? <PadelButton link={stepsCta} variant="ink" /> : null}
@@ -187,7 +187,7 @@ export function PadelMembershipsPage() {
               <Stagger className="mt-12 grid gap-8 sm:grid-cols-3" stagger={0.08}>
                 {steps.map((step) => (
                   <StaggerItem key={step.n} variant="up" className="border-t border-primary-foreground/20 pt-5">
-                    <span className="inline-flex size-8 items-center justify-center rounded-full bg-accent text-xs font-bold text-accent-foreground">{step.n}</span>
+                    <span className="inline-flex size-8 items-center justify-center rounded-full bg-highlight text-xs font-bold text-highlight-foreground">{step.n}</span>
                     <p className="mt-4 font-heading text-2xl uppercase leading-tight">{step.title}</p>
                     <p className="mt-2 text-sm leading-relaxed text-primary-foreground/70">{step.body}</p>
                   </StaggerItem>
@@ -208,9 +208,9 @@ export function PadelMembershipsPage() {
 
 const MILESTONE_TONES: Record<PadelMilestone["tone"], { card: string; year: string; body: string }> = {
   card: { card: "border-border bg-secondary text-secondary-foreground", year: "text-primary", body: "text-secondary-foreground/70" },
-  primary: { card: "border-primary-foreground/20 bg-primary/60 text-primary-foreground backdrop-blur", year: "text-accent", body: "text-primary-foreground/70" },
+  primary: { card: "border-primary-foreground/20 bg-primary/60 text-primary-foreground backdrop-blur", year: "text-highlight", body: "text-primary-foreground/70" },
   ink: { card: "border-foreground bg-foreground text-background", year: "text-background", body: "text-background/75" },
-  accent: { card: "border-accent bg-accent text-accent-foreground", year: "text-primary", body: "text-accent-foreground/80" },
+  accent: { card: "border-highlight bg-highlight text-highlight-foreground", year: "text-primary", body: "text-highlight-foreground/80" },
 }
 
 export function PadelAboutPage() {
@@ -281,7 +281,7 @@ export function PadelAboutPage() {
           <Stagger className="grid gap-x-8 gap-y-10 sm:grid-cols-2" stagger={0.07}>
             {values.map((value) => (
               <StaggerItem key={value.n} variant="up" className="border-t border-border pt-5">
-                <span className="inline-flex size-8 items-center justify-center rounded-full bg-accent text-xs font-bold text-accent-foreground">{value.n}</span>
+                <span className="inline-flex size-8 items-center justify-center rounded-full bg-highlight text-xs font-bold text-highlight-foreground">{value.n}</span>
                 <p className="mt-4 text-lg font-semibold text-primary">{value.title}</p>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{value.body}</p>
               </StaggerItem>
@@ -302,7 +302,7 @@ export function PadelAboutPage() {
                   top={slotString(content, "about.timeline.titleTop")}
                   accent={slotString(content, "about.timeline.titleAccent")}
                   className="text-center text-5xl sm:text-6xl"
-                  accentClassName="text-accent"
+                  accentClassName="text-highlight"
                 />
               </Reveal>
               <Stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" stagger={0.08}>

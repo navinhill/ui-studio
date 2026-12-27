@@ -109,6 +109,7 @@ function check(id: string, label: string, ratio: number, required: number): Cont
 export function auditMode(theme: ThemeParams, mode: Mode): ContrastCheck[] {
   const colors = theme.colors[mode]
   const { ink, accent, secondary, status, background, surfaces, controls, inkMuted } = colors
+  const highlight = colors.highlight ?? accent
   const surfaceOpacity = Math.max(0, theme.shell.surfaceOpacity)
   const layer = (value: Layer): Layer => ({ ...value, opacity: clamp(value.opacity * surfaceOpacity) })
   const bg: Layer = { ...background, opacity: clamp(background.opacity) }
@@ -126,6 +127,7 @@ export function auditMode(theme: ThemeParams, mode: Mode): ContrastCheck[] {
     check("muted-panel", "Muted text on panel", contrastRatio(mutedInk, panel, bg), 4.5),
     check("accent-panel", "Accent text on panel", contrastRatio(accent, panel, bg), 4.5),
     check("on-accent", "Label on accent", contrastRatio(darkInk(accent), accent), 4.5),
+    check("on-highlight", "Label on highlight", contrastRatio(darkInk(highlight), highlight), 4.5),
     check("on-secondary", "Label on secondary", contrastRatio(darkInk(secondary), secondary), 4.5),
     check("button", "Button label", contrastRatio(darkInk(controls.button), controls.button), 4.5),
     check("button-hover", "Button label (hover)", contrastRatio(darkInk(controls.buttonHover), controls.buttonHover), 4.5),
@@ -155,6 +157,7 @@ export function fixContrast(theme: ThemeParams, mode: Mode): ThemeParams {
   const toneTargets: Record<string, { get: () => Tone; set: (tone: Tone) => void; against?: () => Tone | Layer }> = {
     "accent-panel": { get: () => colors.accent, set: (tone) => { colors.accent = tone }, against: () => colors.surfaces.panel },
     "on-accent": { get: () => colors.accent, set: (tone) => { colors.accent = tone }, against: () => colors.accent },
+    "on-highlight": { get: () => colors.highlight ?? colors.accent, set: (tone) => { if (colors.highlight) colors.highlight = tone }, against: () => colors.highlight ?? colors.accent },
     "on-secondary": { get: () => colors.secondary, set: (tone) => { colors.secondary = tone }, against: () => colors.secondary },
     button: { get: () => colors.controls.button, set: (tone) => { colors.controls.button = { ...colors.controls.button, ...tone } }, against: () => colors.controls.button },
     "button-hover": { get: () => colors.controls.buttonHover, set: (tone) => { colors.controls.buttonHover = { ...colors.controls.buttonHover, ...tone } }, against: () => colors.controls.buttonHover },

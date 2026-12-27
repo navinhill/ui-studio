@@ -1,6 +1,7 @@
 import { themeCss } from "@navin_hill/ui-studio-theme"
 
 import { BLOCK_MAP, type ImportSpec } from "./blocks.ts"
+import { MOTION_PRESET_RECIPES } from "./schema.ts"
 import type {
   BentoGridNode,
   BentoTileNode,
@@ -79,7 +80,24 @@ function tileSpanClasses(tile: BentoTileNode): string {
   return parts.join(" ")
 }
 
+function motionWrapperFor(node: BuilderNode): { recipe: string; delayMs: number } | null {
+  const preset = node.motion?.preset
+  if (!preset || preset === "none") return null
+  const recipe = MOTION_PRESET_RECIPES[preset]
+  if (!recipe) return null
+  return { recipe, delayMs: Math.max(0, Math.round(node.motion?.delayMs ?? 0)) }
+}
+
 function emitNodeJsx(doc: StudioDocument, nodeId: NodeId, imports: ImportSpec[]): string {
+  const node = doc.nodes[nodeId]
+  const core = emitNodeCoreJsx(doc, nodeId, imports)
+  const motion = node ? motionWrapperFor(node) : null
+  if (!motion || !core) return core
+  const style = motion.delayMs ? ` style={{ animationDelay: "${motion.delayMs}ms" }}` : ""
+  return `<div data-motion="${motion.recipe}"${style}>\n${indent(core, 2)}\n</div>`
+}
+
+function emitNodeCoreJsx(doc: StudioDocument, nodeId: NodeId, imports: ImportSpec[]): string {
   const node = doc.nodes[nodeId]
   if (!node) return ""
 
@@ -199,6 +217,15 @@ ${indent(body || "<div />", 6)}
 // ---------------------------------------------------------------------------
 
 function emitNodeHtml(doc: StudioDocument, nodeId: NodeId): string {
+  const node = doc.nodes[nodeId]
+  const core = emitNodeCoreHtml(doc, nodeId)
+  const motion = node ? motionWrapperFor(node) : null
+  if (!motion || !core) return core
+  const style = motion.delayMs ? ` style="animation-delay:${motion.delayMs}ms"` : ""
+  return `<div data-motion="${motion.recipe}"${style}>\n${indent(core, 2)}\n</div>`
+}
+
+function emitNodeCoreHtml(doc: StudioDocument, nodeId: NodeId): string {
   const node = doc.nodes[nodeId]
   if (!node) return ""
 
@@ -334,6 +361,22 @@ body {
 .us-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 0.875rem; }
 .us-note { padding: 10px 12px; border-radius: var(--ui-radius-control, 6px); background: var(--muted); color: var(--muted-foreground); font-size: 0.85rem; }
 .us-svg-chart { width: 100%; height: auto; display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion] { animation-duration: 0.9s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); animation-fill-mode: both; }
+  [data-motion="reveal-up"] { animation-name: us-motion-reveal-up; }
+  [data-motion="reveal-fade"] { animation-name: us-motion-reveal-fade; }
+  [data-motion="reveal-scale"] { animation-name: us-motion-reveal-scale; }
+  [data-motion="reveal-left"] { animation-name: us-motion-reveal-left; }
+  [data-motion="reveal-right"] { animation-name: us-motion-reveal-right; }
+  @supports (animation-timeline: view()) {
+    [data-motion] { animation-timeline: view(); animation-range: entry 0% cover 32%; animation-delay: 0ms !important; }
+  }
+  @keyframes us-motion-reveal-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+  @keyframes us-motion-reveal-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes us-motion-reveal-scale { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+  @keyframes us-motion-reveal-left { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+  @keyframes us-motion-reveal-right { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+}
 `
 
 export function exportStaticHtml(
