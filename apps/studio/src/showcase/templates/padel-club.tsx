@@ -4,12 +4,14 @@ import { useState } from "react"
 import { slotList } from "@navin_hill/ui-studio-templates"
 import {
   PADEL_CLUB_CONTENT,
+  PADEL_CLUB_MANIFEST,
   PADEL_CLUB_PAGE_TITLES,
   PadelClubTemplate,
   padelClubDefaultSlug,
   resolvePadelClubRoute,
   type PadelClubPageId,
 } from "@navin_hill/ui-studio-templates/padel-club"
+import { TemplateDemoChrome } from "./template-demo-chrome"
 
 const PAGE_ORDER: PadelClubPageId[] = [
   "home",
@@ -26,6 +28,8 @@ const PAGE_ORDER: PadelClubPageId[] = [
   "not-found",
 ]
 
+const PAGES = PAGE_ORDER.map((id) => ({ id, label: PADEL_CLUB_PAGE_TITLES[id] }))
+
 const DETAIL_OPTIONS: Partial<Record<PadelClubPageId, Array<{ value: string; label: string }>>> = {
   "coach-detail": slotList<{ slug: string; name: string }>(PADEL_CLUB_CONTENT, "coachDetail.coaches").map((coach) => ({ value: coach.slug, label: coach.name })),
   "event-detail": slotList<{ slug: string; title: string }>(PADEL_CLUB_CONTENT, "events.items").map((event) => ({ value: event.slug, label: event.title })),
@@ -33,7 +37,7 @@ const DETAIL_OPTIONS: Partial<Record<PadelClubPageId, Array<{ value: string; lab
 }
 
 /**
- * Padel Club — converted Framer template demo.
+ * Padel Club - converted Framer template demo.
  * Pages switch through TemplateLink → template routing; copy, media and navigation are replaceable
  * via the PADEL_CLUB_CONTENT slot map.
  */
@@ -54,54 +58,17 @@ export function PadelClubTemplateDemo() {
   }
 
   return (
-    <div className="w-full">
-      <div className="mb-4 flex flex-wrap items-center gap-2">
-        {PAGE_ORDER.map((id) => {
-          const active = page === id
-          return (
-            <button
-              key={id}
-              type="button"
-              aria-pressed={active}
-              onClick={() => selectPage(id)}
-              className={
-                active
-                  ? "h-9 rounded-full bg-foreground px-4 text-sm font-medium text-background"
-                  : "h-9 rounded-full border border-border px-4 text-sm text-muted-foreground transition-colors hover:text-foreground"
-              }
-            >
-              {PADEL_CLUB_PAGE_TITLES[id]}
-            </button>
-          )
-        })}
-        <span className="ml-auto text-xs text-muted-foreground">Template · semantic tokens · motion library · replaceable slots</span>
-      </div>
-      {detailOptions && detailOptions.length > 0 ? (
-        <div className="mb-4 flex flex-wrap items-center gap-2" aria-label="Detail item">
-          {detailOptions.map((option) => {
-            const active = slug === option.value
-            return (
-              <button
-                key={option.value}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setSlug(option.value)}
-                className={
-                  active
-                    ? "h-8 rounded-sm bg-primary px-3 text-xs font-medium text-primary-foreground"
-                    : "h-8 rounded-sm border border-border px-3 text-xs text-muted-foreground transition-colors hover:text-foreground"
-                }
-              >
-                {option.label}
-              </button>
-            )
-          })}
-        </div>
-      ) : null}
-      <div className="overflow-hidden rounded-[var(--ui-radius-panel)] border border-border bg-background">
-        <PadelClubTemplate page={page} slug={slug} onNavigate={handleNavigate} />
-      </div>
-    </div>
+    <TemplateDemoChrome
+      pages={PAGES}
+      activePage={page}
+      onSelectPage={selectPage}
+      detailOptions={detailOptions}
+      activeDetail={slug}
+      onSelectDetail={setSlug}
+      suggestedPreset={PADEL_CLUB_MANIFEST.suggestedPreset}
+    >
+      <PadelClubTemplate page={page} slug={slug} onNavigate={handleNavigate} />
+    </TemplateDemoChrome>
   )
 }
 

@@ -2,16 +2,19 @@
 
 import { useState } from "react"
 import {
+  RELAY_MANIFEST,
   RELAY_PAGE_TITLES,
   RelayTemplate,
   resolveRelayRoute,
   type RelayPageId,
 } from "@navin_hill/ui-studio-templates/relay"
+import { TemplateDemoChrome } from "./template-demo-chrome"
 
 const PAGE_ORDER: RelayPageId[] = ["home", "not-found"]
+const PAGES = PAGE_ORDER.map((id) => ({ id, label: RELAY_PAGE_TITLES[id] }))
 
 /**
- * Relay — converted Framer template demo.
+ * Relay - converted Framer template demo.
  * Pages switch through TemplateLink → template routing; copy, media and navigation are replaceable
  * via the RELAY_CONTENT slot map.
  */
@@ -24,32 +27,14 @@ export function RelayTemplateDemo() {
   }
 
   return (
-    <div className="w-full">
-      <div className="mb-4 flex flex-wrap items-center gap-2">
-        {PAGE_ORDER.map((id) => {
-          const active = page === id
-          return (
-            <button
-              key={id}
-              type="button"
-              aria-pressed={active}
-              onClick={() => setPage(id)}
-              className={
-                active
-                  ? "h-9 rounded-full bg-foreground px-4 text-sm font-medium text-background"
-                  : "h-9 rounded-full border border-border px-4 text-sm text-muted-foreground transition-colors hover:text-foreground"
-              }
-            >
-              {RELAY_PAGE_TITLES[id]}
-            </button>
-          )
-        })}
-        <span className="ml-auto text-xs text-muted-foreground">Template · semantic tokens · motion library · replaceable slots</span>
-      </div>
-      <div className="overflow-hidden rounded-[var(--ui-radius-panel)] border border-border bg-background">
-        <RelayTemplate page={page} onNavigate={handleNavigate} />
-      </div>
-    </div>
+    <TemplateDemoChrome
+      pages={PAGES}
+      activePage={page}
+      onSelectPage={setPage}
+      suggestedPreset={RELAY_MANIFEST.suggestedPreset}
+    >
+      <RelayTemplate page={page} onNavigate={handleNavigate} />
+    </TemplateDemoChrome>
   )
 }
 

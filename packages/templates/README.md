@@ -44,6 +44,8 @@ Each template ships a pure `routes.ts` so hosts can drive routing without React:
 
 Each template's manifest declares a `suggestedPreset` — a hue-generated OKLCH preset (group `Templates` in `@navin_hill/ui-studio-theme`) that reproduces the source palette without touching template code. The presets also carry the optional `highlight` role used by templates for brand pop colours (`bg-highlight text-highlight-foreground`).
 
+In the Studio showcase (`apps/studio/src/showcase/templates/<slug>.tsx`), all five demos share `TemplateDemoChrome` (`template-demo-chrome.tsx`): page tabs, the detail-item switcher and a one-click preset chip (`aria-label="Apply the … theme preset"`, `aria-pressed` when active) that applies `manifest.suggestedPreset` through the same code path as the Theme Workbench — Studio's theme is global, so applying it updates the whole app and marks the working theme dirty until saved in the Workbench.
+
 | Template | Preset id | Brand (light) |
 |---|---|---|
 | `padel-club` | `padel-club` | electric blue + lime highlight + cream + ink |

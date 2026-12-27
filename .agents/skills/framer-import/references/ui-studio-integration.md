@@ -18,7 +18,7 @@ Both are pnpm workspace packages and are declared in `apps/studio/package.json` 
 5. `packages/templates/src/index.ts` — export manifest, content, slot types.
 6. `packages/templates/package.json` → `exports` — add `"./<slug>": "./src/templates/<slug>/index.tsx"` (+ `publishConfig.exports`).
 7. `packages/templates/src/templates.test.ts` — manifest/content/asset assertions for the new template.
-8. Showcase page `apps/studio/src/showcase/templates/<slug>.tsx` — exports `<Slug>TemplateDemo` (page tabs + `<Template page=… />`).
+8. Showcase page `apps/studio/src/showcase/templates/<slug>.tsx` — exports `<Slug>TemplateDemo` rendered inside the shared `TemplateDemoChrome` (`./template-demo-chrome.tsx`): page tabs, optional detail-slug row, and `suggestedPreset={MANIFEST.suggestedPreset}` (the toolbar's one-click preset chip applies the preset via `useStudioThemeActions`).
 9. `apps/studio/src/showcase/modules.ts`:
    - loader: `const loadXTemplate = () => import("./templates/<slug>")`
    - `curatedComponents`: `"showcase/templates#<slug>": pickExport(loadXTemplate, "<Slug>TemplateDemo"),`
@@ -47,7 +47,8 @@ pnpm --filter @navin_hill/studio dev                     # http://127.0.0.1:4330
 - The workspace scrolls inside `.studio-workspace-main` (not `window`); scroll that element in steps so `whileInView` reveals fire before screenshotting.
 - Template page tabs are `<button aria-pressed>` elements (e.g. Home / Courts / … / 404); detail pages add a second row of `<button aria-pressed>` buttons that switch the `slug` prop.
 - Token-only check: override `--primary`, `--highlight`, `--highlight-foreground`, `--accent`, `--secondary`, `--background`, `--foreground`, `--border`, `--card`, `--muted-foreground`, `--ring` on the template root (`.studio-workspace-main .min-h-screen`) with a brand palette — every colour in the template must follow. Use `bg-highlight text-highlight-foreground` for brand pop colours, `bg-secondary text-secondary-foreground` for mode-aware tinted surfaces, and `bg-chart-1..4 text-highlight-foreground` for pastel panels that must stay pastel in dark mode (never `bg-accent`). (The Padel palette: primary `oklch(0.48 0.29 265)`, highlight `oklch(0.93 0.21 118)`, highlight-foreground `oklch(0.22 0.05 255)`, secondary `oklch(0.95 0.02 90)`, foreground `oklch(0.22 0.05 255)`.)
-- Preset check: apply the template's `suggestedPreset` (e.g. `padel-club`, `morrow`, `hive`, `morph`, `relay-saas`) in Studio / `applyPreset(id)` — the template should read like its oracle without token overrides.
+- Preset check: click the preset chip in the template showcase toolbar (e.g. `Padel Club`, `Morrow`, `Hive`, `Morph`, `Relay SaaS`; `aria-label="Apply the … theme preset"`, `aria-pressed="true"` once applied) — it applies the template's `suggestedPreset` through the global Studio theme (`useStudioThemeActions`), equivalent to `applyPreset(id)` and picking it in the Theme Workbench. The template should read like its oracle without token overrides.
+- Embed check: Fresh load at `#/templates/<slug>` keeps `.studio-workspace-main.scrollTop === 0` (title, tabs and chip visible) and the template header stays inside the demo card — use `sticky top-0` headers, never `position: fixed`, and let the host own scroll restoration when `onNavigate` is supplied.
 - Check the browser console is empty (`console.error` / `pageerror`) for every page tab.
 
 ## Package scaffolding conventions (copy from `packages/builder` / `packages/motion`)

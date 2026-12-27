@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react"
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Popover } from "@base-ui/react/popover"
 import {
   ChevronRight,
@@ -55,6 +55,7 @@ import {
   type NavPreferences,
 } from "./workbench/nav-preferences"
 import { cloneTheme, loadModeSync, loadWorkspace, persistModeSync, persistWorkspace } from "./workbench/storage"
+import { StudioThemeActionsProvider, type StudioThemeActions } from "./workbench/theme-actions"
 import { Workbench, type WorkbenchFocusTarget } from "./workbench/Workbench"
 
 const ShaderBackground = lazy(() => import("./styles/ShaderBackground"))
@@ -349,6 +350,21 @@ export default function App() {
     trackThemeSaved(name)
   }
 
+  const applyPresetById = useCallback((id: string | null) => {
+    if (id) {
+      setLastSourcePresetId(id)
+      setTheme(applyPreset(id))
+      const matched = THEME_PRESETS.find((entry) => entry.id === id)
+      trackPresetApplied(id, matched?.badge)
+    } else {
+      setTheme((current) => ({ ...current, library: { ...current.library, preset: null } }))
+    }
+  }, [])
+  const themeActions = useMemo<StudioThemeActions>(
+    () => ({ applyPreset: applyPresetById, activePresetId: theme.library.preset ?? null }),
+    [applyPresetById, theme.library.preset],
+  )
+
   const workbench = workbenchOpen ? (
     <Workbench
       theme={theme}
@@ -367,16 +383,7 @@ export default function App() {
       updateTheme={updateTheme}
       onSave={saveTheme}
       onRevert={() => setTheme(cloneTheme(savedTheme.theme))}
-      onPreset={(id) => {
-        if (id) {
-          setLastSourcePresetId(id)
-          setTheme(applyPreset(id))
-          const matched = THEME_PRESETS.find((entry) => entry.id === id)
-          trackPresetApplied(id, matched?.badge)
-        } else {
-          setTheme((current) => ({ ...current, library: { ...current.library, preset: null } }))
-        }
-      }}
+      onPreset={applyPresetById}
       onPreviewPreset={(id) => { if (id) setTheme(applyPreset(id)) }}
       onRestoreTheme={(next) => setTheme(cloneTheme(next))}
       onStyle={(id) => {
@@ -1008,7 +1015,11 @@ export default function App() {
                     )
                       : group.kind === "shells" ? <ShellPage item={item} breadcrumb={[group.title, ...findSubgroupPath(group, item.name)]} />
                         : group.kind === "icons" ? <IconPage item={item} breadcrumb={[group.title, ...findSubgroupPath(group, item.name)]} />
-                          : <ComponentPage item={item} breadcrumb={[group.title, ...findSubgroupPath(group, item.name)]} />
+                          : (
+                            <StudioThemeActionsProvider value={themeActions}>
+                              <ComponentPage item={item} breadcrumb={[group.title, ...findSubgroupPath(group, item.name)]} />
+                            </StudioThemeActionsProvider>
+                          )
                   ) : null}
                   {shell.footer.visible && !isBuilderPage && !shell.footer.sticky ? (
                     <footer className="studio-main-footer" data-studio-footer="">
