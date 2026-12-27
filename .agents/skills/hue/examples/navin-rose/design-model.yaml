@@ -10,7 +10,7 @@ ui_studio:
   id: "navin-rose"
   title: "Navin Rose"
   group: "navin_hill"
-  order: 1
+  order: 2
   inherit_defaults: true
 
 primitives:

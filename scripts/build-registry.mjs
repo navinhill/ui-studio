@@ -66,7 +66,7 @@ const cssArtifacts = [
     file: "packages/theme/dist/default-theme.css",
     target: "styles/ui-studio-theme.css",
     title: "Default Theme CSS",
-    description: "Standalone light + dark OKLCH CSS variables for the default Rosewood Manor palette.",
+    description: "Standalone light + dark OKLCH CSS variables for the default Navin Teal palette.",
   },
   {
     name: "theme-tokens-css",
@@ -350,6 +350,49 @@ for (const appItem of layer4Apps) {
     registryDependencies: appItem.deps ?? [],
     uiStudio: { framework: "react", runtime: "base-ui", category: "apps", license: "MIT" },
     files: [{ path: appItem.rel, target: `components/apps/${path.basename(appItem.rel)}`, type: "registry:block", content }],
+  })
+}
+
+// 10. ASCII Suite (framework-agnostic @navin_hill/ascii React + Banner + Scene Studio items)
+const asciiRegistryItems = [
+  {
+    name: "ascii-react",
+    rel: "packages/ascii/src/react.tsx",
+    target: "components/ascii/ascii-react.tsx",
+    title: "ASCII React Component",
+    description: "Animated <Ascii /> and <Banner /> React components with native, theme-ink, and theme-palette OKLCH color modes.",
+    dependencies: ["@navin_hill/ascii"],
+  },
+  {
+    name: "ascii-banner",
+    rel: "packages/ascii/src/banner.ts",
+    target: "lib/ascii/banner.ts",
+    title: "ASCII Banner Engine",
+    description: "Animated block-letter display banner generator with 8 pixel fonts, shadows, gradients, and glint/type effects.",
+    dependencies: ["@navin_hill/ascii"],
+  },
+  {
+    name: "ascii-scene-studio",
+    rel: "packages/ascii/src/studio/engine.ts",
+    target: "lib/ascii/scene-engine.ts",
+    title: "ASCII Scene Studio Engine",
+    description: "Modular 200x100 layered procedural ASCII scene compiler with Bayer dithering and palette quantization.",
+    dependencies: ["@navin_hill/ascii"],
+  },
+]
+
+for (const asciiItem of asciiRegistryItems) {
+  if (!fs.existsSync(path.join(repo, asciiItem.rel))) continue
+  const content = readText(asciiItem.rel)
+  registerItem({
+    name: asciiItem.name,
+    type: "registry:component",
+    title: asciiItem.title,
+    description: asciiItem.description,
+    dependencies: asciiItem.dependencies,
+    registryDependencies: [],
+    uiStudio: { framework: "react", runtime: "ascii", category: "ascii", license: "MIT" },
+    files: [{ path: asciiItem.rel, target: asciiItem.target, type: "registry:component", content }],
   })
 }
 

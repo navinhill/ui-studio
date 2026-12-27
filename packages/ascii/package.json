@@ -1,0 +1,86 @@
+{
+  "name": "@navin_hill/ascii",
+  "version": "0.1.0",
+  "description": "Framework-agnostic animated ASCII art engine: 267 pieces (scenes, UI widgets, charts, logos, distros, 3D/physics), layered Scene Studio, Image/SVG synthesizer, Banner composer, authoring kit, SVG & terminal output, and ui-studio theme bridge.",
+  "license": "MIT",
+  "author": "James Navin Hill (@navin_hill)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/navinhill/ui-studio.git",
+    "directory": "packages/ascii"
+  },
+  "homepage": "https://github.com/navinhill/ui-studio#readme",
+  "type": "module",
+  "sideEffects": ["./src/ascii.ts", "./dist/ascii.js"],
+  "main": "./src/index.ts",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "navin-ascii": "./src/cli.ts"
+  },
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./src/index.ts" },
+    "./pieces": { "types": "./dist/pieces/index.d.ts", "default": "./src/pieces/index.ts" },
+    "./pieces/*": { "types": "./dist/pieces/*.d.ts", "default": "./src/pieces/*.ts" },
+    "./react": { "types": "./dist/react.d.ts", "default": "./src/react.tsx" },
+    "./element": { "types": "./dist/ascii.d.ts", "default": "./src/ascii.ts" },
+    "./terminal": { "types": "./dist/terminal.d.ts", "default": "./src/terminal.ts" },
+    "./banner": { "types": "./dist/banner.d.ts", "default": "./src/banner.ts" },
+    "./svg": { "types": "./dist/svg.d.ts", "default": "./src/svg.ts" },
+    "./kit": { "types": "./dist/kit/index.d.ts", "default": "./src/kit/index.ts" },
+    "./kit/recipes": { "types": "./dist/kit/recipes/index.d.ts", "default": "./src/kit/recipes/index.ts" },
+    "./studio": { "types": "./dist/studio/index.d.ts", "default": "./src/studio/index.ts" },
+    "./swatches": { "types": "./dist/swatches/index.d.ts", "default": "./src/swatches/index.ts" },
+    "./make": { "types": "./dist/make/index.d.ts", "default": "./src/make/index.ts" }
+  },
+  "publishConfig": {
+    "access": "public",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "bin": {
+      "navin-ascii": "./dist/cli.js"
+    },
+    "exports": {
+      ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+      "./pieces": { "types": "./dist/pieces/index.d.ts", "import": "./dist/pieces/index.js" },
+      "./pieces/*": { "types": "./dist/pieces/*.d.ts", "import": "./dist/pieces/*.js" },
+      "./react": { "types": "./dist/react.d.ts", "import": "./dist/react.js" },
+      "./element": { "types": "./dist/ascii.d.ts", "import": "./dist/ascii.js" },
+      "./terminal": { "types": "./dist/terminal.d.ts", "import": "./dist/terminal.js" },
+      "./banner": { "types": "./dist/banner.d.ts", "import": "./dist/banner.js" },
+      "./svg": { "types": "./dist/svg.d.ts", "import": "./dist/svg.js" },
+      "./kit": { "types": "./dist/kit/index.d.ts", "import": "./dist/kit/index.js" },
+      "./kit/recipes": { "types": "./dist/kit/recipes/index.d.ts", "import": "./dist/kit/recipes/index.js" },
+      "./studio": { "types": "./dist/studio/index.d.ts", "import": "./dist/studio/index.js" },
+      "./swatches": { "types": "./dist/swatches/index.d.ts", "import": "./dist/swatches/index.js" },
+      "./make": { "types": "./dist/make/index.d.ts", "import": "./dist/make/index.js" }
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "tsc -p tsconfig.build.json",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.build.json",
+    "test": "node --experimental-strip-types --test --test-concurrency=1 src/basketball.test.ts src/mount.test.ts src/terminal.test.ts src/width.test.ts src/studio/engine.test.ts"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "@types/react": "^19.2.18",
+    "react": "^19.2.3",
+    "typescript": "^7.0.2"
+  }
+}

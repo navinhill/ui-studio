@@ -84,26 +84,26 @@ export function createDefaultTypography(): Typography {
 }
 
 /**
- * Default theme colors: Ivory & Sage palette (Atelier preset) on Light Mode,
+ * Default theme colors: Navin Teal palette (`navin_hill` signature colorway) on Light Mode,
  * paired with Studio's calibrated typography, 90% surface solidity, 90% density,
  * floating regions, and calibrated shader speed (0.05).
  */
 export function createDefaultTheme(): ThemeParams {
   const lightBase: Omit<ModeColors, "controls"> = {
-    ink: tone(85, 0.215, 0.022),
-    accent: tone(150, 0.43, 0.055),
-    secondary: tone(12, 0.83, 0.06),
+    ink: tone(196.55, 0.229, 0.009),
+    accent: tone(196.701, 0.495, 0.064),
+    secondary: tone(184.067, 0.928, 0.012),
     status: {
-      info: tone(232, 0.52, 0.15), success: tone(158, 0.58, 0.14),
-      warning: tone(68, 0.72, 0.16), error: tone(24, 0.66, 0.18),
+      info: tone(232, 0.52, 0.15), success: tone(157.913, 0.573, 0.101),
+      warning: tone(73.943, 0.677, 0.126), error: tone(26.27, 0.578, 0.165),
     },
     graphs: [
-      opaque(tone(150, 0.43, 0.055)), opaque(tone(195, 0.43, 0.055)),
-      opaque(tone(310, 0.43, 0.055)), opaque(tone(0, 0.43, 0.055)),
-      opaque(tone(70, 0.43, 0.055)),
+      opaque(tone(197, 0.495, 0.064)), opaque(tone(242, 0.495, 0.064)),
+      opaque(tone(357, 0.495, 0.064)), opaque(tone(47, 0.495, 0.064)),
+      opaque(tone(117, 0.495, 0.064)),
     ],
     background: {
-      ...opaque(tone(85, 0.962, 0.02)), variant: "plain", patternInk: 0.9,
+      ...opaque(tone(95.099, 0.973, 0.005)), variant: "plain", patternInk: 0.9,
       patternOpacity: 0.38, gridSize: 24, glowOpacity: 0.08, scanlineOpacity: 0.08,
       shaderShape: "sphere", shaderType: "4x4", shaderSize: 2, shaderSpeed: 0.05,
       colorMixCount: 2, adjacentSource: "accent", tertiarySource: "secondary", color3Source: "tertiary",
@@ -111,43 +111,43 @@ export function createDefaultTheme(): ThemeParams {
       image: null, imageMode: "duotone",
     },
     surfaces: {
-      shell: opaque(tone(85, 0.962, 0.02)), rail: opaque(tone(85, 0.932, 0.024)),
-      panel: opaque(tone(85, 0.984, 0.017)), surface: opaque(tone(85, 0.998, 0.022)),
+      shell: opaque(tone(95.099, 0.973, 0.005)), rail: opaque(tone(84.58, 0.908, 0.012)),
+      panel: opaque(tone(91.485, 0.949, 0.008)), surface: opaque(tone(80.702, 0.847, 0.015)),
     },
-    shade: tone(0, 0, 0), fills: { muted: 0.04, hover: 0.04 }, inkMuted: 0.62,
+    shade: tone(0, 0, 0), fills: { muted: 0.04, hover: 0.04 }, inkMuted: 0.64,
     dividers: {
-      tone: opaque(tone(85, 0.42, 0.044)), width: 1, strength: 0.22, accentTint: 0.12, edgeGlow: 0.14,
+      tone: opaque(tone(84.58, 0.908, 0.012)), width: 1, strength: 0.9, accentTint: 0.05, edgeGlow: 0.08,
     },
-    shadow: { tone: tone(85, 0.28, 0.03), opacity: 0.09, blur: 12, spread: -3, offsetX: 0, offsetY: 4 },
+    shadow: { tone: tone(95.099, 0.28, 0.03), opacity: 0.09, blur: 12, spread: -3, offsetX: 0, offsetY: 4 },
   }
   const darkBase: Omit<ModeColors, "controls"> = {
     ...lightBase,
-    ink: tone(155, 0.94, 0.018),
-    accent: tone(150, 0.68, 0.06),
-    secondary: tone(12, 0.34, 0.06),
+    ink: tone(95.099, 0.973, 0.005),
+    accent: tone(193.187, 0.677, 0.068),
+    secondary: tone(196.023, 0.313, 0.023),
     status: {
-      info: tone(232, 0.72, 0.145), success: tone(156, 0.72, 0.14),
-      warning: tone(78, 0.78, 0.155), error: tone(24, 0.72, 0.18),
+      info: tone(232, 0.72, 0.145), success: tone(157.913, 0.573, 0.101),
+      warning: tone(73.943, 0.677, 0.126), error: tone(26.27, 0.578, 0.165),
     },
-    fills: { ...lightBase.fills }, inkMuted: 0.66,
+    fills: { ...lightBase.fills }, inkMuted: 0.68,
     graphs: [
-      opaque(tone(150, 0.68, 0.06)), opaque(tone(195, 0.68, 0.06)),
-      opaque(tone(310, 0.68, 0.06)), opaque(tone(0, 0.68, 0.06)),
-      opaque(tone(70, 0.68, 0.06)),
+      opaque(tone(193, 0.677, 0.068)), opaque(tone(238, 0.677, 0.068)),
+      opaque(tone(353, 0.677, 0.068)), opaque(tone(43, 0.677, 0.068)),
+      opaque(tone(113, 0.677, 0.068)),
     ],
     background: {
-      ...lightBase.background, ...opaque(tone(155, 0.12, 0.02)),
+      ...lightBase.background, ...opaque(tone(196.644, 0.191, 0.006)),
       patternOpacity: 0.46, glowOpacity: 0.14, scanlineOpacity: 0.12,
     },
     surfaces: {
-      shell: opaque(tone(155, 0.12, 0.02)), rail: opaque(tone(155, 0.15, 0.027)),
-      panel: opaque(tone(155, 0.098, 0.017)), surface: opaque(tone(155, 0.084, 0.022)),
+      shell: opaque(tone(196.644, 0.191, 0.006)), rail: opaque(tone(196.588, 0.274, 0.01)),
+      panel: opaque(tone(196.55, 0.229, 0.009)), surface: opaque(tone(184.841, 0.358, 0.008)),
     },
     shade: tone(0, 0, 0),
     dividers: {
-      tone: opaque(tone(155, 0.92, 0.02)), width: 1, strength: 0.18, accentTint: 0.22, edgeGlow: 0.22,
+      tone: opaque(tone(196.588, 0.274, 0.01)), width: 1, strength: 0.85, accentTint: 0.08, edgeGlow: 0.12,
     },
-    shadow: { tone: tone(155, 0.05, 0.02), opacity: 0.32, blur: 18, spread: -5, offsetX: 0, offsetY: 6 },
+    shadow: { tone: tone(196.644, 0.05, 0.02), opacity: 0.32, blur: 18, spread: -5, offsetX: 0, offsetY: 6 },
   }
   const light: ModeColors = { ...lightBase, controls: deriveControls(lightBase, "light") }
   const dark: ModeColors = { ...darkBase, controls: deriveControls(darkBase, "dark") }
@@ -180,7 +180,7 @@ export function createDefaultTheme(): ThemeParams {
       sidebarSearch: false,
     },
     accessibility: { autoInk: true },
-    library: { preset: "ivory-sage", style: null },
+    library: { preset: "navin-teal", style: null },
   }
   const overrides = defaultOverrides as DeepPartial<ThemeParams>
   if (overrides && typeof overrides === "object" && Object.keys(overrides).length > 0) {

@@ -14,7 +14,7 @@
     "build:theme": "pnpm --filter @navin_hill/ui-studio-theme build",
     "build:registry": "pnpm --filter @navin_hill/ui-studio-theme build && node scripts/build-registry.mjs",
     "build:platform": "node scripts/build-platform.mjs",
-    "typecheck": "pnpm -r typecheck",
+    "typecheck": "pnpm --filter @navin_hill/ascii build && pnpm -r typecheck",
     "clean": "pnpm -r clean",
     "changeset": "changeset",
     "version:packages": "changeset version",

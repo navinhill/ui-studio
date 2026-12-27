@@ -9,7 +9,7 @@ import {
 
 test("default theme resolves shadcn colors, charts, typography and shell geometry", () => {
   const { root, dark } = resolveTheme(createDefaultTheme())
-  assert.match(root["--primary"]!, /^oklch\(0\.43 0\.055 150\)$/)
+  assert.match(root["--primary"]!, /^oklch\(0\.495 0\.064 196\.701\)$/)
   assert.equal(Object.keys(root).filter((key) => /^--chart-\d$/.test(key)).length, 5)
   assert.equal(root["--radius"]!, "var(--ui-radius-control)")
   assert.equal(root["--ui-radius-shell"]!, "14px")
@@ -29,11 +29,12 @@ test("default theme resolves shadcn colors, charts, typography and shell geometr
   assert.notEqual(dark["--background"]!, root["--background"]!)
 })
 
-test("default theme uses Ivory & Sage palette with calibrated typography and radius", () => {
+test("default theme uses Navin Teal palette with calibrated typography and radius", () => {
   const fallback = createDefaultTheme()
-  const ivorySage = applyPreset("ivory-sage")
-  assert.deepEqual(fallback.colors, ivorySage.colors)
-  assert.equal(fallback.library.preset, "ivory-sage")
+  const navinTeal = applyPreset("navin-teal")
+  assert.deepEqual(fallback.colors, navinTeal.colors)
+  assert.equal(fallback.library.preset, "navin-teal")
+  assert.equal(THEME_PRESETS[0]?.id, "navin-teal")
   assert.equal(fallback.typography.ui, "vercetti")
   assert.equal(fallback.typography.profiles.ui.sizeAdjust, -0.12)
   assert.equal(fallback.typography.display, "andada-ht")
@@ -86,8 +87,8 @@ test("light and dark source values stay independent", () => {
   const { root, dark } = resolveTheme(theme)
   assert.match(root["--primary"]!, / 120\)$/)
   assert.match(root["--ui-divider-tone"]!, / 30\)$/)
-  assert.match(dark["--primary"]!, / 150\)$/)
-  assert.match(dark["--ui-divider-tone"]!, / 155\)$/)
+  assert.match(dark["--primary"]!, / 193\.187\)$/)
+  assert.match(dark["--ui-divider-tone"]!, / 196\.588\)$/)
 })
 
 test("light and dark do not share mutable secondary, status or fill sources", () => {
@@ -263,7 +264,11 @@ test("all curated presets and eight style profiles validate against every slider
 
 test("navin_hill and hue-pulled Brands presets inherit defaults appropriately and pass WCAG AA in both modes", () => {
   const baseline = createDefaultTheme()
-  for (const id of ["navin-rose", "navin-teal", "navin-amber"]) {
+  assert.deepEqual(
+    THEME_PRESETS.filter((entry) => entry.badge === "navin_hill").map((entry) => entry.id),
+    ["navin-teal", "navin-rose", "navin-amber"],
+  )
+  for (const id of ["navin-teal", "navin-rose", "navin-amber"]) {
     const preset = THEME_PRESETS.find((entry) => entry.id === id)
     assert.ok(preset, `Missing navin_hill preset: ${id}`)
     assert.equal(preset.badge, "navin_hill")

@@ -450,6 +450,16 @@
           "demos": [
             { "id": "builder-backgrounds", "file": "builder#backgrounds", "rtl": false, "mountable": true, "blockedBy": [] }
           ]
+        },
+        {
+          "name": "ascii",
+          "title": "ASCII Studio",
+          "description": "Compose layered animated ASCII scenes, synthesize SVG or raster images, build block-letter banners, and export React, HTML, SVG, or TypeScript.",
+          "source": "src/builder/AsciiBuilder.tsx",
+          "docs": false,
+          "demos": [
+            { "id": "builder-ascii", "file": "builder#ascii", "rtl": false, "mountable": true, "blockedBy": [] }
+          ]
         }
       ]
     },

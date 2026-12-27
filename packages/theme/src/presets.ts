@@ -51,8 +51,8 @@ function resolvePresetControls(theme: ThemeParams, patch: DeepPartial<ThemeParam
 
 export function applyPreset(id: string): ThemeParams {
   const theme = createDefaultTheme()
-  if (id === "default") return theme
-  const preset = THEME_PRESETS.find((entry) => entry.id === id)
+  const resolvedId = id === "default" ? "navin-teal" : id
+  const preset = THEME_PRESETS.find((entry) => entry.id === resolvedId)
   if (!preset) return theme
   mergeInto(theme as unknown as Record<string, unknown>, preset.patch as Record<string, unknown>)
   const fallbackType = createDefaultTypography()
@@ -61,6 +61,6 @@ export function applyPreset(id: string): ThemeParams {
   theme.typography.label = normalizeFontId(theme.typography.label, fallbackType.label)
   theme.typography.mono = normalizeFontId(theme.typography.mono, fallbackType.mono)
   resolvePresetControls(theme, preset.patch)
-  theme.library = { preset: id, style: null }
+  theme.library = { preset: resolvedId, style: null }
   return theme
 }

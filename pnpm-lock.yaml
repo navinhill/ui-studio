@@ -372,6 +372,9 @@ importers:
       '@iconify-json/temaki':
         specifier: ^1.2.7
         version: 1.2.7
+      '@navin_hill/ascii':
+        specifier: workspace:*
+        version: link:../../packages/ascii
       '@navin_hill/ui-studio-builder':
         specifier: workspace:*
         version: link:../../packages/builder
@@ -1094,6 +1097,21 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
 
+  packages/ascii:
+    devDependencies:
+      '@types/node':
+        specifier: ^26.2.0
+        version: 26.2.0
+      '@types/react':
+        specifier: ^19.2.18
+        version: 19.2.18
+      react:
+        specifier: ^19.2.3
+        version: 19.3.1
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+
   packages/builder:
     dependencies:
       '@navin_hill/ui-studio-theme':
@@ -1581,9 +1599,51 @@ importers:
 
   packages/mcp:
     dependencies:
+      '@iconify-json/circle-flags':
+        specifier: ^1.2.15
+        version: 1.2.15
+      '@iconify-json/devicon':
+        specifier: ^1.2.94
+        version: 1.2.94
+      '@iconify-json/fluent-color':
+        specifier: ^1.2.21
+        version: 1.2.21
+      '@iconify-json/fluent-emoji-flat':
+        specifier: ^1.2.6
+        version: 1.2.6
+      '@iconify-json/healthicons':
+        specifier: ^1.2.19
+        version: 1.2.19
+      '@iconify-json/iconoir':
+        specifier: ^1.2.12
+        version: 1.2.12
+      '@iconify-json/lucide':
+        specifier: ^1.2.168
+        version: 1.2.168
+      '@iconify-json/maki':
+        specifier: ^1.2.6
+        version: 1.2.6
+      '@iconify-json/meteocons':
+        specifier: ^1.2.5
+        version: 1.2.5
+      '@iconify-json/ph':
+        specifier: ^1.2.2
+        version: 1.2.2
+      '@iconify-json/simple-icons':
+        specifier: ^1.2.107
+        version: 1.2.107
+      '@iconify-json/tabler':
+        specifier: ^1.2.53
+        version: 1.2.53
+      '@iconify-json/temaki':
+        specifier: ^1.2.7
+        version: 1.2.7
       '@modelcontextprotocol/sdk':
         specifier: ^1.12.1
         version: 1.32.3(supports-color@10.2.2)(zod@3.25.76)
+      '@navin_hill/ascii':
+        specifier: workspace:*
+        version: link:../ascii
       '@navin_hill/ui-studio-builder':
         specifier: workspace:*
         version: link:../builder

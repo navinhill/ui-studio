@@ -1,300 +1,5 @@
 [
   {
-    "id": "navin-rose",
-    "title": "Navin Rose",
-    "badge": "navin_hill",
-    "patch": {
-      "colors": {
-        "light": {
-          "ink": {
-            "hue": 346.452,
-            "lightness": 0.213,
-            "chroma": 0.011
-          },
-          "accent": {
-            "hue": 6.252,
-            "lightness": 0.54,
-            "chroma": 0.125
-          },
-          "secondary": {
-            "hue": 0.43,
-            "lightness": 0.908,
-            "chroma": 0.018
-          },
-          "status": {
-            "info": {
-              "hue": 232,
-              "lightness": 0.52,
-              "chroma": 0.15
-            },
-            "success": {
-              "hue": 157.963,
-              "lightness": 0.576,
-              "chroma": 0.101
-            },
-            "warning": {
-              "hue": 72.989,
-              "lightness": 0.675,
-              "chroma": 0.126
-            },
-            "error": {
-              "hue": 21.233,
-              "lightness": 0.575,
-              "chroma": 0.169
-            }
-          },
-          "graphs": [
-            {
-              "hue": 6,
-              "lightness": 0.54,
-              "chroma": 0.125,
-              "opacity": 1
-            },
-            {
-              "hue": 51,
-              "lightness": 0.54,
-              "chroma": 0.125,
-              "opacity": 1
-            },
-            {
-              "hue": 166,
-              "lightness": 0.54,
-              "chroma": 0.125,
-              "opacity": 1
-            },
-            {
-              "hue": 216,
-              "lightness": 0.54,
-              "chroma": 0.125,
-              "opacity": 1
-            },
-            {
-              "hue": 286,
-              "lightness": 0.54,
-              "chroma": 0.125,
-              "opacity": 1
-            }
-          ],
-          "background": {
-            "hue": 17.23,
-            "lightness": 0.976,
-            "chroma": 0.004,
-            "opacity": 1,
-            "variant": "plain",
-            "patternInk": 0.9,
-            "patternOpacity": 0.38,
-            "gridSize": 24,
-            "glowOpacity": 0.08,
-            "scanlineOpacity": 0.08
-          },
-          "surfaces": {
-            "shell": {
-              "hue": 17.23,
-              "lightness": 0.976,
-              "chroma": 0.004,
-              "opacity": 1
-            },
-            "rail": {
-              "hue": 17.357,
-              "lightness": 0.912,
-              "chroma": 0.011,
-              "opacity": 1
-            },
-            "panel": {
-              "hue": 17.27,
-              "lightness": 0.954,
-              "chroma": 0.006,
-              "opacity": 1
-            },
-            "surface": {
-              "hue": 17.464,
-              "lightness": 0.854,
-              "chroma": 0.016,
-              "opacity": 1
-            }
-          },
-          "shade": {
-            "hue": 0,
-            "lightness": 0,
-            "chroma": 0
-          },
-          "fills": {
-            "muted": 0.04,
-            "hover": 0.04
-          },
-          "inkMuted": 0.64,
-          "dividers": {
-            "tone": {
-              "hue": 17.357,
-              "lightness": 0.912,
-              "chroma": 0.011,
-              "opacity": 1
-            },
-            "width": 1,
-            "strength": 0.9,
-            "accentTint": 0.05,
-            "edgeGlow": 0.08
-          },
-          "shadow": {
-            "tone": {
-              "hue": 17.23,
-              "lightness": 0.28,
-              "chroma": 0.03
-            },
-            "opacity": 0.09,
-            "blur": 12,
-            "spread": -3,
-            "offsetX": 0,
-            "offsetY": 4
-          }
-        },
-        "dark": {
-          "ink": {
-            "hue": 17.23,
-            "lightness": 0.976,
-            "chroma": 0.004
-          },
-          "accent": {
-            "hue": 4.319,
-            "lightness": 0.714,
-            "chroma": 0.116
-          },
-          "secondary": {
-            "hue": 357.203,
-            "lightness": 0.3,
-            "chroma": 0.029
-          },
-          "status": {
-            "info": {
-              "hue": 232,
-              "lightness": 0.72,
-              "chroma": 0.145
-            },
-            "success": {
-              "hue": 157.963,
-              "lightness": 0.576,
-              "chroma": 0.101
-            },
-            "warning": {
-              "hue": 72.989,
-              "lightness": 0.675,
-              "chroma": 0.126
-            },
-            "error": {
-              "hue": 21.233,
-              "lightness": 0.575,
-              "chroma": 0.169
-            }
-          },
-          "graphs": [
-            {
-              "hue": 4,
-              "lightness": 0.714,
-              "chroma": 0.116,
-              "opacity": 1
-            },
-            {
-              "hue": 49,
-              "lightness": 0.714,
-              "chroma": 0.116,
-              "opacity": 1
-            },
-            {
-              "hue": 164,
-              "lightness": 0.714,
-              "chroma": 0.116,
-              "opacity": 1
-            },
-            {
-              "hue": 214,
-              "lightness": 0.714,
-              "chroma": 0.116,
-              "opacity": 1
-            },
-            {
-              "hue": 284,
-              "lightness": 0.714,
-              "chroma": 0.116,
-              "opacity": 1
-            }
-          ],
-          "background": {
-            "hue": 346.234,
-            "lightness": 0.179,
-            "chroma": 0.008,
-            "opacity": 1,
-            "variant": "plain",
-            "patternInk": 0.9,
-            "patternOpacity": 0.46,
-            "gridSize": 24,
-            "glowOpacity": 0.14,
-            "scanlineOpacity": 0.12
-          },
-          "surfaces": {
-            "shell": {
-              "hue": 346.234,
-              "lightness": 0.179,
-              "chroma": 0.008,
-              "opacity": 1
-            },
-            "rail": {
-              "hue": 356.234,
-              "lightness": 0.251,
-              "chroma": 0.015,
-              "opacity": 1
-            },
-            "panel": {
-              "hue": 346.452,
-              "lightness": 0.213,
-              "chroma": 0.011,
-              "opacity": 1
-            },
-            "surface": {
-              "hue": 2.641,
-              "lightness": 0.344,
-              "chroma": 0.019,
-              "opacity": 1
-            }
-          },
-          "shade": {
-            "hue": 0,
-            "lightness": 0,
-            "chroma": 0
-          },
-          "fills": {
-            "muted": 0.04,
-            "hover": 0.04
-          },
-          "inkMuted": 0.68,
-          "dividers": {
-            "tone": {
-              "hue": 356.234,
-              "lightness": 0.251,
-              "chroma": 0.015,
-              "opacity": 1
-            },
-            "width": 1,
-            "strength": 0.85,
-            "accentTint": 0.08,
-            "edgeGlow": 0.12
-          },
-          "shadow": {
-            "tone": {
-              "hue": 346.234,
-              "lightness": 0.05,
-              "chroma": 0.02
-            },
-            "opacity": 0.32,
-            "blur": 18,
-            "spread": -5,
-            "offsetX": 0,
-            "offsetY": 6
-          }
-        }
-      }
-    }
-  },
-  {
     "id": "navin-teal",
     "title": "Navin Teal",
     "badge": "navin_hill",
@@ -576,6 +281,301 @@
           "shadow": {
             "tone": {
               "hue": 196.644,
+              "lightness": 0.05,
+              "chroma": 0.02
+            },
+            "opacity": 0.32,
+            "blur": 18,
+            "spread": -5,
+            "offsetX": 0,
+            "offsetY": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "navin-rose",
+    "title": "Navin Rose",
+    "badge": "navin_hill",
+    "patch": {
+      "colors": {
+        "light": {
+          "ink": {
+            "hue": 346.452,
+            "lightness": 0.213,
+            "chroma": 0.011
+          },
+          "accent": {
+            "hue": 6.252,
+            "lightness": 0.54,
+            "chroma": 0.125
+          },
+          "secondary": {
+            "hue": 0.43,
+            "lightness": 0.908,
+            "chroma": 0.018
+          },
+          "status": {
+            "info": {
+              "hue": 232,
+              "lightness": 0.52,
+              "chroma": 0.15
+            },
+            "success": {
+              "hue": 157.963,
+              "lightness": 0.576,
+              "chroma": 0.101
+            },
+            "warning": {
+              "hue": 72.989,
+              "lightness": 0.675,
+              "chroma": 0.126
+            },
+            "error": {
+              "hue": 21.233,
+              "lightness": 0.575,
+              "chroma": 0.169
+            }
+          },
+          "graphs": [
+            {
+              "hue": 6,
+              "lightness": 0.54,
+              "chroma": 0.125,
+              "opacity": 1
+            },
+            {
+              "hue": 51,
+              "lightness": 0.54,
+              "chroma": 0.125,
+              "opacity": 1
+            },
+            {
+              "hue": 166,
+              "lightness": 0.54,
+              "chroma": 0.125,
+              "opacity": 1
+            },
+            {
+              "hue": 216,
+              "lightness": 0.54,
+              "chroma": 0.125,
+              "opacity": 1
+            },
+            {
+              "hue": 286,
+              "lightness": 0.54,
+              "chroma": 0.125,
+              "opacity": 1
+            }
+          ],
+          "background": {
+            "hue": 17.23,
+            "lightness": 0.976,
+            "chroma": 0.004,
+            "opacity": 1,
+            "variant": "plain",
+            "patternInk": 0.9,
+            "patternOpacity": 0.38,
+            "gridSize": 24,
+            "glowOpacity": 0.08,
+            "scanlineOpacity": 0.08
+          },
+          "surfaces": {
+            "shell": {
+              "hue": 17.23,
+              "lightness": 0.976,
+              "chroma": 0.004,
+              "opacity": 1
+            },
+            "rail": {
+              "hue": 17.357,
+              "lightness": 0.912,
+              "chroma": 0.011,
+              "opacity": 1
+            },
+            "panel": {
+              "hue": 17.27,
+              "lightness": 0.954,
+              "chroma": 0.006,
+              "opacity": 1
+            },
+            "surface": {
+              "hue": 17.464,
+              "lightness": 0.854,
+              "chroma": 0.016,
+              "opacity": 1
+            }
+          },
+          "shade": {
+            "hue": 0,
+            "lightness": 0,
+            "chroma": 0
+          },
+          "fills": {
+            "muted": 0.04,
+            "hover": 0.04
+          },
+          "inkMuted": 0.64,
+          "dividers": {
+            "tone": {
+              "hue": 17.357,
+              "lightness": 0.912,
+              "chroma": 0.011,
+              "opacity": 1
+            },
+            "width": 1,
+            "strength": 0.9,
+            "accentTint": 0.05,
+            "edgeGlow": 0.08
+          },
+          "shadow": {
+            "tone": {
+              "hue": 17.23,
+              "lightness": 0.28,
+              "chroma": 0.03
+            },
+            "opacity": 0.09,
+            "blur": 12,
+            "spread": -3,
+            "offsetX": 0,
+            "offsetY": 4
+          }
+        },
+        "dark": {
+          "ink": {
+            "hue": 17.23,
+            "lightness": 0.976,
+            "chroma": 0.004
+          },
+          "accent": {
+            "hue": 4.319,
+            "lightness": 0.714,
+            "chroma": 0.116
+          },
+          "secondary": {
+            "hue": 357.203,
+            "lightness": 0.3,
+            "chroma": 0.029
+          },
+          "status": {
+            "info": {
+              "hue": 232,
+              "lightness": 0.72,
+              "chroma": 0.145
+            },
+            "success": {
+              "hue": 157.963,
+              "lightness": 0.576,
+              "chroma": 0.101
+            },
+            "warning": {
+              "hue": 72.989,
+              "lightness": 0.675,
+              "chroma": 0.126
+            },
+            "error": {
+              "hue": 21.233,
+              "lightness": 0.575,
+              "chroma": 0.169
+            }
+          },
+          "graphs": [
+            {
+              "hue": 4,
+              "lightness": 0.714,
+              "chroma": 0.116,
+              "opacity": 1
+            },
+            {
+              "hue": 49,
+              "lightness": 0.714,
+              "chroma": 0.116,
+              "opacity": 1
+            },
+            {
+              "hue": 164,
+              "lightness": 0.714,
+              "chroma": 0.116,
+              "opacity": 1
+            },
+            {
+              "hue": 214,
+              "lightness": 0.714,
+              "chroma": 0.116,
+              "opacity": 1
+            },
+            {
+              "hue": 284,
+              "lightness": 0.714,
+              "chroma": 0.116,
+              "opacity": 1
+            }
+          ],
+          "background": {
+            "hue": 346.234,
+            "lightness": 0.179,
+            "chroma": 0.008,
+            "opacity": 1,
+            "variant": "plain",
+            "patternInk": 0.9,
+            "patternOpacity": 0.46,
+            "gridSize": 24,
+            "glowOpacity": 0.14,
+            "scanlineOpacity": 0.12
+          },
+          "surfaces": {
+            "shell": {
+              "hue": 346.234,
+              "lightness": 0.179,
+              "chroma": 0.008,
+              "opacity": 1
+            },
+            "rail": {
+              "hue": 356.234,
+              "lightness": 0.251,
+              "chroma": 0.015,
+              "opacity": 1
+            },
+            "panel": {
+              "hue": 346.452,
+              "lightness": 0.213,
+              "chroma": 0.011,
+              "opacity": 1
+            },
+            "surface": {
+              "hue": 2.641,
+              "lightness": 0.344,
+              "chroma": 0.019,
+              "opacity": 1
+            }
+          },
+          "shade": {
+            "hue": 0,
+            "lightness": 0,
+            "chroma": 0
+          },
+          "fills": {
+            "muted": 0.04,
+            "hover": 0.04
+          },
+          "inkMuted": 0.68,
+          "dividers": {
+            "tone": {
+              "hue": 356.234,
+              "lightness": 0.251,
+              "chroma": 0.015,
+              "opacity": 1
+            },
+            "width": 1,
+            "strength": 0.85,
+            "accentTint": 0.08,
+            "edgeGlow": 0.12
+          },
+          "shadow": {
+            "tone": {
+              "hue": 346.234,
               "lightness": 0.05,
               "chroma": 0.02
             },

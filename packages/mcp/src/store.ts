@@ -1,8 +1,11 @@
 import fs from "node:fs"
+import { createRequire } from "node:module"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
 import { validateDocument, type StudioDocument } from "@navin_hill/ui-studio-builder"
+
+const requireFromHere = createRequire(import.meta.url)
 
 export interface AgentBuildRecord {
   id: string
@@ -20,7 +23,8 @@ export const STUDIO_ROOT = path.join(REPO_ROOT, "apps/studio")
 export function resolveBuildsDir(overrideDir?: string): string {
   if (overrideDir) return path.resolve(overrideDir)
   if (process.env.UI_STUDIO_BUILDS_DIR) return path.resolve(process.env.UI_STUDIO_BUILDS_DIR)
-  return path.join(STUDIO_ROOT, ".studio-builds")
+  if (fs.existsSync(STUDIO_ROOT)) return path.join(STUDIO_ROOT, ".studio-builds")
+  return path.join(process.cwd(), ".studio-builds")
 }
 
 export function sanitizeBuildId(raw: string): string {
@@ -132,10 +136,16 @@ const iconFileCache = new Map<string, RawIconifyJson>()
 
 function loadIconifyPackage(pkg: string): RawIconifyJson | null {
   if (iconFileCache.has(pkg)) return iconFileCache.get(pkg)!
-  const candidates = [
+  const candidates: string[] = []
+  try {
+    candidates.push(requireFromHere.resolve(`${pkg}/icons.json`))
+  } catch {
+    // Fallback to monorepo node_modules paths below
+  }
+  candidates.push(
     path.join(STUDIO_ROOT, "node_modules", pkg, "icons.json"),
     path.join(REPO_ROOT, "node_modules", pkg, "icons.json"),
-  ]
+  )
   for (const p of candidates) {
     if (fs.existsSync(p)) {
       const parsed = JSON.parse(fs.readFileSync(p, "utf8")) as RawIconifyJson
@@ -189,8 +199,13 @@ export function searchIcons(query: string, libraryId?: string, limit = 24) {
 }
 
 export function readRegistrySummary() {
-  const indexPath = path.join(STUDIO_ROOT, "public/r/index.json")
-  if (!fs.existsSync(indexPath)) return null
+  const candidates = [
+    path.join(STUDIO_ROOT, "public/r/index.json"),
+    path.join(here, "registry-index.json"),
+    path.resolve(here, "../dist/registry-index.json"),
+  ]
+  const indexPath = candidates.find((p) => fs.existsSync(p))
+  if (!indexPath) return null
   try {
     return JSON.parse(fs.readFileSync(indexPath, "utf8")) as {
       count: number

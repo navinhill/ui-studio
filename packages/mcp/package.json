@@ -1,23 +1,67 @@
 {
   "name": "@navin_hill/ui-studio-mcp",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "MCP server enabling AI agents to compose ui-studio App & Bento builds, search 34k+ icons, apply OKLCH themes, export code, and publish live previews directly into the Studio Builders.",
+  "description": "MCP server enabling AI agents to compose ui-studio App & Bento builds, search 34k+ icons and 267 ASCII pieces, apply OKLCH themes, export code, and publish live previews directly into the Studio Builders.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/navinhill/ui-studio.git",
+    "directory": "packages/mcp"
+  },
+  "homepage": "https://github.com/navinhill/ui-studio#readme",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
   "bin": {
     "ui-studio-mcp": "./src/cli.ts"
   },
   "exports": {
     ".": "./src/index.ts"
   },
+  "publishConfig": {
+    "access": "public",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "bin": {
+      "ui-studio-mcp": "./dist/cli.js"
+    },
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
   "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "node scripts/build.mjs",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
     "start": "node src/cli.ts",
     "test": "node --test src/mcp.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@iconify-json/circle-flags": "^1.2.15",
+    "@iconify-json/devicon": "^1.2.94",
+    "@iconify-json/fluent-color": "^1.2.21",
+    "@iconify-json/fluent-emoji-flat": "^1.2.6",
+    "@iconify-json/healthicons": "^1.2.19",
+    "@iconify-json/iconoir": "^1.2.12",
+    "@iconify-json/lucide": "^1.2.168",
+    "@iconify-json/maki": "^1.2.6",
+    "@iconify-json/meteocons": "^1.2.5",
+    "@iconify-json/ph": "^1.2.2",
+    "@iconify-json/simple-icons": "^1.2.107",
+    "@iconify-json/tabler": "^1.2.53",
+    "@iconify-json/temaki": "^1.2.7",
     "@modelcontextprotocol/sdk": "^1.12.1",
+    "@navin_hill/ascii": "workspace:*",
     "@navin_hill/ui-studio-builder": "workspace:*",
     "@navin_hill/ui-studio-theme": "workspace:*",
     "@sentry/node": "^11.29.0",

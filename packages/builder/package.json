@@ -1,20 +1,25 @@
 {
   "name": "@navin_hill/ui-studio-builder",
   "version": "0.1.0",
-  "private": true,
   "description": "Framework-agnostic visual app & bento builder data model, operations, history, block registry, presets, and multi-target exporters (React TSX, static HTML+CSS, CLI, AppManifest, JSON).",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
   ],
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts"
   },
   "publishConfig": {
     "access": "public",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
     "exports": {
       ".": {
         "types": "./dist/index.d.ts",
@@ -24,6 +29,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "prepack": "node scripts/build.mjs",
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test src/builder.test.ts"

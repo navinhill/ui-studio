@@ -31,6 +31,7 @@ import {
   trackThemeSaved,
 } from "./observability"
 
+import { AsciiBuilder } from "./builder/AsciiBuilder"
 import { BackgroundsBuilder } from "./builder/BackgroundsBuilder"
 import { BuilderWorkspace } from "./builder/BuilderWorkspace"
 import { EdgeResize } from "./components/EdgeResize"
@@ -77,7 +78,10 @@ export default function App() {
   const [workspace, setWorkspace] = useState(loadWorkspace)
   const savedTheme = workspace.themes.find((item) => item.id === workspace.activeId) ?? workspace.themes[0]!
   const [theme, setTheme] = useState<ThemeParams>(() => cloneTheme(savedTheme.theme))
-  const [lastSourcePresetId, setLastSourcePresetId] = useState<string>(() => savedTheme.theme.library.preset ?? "default")
+  const [lastSourcePresetId, setLastSourcePresetId] = useState<string>(() => {
+    const preset = savedTheme.theme.library.preset
+    return !preset || preset === "default" ? "navin-teal" : preset
+  })
   const [workbenchOpen, setWorkbenchOpen] = useState(false)
   const [workbenchFocusTarget, setWorkbenchFocusTarget] = useState<WorkbenchFocusTarget | null>(null)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() => localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === "on")
@@ -920,7 +924,19 @@ export default function App() {
                     />
                   ) : item && group ? (
                     group.kind === "builders" ? (
-                      item.name === "backgrounds" ? (
+                      item.name === "ascii" ? (
+                        <AsciiBuilder
+                          activeTheme={theme}
+                          dark={dark}
+                          onToggleDark={() => setDark((value) => !value)}
+                          workbenchOpen={workbenchOpen}
+                          onToggleWorkbench={() => setWorkbenchOpen((open) => !open)}
+                          onUpdateShell={(patch) => updateTheme((current) => ({ ...current, shell: { ...current.shell, ...patch } }))}
+                          showShellToggles={sideNav && !workbenchOpen}
+                          sidebarHidden={sideNav && sidebarHidden}
+                          onOpenSidebar={() => { setSidebarCollapsed(false); setFlyoutGroup(null) }}
+                        />
+                      ) : item.name === "backgrounds" ? (
                         <BackgroundsBuilder
                           activeTheme={theme}
                           dark={dark}

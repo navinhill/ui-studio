@@ -52,7 +52,7 @@ interface WorkbenchProps {
 }
 
 const themeGroups = [
-  { options: [{ value: "", label: "Custom" }, { value: "default", label: "Default" }] },
+  { options: [{ value: "", label: "Custom" }] },
   ...THEME_PRESET_GROUPS.map((group) => ({
     label: group,
     options: THEME_PRESETS.filter((preset) => preset.badge === group).map((preset) => ({ value: preset.id, label: preset.title })),
@@ -120,8 +120,9 @@ export function Workbench({
     persistedOpenSections = next
     return next
   })
-  const presetValue = theme.library.preset ?? ""
-  const themeLabel = presetValue === "" ? "Custom" : presetValue === "default" ? "Default" : THEME_PRESETS.find((preset) => preset.id === presetValue)?.title ?? "Custom"
+  const rawPreset = theme.library.preset ?? ""
+  const presetValue = rawPreset === "default" ? "navin-teal" : rawPreset
+  const themeLabel = presetValue === "" ? "Custom" : THEME_PRESETS.find((preset) => preset.id === presetValue)?.title ?? "Custom"
 
   return (
     <aside className="studio-workbench" data-workbench="" data-placement={placement} aria-label="Theme workbench">

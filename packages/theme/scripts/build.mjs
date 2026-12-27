@@ -2,7 +2,7 @@
  * Builds @navin_hill/ui-studio-theme for framework-agnostic consumption:
  * 1. Compiled ESM (.js + .d.ts) in dist/ via TypeScript
  * 2. Standalone zero-JS CSS artifacts in dist/:
- *    - default-theme.css  (default Rosewood Manor light + dark tokens)
+ *    - default-theme.css  (default Navin Teal light + dark tokens)
  *    - tokens.css         (semantic radius/surface/control contract, no Tailwind required)
  *    - shell.css          (data-attribute shell layout & scrollbar runtime)
  */

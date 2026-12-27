@@ -814,6 +814,133 @@ export const BLOCK_DEFINITIONS: BlockDefinition<Record<string, unknown>>[] = [
 </article>`
     },
   },
+  {
+    type: "ascii-surface",
+    kind: "widget",
+    category: "content",
+    title: "ASCII Art & Telemetry",
+    description: "Animated ASCII scene, chart, widget, logo, or display banner powered by @navin_hill/ascii.",
+    defaultBentoSpan: span(6, 2, 6),
+    defaultProps: {
+      mode: "piece",
+      piece: "tokyo-rain",
+      bannerText: "NAVIN",
+      bannerFont: "bold",
+      colorMode: "native",
+      playing: true,
+      title: "",
+    },
+    propSchema: z.object({
+      mode: z.enum(["piece", "banner"]),
+      piece: z.string(),
+      bannerText: z.string(),
+      bannerFont: z.enum(["block", "slim", "tall", "bold", "round", "wide", "mixed", "italic"]),
+      colorMode: z.enum(["native", "theme-ink", "theme-palette"]),
+      playing: z.boolean(),
+      title: z.string(),
+    }),
+    inspector: [
+      {
+        key: "mode",
+        label: "Mode",
+        control: "select",
+        options: [
+          { value: "piece", label: "Library Piece" },
+          { value: "banner", label: "Display Banner" },
+        ],
+      },
+      {
+        key: "piece",
+        label: "Piece",
+        control: "select",
+        options: [
+          { value: "tokyo-rain", label: "Tokyo Rain" },
+          { value: "ocean-sunset", label: "Ocean Sunset" },
+          { value: "winter-night", label: "Winter Night" },
+          { value: "fuji", label: "Mount Fuji" },
+          { value: "sparkline", label: "Sparkline" },
+          { value: "bar-chart", label: "Bar Chart" },
+          { value: "heatmap", label: "Heatmap" },
+          { value: "cpu-meters", label: "CPU Meters" },
+          { value: "git-graph", label: "Git Graph" },
+          { value: "analog-clock", label: "Analog Clock" },
+          { value: "gauge", label: "Gauge" },
+          { value: "split-flap", label: "Split Flap" },
+          { value: "donut", label: "Donut" },
+          { value: "black-hole", label: "Black Hole" },
+          { value: "matrix-rain", label: "Matrix Rain" },
+        ],
+      },
+      { key: "bannerText", label: "Banner Text", control: "text" },
+      {
+        key: "bannerFont",
+        label: "Banner Font",
+        control: "select",
+        options: [
+          { value: "bold", label: "Bold" },
+          { value: "block", label: "Block" },
+          { value: "tall", label: "Tall" },
+          { value: "slim", label: "Slim" },
+          { value: "round", label: "Round" },
+          { value: "wide", label: "Wide" },
+          { value: "mixed", label: "Mixed" },
+          { value: "italic", label: "Italic" },
+        ],
+      },
+      {
+        key: "colorMode",
+        label: "Color Mode",
+        control: "select",
+        options: [
+          { value: "native", label: "Native Palette" },
+          { value: "theme-ink", label: "Theme Ink" },
+          { value: "theme-palette", label: "Theme Palette" },
+        ],
+      },
+      { key: "playing", label: "Animate", control: "boolean" },
+      { key: "title", label: "Optional Title", control: "text" },
+    ],
+    registryDeps: ["ascii-react"],
+    npmDeps: ["@navin_hill/ascii"],
+    emitJsx: (p) => {
+      const mode = str(p.mode, "piece")
+      const colorMode = str(p.colorMode, "native")
+      const pausedAttr = bool(p.playing, true) ? "" : " paused"
+      const colorAttr = colorMode === "native" ? "" : ` colorMode="${esc(colorMode)}"`
+      const title = str(p.title)
+      if (mode === "banner") {
+        return {
+          imports: [
+            { from: "@navin_hill/ascii/react", names: ["Banner"] },
+            { from: "@/components/ui/card", names: ["Card", "CardContent"] },
+          ],
+          jsx: `<Card className="h-full overflow-hidden">
+  <CardContent className="flex h-full flex-col items-center justify-center p-4">${title ? `\n    <div className="mb-2 self-start text-xs font-medium text-muted-foreground">${esc(title)}</div>` : ""}
+    <Banner text="${esc(str(p.bannerText, "NAVIN"))}" font="${esc(str(p.bannerFont, "bold"))}"${colorAttr}${pausedAttr} className="w-full" />
+  </CardContent>
+</Card>`,
+        }
+      }
+      return {
+        imports: [
+          { from: "@navin_hill/ascii/react", names: ["Ascii"] },
+          { from: "@/components/ui/card", names: ["Card", "CardContent"] },
+        ],
+        jsx: `<Card className="h-full overflow-hidden">
+  <CardContent className="flex h-full flex-col items-center justify-center p-4">${title ? `\n    <div className="mb-2 self-start text-xs font-medium text-muted-foreground">${esc(title)}</div>` : ""}
+    <Ascii piece="${esc(str(p.piece, "tokyo-rain"))}"${colorAttr}${pausedAttr} className="w-full" />
+  </CardContent>
+</Card>`,
+      }
+    },
+    emitHtml: (p) => {
+      const mode = str(p.mode, "piece")
+      if (mode === "banner") {
+        return `<article class="us-card"><ascii-banner text="${esc(str(p.bannerText, "NAVIN"))}" font="${esc(str(p.bannerFont, "bold"))}"></ascii-banner></article>`
+      }
+      return `<article class="us-card"><ascii-art name="${esc(str(p.piece, "tokyo-rain"))}"></ascii-art></article>`
+    },
+  },
   ...PRIMITIVE_BLOCK_DEFINITIONS,
 ]
 

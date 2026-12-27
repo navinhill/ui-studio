@@ -1,6 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 import { z } from "zod"
 
+import { load as loadAscii, names as asciiNames, type Category as AsciiCategory } from "@navin_hill/ascii"
 import {
   addNode,
   addScreen,
@@ -493,7 +494,96 @@ export function createUiStudioMcpServer(options: CreateServerOptions = {}) {
     async ({ buildId }) => jsonResult({ ok: deleteBuild(buildId, buildsDir), buildId }),
   )
 
+  // 13. Search 267 animated ASCII pieces (scenes, UI widgets, charts, logos, distros, 3D/physics)
+  server.tool(
+    "search_ascii",
+    "Search all 267 @navin_hill/ascii pieces by keyword or category, returning metadata, React usage, and Visual Builder ascii-surface props.",
+    {
+      query: z.string().optional().describe("Optional keyword filter"),
+      category: z
+        .enum([
+          "scenes",
+          "shapes",
+          "space",
+          "physics",
+          "nature",
+          "creatures",
+          "objects",
+          "generative",
+          "effects",
+          "ui",
+          "data",
+          "type",
+          "logos",
+          "companies",
+          "distros",
+        ])
+        .optional()
+        .describe("Optional ASCII piece category"),
+      limit: z.number().int().min(1).max(60).optional().default(24),
+    },
+    async ({ query, category, limit }) => {
+      const results = await searchAsciiPieces(query ?? "", category, limit)
+      return jsonResult({ totalPieces: asciiNames.length, count: results.length, pieces: results })
+    },
+  )
+
   return server
+}
+
+export async function searchAsciiPieces(query = "", category?: AsciiCategory, limit = 24) {
+  const q = query.trim().toLowerCase()
+  const out: Array<{
+    slug: string
+    name: string
+    category: AsciiCategory
+    note: string
+    cols: number
+    rows: number
+    fps: number
+    colored: boolean
+    reactSnippet: string
+    builderBlockProps: { mode: "piece"; piece: string; colorMode: "native"; playing: boolean }
+  }> = []
+  for (const slug of asciiNames) {
+    if (q && !slug.includes(q)) {
+      const mod = await loadAscii[slug]()
+      if (category && mod.meta.category !== category) continue
+      const hay = `${slug} ${mod.meta.name} ${mod.meta.note} ${mod.meta.category}`.toLowerCase()
+      if (!hay.includes(q)) continue
+      const palette = "palette" in mod.meta && Array.isArray(mod.meta.palette) ? mod.meta.palette : undefined
+      out.push({
+        slug,
+        name: mod.meta.name,
+        category: mod.meta.category,
+        note: mod.meta.note,
+        cols: mod.meta.cols,
+        rows: mod.meta.rows,
+        fps: mod.meta.fps,
+        colored: Boolean(palette?.length),
+        reactSnippet: `<Ascii piece="${slug}" />`,
+        builderBlockProps: { mode: "piece", piece: slug, colorMode: "native", playing: true },
+      })
+    } else {
+      const mod = await loadAscii[slug]()
+      if (category && mod.meta.category !== category) continue
+      const palette = "palette" in mod.meta && Array.isArray(mod.meta.palette) ? mod.meta.palette : undefined
+      out.push({
+        slug,
+        name: mod.meta.name,
+        category: mod.meta.category,
+        note: mod.meta.note,
+        cols: mod.meta.cols,
+        rows: mod.meta.rows,
+        fps: mod.meta.fps,
+        colored: Boolean(palette?.length),
+        reactSnippet: `<Ascii piece="${slug}" />`,
+        builderBlockProps: { mode: "piece", piece: slug, colorMode: "native", playing: true },
+      })
+    }
+    if (out.length >= limit) break
+  }
+  return out
 }
 
 export * from "./store.ts"

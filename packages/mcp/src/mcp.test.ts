@@ -14,6 +14,7 @@ import {
   listIconLibraries,
   previewUrlForBuild,
   readBuild,
+  searchAsciiPieces,
   searchIcons,
   writeBuild,
 } from "./index.ts"
@@ -51,4 +52,13 @@ test("MCP icon search covers all 13 bundled open-source libraries including medi
 test("MCP server initializes cleanly with all agent builder tools", () => {
   const server = createUiStudioMcpServer()
   assert.ok(server)
+})
+
+test("MCP ASCII search covers all 267 pieces including upstream additions and landmarks", async () => {
+  const winter = await searchAsciiPieces("winter-night", "scenes", 5)
+  assert.ok(winter.some((p) => p.slug === "winter-night"))
+  const charts = await searchAsciiPieces("", "data", 10)
+  assert.ok(charts.length >= 5)
+  const landmarks = await searchAsciiPieces("tokyo-rain", "scenes", 5)
+  assert.ok(landmarks.some((p) => p.slug === "tokyo-rain"))
 })

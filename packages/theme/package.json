@@ -1,7 +1,6 @@
 {
   "name": "@navin_hill/ui-studio-theme",
   "version": "0.1.0",
-  "private": true,
   "description": "Framework-agnostic parametric OKLCH theme engine for ui-studio: 108 presets, 8 style profiles, 261 fonts, 10 background engines, WCAG AA contrast audit & fixer, and standalone CSS.",
   "license": "MIT",
   "type": "module",
@@ -11,8 +10,12 @@
   "files": [
     "dist",
     "README.md",
-    "MAPPING.md"
+    "MAPPING.md",
+    "LICENSE",
+    "CHANGELOG.md"
   ],
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
     "./default.css": "./dist/default-theme.css",
@@ -21,6 +24,8 @@
   },
   "publishConfig": {
     "access": "public",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
     "exports": {
       ".": {
         "types": "./dist/index.d.ts",
@@ -33,6 +38,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "prepack": "node scripts/build.mjs",
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test src/theme.test.ts"

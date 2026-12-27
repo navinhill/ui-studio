@@ -40,7 +40,7 @@ jobs:
           registry-url: https://registry.npmjs.org/
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
-      - run: pnpm -r typecheck
+      - run: pnpm typecheck
       - name: publish unpublished versions to npm (OIDC trusted publishing, NPM_TOKEN fallback)
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
@@ -62,7 +62,7 @@ jobs:
               echo "$name@$ver already on npm, skipping publish"
               continue
             fi
-            if ! npm view "$name" version --prefer-online >/dev/null 2>&1; then
+            if [ -z "$NPM_TOKEN" ] && ! npm view "$name" version --prefer-online >/dev/null 2>&1; then
               echo "::notice title=Bootstrap required::$name is not on npm yet; skipping. Publish $ver once with an npm owner token, then save the trusted publisher (workflow release.yml, environment npm-publish) on npmjs.com."
               continue
             fi

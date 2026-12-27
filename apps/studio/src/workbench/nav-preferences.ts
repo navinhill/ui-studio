@@ -163,6 +163,7 @@ export const DEFAULT_GROUP_ICON_KEYS: Record<string, string> = {
   motion: "sparkles",
   backgrounds: "blend",
   icons: "shapes",
+  ascii: "code-2",
   charts: "chart-column",
   tables: "table-2",
   ai: "bot",
@@ -186,7 +187,7 @@ export const SIDEBAR_TABS: SidebarTabDef[] = [
     key: "ui",
     label: "UI",
     icon: ComponentIcon,
-    groupIds: ["components", "forms", "motion", "backgrounds", "icons"],
+    groupIds: ["components", "forms", "motion", "backgrounds", "icons", "ascii"],
   },
   {
     key: "data",

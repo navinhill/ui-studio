@@ -6,9 +6,16 @@ import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "..");
 
-/** Publishable package roots: the preserved ui/shell packages plus the platform family. */
+/** Publishable package roots: preserved ui/shell, studio engines, ascii, and the platform family. */
 function candidateDirs() {
-  const dirs = ["packages/ui", "packages/shell"];
+  const dirs = [
+    "packages/ui",
+    "packages/shell",
+    "packages/theme",
+    "packages/builder",
+    "packages/ascii",
+    "packages/mcp",
+  ];
   for (const group of ["packages/foundation", "packages/adapters", "packages/features"]) {
     const abs = path.join(root, group);
     if (!existsSync(abs)) continue;

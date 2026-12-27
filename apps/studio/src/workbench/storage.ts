@@ -9,12 +9,12 @@ const pickOption = <T extends string>(options: readonly T[], value: T | undefine
   value && (options as readonly string[]).includes(value) ? value : fallback
 
 export const THEME_WORKSPACE_KEY = "ui-studio-theme-workspace-v1"
-export const WORKSPACE_REVISION = 4
+export const WORKSPACE_REVISION = 5
 export const MODE_SYNC_KEY = "ui-studio-mode-sync"
 export interface NamedTheme { id: string; name: string; theme: ThemeParams }
 export interface ThemeWorkspace { revision: number; activeId: string; themes: NamedTheme[] }
 const clone = (theme: ThemeParams) => structuredClone(theme)
-const defaultNamedTheme = (): NamedTheme => ({ id: "default", name: "Ivory & Sage", theme: createDefaultTheme() })
+const defaultNamedTheme = (): NamedTheme => ({ id: "default", name: "Navin Teal", theme: createDefaultTheme() })
 export function defaultWorkspace(): ThemeWorkspace {
   const theme = defaultNamedTheme()
   return { revision: WORKSPACE_REVISION, activeId: theme.id, themes: [theme] }
@@ -180,7 +180,10 @@ export function hydrateTheme(value: DeepPartial<ThemeParams>, legacyWorkspace = 
       sidebarSearch: legacyWorkspace ? fallback.shell.sidebarSearch : value.shell?.sidebarSearch === true,
     },
     accessibility: { autoInk: value.accessibility?.autoInk !== false },
-    library: { preset: value.library?.preset ?? null, style: value.library?.style ?? null },
+    library: {
+      preset: value.library?.preset === "default" ? "navin-teal" : (value.library?.preset ?? null),
+      style: value.library?.style ?? null,
+    },
   })
 }
 

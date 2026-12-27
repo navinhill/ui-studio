@@ -10,7 +10,7 @@ ui_studio:
   id: "navin-teal"
   title: "Navin Teal"
   group: "navin_hill"
-  order: 2
+  order: 1
   inherit_defaults: true
 
 primitives:

@@ -28,6 +28,9 @@ const loadAiVoiceMedia = () => import("./ai/ai-voice-media")
 const loadAiChatPrimitives = () => import("../primitives/ai/ai-chat-primitives")
 const loadAiChatWorkspace = () => import("./blocks/ai-chat-workspace")
 
+// ASCII Suite
+const loadAsciiShowcase = () => import("./ascii/AsciiShowcase")
+
 // Motion & Backgrounds
 const loadMotionPrimitives = () => import("./motion/motion-primitives")
 const loadBackgrounds = () => import("./backgrounds/backgrounds-suite")
@@ -183,6 +186,13 @@ const curatedComponents: Record<string, Loader> = {
   "showcase/ai#diagnostics-tests": pickExport(loadAiDeveloperSandbox, "AiDiagnosticsTestsDemo"),
   "showcase/ai#voice-selectors": pickExport(loadAiVoiceMedia, "AiVoiceSelectorsDemo"),
   "showcase/ai#audio-generated-image": pickExport(loadAiVoiceMedia, "AiAudioGeneratedImageDemo"),
+
+  // ASCII Suite
+  "showcase/ascii#scenes": pickExport(loadAsciiShowcase, "AsciiScenesShowcase"),
+  "showcase/ascii#components": pickExport(loadAsciiShowcase, "AsciiComponentsShowcase"),
+  "showcase/ascii#charts": pickExport(loadAsciiShowcase, "AsciiChartsShowcase"),
+  "showcase/ascii#logos": pickExport(loadAsciiShowcase, "AsciiLogosShowcase"),
+  "showcase/ascii#generative": pickExport(loadAsciiShowcase, "AsciiGenerativeShowcase"),
 
   // Motion Primitives
   "showcase/motion#text-effects": pickExport(loadMotionPrimitives, "MotionTextEffectsDemo"),
@@ -1180,7 +1190,7 @@ export function preloadDemos(files: string[], timeout = 1800) {
   else window.setTimeout(run, 250)
 }
 
-export type CuratedKind = "builders" | "shells" | "icons" | "blocks" | "app-shells"
+export type CuratedKind = "builders" | "shells" | "icons" | "blocks" | "app-shells" | "ascii"
 export type StudioGroup = CatalogGroup & { kind?: CuratedKind }
 
 const rawUpstream = catalog.groups as StudioGroup[]
@@ -1357,6 +1367,53 @@ const iconsGroup: StudioGroup = {
   ],
 }
 
+const asciiSubgroups: CatalogSubgroup[] = [
+  {
+    id: "ascii-scenes-group",
+    title: "Scenes & Landmarks",
+    items: [
+      mkItem("ascii-scenes", "Scenes & Landmarks", "Procedural world landmarks, horizons, weather, and atmospheric animated ASCII scenes.", "src/showcase/ascii/AsciiShowcase.tsx", [mkDemo("ascii-scenes", "showcase/ascii#scenes")]),
+    ],
+  },
+  {
+    id: "ascii-components-group",
+    title: "Components & Widgets",
+    items: [
+      mkItem("ascii-components", "Components & Widgets", "Animated ASCII UI controls, clocks, gauges, progress bars, split-flap displays, and kinetic type.", "src/showcase/ascii/AsciiShowcase.tsx", [mkDemo("ascii-components", "showcase/ascii#components")]),
+    ],
+  },
+  {
+    id: "ascii-charts-group",
+    title: "Charts & Telemetry",
+    items: [
+      mkItem("ascii-charts", "Charts & Telemetry", "Sparklines, bar charts, candlesticks, heatmaps, CPU meters, radars, and git graphs in ASCII.", "src/showcase/ascii/AsciiShowcase.tsx", [mkDemo("ascii-charts", "showcase/ascii#charts")]),
+    ],
+  },
+  {
+    id: "ascii-logos-group",
+    title: "Logos, Brands & Distros",
+    items: [
+      mkItem("ascii-logos", "Logos, Brands & Distros", "Programming languages, developer platforms, cloud brands, and Linux distribution marks in ASCII.", "src/showcase/ascii/AsciiShowcase.tsx", [mkDemo("ascii-logos", "showcase/ascii#logos")]),
+    ],
+  },
+  {
+    id: "ascii-generative-group",
+    title: "3D, Physics, Nature & FX",
+    items: [
+      mkItem("ascii-generative", "3D, Physics, Nature & FX", "3D geometry, space, physics simulations, creatures, objects, and generative shaders in ASCII.", "src/showcase/ascii/AsciiShowcase.tsx", [mkDemo("ascii-generative", "showcase/ascii#generative")]),
+    ],
+  },
+]
+
+const asciiGroup: StudioGroup = {
+  id: "ascii",
+  kind: "ascii",
+  title: "ASCII",
+  description: "267 animated ASCII scenes, UI widgets, charts, logos, distros, and generative pieces powered by @navin_hill/ascii.",
+  subgroups: asciiSubgroups,
+  items: collectItems(asciiSubgroups),
+}
+
 /**
  * Helper to look up the breadcrumb subgroup path for any catalog item.
  */
@@ -1389,4 +1446,5 @@ export const groups: StudioGroup[] = [
   shellsGroup,
   appsGroup,
   iconsGroup,
+  asciiGroup,
 ]

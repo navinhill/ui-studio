@@ -1,6 +1,9 @@
 import { Component, lazy, Suspense, useEffect, useState, type ComponentType, type CSSProperties, type ReactNode } from "react"
 import { Image as ImageIcon } from "lucide-react"
 
+import { isPiece, type AsciiColorMode, type PieceName } from "@navin_hill/ascii"
+import type { FontName } from "@navin_hill/ascii/banner"
+import { Ascii, Banner } from "@navin_hill/ascii/react"
 import type { ActionBinding, NavSlotItem } from "@navin_hill/ui-studio-builder"
 import { Badge } from "@/registry/bases/base/ui/badge"
 import { Button } from "@/registry/bases/base/ui/button"
@@ -1045,6 +1048,39 @@ export function BlockRenderer({
           </Button>
         </section>
       )
+
+    case "ascii-surface": {
+      const mode = str(props.mode, "piece")
+      const colorMode = (str(props.colorMode, "native") as AsciiColorMode) || "native"
+      const paused = !bool(props.playing, true)
+      const title = str(props.title)
+      const pieceRaw = str(props.piece, "tokyo-rain")
+      const pieceName: PieceName = isPiece(pieceRaw) ? pieceRaw : "tokyo-rain"
+      const bannerFont = (str(props.bannerFont, "bold") as FontName) || "bold"
+      return (
+        <Card className="flex h-full flex-col overflow-hidden">
+          <CardContent className="flex h-full flex-col items-center justify-center gap-2 p-4">
+            {title ? <div className="text-muted-foreground self-start text-xs font-medium">{title}</div> : null}
+            {mode === "banner" ? (
+              <Banner
+                text={str(props.bannerText, "NAVIN")}
+                font={bannerFont}
+                colorMode={colorMode}
+                paused={paused}
+                className="max-w-full overflow-hidden font-mono text-[10px] leading-[1.12]"
+              />
+            ) : (
+              <Ascii
+                piece={pieceName}
+                colorMode={colorMode}
+                paused={paused}
+                className="max-h-60 w-full max-w-full overflow-hidden font-mono text-[10px] leading-[1.12]"
+              />
+            )}
+          </CardContent>
+        </Card>
+      )
+    }
 
     case "catalog-part":
       return (

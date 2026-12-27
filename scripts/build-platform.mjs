@@ -16,12 +16,22 @@ let built = 0;
 for (const pkg of publishablePackages()) {
   if (pkg.dir === "packages/ui" || pkg.dir === "packages/shell") continue;
   const dir = path.join(root, pkg.dir);
-  if (!existsSync(path.join(dir, "tsconfig.build.json"))) continue;
-  const result = spawnSync(tsc, ["-p", "tsconfig.build.json"], {
-    cwd: dir,
-    stdio: "inherit",
-    shell: process.platform === "win32",
-  });
+  const customBuild = path.join(dir, "scripts", "build.mjs");
+  let result;
+  if (existsSync(customBuild)) {
+    result = spawnSync(process.execPath, [customBuild], {
+      cwd: dir,
+      stdio: "inherit",
+    });
+  } else if (existsSync(path.join(dir, "tsconfig.build.json"))) {
+    result = spawnSync(tsc, ["-p", "tsconfig.build.json"], {
+      cwd: dir,
+      stdio: "inherit",
+      shell: process.platform === "win32",
+    });
+  } else {
+    continue;
+  }
   if (result.status !== 0) {
     failed++;
     console.error("build failed: " + pkg.name);
