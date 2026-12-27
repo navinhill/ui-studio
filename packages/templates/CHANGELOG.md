@@ -1,5 +1,11 @@
 # @navin_hill/ui-studio-templates
 
+## 0.1.1
+
+### Patch Changes
+
+- 57202c2: Hive template: the nav header is now sticky and in flow instead of `position: fixed`, so it stays inside host scroll containers (including the Studio showcase) and never covers host chrome; initial render no longer scrolls the host page, and hosts that supply `onNavigate` own scroll restoration.
+
 ## 0.1.0
 
 ### Minor Changes
