@@ -5,7 +5,7 @@
 | Package | Path | Entry | Owns |
 |---|---|---|---|
 | `@navin_hill/ui-studio-motion` | `packages/motion` | `.` pure (`catalog.ts`, `css.ts`) · `./react` (`react.tsx`) | tokens, recipe catalogue, CSS emitter, motion components |
-| `@navin_hill/ui-studio-templates` | `packages/templates` | `.` pure (`schema.ts`, `slots.ts`, manifests/content) · `./react` (`react.tsx`) · `./padel-club` | template model, runtime primitives, built-in templates, assets |
+| `@navin_hill/ui-studio-templates` | `packages/templates` | `.` pure (`schema.ts`, `slots.ts`, manifests/content) · `./react` (`react.tsx`) · `./padel-club` · `./morrow` · `./hive` · `./morph` · `./relay` | template model, runtime primitives, built-in templates, assets |
 
 Both are pnpm workspace packages and are declared in `apps/studio/package.json` (`workspace:*`). After adding or renaming a package run `pnpm install --offline` at the repo root once.
 
@@ -45,8 +45,8 @@ pnpm --filter @navin_hill/studio dev                     # http://127.0.0.1:4330
 
 - Studio routes are hash based: `#/<group>/<item-name>` → `http://127.0.0.1:4330/#/templates/padel-club`.
 - The workspace scrolls inside `.studio-workspace-main` (not `window`); scroll that element in steps so `whileInView` reveals fire before screenshotting.
-- Template page tabs are `<button aria-pressed>` elements (Home / Events / Event detail / Visit).
-- Token-only check: override `--primary`, `--highlight`, `--highlight-foreground`, `--accent`, `--secondary`, `--background`, `--foreground`, `--border`, `--card`, `--muted-foreground`, `--ring` on the template root (`.studio-workspace-main .min-h-screen`) with a brand palette — every colour in the template must follow. (The Padel palette: primary `oklch(0.48 0.29 265)`, highlight `oklch(0.93 0.21 118)`, highlight-foreground `oklch(0.22 0.05 255)`, secondary `oklch(0.95 0.02 90)`, foreground `oklch(0.22 0.05 255)`.)
+- Template page tabs are `<button aria-pressed>` elements (e.g. Home / Courts / … / 404); detail pages add a second row of `<button aria-pressed>` buttons that switch the `slug` prop.
+- Token-only check: override `--primary`, `--highlight`, `--highlight-foreground`, `--accent`, `--secondary`, `--background`, `--foreground`, `--border`, `--card`, `--muted-foreground`, `--ring` on the template root (`.studio-workspace-main .min-h-screen`) with a brand palette — every colour in the template must follow. Use `bg-highlight text-highlight-foreground` for brand pop colours, `bg-secondary text-secondary-foreground` for mode-aware tinted surfaces, and `bg-chart-1..4 text-highlight-foreground` for pastel panels that must stay pastel in dark mode (never `bg-accent`). (The Padel palette: primary `oklch(0.48 0.29 265)`, highlight `oklch(0.93 0.21 118)`, highlight-foreground `oklch(0.22 0.05 255)`, secondary `oklch(0.95 0.02 90)`, foreground `oklch(0.22 0.05 255)`.)
 - Preset check: apply the template's `suggestedPreset` (e.g. `padel-club`, `morrow`, `hive`, `morph`, `relay-saas`) in Studio / `applyPreset(id)` — the template should read like its oracle without token overrides.
 - Check the browser console is empty (`console.error` / `pageerror`) for every page tab.
 

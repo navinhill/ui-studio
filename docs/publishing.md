@@ -14,7 +14,7 @@ the `@navin_hill/*` namespace.
 | **3. Builder Engine (npm)** | `@navin_hill/ui-studio-builder` (`dist/index.js` + `.d.ts`) | Visual editors, generators, CLI/MCP pipelines | None (`@navin_hill/ui-studio-theme` + `zod`) |
 | **3b. ASCII Engine (npm)** | `@navin_hill/ascii` (`dist/*` + `.d.ts` + `navin-ascii` CLI) | Animated ASCII scenes, widgets, charts, logos, Scene Studio, browser `/make/` synthesizer, Banner composer, SVG/terminal output | Core none; React peer optional for `./react` |
 | **4. Open-Code Registry** | `pnpm build:registry` → **148** JSON payloads (`apps/studio/public/r/{index,<name>}.json`) across 15 categories | `shadcn` CLI **or** plain HTTP/JSON fetch from any script/agent | Per-item metadata (`framework: "agnostic" \| "react"`) |
-| **5. AI-Native MCP Server** | `@navin_hill/ui-studio-mcp` (13 tools + 34,201 icons across 13 libraries + 246 ASCII pieces) | Claude Code, Cursor, Antigravity, Codex, Windsurf | None (Model Context Protocol over stdio) |
+| **5. AI-Native MCP Server** | `@navin_hill/ui-studio-mcp` (15 tools + 34,201 icons across 13 libraries + 246 ASCII pieces + 5 site templates) | Claude Code, Cursor, Antigravity, Codex, Windsurf | None (Model Context Protocol over stdio) |
 | **6. Published React Packages** | `@navin_hill/ui-studio` and `@navin_hill/ui-studio-shell` | React apps (`studio-admin`, `eucordia`, future apps) | React peers (`next` optional) |
 | **7. Platform Packages** | 43 packages under `@navin_hill/*`: `contracts`, `db`, `core`, `cli`, `testing`, 11 features, 27 adapters | Apps and services composing the platform family (see [platform.md](./platform.md)) | Agnostic ports; runtime peers optional (React 19 + `@navin_hill/ui-studio` for `./react`) |
 

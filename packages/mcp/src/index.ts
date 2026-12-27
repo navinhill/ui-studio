@@ -122,7 +122,7 @@ export function createUiStudioMcpServer(options: CreateServerOptions = {}) {
     "List available ui-studio builder blocks, starter presets, shell variants, and Open-Code Registry components/charts/blocks.",
     {
       query: z.string().optional().describe("Optional keyword filter"),
-      category: z.string().optional().describe("Optional registry category filter (ui, charts, tables, ai, motion, backgrounds, forms, blocks, shells, apps)"),
+      category: z.string().optional().describe("Optional registry category filter (ui, charts, tables, ai, motion, backgrounds, forms, blocks, shells, apps, templates, ascii)"),
     },
     async ({ query, category }) => {
       const q = query?.trim().toLowerCase() ?? ""

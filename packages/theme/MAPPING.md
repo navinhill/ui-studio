@@ -18,6 +18,7 @@ and the emitted CSS. No editor writes semantic shadcn variables directly.
 | Source | Editor | Derived output and consumer |
 | --- | --- | --- |
 | `colors.*.accent` | Theme → Accent | `--primary`, `--ring`, sidebar primary, chart + control derivation, button defaults |
+| `colors.*.highlight` (optional) | Theme → Highlight | `--highlight`, `--highlight-foreground` (ink chosen for AA), `--ui-highlight`; falls back to `accent` when a preset omits it |
 | `colors.*.secondary` | Theme → Secondary | `--secondary`, `--secondary-foreground` |
 | `colors.*.status.{info,success,warning,error}` | Theme → Status Colors | `--ui-info/success/warning/error`; error also feeds `--destructive` |
 | `colors.*.graphs[0..4]` | Theme → Graphs | `--chart-1..5`; `deriveGraphs()` keeps five values (accent, +45°, +160°, +210°, +280°) |

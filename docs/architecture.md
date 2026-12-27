@@ -35,7 +35,7 @@ packages/theme   ──►  schema.ts → defaults.ts → presets (108) / styles
 packages/builder ──►  StudioDocument v1, Zod/graph validators, layout/Bento/overlay/flow/history ops, 32 blocks, 8 presets, 5 exporters
 packages/ascii   ──►  246 animated ASCII pieces, 200×100 Scene Studio, browser /make/ SVG/image synthesizer, 57 swatch maps, Banner, OKLCH theme-bridge
         ▲
-        ├── packages/mcp  ──►  13 MCP tools (catalog, themes, 34,201 icons across 13 libs, 246 ASCII pieces, live Studio builds, export) + Sentry/PostHog
+        ├── packages/mcp  ──►  15 MCP tools (catalog, themes, templates, 34,201 icons across 13 libs, ASCII pieces, live Studio builds, export) + Sentry/PostHog
         └── apps/studio   ──►  4-layer showcase + dedicated ASCII section + Theme Workbench + 3 Builders (Visual, Backgrounds, ASCII Studio) + 148-item /r/ registry
 ```
 
@@ -56,7 +56,7 @@ packages/ascii   ──►  246 animated ASCII pieces, 200×100 Scene Studio, br
 | Workbench editors | `apps/studio/src/workbench/` | `Workbench` (header, 70/30 Themes/Styles row, tabs), `ThemePicker` (grouped, live preview), `ThemeTab`, `TypeTab`, `ShellTab`, `PrefsTab` + `ExportTab`, `ColorPicker`, `BackgroundColorMix`, `controls` |
 | Palette font pairing | `packages/theme/src/font-pairing.ts` | `detectFontPairing()` used by `App.updateTheme` when colours change with auto pairing on |
 | Visual, Backgrounds & ASCII Builders | `packages/builder/src/`, `packages/ascii/src/`, `apps/studio/src/builder/` (`BuilderWorkspace.tsx`, `BackgroundsBuilder.tsx`, `AsciiBuilder.tsx`) | `StudioDocument` v1 (free 1–24 cols, explicit `colStart`/`rowStart`), `@dnd-kit/core` 2D cell projection, 32 blocks (including `ascii-surface`), 8 presets, 7 shell variants, Bezier flows, share links, 5 exporters, plus layered WebGL Backgrounds Studio and ASCII Studio |
-| MCP server & icon/ASCII index | `packages/mcp/src/` | 13 MCP tools, 34,201-icon search across 13 libraries, 246-piece ASCII search (`search_ascii`), live Studio build sync (`store.ts`) |
+| MCP server & icon/ASCII index | `packages/mcp/src/` | 15 MCP tools, 34,201-icon search across 13 libraries, ASCII search (`search_ascii`), template tools (`list_templates`, `get_template`), live Studio build sync (`store.ts`) |
 | Open-Code Registry (148 items) | `scripts/build-registry.mjs` | `apps/studio/public/r/{index,<name>}.json` across 15 categories (including `ascii`) |
 | Observability | `apps/studio/src/observability/` + `packages/mcp/src/observability.ts` | Cross-linked Sentry + PostHog configured from workspace-root `.env` (`docs/observability.md`) |
 | Shell showcase config | `apps/studio/src/showcase/shells/shell-config.tsx` | `SHELL_DEFINITIONS`, `ShellConfigContext`, per-app persistence (`ui-studio-shell-config-v1`) |

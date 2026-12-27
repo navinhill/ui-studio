@@ -11,7 +11,7 @@ Packaged skill for turning a Framer archive project into a ui-studio site templa
   - `motion-audit.mjs` — motion vocabulary audit across the archive (appear/text/hover/ticker/loop + code components)
   - `inspect.js`, `lucide-icons.json` — Alt+click node inspector + icon cache
 - `references/` — `framer-tree-format.md`, `template-spec.md`, `motion-catalogue.md`, `ui-studio-integration.md`.
-- `examples/` — worked example: the Padel Club template (`packages/templates/src/templates/padel-club`), its oracle and motion audit.
+- `examples/` — worked examples for all five converted templates (`padel-club`, `morrow`, `hive`, `morph`, `relay`): each has its oracle `rebuild-report.json`, `verify-report.json` and `motion-audit.json`/`.md`; the matching package code lives in `packages/templates/src/templates/<slug>/`.
 
 Quick start:
 

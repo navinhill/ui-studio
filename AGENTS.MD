@@ -18,6 +18,7 @@
   - Fonts: `packages/theme/src/typography.ts` + `packages/theme/src/self-hosted-fonts.json` (`build-catalog.mjs` generates `apps/studio/src/styles/fonts.css`)
   - Builder model, blocks, presets & exporters: `packages/builder/src/`
   - Motion tokens, recipes & components: `packages/motion/src/` (`catalog.ts`, `css.ts`, `react.tsx`)
+  - Theme source includes an optional `highlight` colour role (`--highlight`, `--highlight-foreground`; templates use `bg-highlight` for brand pop colours, never `bg-accent`)
   - Template model, runtime & built-in templates: `packages/templates/src/` (+ media in `packages/templates/assets/<slug>/`, served copy in `apps/studio/public/templates/<slug>/`)
   - MCP tools & icon index: `packages/mcp/src/`
   - Observability config: workspace-root `.env` (template: `.env.example`, docs: `docs/observability.md`) — never commit secrets
@@ -37,10 +38,10 @@
 
 | Path | Owns |
 | --- | --- |
-| `packages/theme` | `@navin_hill/ui-studio-theme`: parametric `ThemeParams`, OKLCH resolver, 108 presets, 8 style profiles, 261 fonts, 10 background engines (4 CSS + 6 WebGL shaders + 1/2/3-color mix), WCAG AA audit/fixer, standalone CSS |
+| `packages/theme` | `@navin_hill/ui-studio-theme`: parametric `ThemeParams`, OKLCH resolver, 113 presets (incl. 5 `Templates` presets), 8 style profiles, 261 fonts, 10 background engines (4 CSS + 6 WebGL shaders + 1/2/3-color mix), WCAG AA audit/fixer, standalone CSS |
 | `packages/builder` | `@navin_hill/ui-studio-builder`: normalized `StudioDocument` v1, Zod/graph validators, layout/Bento/flow/overlay/history ops, 32 blocks (including `ascii-surface`), 8 starter presets, share links, 5 exporters |
 | `packages/ascii` | `@navin_hill/ascii`: 246 animated ASCII pieces (scenes, landmarks, UI widgets, charts, logos, distros, 3D/physics), layered 200×100 Scene Studio, browser `/make/` SVG/image synthesizer, 57 named swatch maps, Banner composer, SVG & terminal output, OKLCH `theme-bridge` |
-| `packages/mcp` | `@navin_hill/ui-studio-mcp`: 13 MCP tools exposing catalog, themes, 34,201-icon search across 13 libraries, 246-piece ASCII search (`search_ascii`), live Studio builds, and multi-target export |
+| `packages/mcp` | `@navin_hill/ui-studio-mcp`: 15 MCP tools exposing catalog, themes, templates (`list_templates`, `get_template`), 34,201-icon search across 13 libraries, ASCII search (`search_ascii`), live Studio builds, and multi-target export |
 | `packages/ui`, `packages/shell` | `@navin_hill/ui-studio` & `@navin_hill/ui-studio-shell`: published React primitives and workstation shell (preserved at `0.1.6` for `studio-admin`) |
 | `apps/studio` | 4-layer showcase + dedicated `ASCII` section (5 subgroups), live Theme Workbench (`Navin Teal` default), 3 Builders (Visual Builder, Backgrounds, ASCII Studio), 148-item open-code registry (`public/r/`), Playwright verification |
 | `vendor/` | Verbatim MIT upstream copies (`shadcn`, `evilcharts`, `base-ui`, reference `daisyui`). Never hand-edit; adapt via aliases or `apps/studio/src/vendor/` |

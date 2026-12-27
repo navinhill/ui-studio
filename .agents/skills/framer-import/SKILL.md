@@ -104,7 +104,8 @@ Work page by page, section by section. `references/template-spec.md` has the ful
 
 ## Rules (do not break)
 
-- **Tokens only.** Colour, radius, font and border utilities come from semantic tokens: `bg-background`, `bg-card`, `bg-primary text-primary-foreground` (brand), `bg-highlight text-highlight-foreground` (bold brand pop colour, e.g. lime on blue — `highlight` falls back to the primary brand colour when a preset has none), `bg-secondary text-secondary-foreground` (tinted surface), `text-muted-foreground`, `border-border`, `bg-foreground text-background` (inverse band), `rounded-sm` (control), `rounded-[var(--ui-radius-panel)]`, `rounded-full`, `font-heading`, `font-sans`, `font-mono`. Never use `bg-accent` for a bold brand colour (the theme's `--accent` is the subtle hover tint); never hex/rgb values, never Framer's raw palette.
+- **Tokens only.** Colour, radius, font and border utilities come from semantic tokens: `bg-background`, `bg-card`, `bg-primary text-primary-foreground` (brand), `bg-highlight text-highlight-foreground` (bold brand pop colour, e.g. lime on blue — `highlight` falls back to the primary brand colour when a preset has none), `bg-secondary text-secondary-foreground` (tinted surface), `text-muted-foreground`, `border-border`, `bg-foreground text-background` (inverse band), `rounded-sm` (control), `rounded-[var(--ui-radius-panel)]`, `rounded-full`, `font-heading`, `font-sans`, `font-mono`. Never use `bg-accent` for a bold brand colour (the theme's `--accent` is the subtle hover tint; Framer colours named Pink/Accent/Cream are *not* Tailwind `accent` — map them to `highlight`); never hex/rgb values, never Framer's raw palette.
+- **Palette mapping.** `primary` = the brand's main action colour, `highlight` = the second pop colour (lime frame, pink footer, indigo accent), `secondary` = a mode-aware tinted surface (pale lime in light, dark panel in dark — always pair with `text-secondary-foreground`), `chart-1..5` = the preset's accent palette (in template presets these stay pastel in both modes, so pair `bg-chart-*` with `text-highlight-foreground`, which resolves to dark ink in both modes), `muted` = neutral light grey. Verify the rendered palette with the template's `suggestedPreset` applied (Studio switches themes globally, so inject the preset CSS or preview with the preset active) in **both light and dark** before accepting a port.
 - **No raw copy or media in section markup.** Strings come from slots (`<Slot id="…"/>` or `slotString/slotList/slotObject`); images/videos through `<Media id="…"/>` or `media={…}`; links through `<TemplateLink href={…}>`.
 - **Motion only through `@navin_hill/ui-studio-motion/react`.** No hand-written keyframes in templates. Reveal in-view content with `Reveal` / `Stagger` / `StaggerItem` / `TextReveal`; tickers with `Marquee`; rings with `CircularText`; numbers with `Counter`. Every recipe already honours `prefers-reduced-motion`.
 - **Navigation is data.** `content.nav` (mirrors manifest `nav`) drives the nav drawer and footer; `TemplateLink` handles external links, `mailto:`/`tel:`/`#` and optional host routing.
@@ -122,6 +123,18 @@ Work page by page, section by section. `references/template-spec.md` has the ful
 - [ ] No hex colours, no hardcoded copy/media in section JSX, no local keyframes.
 - [ ] Studio page `#/templates/<slug>` renders every page tab with a clean console, light and dark themes, desktop and narrow widths.
 - [ ] Registry includes `template-<slug>` and `motion-library`; `README.md` for the package lists the new template.
+
+## Worked examples
+
+| Template | Source | Notable patterns |
+|---|---|---|
+| `padel-club` | 26 routes → 12 pages | CMS coach + event detail pages, legal docs with empty fallback, circular-text badge, marquee tickers |
+| `morrow` | 36 routes → 15 pages | five CMS collections (services, cases, posts, roles), pricing switch, insights filters, application + contact forms |
+| `hive` | 6 routes → 6 pages | pinned scroll story, interactive briefs slider, tabbed legal documents by anchor, contact form |
+| `morph` | 10 routes → 7 pages | sticky project cycler, pixel wipe page transition, grain overlay, parallax glass shapes, sticker pile |
+| `relay` | 2 routes → 2 pages | one-page anchors, keyboard-operable Board/List/Timeline workspace preview, accessible FAQ, pastel `secondary`/`chart-*`/`highlight` palette |
+
+Each example lives in `examples/<slug>/` (`rebuild-report.json`, `verify-report.json`, `motion-audit.json`, `motion-audit.md`).
 
 ## Gotchas
 

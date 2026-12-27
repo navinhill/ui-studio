@@ -14,7 +14,7 @@ Everything below is built, tested, and verified on `main`:
   - **4-tier Semantic Radius System**: Shell / Panel / Control / 999px Pill with verbatim-vendor token + `[data-slot]` bridge ([radius-system.md](./radius-system.md)).
   - **10 Background Engines**: 4 CSS patterns + **6 WebGL shaders** (`dithering`, `image-dithering`, `mesh-gradient`, `grain-gradient`, `warp`, `god-rays`) with **unified 1/2/3-color mix**, rotation angle, X/Y offset, and scale.
   - **Shell & Chrome Model**: Side/Top Rail, Icons/Hidden collapse, Sheet/Dialogue overlays, Seamed/Floating regions, drag-resizing switches, hidden-by-default stable-gutter scrollbars, header/footer chrome, builder pane settings, and standalone CSS (`default.css`, `tokens.css`, `shell.css`).
-- **4-Layer Open-Code Catalog & 144-Item Registry**:
+- **4-Layer Open-Code Catalog & 154-Item Registry**:
   - **Layer 1**: 67 Base UI components/compositions + 9 MIT Studio Primitives (TanStack Table v9 Pro Data Table, Media & Uploader, CodeMirror 6 Editor, File Tree, xterm.js Terminal, AI Chat Primitives, `@xyflow/react` Node Workflow Canvas, D3 v7 Network Graph, Rich Text Editor).
   - **Charts**: 70 shadcn Recharts + 18 EvilCharts (9 Recharts + 9 ECharts) + 5 TanStack Charts (D3 grammar) — all live-synced to `--chart-1..5`.
   - **Forms & Hooks**: 5 React Hook Form + Zod v4 showcase pages and 5 reusable hooks.
@@ -27,7 +27,7 @@ Everything below is built, tested, and verified on `main`:
   - Dedicated **Backgrounds Builder** (`#/builders/backgrounds`) for multi-layer shader/gradient/pattern/atmospheric compositions with one-click theme sync.
   - Dedicated **ASCII Studio** (`#/builders/ascii`) and **ASCII Catalog** (`#/ascii/ascii-*`, 5 subgroups, 246 animated pieces, browser-native `/make/` SVG/image synthesizer, 57 swatch maps, Banner composer, OKLCH `theme-bridge`).
 - **AI-Native MCP Server (`@navin_hill/ui-studio-mcp`)**:
-  - **13 MCP tools** for catalog/theme inspection, **34,201-icon search across 13 bundled open-source libraries** with SVG output, **246-piece ASCII search (`search_ascii`)**, live App & Bento build creation/editing pushed directly into Studio's preview, live theming/shell switching, and 5-format code export.
+  - **15 MCP tools** for catalog/theme/template inspection, **34,201-icon search across 13 bundled open-source libraries** with SVG output, **246-piece ASCII search (`search_ascii`)**, live App & Bento build creation/editing pushed directly into Studio's preview, live theming/shell switching, and 5-format code export.
 - **Hue Brand-System Meta-Skill (`.agents/skills/hue`)**:
   - Generates complete design language skills, brand guidelines sheets, and OKLCH theme presets from a URL, brand name, codebase, screenshot, or brief — with **26 reference design models** and direct `hue-to-preset.mjs --sync` integration into `@navin_hill/ui-studio-theme`.
 - **Full-Stack Observability (`docs/observability.md`)**:
