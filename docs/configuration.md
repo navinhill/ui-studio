@@ -8,8 +8,8 @@ is hidden or hand-edited in CSS.
 - Ranges/steps/units: `packages/theme/src/control-map.ts`
 - Resolver: `packages/theme/src/resolve.ts`
 - Editors: `apps/studio/src/workbench/{Workbench,ThemeTab,TypeTab,ShellTab,PrefsTab,ExportTab,ThemePicker,ColorPicker,BackgroundColorMix}.tsx`, `controls.tsx`; edge resize strips live in `apps/studio/src/components/EdgeResize.tsx`
-- Default theme: **Ivory & Sage** palette (light + dark) with calibrated typography (`vercetti` / `andada-ht` / `instrument-sans` / `necto-mono`), floating regions, hidden scrollbars, 90% density & surface solidity, and `radius: { shell: 14, panel: 8, control: 8, pill: 999 }`.
-- Catalog sidebar groups cover Components (76), Charts (74), Forms & Hooks (5), Blocks (9), Shells (7), Apps (23), Builder (Visual Builder + Backgrounds), and Icons (4).
+- Default theme: **Navin Teal** palette (light + dark) with calibrated typography (`vercetti` / `andada-ht` / `instrument-sans` / `necto-mono`), floating regions, hidden scrollbars, 90% density & surface solidity, and `radius: { shell: 14, panel: 8, control: 8, pill: 999 }`.
+- Catalog sidebar groups cover Components (76), Charts (74), Forms & Hooks (5), Blocks (9), Shells (7), Apps (23), Builder (Visual Builder + Backgrounds + ASCII Studio), ASCII (5), Templates (5), and Icons (4).
 
 ## Workbench chrome
 
@@ -132,7 +132,7 @@ value with no chevron, and opens a centered listbox directly below the trigger. 
 ## Accessibility built in
 
 - **Contrast-aware ink**: `resolve.ts` picks the dark or light ink for filled surfaces by comparing WCAG contrast (`pickInk` in `packages/theme/src/accessibility.ts`) instead of a fixed lightness threshold, so accent, secondary, destructive and button labels always take the more legible ink.
-- **Default AA**: Default uses the **Ivory & Sage** palette and passes all 11 contrast checks in both modes; `inkMuted` is 0.62 (light) / 0.66 (dark), and the muted check composites ink at that opacity (matching `--muted-foreground`).
+- **Default AA**: Default uses the **Navin Teal** palette and passes all 11 contrast checks in both modes; `inkMuted` is 0.62 (light) / 0.66 (dark), and the muted check composites ink at that opacity (matching `--muted-foreground`).
 - **Live audit + Fix Contrast**: the Accessibility section in Theme (and the Prefs status line) recomputes on every edit. Presets that fail AA can be repaired with one click; the fixer walks only failing tones toward the light/dark end that satisfies the whole audit together and never touches passing pairs.
 - **Motion + focus**: focus-visible rings use `--ring` on interactive controls and studio CSS honours `prefers-reduced-motion` (animations/transitions collapse for users who ask for less motion).
 

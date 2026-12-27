@@ -37,34 +37,36 @@ Every app page under **Apps** (`#/apps/<name>`) follows the active theme, mode, 
 
 ## Theme Workbench
 
-Open the workbench with the Sliders icon. It docks right and drag-resizes (260–720px) with a zero-width edge separator. Below the header sits a 70/30 row: **Themes** (grouped across `navin_hill`, `Brands`, `Atelier`, `TweakCN`, `DaisyUI` with live hover/wheel preview) and **Styles** (8 profiles / Custom), followed by four tabs:
+Open the workbench with the Sliders icon. It docks right and drag-resizes (260–720px) with a zero-width edge separator. Below the header sits a 70/30 row: **Themes** (grouped across `navin_hill`, `Templates`, `Brands`, `Atelier`, `TweakCN`, `DaisyUI` with live hover/wheel preview) and **Styles** (8 profiles / Custom), followed by four tabs:
 
 - **Theme** — Accent, Secondary, Status Colors, Graphs 1–5, Background (4 CSS patterns + 6 WebGL shaders — Dither, Image Dither, Mesh Gradient, Grain Gradient, Silk Warp, Soft Rays — with unified 1/2/3-color mix, angle, X/Y offset, and scale), Surfaces, Controls, Text & Fills, and **Accessibility** at the bottom (**Automatic font color** switch + live 11-check WCAG AA audit + one-click `Fix Contrast`). Every color option uses the in-style OKLCH `ColorPicker` (2D lightness/chroma pad, vertical hue/opacity bars, swatch, chevron format cycler for HEX/RGBA/HSLA/HSV/CMYK, and ghost copy icon).
 - **Type** — Role Profiles (UI Text, Display, Labels, Data Text across all **261 font families**; per-role size/weight/tracking/leading adjust; **Auto font pairing** toggle) and Global Scale with live preview.
 - **Shell** — Layout (Side/Top Rail, Icons/Hidden collapse, Sheet/Dialogue overlay, Float Over/Shift Content, Seamed/Floating per region, Sidebar/Footer/Panels drag-resizing, Header/Footer/Builder chrome), Geometry, Rendering (Surface Solidity, Density/Spacing, hidden-by-default Scrollbars with stable gutters), Dividers, Shadows, and 4-tier Radius System (Shell / Panel / Control 0–48px; Pill 0–999px default 999px).
 - **Prefs** — Status line (`Saved/Unsaved · mode · A11y passed/total`), Theme Name + Save, Revert, Sync light & dark, Token Snapshot JSON, Resolved Styles CSS (OKLCH / HSL / RGB / HEX), and responsive Palette Swatches.
 
-Default theme: **Ivory & Sage** palette with calibrated typography (`vercetti`, `andada-ht`, `instrument-sans`, `necto-mono`), floating regions, hidden scrollbars, and WCAG AA pass across all 11 checks in both modes.
+Default theme: **Navin Teal** palette with calibrated typography (`vercetti`, `andada-ht`, `instrument-sans`, `necto-mono`), floating regions, hidden scrollbars, and WCAG AA pass across all 11 checks in both modes.
 
 ## Engine Summary
 
-**108 presets** (3 `navin_hill`, 5 `Brands`, 35 `Atelier`, 38 `TweakCN`, 27 `DaisyUI`), **8 style profiles**, **261 font families** (47 bundled + 457 self-hosted assets), **10 background engines** (4 CSS + 6 WebGL shaders with 1/2/3-color mix), semantic OKLCH colors, 5 chart tones, independent controls & surfaces, dividers, full shadow scale, 4-tier semantic radii, geometry, density, scrollbars, auto font pairing, automatic font ink + WCAG AA audit/fixer, and shell/builder chrome settings.
+**113 presets** (3 `navin_hill`, 5 `Templates`, 5 `Brands`, 35 `Atelier`, 38 `TweakCN`, 27 `DaisyUI`), **8 style profiles**, **261 font families** (47 bundled + 457 self-hosted assets), **10 background engines** (4 CSS + 6 WebGL shaders with 1/2/3-color mix), semantic OKLCH colors, 5 chart tones, independent controls & surfaces, dividers, full shadow scale, 4-tier semantic radii, geometry, density, scrollbars, auto font pairing, automatic font ink + WCAG AA audit/fixer, and shell/builder chrome settings.
 
 ## Catalog & Registry Pipeline
 
 - `scripts/build-catalog.mjs` walks `vendor/shadcn`: 64 Base UI primitives + 3 documented compositions = 67 components, 70 chart examples + All Charts, 601 unique demos (524 mountable, 77 listed blockers), lazy imports, and generated `src/styles/fonts.css`.
-- `pnpm build:registry` (from root) compiles `@navin_hill/ui-studio-theme` and writes **144 framework-agnostic JSON payloads** under `apps/studio/public/r/`.
-- Curated groups live in `src/showcase/curated-groups.json`, `src/showcase/{forms,blocks,app-shells,apps,shells,icons}/`, and `src/builder/`.
+- `pnpm build:registry` (from root) compiles `@navin_hill/ui-studio-theme` and writes **154 framework-agnostic JSON payloads** across 16 categories under `apps/studio/public/r/` (templates are auto-discovered from `packages/templates/src/templates/*` as `template-<slug>`).
+- Curated groups live in `src/showcase/curated-groups.json`, `src/showcase/{forms,blocks,app-shells,apps,shells,icons,templates,ascii}/`, and `src/builder/`.
 
 ## Verify
 
 Static & unit checks:
 
 ```sh
-pnpm --filter @navin_hill/ui-studio-theme test    # 25/25 unit tests
-pnpm --filter @navin_hill/ui-studio-builder test  # 7/7 unit tests
-pnpm --filter @navin_hill/ui-studio-mcp test      # 3/3 unit tests
-pnpm --filter @navin_hill/studio test:library     # 108 presets, 8 styles, 261 fonts, catalog integrity
+pnpm --filter @navin_hill/ui-studio-theme test     # 26/26 unit tests
+pnpm --filter @navin_hill/ui-studio-motion test    # 7/7 unit tests
+pnpm --filter @navin_hill/ui-studio-templates test # 29/29 unit tests
+pnpm --filter @navin_hill/ui-studio-builder test   # 8/8 unit tests
+pnpm --filter @navin_hill/ui-studio-mcp test       # 5/5 unit tests
+pnpm --filter @navin_hill/studio test:library      # 113 presets, 8 styles, 261 fonts, catalog integrity
 pnpm typecheck
 pnpm --filter @navin_hill/studio build
 ```

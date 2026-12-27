@@ -29,14 +29,16 @@ records the rules that keep the foundation clean, agnostic, and durable.
 vendor/{shadcn,evilcharts,base-ui} (verbatim MIT copies)
         │  resolved by Vite aliases (apps/studio/vite.config.ts)
         ▼
-packages/theme   ──►  schema.ts → defaults.ts → presets (108) / styles (8) / fonts (261) → resolve.ts → themeCss() + standalone CSS
+packages/theme   ──►  schema.ts → defaults.ts → presets (113) / styles (8) / fonts (261) → resolve.ts → themeCss() + standalone CSS
         ▲             synced with .agents/skills/hue/examples/ via hue-to-preset.mjs --sync
         │
 packages/builder ──►  StudioDocument v1, Zod/graph validators, layout/Bento/overlay/flow/history ops, 32 blocks, 8 presets, 5 exporters
 packages/ascii   ──►  246 animated ASCII pieces, 200×100 Scene Studio, browser /make/ SVG/image synthesizer, 57 swatch maps, Banner, OKLCH theme-bridge
+packages/motion  ──►  motion tokens, 17 recipes (reveals, stagger, text split, marquee, counter, parallax, float, grain, pixel wipe), zero-JS CSS emitter, React components
+packages/templates ──►  manifest + replaceable slot content + media store, runtime primitives, pure routing, 5 site templates (padel-club, morrow, hive, morph, relay)
         ▲
         ├── packages/mcp  ──►  15 MCP tools (catalog, themes, templates, 34,201 icons across 13 libs, ASCII pieces, live Studio builds, export) + Sentry/PostHog
-        └── apps/studio   ──►  4-layer showcase + dedicated ASCII section + Theme Workbench + 3 Builders (Visual, Backgrounds, ASCII Studio) + 148-item /r/ registry
+        └── apps/studio   ──►  4-layer showcase + dedicated ASCII section + Theme Workbench + 3 Builders (Visual, Backgrounds, ASCII Studio) + 154-item /r/ registry
 ```
 
 ### Single sources of truth
@@ -46,7 +48,7 @@ packages/ascii   ──►  246 animated ASCII pieces, 200×100 Scene Studio, br
 | Editable theme model | `packages/theme/src/schema.ts` | imported by studio, builder, MCP, and theme engine |
 | Defaults + control derivation | `packages/theme/src/defaults.ts` (+ `src/default-overrides.json`) | `createDefaultTheme()` (`navin_hill` Navin Teal + dev source overrides), `deriveControls()`, `deriveGraphs()` |
 | Slider bounds, steps, units | `packages/theme/src/control-map.ts` | workbench sliders + `validateThemeRanges()` |
-| Presets (108 across 5 groups) | `packages/theme/scripts/build-preset-data.mjs` (`sources/hue-presets.json` + Atelier/TweakCN/DaisyUI + `sources/preset-overrides.json`) → `src/preset-data.json` | `THEME_PRESETS`, `THEME_PRESET_GROUPS`; Hue models sync via `.agents/skills/hue/scripts/hue-to-preset.mjs --sync`; live dev edits write back via `studio-bridge-plugin.mjs` |
+| Presets (113 across 6 groups) | `packages/theme/scripts/build-preset-data.mjs` (`sources/hue-presets.json` + Atelier/TweakCN/DaisyUI + `sources/preset-overrides.json`) → `src/preset-data.json` | `THEME_PRESETS`, `THEME_PRESET_GROUPS`; Hue models sync via `.agents/skills/hue/scripts/hue-to-preset.mjs --sync`; live dev edits write back via `studio-bridge-plugin.mjs` |
 | Style profiles (8) | `packages/theme/src/styles.ts` | `THEME_STYLES`, `applyStyle()` |
 | Font registry (261 families) | `packages/theme/src/typography.ts` + `self-hosted-fonts.json` | `FONT_OPTIONS` (47 bundled + 457 self-hosted assets); `build-catalog.mjs` generates `apps/studio/src/styles/fonts.css` |
 | CSS resolution | `packages/theme/src/resolve.ts` | `resolveTheme()`, `themeCss()`, `applyTheme()`, and standalone `dist/{default-theme,tokens,shell}.css` |
@@ -57,7 +59,9 @@ packages/ascii   ──►  246 animated ASCII pieces, 200×100 Scene Studio, br
 | Palette font pairing | `packages/theme/src/font-pairing.ts` | `detectFontPairing()` used by `App.updateTheme` when colours change with auto pairing on |
 | Visual, Backgrounds & ASCII Builders | `packages/builder/src/`, `packages/ascii/src/`, `apps/studio/src/builder/` (`BuilderWorkspace.tsx`, `BackgroundsBuilder.tsx`, `AsciiBuilder.tsx`) | `StudioDocument` v1 (free 1–24 cols, explicit `colStart`/`rowStart`), `@dnd-kit/core` 2D cell projection, 32 blocks (including `ascii-surface`), 8 presets, 7 shell variants, Bezier flows, share links, 5 exporters, plus layered WebGL Backgrounds Studio and ASCII Studio |
 | MCP server & icon/ASCII index | `packages/mcp/src/` | 15 MCP tools, 34,201-icon search across 13 libraries, ASCII search (`search_ascii`), template tools (`list_templates`, `get_template`), live Studio build sync (`store.ts`) |
-| Open-Code Registry (148 items) | `scripts/build-registry.mjs` | `apps/studio/public/r/{index,<name>}.json` across 15 categories (including `ascii`) |
+| Motion library (17 recipes, 12 components) | `packages/motion/src/{catalog,css,react}.ts(x)` | `@navin_hill/ui-studio-motion` pure entry (tokens, recipes, zero-JS CSS emitter) + `./react` (Reveal, Stagger, TextReveal, Marquee, CircularText, Counter, ScrollProgress, Parallax, Float, Grain, PixelWipe); consumed by templates, builder `MOTION_PRESET_RECIPES` and the Studio showcase |
+| Site templates (5) | `packages/templates/src/` (`schema.ts`, `slots.ts`, `react.tsx`, `templates/<slug>/{manifest,content,routes,index}.ts(x)`) + `packages/templates/assets/<slug>/` | `@navin_hill/ui-studio-templates` pure entry + `./react` + per-template subpaths; Studio showcase `showcase/templates/` (shared `TemplateDemoChrome` with a one-click suggested-preset chip); registry `template-<slug>` items auto-discovered by `scripts/build-registry.mjs` |
+| Open-Code Registry (154 items) | `scripts/build-registry.mjs` | `apps/studio/public/r/{index,<name>}.json` across 16 categories (including `ascii`, `templates`) |
 | Observability | `apps/studio/src/observability/` + `packages/mcp/src/observability.ts` | Cross-linked Sentry + PostHog configured from workspace-root `.env` (`docs/observability.md`) |
 | Shell showcase config | `apps/studio/src/showcase/shells/shell-config.tsx` | `SHELL_DEFINITIONS`, `ShellConfigContext`, per-app persistence (`ui-studio-shell-config-v1`) |
 | Catalog | `apps/studio/scripts/build-catalog.mjs` | `src/catalog/generated.json`, `src/showcase/generated-modules.ts`, `src/styles/fonts.css` |

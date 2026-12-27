@@ -34,10 +34,12 @@ Documentation for **ui-studio**: the OKLCH parametric theme engine, 4-layer UI c
 Run from `ui-studio/`:
 
 ```sh
-pnpm --filter @navin_hill/ui-studio-theme test    # 25/25 unit tests
-pnpm --filter @navin_hill/ascii test              # 17/17 unit tests
-pnpm --filter @navin_hill/ui-studio-builder test  # 7/7 unit tests
-pnpm --filter @navin_hill/ui-studio-mcp test      # 4/4 unit tests
+pnpm --filter @navin_hill/ui-studio-theme test     # 26/26 unit tests
+pnpm --filter @navin_hill/ui-studio-motion test    # 7/7 unit tests
+pnpm --filter @navin_hill/ui-studio-templates test # 29/29 unit tests
+pnpm --filter @navin_hill/ascii test               # 17/17 unit tests
+pnpm --filter @navin_hill/ui-studio-builder test   # 8/8 unit tests
+pnpm --filter @navin_hill/ui-studio-mcp test       # 5/5 unit tests
 pnpm --filter "./packages/foundation/*" --filter "./packages/adapters/*" --filter "./packages/features/*" test   # platform unit + integration suites
 pnpm build:platform                              # compile all 43 platform packages to dist/
 pnpm --filter @navin_hill/example build:http      # example app wired to the HTTP API
@@ -58,4 +60,4 @@ pnpm --filter @navin_hill/studio test:e2e         # library + 15 workbench check
 pnpm --filter @navin_hill/studio walk             # full showcase walk
 ```
 
-Verified baseline: **113 presets** across 6 groups (`navin_hill` first with `Navin Teal` default, `Templates` 5), **8 style profiles**, **261 font families** (47 bundled + 457 self-hosted assets), **10 background engines** (4 CSS + 6 WebGL shaders), **67 upstream components + 9 MIT Studio primitives**, **70 shadcn + 18 EvilCharts + 5 TanStack charts**, **5 forms & hooks pages**, **9 blocks**, **7 structural shells**, **23 apps**, **3 builders** (Visual Builder + Backgrounds Builder + ASCII Studio), **dedicated ASCII catalog** (246 animated pieces across 5 subgroups via `@navin_hill/ascii`), **4 Studio icon galleries + 34,201 MCP icons across 13 libraries**, **15 MCP tools**, **154 open-code registry items across 16 categories**, **49 publishable npm packages**, and **601 upstream demos (524 mountable, 77 listed blockers; all 499 documented previews catalogued)**.
+Verified baseline: **113 presets** across 6 groups (`navin_hill` first with `Navin Teal` default, `Templates` 5), **8 style profiles**, **261 font families** (47 bundled + 457 self-hosted assets), **10 background engines** (4 CSS + 6 WebGL shaders), **67 upstream components + 9 MIT Studio primitives**, **70 shadcn + 18 EvilCharts + 5 TanStack charts**, **5 forms & hooks pages**, **9 blocks**, **7 structural shells**, **23 apps**, **3 builders** (Visual Builder + Backgrounds Builder + ASCII Studio), **dedicated ASCII catalog** (246 animated pieces across 5 subgroups via `@navin_hill/ascii`), **4 Studio icon galleries + 34,201 MCP icons across 13 libraries**, **15 MCP tools**, **17 motion recipes + 12 motion components**, **5 site templates**, **154 open-code registry items across 16 categories**, **51 publishable npm packages**, and **601 upstream demos (524 mountable, 77 listed blockers; all 499 documented previews catalogued)**.

@@ -13,7 +13,9 @@ the `@navin_hill/*` namespace.
 | **2. Theme Engine (npm)** | `@navin_hill/ui-studio-theme` (`dist/index.js` + `.d.ts`) | Any JS/TS runtime (browser or SSR) | None (only `culori`) |
 | **3. Builder Engine (npm)** | `@navin_hill/ui-studio-builder` (`dist/index.js` + `.d.ts`) | Visual editors, generators, CLI/MCP pipelines | None (`@navin_hill/ui-studio-theme` + `zod`) |
 | **3b. ASCII Engine (npm)** | `@navin_hill/ascii` (`dist/*` + `.d.ts` + `navin-ascii` CLI) | Animated ASCII scenes, widgets, charts, logos, Scene Studio, browser `/make/` synthesizer, Banner composer, SVG/terminal output | Core none; React peer optional for `./react` |
-| **4. Open-Code Registry** | `pnpm build:registry` → **148** JSON payloads (`apps/studio/public/r/{index,<name>}.json`) across 15 categories | `shadcn` CLI **or** plain HTTP/JSON fetch from any script/agent | Per-item metadata (`framework: "agnostic" \| "react"`) |
+| **3c. Motion Library (npm)** | `@navin_hill/ui-studio-motion` (`dist/index.js` pure + `dist/react.js` + `.d.ts`) | Motion tokens, 17-recipe catalogue, zero-JS CSS emitter (`[data-motion]`, `[data-loop]`, `[data-grain]`), React components (`Reveal`, `Stagger`, `TextReveal`, `Marquee`, `CircularText`, `Counter`, `ScrollProgress`, `Parallax`, `Float`, `Grain`, `PixelWipe`) | Core none; React + `motion` peer optional for `./react` |
+| **3d. Site Templates (npm)** | `@navin_hill/ui-studio-templates` (`dist/index.js` pure + `dist/react.js` + `./<slug>` subpaths + assets) | Template model + replaceable content slots, runtime (`TemplateProvider`, `TemplateLink`, `Slot`, `Media`), pure routing helpers, 5 Framer-converted site templates | Core none (`zod` + `@navin_hill/ui-studio-motion`); React peer optional for `./react` and `./<slug>` |
+| **4. Open-Code Registry** | `pnpm build:registry` → **154** JSON payloads (`apps/studio/public/r/{index,<name>}.json`) across 16 categories | `shadcn` CLI **or** plain HTTP/JSON fetch from any script/agent | Per-item metadata (`framework: "agnostic" \| "react"`) |
 | **5. AI-Native MCP Server** | `@navin_hill/ui-studio-mcp` (15 tools + 34,201 icons across 13 libraries + 246 ASCII pieces + 5 site templates) | Claude Code, Cursor, Antigravity, Codex, Windsurf | None (Model Context Protocol over stdio) |
 | **6. Published React Packages** | `@navin_hill/ui-studio` and `@navin_hill/ui-studio-shell` | React apps (`studio-admin`, `eucordia`, future apps) | React peers (`next` optional) |
 | **7. Platform Packages** | 43 packages under `@navin_hill/*`: `contracts`, `db`, `core`, `cli`, `testing`, 11 features, 27 adapters | Apps and services composing the platform family (see [platform.md](./platform.md)) | Agnostic ports; runtime peers optional (React 19 + `@navin_hill/ui-studio` for `./react`) |
@@ -60,6 +62,8 @@ pnpm build:registry
 
 # Verify everything before cutting a changeset
 pnpm --filter @navin_hill/ui-studio-theme test
+pnpm --filter @navin_hill/ui-studio-motion test
+pnpm --filter @navin_hill/ui-studio-templates test
 pnpm --filter @navin_hill/ui-studio-builder test
 pnpm --filter @navin_hill/ui-studio-mcp test
 pnpm --filter @navin_hill/studio test:library
@@ -69,7 +73,7 @@ pnpm --filter @navin_hill/studio build
 
 ## Platform packages release
 
-The platform and studio engine families ship compiled ESM + `.d.ts` under `dist/` in every published tarball, alongside `src`, README, LICENSE and `CHANGELOG.md` (`pnpm pack` rewrites `workspace:*` dependencies to the current versions at pack time and runs the `prepack` build). The publishable package list lives in `scripts/release-packages.mjs` (**49 packages**: `packages/ui`, `packages/shell`, `packages/theme`, `packages/builder`, `packages/ascii`, `packages/mcp`, and the 43 packages under `packages/foundation/*`, `packages/adapters/*`, `packages/features/*`, emitted in dependency order).
+The platform and studio engine families ship compiled ESM + `.d.ts` under `dist/` in every published tarball, alongside `src`, README, LICENSE and `CHANGELOG.md` (`pnpm pack` rewrites `workspace:*` dependencies to the current versions at pack time and runs the `prepack` build). The publishable package list lives in `scripts/release-packages.mjs` (**51 packages**: `packages/ui`, `packages/shell`, `packages/theme`, `packages/builder`, `packages/motion`, `packages/templates`, `packages/ascii`, `packages/mcp`, and the 43 packages under `packages/foundation/*`, `packages/adapters/*`, `packages/features/*`, emitted in dependency order).
 
 1. A changeset (e.g. `.changeset/platform-0-2-1-dist-build.md`) lists every changed package. When it lands on `main`, the Changesets workflow runs `pnpm changeset version`, commits the version bumps + per-package `CHANGELOG.md`, and dispatches `release.yml`.
 2. `release.yml` runs `pnpm -r typecheck`, then iterates `node scripts/release-packages.mjs`:
@@ -86,7 +90,7 @@ Until every package has a trusted publisher saved (npmjs.com → package → Set
 
 ### Publication status
 
-- Studio engine & ASCII packages: `@navin_hill/ui-studio-theme@0.1.0`, `@navin_hill/ui-studio-builder@0.1.0`, `@navin_hill/ascii@0.1.1`, and `@navin_hill/ui-studio-mcp@0.1.0` published publicly on npm by `release.yml` with per-package tags and GitHub releases.
+- Studio engine & ASCII packages: `@navin_hill/ui-studio-theme@0.1.0`, `@navin_hill/ui-studio-builder@0.1.0`, `@navin_hill/ui-studio-motion@0.1.0`, `@navin_hill/ui-studio-templates@0.1.0`, `@navin_hill/ascii@0.1.1`, and `@navin_hill/ui-studio-mcp@0.1.0` published publicly on npm by `release.yml` with per-package tags and GitHub releases. New package names can be held briefly by npm's staged-release review (`0.0.0-stage` appears first); re-dispatch `release.yml` once the real version is visible to create the tag and GitHub release.
 - `@navin_hill/*` platform packages: bootstrapped at `0.2.0` with the owner token (43/43), then `0.2.1` (dist builds + `db-pglite` mkdir fix + `storage-s3` R2 size fix) published by the Release workflow via the `NPM_TOKEN` fallback, with 43 `<name>@0.2.1` tags and GitHub releases.
 - `@navin_hill/sharing-openfga@0.2.2` (live OpenFGA `remove()` fix from changeset `8c47d7d`) was published by the same workflow with tag and GitHub release `@navin_hill/sharing-openfga@0.2.2`.
 - `@navin_hill/ui-studio` and `@navin_hill/ui-studio-shell` remain at `0.1.6`.
@@ -113,7 +117,7 @@ Then save the trusted publisher on npmjs.com as described above. `pnpm pack` (or
 pnpm --filter "./packages/foundation/*" --filter "./packages/adapters/*" --filter "./packages/features/*" test
 pnpm -r typecheck
 pnpm build:platform                                    # compile all 43 platform packages to dist/
-node scripts/release-packages.mjs                      # 45 publishable packages, dependency order
+node scripts/release-packages.mjs                      # 51 publishable packages, dependency order
 pnpm --filter @navin_hill/example build && pnpm --filter @navin_hill/example build:http
 pnpm --filter @navin_hill/example worker:dry-run
 pnpm --filter @navin_hill/example pages:build && pnpm --filter @navin_hill/example netlify:build && pnpm --filter @navin_hill/example vercel:build

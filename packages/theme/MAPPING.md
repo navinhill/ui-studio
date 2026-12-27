@@ -6,7 +6,7 @@ and the emitted CSS. No editor writes semantic shadcn variables directly.
 
 - Numeric bounds, steps, units and display digits live once in
   `packages/theme/src/control-map.ts`. Sliders and `validateThemeRanges()` read the
-  same `CONTROL_RANGES`. Defaults, all 108 presets and all 8 style profiles validate
+  same `CONTROL_RANGES`. Defaults, all 113 presets and all 8 style profiles validate
   against them.
 - `resolveTheme()` returns `{ root, dark }`; `themeCss()` serializes them as
   `:root { … }` and `.dark { … }` and formats literal colors to OKLCH, HSL, RGB or HEX.
@@ -46,7 +46,7 @@ and the emitted CSS. No editor writes semantic shadcn variables directly.
 
 An unused Sherlock-only `railWidth` was removed rather than exposed as a dead control.
 The legacy `chrome` family is not part of the reset model. Default theme uses the
-**Ivory & Sage** palette (light + dark) with calibrated typography (`vercetti` / `andada-ht` /
+**Navin Teal** palette (light + dark) with calibrated typography (`vercetti` / `andada-ht` /
 `instrument-sans` / `necto-mono`), floating regions, and `radius: { shell: 14, panel: 8, control: 8, pill: 999 }`.
 The confirmed radius mapping is implemented: Shell drives floating
 app regions, preview frames and overlays; Panel drives sections/cards/popovers; Control
@@ -62,7 +62,7 @@ Color readouts for the workbench `ColorPicker` come from `toneFormats()` in
   ratios, picks the higher-contrast ink for filled surfaces (`pickInk`, used by
   `inkOn` in the resolver), audits 11 emitted text/fill pairs per mode
   (`auditMode`), and repairs failing sources minimally (`fixContrast`).
-- Default theme (**Ivory & Sage**) passes all 11 checks in both modes
+- Default theme (**Navin Teal**) passes all 11 checks in both modes
   (`inkMuted` 0.62 light / 0.66 dark). The muted check composites ink at `inkMuted`
   opacity, matching the emitted `--muted-foreground` (`color-mix(ink inkMuted, transparent)`).
   `fixContrast()` walks each edited tone monotonically toward the lightness end that
@@ -85,9 +85,9 @@ always an overlay.
 ## Preset and style adapters
 
 `packages/theme/scripts/build-preset-data.mjs` converts the curated sources once into
-`src/preset-data.json` (**108 presets** across 5 groups):
+`src/preset-data.json` (**113 presets** across 6 groups):
 
-- **3 `navin_hill`** signatures + **5 `Brands`** presets — synced from `.agents/skills/hue/examples/*/design-model.yaml` via `hue-to-preset.mjs --sync` (`scripts/sources/hue-presets.json`).
+- **3 `navin_hill`** signatures + **5 `Templates`** presets (one per built-in site template) + **5 `Brands`** presets — synced from `.agents/skills/hue/examples/*/design-model.yaml` via `hue-to-preset.mjs --sync` (`scripts/sources/hue-presets.json`). Template presets carry an optional `highlight` tone (`--highlight`, `--highlight-foreground`; falls back to accent) for bold brand pop colours, and pin contrast-repaired `controls` so `applyPreset(id)` reproduces the audited theme.
 - **35 Atelier** signatures — written inline in the script for wedding and event planning (palette, fonts, radii, backgrounds).
 - **38 TweakCN** themes — from `scripts/sources/tweakcn-themes.json`.
 - **27 DaisyUI** themes — from `scripts/sources/daisyui-themes.json`.
@@ -133,15 +133,15 @@ Spacing maps to the single Density / Spacing control.
 
 ## Verification
 
-- `packages/theme/src/theme.test.ts` — 25 tests: resolved defaults (Ivory & Sage palette,
+- `packages/theme/src/theme.test.ts` — 26 tests: resolved defaults (Navin Teal palette,
   hidden scrollbars, floating regions, header/footer/builder defaults, autoInk), mode independence, preset/style
   validation (including `navin_hill` and Hue-pulled `Brands` WCAG AA checks), graph derivation, font registry,
   shadow scale, color formats, export roots, accessibility audit + Fix Contrast + automatic font color,
   palette font pairing, 999px pill scale, and background 1/2/3-color mix + shader placement/angle ranges.
 - `apps/studio/scripts/validate-library.mjs` — verifies saved-draft migration, all 261
-  font families (47 bundled + 457 self-hosted assets), all 108 presets × 8 styles against every
+  font families (47 bundled + 457 self-hosted assets), all 113 presets × 8 styles against every
   range, and catalog integrity (67 components, 70 charts, 601 demos: 524 mountable, 77 listed blockers; all 499 documented previews catalogued).
-- `apps/studio/scripts/verify-workbench.mjs` — 15 browser checks covering Ivory & Sage
+- `apps/studio/scripts/verify-workbench.mjs` — 15 browser checks covering Navin Teal
   default + ghost copy icons + collapsed sidebar groups, 70/30 grouped theme picker with
   live hover/wheel preview, color-picker chevron readout, controls/surfaces, shell
   geometry + edge resizes, hidden-by-default scrollbars with no shift/seam gap, radius

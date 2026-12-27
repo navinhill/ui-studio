@@ -6,7 +6,7 @@ import { Badge } from "@/registry/bases/base/ui/badge"
 import { Button } from "@/registry/bases/base/ui/button"
 
 const SLIDES = [
-  { id: "s1", title: "Parametric Theme Workbench", tag: "OKLCH Engine", caption: "100 presets, 8 style profiles, and WCAG contrast verification.", grad: "from-[var(--chart-1)]/35 via-card to-[var(--chart-2)]/30" },
+  { id: "s1", title: "Parametric Theme Workbench", tag: "OKLCH Engine", caption: "113 presets, 8 style profiles, and WCAG contrast verification.", grad: "from-[var(--chart-1)]/35 via-card to-[var(--chart-2)]/30" },
   { id: "s2", title: "Visual App & Bento Builders", tag: "No-Lock-In", caption: "Drag-and-drop shell composition with 5 clean code exporters.", grad: "from-[var(--chart-2)]/35 via-card to-[var(--chart-3)]/30" },
   { id: "s3", title: "Multi-Engine Chart Suite", tag: "3 Libraries", caption: "shadcn, EvilCharts, and TanStack Charts under one token roof.", grad: "from-[var(--chart-3)]/35 via-card to-[var(--chart-4)]/30" },
   { id: "s4", title: "tablecn Data Grids", tag: "TanStack v9", caption: "Faceted filters, multi-sort, and keyboard spreadsheet editing.", grad: "from-[var(--chart-4)]/35 via-card to-[var(--chart-5)]/30" },
