@@ -17,6 +17,8 @@
 @source "../../../../vendor/shadcn/registry/new-york-v4";
 @source "../../../../vendor/shadcn/examples/base";
 @source "../../../../vendor/evilcharts/registry";
+@source "../../../../packages/motion/src";
+@source "../../../../packages/templates/src";
 
 @custom-variant style-nova (&:where(.style-nova *));
 @custom-variant dark (&:is(.dark *));

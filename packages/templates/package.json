@@ -1,0 +1,65 @@
+{
+  "name": "@navin_hill/ui-studio-templates",
+  "version": "0.1.0",
+  "description": "Template model and built-in page templates for ui-studio: framework-agnostic manifest + content slots, media/navigation runtime, and React sections built on semantic theme tokens and @navin_hill/ui-studio-motion.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "assets",
+    "README.md"
+  ],
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./react": "./src/react.tsx",
+    "./padel-club": "./src/templates/padel-club/index.tsx"
+  },
+  "publishConfig": {
+    "access": "public",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      },
+      "./react": {
+        "types": "./dist/react.d.ts",
+        "import": "./dist/react.js"
+      },
+      "./padel-club": {
+        "types": "./dist/templates/padel-club/index.d.ts",
+        "import": "./dist/templates/padel-club/index.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "node scripts/build.mjs",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test src/templates.test.ts"
+  },
+  "dependencies": {
+    "@navin_hill/ui-studio-motion": "workspace:*",
+    "zod": "^3.25.76"
+  },
+  "peerDependencies": {
+    "motion": ">=12",
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.18",
+    "motion": "^12.12.1",
+    "react": "^19.2.3",
+    "typescript": "^7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/navinhill/ui-studio.git",
+    "directory": "packages/templates"
+  }
+}

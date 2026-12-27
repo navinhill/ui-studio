@@ -87,6 +87,8 @@
     "@navin_hill/ascii": "workspace:*",
     "@navin_hill/ui-studio-builder": "workspace:*",
     "@navin_hill/ui-studio-theme": "workspace:*",
+    "@navin_hill/ui-studio-motion": "workspace:*",
+    "@navin_hill/ui-studio-templates": "workspace:*",
     "@paper-design/shaders-react": "^0.0.84",
     "@phosphor-icons/react": "^2.1.10",
     "@sentry/react": "^11.29.0",

@@ -33,6 +33,7 @@ const loadAsciiShowcase = () => import("./ascii/AsciiShowcase")
 
 // Motion & Backgrounds
 const loadMotionPrimitives = () => import("./motion/motion-primitives")
+const loadPadelTemplate = () => import("./templates/padel-club")
 const loadBackgrounds = () => import("./backgrounds/backgrounds-suite")
 
 // Forms, Hooks, Examples, Alerts, UI Effects, Galleries, Missing Demos
@@ -199,6 +200,9 @@ const curatedComponents: Record<string, Loader> = {
   "showcase/motion#numbers-spinning": pickExport(loadMotionPrimitives, "MotionNumbersSpinningDemo"),
   "showcase/motion#interactive-surfaces": pickExport(loadMotionPrimitives, "MotionInteractiveSurfacesDemo"),
   "showcase/motion#layout-primitives": pickExport(loadMotionPrimitives, "MotionLayoutPrimitivesDemo"),
+
+  // Templates
+  "showcase/templates#padel-club": pickExport(loadPadelTemplate, "PadelClubTemplateDemo"),
 
   // Backgrounds
   "showcase/backgrounds#background-canvas": pickExport(loadBackgrounds, "BackgroundCanvasDemo"),
@@ -1087,6 +1091,34 @@ const motionGroup: StudioGroup = {
 }
 
 // ---------------------------------------------------------------------------
+// Templates Group
+// ---------------------------------------------------------------------------
+
+const templatesSubgroups: CatalogSubgroup[] = [
+  {
+    id: "templates-site",
+    title: "Site Templates",
+    items: [
+      mkItem(
+        "padel-club",
+        "Padel Club",
+        "Sports-club site template converted from a Framer archive project: booking hero, ticker marquee, coaching programs, weekly schedule, membership tiers, testimonials, FAQ, CMS events list and detail page, and a visit form. Copy and media live in replaceable content slots; motion comes from @navin_hill/ui-studio-motion.",
+        "packages/templates/src/templates/padel-club/index.tsx",
+        [mkDemo("template-padel-club", "showcase/templates#padel-club")],
+      ),
+    ],
+  },
+]
+
+const templatesGroup: StudioGroup = {
+  id: "templates",
+  title: "Templates",
+  description: "Full-page site templates with replaceable copy, media and navigation slots, built on semantic theme tokens and the curated motion library.",
+  subgroups: templatesSubgroups,
+  items: collectItems(templatesSubgroups),
+}
+
+// ---------------------------------------------------------------------------
 // Backgrounds Group
 // ---------------------------------------------------------------------------
 
@@ -1443,6 +1475,7 @@ export const groups: StudioGroup[] = [
   backgroundsGroup,
   formsGroup,
   blocksGroup,
+  templatesGroup,
   shellsGroup,
   appsGroup,
   iconsGroup,

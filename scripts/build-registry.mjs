@@ -396,6 +396,49 @@ for (const asciiItem of asciiRegistryItems) {
   })
 }
 
+// 11. Motion Library + Site Templates (@navin_hill/ui-studio-motion, @navin_hill/ui-studio-templates)
+const motionLibraryRel = "packages/motion/src/react.tsx"
+if (fs.existsSync(path.join(repo, motionLibraryRel))) {
+  const content = readText(motionLibraryRel)
+  registerItem({
+    name: "motion-library",
+    type: "registry:block",
+    title: "Motion Library",
+    description:
+      "Framer-audited motion components: Reveal, Stagger, StaggerItem, TextReveal, Marquee, CircularText, Counter, ScrollProgress, Parallax — every recipe honours prefers-reduced-motion.",
+    dependencies: ["motion"],
+    registryDependencies: [],
+    uiStudio: { framework: "react", runtime: "motion", category: "motion", license: "MIT", package: "@navin_hill/ui-studio-motion" },
+    files: [{ path: motionLibraryRel, target: "components/motion/ui-motion.tsx", type: "registry:block", content }],
+  })
+}
+
+const templatePadelRel = "packages/templates/src/templates/padel-club/index.tsx"
+if (fs.existsSync(path.join(repo, templatePadelRel))) {
+  registerItem({
+    name: "template-padel-club",
+    type: "registry:block",
+    title: "Padel Club Site Template",
+    description:
+      "Sports-club site template (Home, Events CMS list, Event detail, Visit) with replaceable content slots, a media store, and motion from @navin_hill/ui-studio-motion. Source ships in @navin_hill/ui-studio-templates/padel-club.",
+    dependencies: ["@navin_hill/ui-studio-templates", "@navin_hill/ui-studio-motion"],
+    registryDependencies: ["motion-library"],
+    uiStudio: {
+      framework: "react",
+      runtime: "motion",
+      category: "templates",
+      license: "MIT",
+      template: {
+        slug: "padel-club",
+        package: "@navin_hill/ui-studio-templates/padel-club",
+        assetBase: "/templates/padel-club",
+        pages: ["home", "events", "event-detail", "visit"],
+        manifest: "packages/templates/src/templates/padel-club/manifest.ts",
+      },
+    },
+  })
+}
+
 const index = {
   $schema: "https://ui.shadcn.com/schema/registry.json",
   name: "@navin_hill/ui-studio",

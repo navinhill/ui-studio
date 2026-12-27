@@ -20,10 +20,12 @@
 | Studio App | `apps/studio` | `@navin_hill/studio` — 4-layer showcase, live Theme Workbench, Unified Visual Builder, Backgrounds Builder, and Playwright verification. |
 | Theme Engine | `packages/theme` | `@navin_hill/ui-studio-theme` — Parametric `ThemeParams`, OKLCH resolver, 108 presets, 8 styles, 261 fonts, WCAG AA audit/fixer, 10 background variants, and standalone CSS. |
 | Builder Engine | `packages/builder` | `@navin_hill/ui-studio-builder` — Pure-TS normalized `StudioDocument` v1, Zod/graph validators, layout/Bento/flow/history ops, 31 blocks, 8 presets, share links, and 5 exporters. |
+| Motion Library | `packages/motion` | `@navin_hill/ui-studio-motion` — Framer-audited motion tokens, recipe catalogue, CSS emitter (zero-JS `[data-motion]` utilities), and React components (`Reveal`, `Stagger`, `TextReveal`, `Marquee`, `CircularText`, `Counter`, `ScrollProgress`, `Parallax`), all reduced-motion aware. |
+| Templates | `packages/templates` | `@navin_hill/ui-studio-templates` — template model (manifest + content slots + media + nav), runtime primitives (`TemplateProvider`, `TemplateLink`, `Slot`, `Media`) and built-in page templates (`padel-club`: Home, Events, Event detail, Visit). |
 | MCP Server | `packages/mcp` | `@navin_hill/ui-studio-mcp` — 12 MCP tools for catalog/theme browsing, 34,201-icon search across 13 libraries, live Studio build composition, and code export. |
-| Open-Code Registry | `apps/studio/public/r/` | 144 framework-agnostic JSON payloads (standalone Theme CSS, Base UI primitives, Layer 1–4 primitives/blocks/shells/apps, charts, forms, hooks, motion, AI, backgrounds) via `pnpm build:registry`. |
+| Open-Code Registry | `apps/studio/public/r/` | 150 framework-agnostic JSON payloads (standalone Theme CSS, Base UI primitives, Layer 1–4 primitives/blocks/shells/apps, charts, forms, hooks, motion, AI, backgrounds, templates) via `pnpm build:registry`. |
 | Upstream Vendors | `vendor/` | Verbatim MIT copies (`shadcn`, `evilcharts`, `base-ui`, reference `daisyui`). Never hand-edited; adapted via Vite aliases or `apps/studio/src/vendor/`. |
-| Agent Skills | `.agents/skills/` | Project & product skills: `hue`, `upstream`, `untard`, `service-builder`, `app-import`, `react-form-builder`, `bug-hunt`, `bug-hunt-lite`. |
+| Agent Skills | `.agents/skills/` | Project & product skills: `hue`, `framer-import`, `upstream`, `untard`, `service-builder`, `app-import`, `react-form-builder`, `bug-hunt`, `bug-hunt-lite`. |
 | Published Packages | `packages/ui`, `packages/shell` | `@navin_hill/ui-studio` and `@navin_hill/ui-studio-shell` — Legacy published React primitives and workstation shell (untouched). |
 | Docs | `docs/` | Architecture, workbench configuration, radius system, catalog coverage, publishing, observability, and roadmap. |
 
