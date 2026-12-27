@@ -25,6 +25,12 @@ permissions:
   contents: write # tags + releases
   id-token: write # npm OIDC trusted publishing
 
+# One release at a time: back-to-back pushes otherwise race on the same git tags and GitHub releases.
+# Queued runs are kept (not cancelled) so every pushed version still gets published and tagged.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
   release:
     name: publish to npm + github release
@@ -93,11 +99,11 @@ jobs:
             section=$(awk '/^## /{c++; if(c==1){p=1; next}} c==2{exit} p' "$pkg/CHANGELOG.md")
             notes="${notes}## ${name}@${ver}"$'\n\n'"${section}"$'\n'
           done
-          if git rev-parse "$tag" >/dev/null 2>&1; then
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null 2>&1; then
             echo "$tag already exists"
           else
-            git tag -a "$tag" -m "$tag"
-            git push origin "$tag"
+            git tag -a "$tag" -m "$tag" 2>/dev/null || true
+            git push origin "$tag" || echo "$tag was pushed concurrently, continuing"
           fi
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release edit "$tag" --notes "$notes"
@@ -124,11 +130,11 @@ jobs:
               continue
             fi
             tag="$name@$ver"
-            if git rev-parse "$tag" >/dev/null 2>&1; then
+            if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null 2>&1; then
               echo "$tag already exists"
             else
-              git tag -a "$tag" -m "$tag"
-              git push origin "$tag"
+              git tag -a "$tag" -m "$tag" 2>/dev/null || true
+              git push origin "$tag" || echo "$tag was pushed concurrently, continuing"
             fi
             if [ -f "$pkg/CHANGELOG.md" ]; then
               section=$(awk '/^## /{c++; if(c==1){p=1; next}} c==2{exit} p' "$pkg/CHANGELOG.md")

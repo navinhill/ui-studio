@@ -16,3 +16,7 @@ Derived from [ascii.rest](https://github.com/bas3line/ascii) by `@bas3line` (MIT
 - `@navin_hill/ascii/make` — Browser SVG/image-to-ASCII vectorizer & piece code generator
 - `@navin_hill/ascii/kit` & `@navin_hill/ascii/kit/recipes` — Composable authoring kit
 - `@navin_hill/ascii/svg` & `@navin_hill/ascii/terminal` — Animated SVG and ANSI terminal playback
+
+## Listed pieces and draft landmarks
+
+The library lists 246 pieces: every name in `load`, `names`, `@navin_hill/ascii/pieces`, the Studio catalog and the MCP `search_ascii` tool. Twenty-one landmark scenes (`fuji`, `giza`, `santorini`, `tokyo-night`, and so on) are kept in `src/pieces` as drafts and are deliberately not listed yet; they stay importable by path (`@navin_hill/ascii/pieces/fuji`). To list one, remove its slug from `HIDDEN` in `scripts/gen.ts` and run `pnpm --filter @navin_hill/ascii gen`, which rewrites `src/library.ts` and `src/pieces/index.ts`.
