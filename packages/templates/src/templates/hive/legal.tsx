@@ -76,7 +76,7 @@ export function HiveLegalPage({ anchor, slug }: { anchor?: string; slug?: string
   return (
     <>
       <section className="bg-background text-foreground">
-        <div className="mx-auto w-full max-w-[1440px] px-5 pt-[120px] lg:px-10">
+        <div className="mx-auto w-full max-w-[1440px] px-5 pt-8 lg:px-10">
           <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3 font-mono text-[13px] uppercase leading-none tracking-[0.04em] text-foreground/80">
             <Reveal variant="up" as="span" distance={12}>
               {head.eyebrowLeft}

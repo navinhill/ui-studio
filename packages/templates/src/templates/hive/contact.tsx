@@ -30,7 +30,7 @@ export function ContactSection() {
 
   return (
     <section id="contact-form" className="scroll-mt-[88px] bg-background text-foreground">
-      <div className="mx-auto w-full max-w-[1440px] px-5 pt-[120px] lg:px-10">
+      <div className="mx-auto w-full max-w-[1440px] px-5 pt-8 lg:px-10">
         <HiveSectionIntro head={hero} as="h1" />
         <div className="mt-12 grid gap-8 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)] lg:items-start lg:gap-14">
           <Reveal variant="up" className="order-2 lg:order-1">

@@ -61,9 +61,13 @@ export function HiveTemplate({
   onNavigate,
 }: HiveTemplateProps) {
   const [location, setLocation] = React.useState<HiveLocation>(() => locationFor(page, slug))
+  const [navigationCount, setNavigationCount] = React.useState(0)
 
   React.useEffect(() => {
-    setLocation(locationFor(page, slug))
+    setLocation((current) => {
+      const next = locationFor(page, slug)
+      return current.page === next.page && current.anchor === next.anchor ? current : next
+    })
   }, [page, slug])
 
   const handleNavigate = React.useCallback(
@@ -73,29 +77,26 @@ export function HiveTemplate({
         return
       }
       setLocation(resolveHiveRoute(href, content))
+      setNavigationCount((count) => count + 1)
     },
     [onNavigate, content],
   )
 
-  // After an internal navigation, land on the anchor (or the top of the new page).
-  const mounted = React.useRef(false)
+  // After an internal (uncontrolled) navigation, land on the anchor or the top of the new page.
+  // When the host supplies `onNavigate` it owns scroll restoration, so embedded use never moves the host's scroll container.
   React.useEffect(() => {
-    if (!mounted.current) {
-      mounted.current = true
-      return
-    }
-    if (location.page === "legal" && location.anchor && location.anchor === location.page) return
+    if (navigationCount === 0) return
     const frame = window.requestAnimationFrame(() => {
-      if (location.anchor) {
-        const target = document.getElementById(location.anchor)
-        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" })
+      const target = location.anchor ? document.getElementById(location.anchor) : null
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" })
         return
       }
       const root = document.getElementById("hive-top")
       if (root) root.scrollIntoView({ block: "start" })
     })
     return () => window.cancelAnimationFrame(frame)
-  }, [location])
+  }, [navigationCount, location])
 
   const current = location.page
   const navTone = current === "home" || current === "not-found" ? "blue" : "cream"

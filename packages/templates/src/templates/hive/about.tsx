@@ -27,7 +27,7 @@ export function AboutHeroSection() {
   const { panel } = hero
   return (
     <section className="bg-background text-foreground">
-      <div className="mx-auto w-full max-w-[1440px] px-5 pt-[120px] lg:px-10">
+      <div className="mx-auto w-full max-w-[1440px] px-5 pt-8 lg:px-10">
         <HiveSectionIntro head={hero} as="h1" />
         <Reveal variant="up" delay={0.1} className="relative mt-12 bg-primary px-6 py-8 text-primary-foreground sm:px-10 sm:py-12 lg:mt-16 lg:px-12 lg:py-14">
           <span className="inline-flex items-center bg-background px-2 py-1.5 font-mono text-[13px] uppercase leading-none tracking-[0.04em] text-primary">

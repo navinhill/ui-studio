@@ -20,7 +20,7 @@ export function HiveNotFoundPage() {
 
   return (
     <section className="relative overflow-hidden bg-primary text-primary-foreground">
-      <div className="mx-auto w-full max-w-[1440px] px-5 pb-20 pt-[120px] lg:px-10 lg:pb-24">
+      <div className="mx-auto w-full max-w-[1440px] px-5 pb-20 pt-8 lg:px-10 lg:pb-24">
         <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
           <Reveal
             variant="up"

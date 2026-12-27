@@ -247,7 +247,7 @@ export function HiveNav({ tone = "blue" }: { tone?: "blue" | "cream" }) {
   return (
     <header
       className={cx(
-        "fixed inset-x-0 top-0 z-40",
+        "sticky top-0 z-40",
         blue ? "bg-primary text-primary-foreground" : "bg-background text-foreground",
       )}
     >

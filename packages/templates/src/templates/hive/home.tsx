@@ -40,7 +40,7 @@ export function HeroSection() {
   const briefAis = ais.filter((ai) => hero.briefParts.some((part) => part.ai === ai.name))
   return (
     <section className="relative overflow-hidden bg-primary text-primary-foreground">
-      <div className="mx-auto w-full max-w-[1440px] px-5 pb-16 pt-[120px] lg:px-10 lg:pb-[72px]">
+      <div className="mx-auto w-full max-w-[1440px] px-5 pb-16 pt-8 lg:px-10 lg:pb-[72px]">
         <Reveal variant="scale" scale={0.985} className="border border-primary-foreground/15 bg-card p-5 text-card-foreground sm:p-8 lg:p-10">
           <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[13px] uppercase leading-none tracking-[0.04em]">
             <span className="text-foreground/75">{hero.briefLabel}</span>
