@@ -392,4 +392,163 @@ export function PadelEventCard({ event, href, delay = 0 }: { event: { category: 
   )
 }
 
+/* ------------------------------------------------------ page hero shell */
+
+export type PadelTone = "primary" | "ink" | "accent" | "card" | "secondary"
+
+/** Panel classes per tone — every value maps to semantic theme tokens. */
+export const PADEL_TONE_PANEL: Record<PadelTone, string> = {
+  primary: "border-primary bg-primary text-primary-foreground",
+  ink: "border-foreground bg-foreground text-background",
+  accent: "border-accent bg-accent text-accent-foreground",
+  card: "border-border bg-card text-card-foreground",
+  secondary: "border-border bg-secondary text-secondary-foreground",
+}
+
+/** Button variant paired with each panel tone. */
+export const PADEL_TONE_BUTTON: Record<PadelTone, PadelButtonVariant> = {
+  primary: "cream",
+  ink: "cream",
+  accent: "ink",
+  card: "primary",
+  secondary: "primary",
+}
+
+export function PadelHero({
+  kicker,
+  titleTop,
+  titleAccent,
+  body,
+  primary,
+  secondary,
+  titleSize = "lg",
+  align = "left",
+  media,
+  mediaSide = "right",
+  strip,
+  footer,
+  children,
+}: {
+  kicker?: string
+  titleTop: string
+  titleAccent?: string
+  body?: string
+  primary?: PadelLink
+  secondary?: PadelLink
+  titleSize?: "md" | "lg" | "xl"
+  align?: "left" | "center"
+  media?: MediaRef
+  mediaSide?: "left" | "right"
+  strip?: MediaRef
+  footer?: React.ReactNode
+  children?: React.ReactNode
+}) {
+  const sizes: Record<"md" | "lg" | "xl", { top: string; accent: string }> = {
+    md: { top: "text-[clamp(2rem,4.5vw,4rem)]", accent: "text-[clamp(2rem,4.5vw,4rem)]" },
+    lg: { top: "text-[clamp(2.25rem,6vw,5.75rem)]", accent: "text-[clamp(2.25rem,6vw,5.75rem)]" },
+    xl: { top: "text-[clamp(2.75rem,8.5vw,8rem)]", accent: "text-[clamp(2.4rem,7.2vw,6.75rem)]" },
+  }
+  const text = (
+    <div className={cx(align === "center" && "mx-auto max-w-4xl text-center")}>
+      {kicker ? (
+        <Reveal variant="rise" as="p" className="text-xs font-semibold uppercase tracking-[0.22em] text-primary-foreground/80">
+          {kicker}
+        </Reveal>
+      ) : null}
+      <h1 className="mt-4 font-heading uppercase leading-[0.9] tracking-tight">
+        <Reveal variant="rise" as="span" delay={0.05} className={cx("block", sizes[titleSize].top)}>
+          {titleTop}
+        </Reveal>
+        {titleAccent ? (
+          <Reveal variant="rise" as="span" delay={0.18} className={cx("block text-accent", sizes[titleSize].accent)}>
+            {titleAccent}
+          </Reveal>
+        ) : null}
+      </h1>
+      {body ? (
+        <Reveal variant="rise" as="p" delay={0.28} className={cx("mt-6 max-w-xl text-base leading-relaxed text-primary-foreground/80 sm:text-lg", align === "center" && "mx-auto")}>
+          {body}
+        </Reveal>
+      ) : null}
+      {primary || secondary ? (
+        <Reveal variant="rise" delay={0.36} className={cx("mt-8 flex flex-wrap gap-3", align === "center" && "justify-center")}>
+          {primary ? <PadelButton link={primary} variant="primary" size="lg" /> : null}
+          {secondary ? <PadelButton link={secondary} variant="cream" size="lg" /> : null}
+        </Reveal>
+      ) : null}
+    </div>
+  )
+  const mediaCol = media ? (
+    <Reveal variant="scale" className="overflow-hidden rounded-[var(--ui-radius-panel)] border-4 border-primary-foreground/15 shadow-2xl">
+      <Media media={media} className="aspect-square w-full object-cover" />
+    </Reveal>
+  ) : null
+  const aside = media && mediaSide === "right" ? mediaCol : children ? <div>{children}</div> : null
+  const hasAside = Boolean(mediaSide === "right" ? media || children : media || children)
+  return (
+    <section className="relative overflow-hidden bg-primary text-primary-foreground">
+      <Media id="common.texture" decorative className="absolute inset-0 size-full object-cover opacity-90" />
+      <div aria-hidden className="absolute inset-0 bg-primary/40" />
+      {strip ? <Media media={strip} decorative className="absolute inset-y-0 right-0 hidden h-full w-44 object-cover opacity-80 xl:block" /> : null}
+      <div aria-hidden className="pointer-events-none absolute inset-x-3 inset-y-3 z-10 hidden border-x-[6px] border-primary-foreground/80 lg:block" />
+      <div className={cx("relative mx-auto w-full max-w-[1200px] px-5 py-16 lg:px-8 lg:py-20", align === "center" && "flex flex-col items-center")}>
+        {hasAside && align !== "center" ? (
+          <div className={cx("grid items-center gap-10", mediaSide === "left" ? "lg:grid-cols-[0.95fr_1.05fr]" : "lg:grid-cols-[1.05fr_0.95fr]")}>
+            {mediaSide === "left" ? mediaCol : null}
+            {text}
+            {mediaSide === "right" ? aside : null}
+          </div>
+        ) : (
+          <>
+            {text}
+            {children ? <div className="relative mt-12 w-full">{children}</div> : null}
+          </>
+        )}
+        {footer ? <div className="relative mt-12 w-full">{footer}</div> : null}
+      </div>
+    </section>
+  )
+}
+
+/* ---------------------------------------------------------- dark CTA band */
+
+export function PadelCtaDark({ slotId, titleSize = "xl" }: { slotId: string; titleSize?: "lg" | "xl" }) {
+  const { content } = useTemplate()
+  const cta = slotObject<PadelCta>(content, slotId)
+  if (!cta) return null
+  return (
+    <section className="relative overflow-hidden bg-primary text-primary-foreground">
+      <Media id="common.texture" decorative className="absolute inset-0 size-full object-cover opacity-90" />
+      <div aria-hidden className="absolute inset-0 bg-primary/45" />
+      <div className="relative mx-auto w-full max-w-[1200px] px-5 pt-20 text-center lg:px-8 lg:pt-24">
+        <Reveal variant="up">
+          <DisplayTitle
+            top={cta.titleTop}
+            accent={cta.titleAccent}
+            className={cx(titleSize === "xl" ? "text-[clamp(2.75rem,8vw,8.75rem)]" : "text-[clamp(2.5rem,6.5vw,6.5rem)]")}
+            accentClassName="text-accent"
+          />
+        </Reveal>
+        {cta.body ? (
+          <Reveal variant="up" delay={0.1} as="p" className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-primary-foreground/80">
+            {cta.body}
+          </Reveal>
+        ) : null}
+        <Reveal variant="up" delay={0.15} className="mt-8 flex flex-wrap justify-center gap-3">
+          <PadelButton link={cta.primary} variant="primary" size="lg" />
+          {cta.secondary ? <PadelButton link={cta.secondary} variant="cream" size="lg" /> : null}
+        </Reveal>
+      </div>
+      {cta.photo ? (
+        <div className="relative mt-12 h-40 overflow-hidden sm:h-56">
+          <Media media={cta.photo} decorative className="size-full object-cover object-center" />
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-primary/70 via-primary/10 to-primary/60" />
+        </div>
+      ) : (
+        <div className="h-16" />
+      )}
+    </section>
+  )
+}
+
 export type { TemplateContent }

@@ -7,6 +7,7 @@ import { Media, Slot, TemplateLink, useTemplate } from "../../react.tsx"
 import { slotList, slotObject, slotString } from "../../slots.ts"
 import { PadelButton, PadelCtaBand, PadelEventCard, PadelFaqs, SOCIAL_PATHS, cx } from "./chrome.tsx"
 import type { PadelEvent, PadelEventDetail, PadelLink } from "./content.ts"
+import { PadelNotFoundPage } from "./not-found.tsx"
 
 /* -------------------------------------------------------------- page hero */
 
@@ -87,12 +88,37 @@ export function PadelEventsPage() {
 
 /* ----------------------------------------------------------- event detail */
 
-export function PadelEventDetailPage() {
+export function PadelEventDetailPage({ slug }: { slug?: string } = {}) {
   const { content } = useTemplate()
-  const detail = slotObject<PadelEventDetail>(content, "eventDetail.event")
+  const stored = slotObject<PadelEventDetail>(content, "eventDetail.event")
+  const events = slotList<PadelEvent>(content, "events.items")
   const moreCta = slotObject<PadelLink>(content, "eventDetail.moreCta")
-  if (!detail) return null
-  const more = slotList<PadelEvent>(content, "events.items")
+  if (!stored) return null
+  // The featured event uses its full editorial detail; other CMS events reuse the layout with their own facts.
+  const selected = slug ? events.find((event) => event.slug === slug) : undefined
+  if (slug && slug !== stored.slug && !selected) return <PadelNotFoundPage />
+  const detail: PadelEventDetail = selected && selected.slug !== stored.slug
+    ? {
+        ...stored,
+        slug: selected.slug,
+        category: selected.category,
+        title: selected.title,
+        date: selected.date,
+        time: selected.time,
+        price: selected.price,
+        intro: selected.summary,
+        image: selected.image,
+        facts: [
+          { label: "Date", value: selected.date },
+          { label: "Time", value: selected.time },
+          { label: "Price", value: selected.price },
+          ...(selected.skill ? [{ label: "Skill level", value: selected.skill }] : []),
+          ...(selected.format ? [{ label: "Format", value: selected.format }] : []),
+          ...(selected.location ? [{ label: "Location", value: selected.location }] : []),
+        ],
+      }
+    : stored
+  const more = events
     .filter((event) => event.slug !== detail.slug)
     .slice(0, 3)
   const emailHref = `mailto:${detail.email}`

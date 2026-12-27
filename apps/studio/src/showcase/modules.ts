@@ -1102,7 +1102,7 @@ const templatesSubgroups: CatalogSubgroup[] = [
       mkItem(
         "padel-club",
         "Padel Club",
-        "Sports-club site template converted from a Framer archive project: booking hero, ticker marquee, coaching programs, weekly schedule, membership tiers, testimonials, FAQ, CMS events list and detail page, and a visit form. Copy and media live in replaceable content slots; motion comes from @navin_hill/ui-studio-motion.",
+        "Sports-club site template converted from a Framer archive project, covering all 26 source routes in 12 pages: home, courts and pricing, coaching and juniors, coaches list with CMS coach profiles, memberships with plan comparison, CMS events list and event detail, about and timeline, visit form, legal pages and 404. Copy and media live in replaceable content slots; motion comes from @navin_hill/ui-studio-motion.",
         "packages/templates/src/templates/padel-club/index.tsx",
         [mkDemo("template-padel-club", "showcase/templates#padel-club")],
       ),

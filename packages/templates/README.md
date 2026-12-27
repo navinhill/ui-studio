@@ -10,14 +10,19 @@ Template model and built-in page templates for ui-studio. A template separates *
 
 | Slug | Pages | Motion recipes | Source |
 |---|---|---|---|
-| `padel-club` | Home · Events (CMS list) · Event detail (CMS item) · Visit | reveal-rise, reveal-up, reveal-fade, reveal-scale, reveal-blur, stagger, text-split, marquee, circular-text, counter, scroll-progress | Framer archive `Padel Club (copy)` → see `.agents/skills/framer-import` |
+| `padel-club` | Home · Courts · Coaching · Coaches (CMS list, 6 items) · Coach detail (CMS item) · Memberships · Events (CMS list, 8 items) · Event detail (CMS item) · About · Visit · Legal (CMS docs + empty fallback) · 404 | reveal-rise, reveal-up, reveal-fade, reveal-scale, reveal-left, reveal-blur, stagger, text-split, marquee, circular-text, counter, scroll-progress | Framer archive `Padel Club (copy)` → see `.agents/skills/framer-import` |
 
 ```tsx
 import { PadelClubTemplate, PADEL_CLUB_CONTENT, PADEL_CLUB_MANIFEST } from "@navin_hill/ui-studio-templates/padel-club"
 
 <PadelClubTemplate page="home" />                                  // default content + media store
+<PadelClubTemplate page="coach-detail" slug="elena-brooks" />      // CMS detail pages take a slug (defaults to the first item)
 <PadelClubTemplate page="events" content={myContent} assetBase="/my/media" />   // replace copy, media, nav
 ```
+
+## Routing
+
+Each template ships a pure `routes.ts` (`PADEL_CLUB_PAGE_ROUTES`, `PADEL_CLUB_PAGE_TITLES`, `resolvePadelClubRoute(href, content)`, `padelClubDefaultSlug(page, content)`) so hosts can drive routing without React. `<PadelClubTemplate page slug onNavigate>` switches pages internally when `onNavigate` is omitted; detail pages (`coach-detail`, `event-detail`, `legal`) select their item by `slug`, and unknown paths resolve to `not-found`.
 
 ## Content slots
 
