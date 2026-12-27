@@ -1,0 +1,58 @@
+{
+  "name": "@navin_hill/ui-studio-motion",
+  "version": "0.1.0",
+  "description": "Curated motion library for ui-studio: Framer-audited motion tokens, recipe catalogue, CSS emitter, and React components (Reveal, Stagger, TextReveal, Marquee, CircularText, Counter, ScrollProgress, Parallax).",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./react": "./src/react.tsx"
+  },
+  "publishConfig": {
+    "access": "public",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      },
+      "./react": {
+        "types": "./dist/react.d.ts",
+        "import": "./dist/react.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "node scripts/build.mjs",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test src/motion.test.ts"
+  },
+  "peerDependencies": {
+    "motion": ">=12",
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.18",
+    "motion": "^12.12.1",
+    "react": "^19.2.3",
+    "typescript": "^7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/navinhill/ui-studio.git",
+    "directory": "packages/motion"
+  }
+}
