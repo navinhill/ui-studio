@@ -551,10 +551,10 @@ export function AsciiBuilder({
   }
 
   return (
-    <div className="studio-builder" data-ascii-builder="">
+    <div className="studio-builder-root" data-ascii-builder="" data-builder-mode="ascii">
       {leftOpen ? (
         <aside
-          className="studio-builder-panel studio-builder-panel-left"
+          className="studio-builder-panel studio-builder-panel--left shrink-0"
           data-builder-panel="elements"
           aria-label="ASCII assets and layers"
         >
@@ -569,7 +569,43 @@ export function AsciiBuilder({
             </div>
           </div>
 
-          <div className="studio-builder-panel-body px-2.5 pt-2.5 pb-8">
+          <div className="studio-builder-panel-body flex flex-col gap-3 px-2.5 pt-2.5 pb-8">
+            <div
+              role="group"
+              aria-label="ASCII author mode"
+              className="bg-muted/70 grid grid-cols-3 gap-0.5 rounded-[var(--ui-radius-control)] p-0.5"
+            >
+              {(
+                [
+                  { id: "scenes", label: "Scenes", icon: Layers },
+                  { id: "image", label: "Image", icon: ImagePlus },
+                  { id: "banner", label: "Banner", icon: Type },
+                ] as const
+              ).map((mode) => {
+                const Icon = mode.icon
+                const active = authorMode === mode.id
+                return (
+                  <button
+                    key={mode.id}
+                    type="button"
+                    aria-label={mode.label}
+                    aria-pressed={active}
+                    title={mode.label}
+                    onClick={() => {
+                      setAuthorMode(mode.id)
+                      setLeftTab("primary")
+                    }}
+                    className={
+                      "inline-flex h-7 items-center justify-center gap-1.5 rounded-[calc(var(--ui-radius-control)-2px)] text-[11px] font-medium transition-colors cursor-pointer " +
+                      (active ? "bg-background text-primary shadow-xs" : "text-muted-foreground hover:text-foreground")
+                    }
+                  >
+                    <Icon className="size-3.5" />
+                    <span>{mode.label}</span>
+                  </button>
+                )
+              })}
+            </div>
             {authorMode === "scenes" && leftTab === "primary" ? (
               <div className="flex flex-col gap-3">
                 <div className="flex flex-col gap-1.5">
@@ -947,43 +983,14 @@ export function AsciiBuilder({
                 </Popover.Positioner>
               </Popover.Portal>
             </Popover.Root>
-
-            <div className="bg-muted/70 flex items-center gap-0.5 rounded-[var(--ui-radius-control)] p-0.5">
-              {(
-                [
-                  { id: "scenes", label: "Scenes", icon: Layers },
-                  { id: "image", label: "Image", icon: ImagePlus },
-                  { id: "banner", label: "Banner", icon: Type },
-                ] as const
-              ).map((mode) => {
-                const Icon = mode.icon
-                const active = authorMode === mode.id
-                return (
-                  <button
-                    key={mode.id}
-                    type="button"
-                    aria-label={mode.label}
-                    aria-pressed={active}
-                    title={mode.label}
-                    onClick={() => {
-                      setAuthorMode(mode.id)
-                      setLeftTab("primary")
-                    }}
-                    className={
-                      "inline-flex size-7 items-center justify-center rounded-[calc(var(--ui-radius-control)-2px)] transition-colors cursor-pointer " +
-                      (active ? "bg-background text-primary shadow-xs" : "text-muted-foreground hover:text-foreground")
-                    }
-                  >
-                    <Icon className="size-3.5" />
-                  </button>
-                )
-              })}
-            </div>
           </div>
 
           {/* Center Group: ONLY Screen Size centered over Main Canvas, flanked by icon controls */}
           <div className="studio-builder-header-center">
-            <div className="flex items-center gap-1">
+            <div
+              data-builder-flank=""
+              className="pointer-events-auto absolute right-[calc(100%+12px)] flex items-center gap-1"
+            >
               <button
                 type="button"
                 onClick={() => setPlaying((p) => !p)}
@@ -1008,7 +1015,7 @@ export function AsciiBuilder({
             <div
               role="group"
               aria-label="Viewport size"
-              className="bg-muted/70 flex items-center gap-0.5 rounded-[var(--ui-radius-control)] p-0.5"
+              className="pointer-events-auto bg-muted/70 flex items-center gap-0.5 rounded-[var(--ui-radius-control)] p-0.5"
             >
               {(
                 [
@@ -1038,7 +1045,10 @@ export function AsciiBuilder({
               })}
             </div>
 
-            <div className="flex items-center gap-1">
+            <div
+              data-builder-flank=""
+              className="pointer-events-auto absolute left-[calc(100%+12px)] flex items-center gap-1"
+            >
               <button
                 type="button"
                 onClick={cycleColorMode}
@@ -1180,8 +1190,8 @@ export function AsciiBuilder({
         </header>
 
         {/* Main Canvas + Right Inspector Split */}
-        <div className="studio-builder-stage">
-          <div className="studio-builder-canvas flex flex-col items-center justify-center p-6" data-builder-canvas="">
+        <div className="studio-builder-body">
+          <div className="studio-builder-main @container flex flex-col items-center justify-center p-6" data-builder-canvas="">
             {showCode ? (
               <div className="border-[var(--ui-divider)] bg-[var(--ui-card-section-bg)] flex h-full w-full max-w-4xl flex-col overflow-hidden rounded-[var(--ui-radius-panel)] border">
                 <div className="border-[var(--ui-divider)] flex items-center justify-between border-b px-3 py-2">
@@ -1219,7 +1229,7 @@ export function AsciiBuilder({
             ) : (
               <div
                 className={
-                  "border-[var(--ui-divider)] bg-[var(--ui-card-section-bg)] flex w-full flex-col items-center justify-center overflow-hidden rounded-[var(--ui-radius-panel)] border p-6 shadow-[var(--shadow-sm)] " +
+                  "border-[var(--ui-divider)] bg-[var(--ui-card-section-bg)] flex w-full flex-col items-center justify-center overflow-hidden rounded-[var(--ui-radius-panel)] border p-6 shadow-[var(--shadow-sm)] [&>canvas]:!h-auto [&>canvas]:!max-h-[68vh] [&>canvas]:!max-w-full [&>canvas]:object-contain " +
                   VIEWPORT_WIDTHS[viewport]
                 }
               >
@@ -1251,7 +1261,7 @@ export function AsciiBuilder({
 
           {inspectorOpen ? (
             <aside
-              className="studio-builder-panel studio-builder-panel-right"
+              className="studio-builder-panel studio-builder-panel--right shrink-0"
               data-builder-panel="inspector"
               aria-label="ASCII properties"
             >

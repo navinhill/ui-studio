@@ -1,13 +1,13 @@
 # @navin_hill/ascii
 
-Framework-agnostic animated ASCII art engine, 267 pieces (scenes & world landmarks, UI widgets, charts & telemetry, logos, brands, distros, 3D/physics/nature/generative), layered Scene Studio, Image/SVG synthesizer, Banner composer, authoring kit, animated SVG & terminal output, and `ui-studio` OKLCH theme bridge.
+Framework-agnostic animated ASCII art engine, 246 animated pieces (scenes & world landmarks, UI widgets, charts & telemetry, logos, brands, distros, 3D/physics/nature/generative), layered Scene Studio, Image/SVG synthesizer, Banner composer, authoring kit, animated SVG & terminal output, and `ui-studio` OKLCH theme bridge.
 
 Derived from [ascii.rest](https://github.com/bas3line/ascii) by `@bas3line` (MIT) and `@navin_hill` (`jamesnavinhill/ascii`).
 
 ## Subpath exports
 
 - `@navin_hill/ascii` — `mount`, `load`, `names`, `canvas`, `isPiece`, `remapPieceToTheme`, `readStudioThemePalette`
-- `@navin_hill/ascii/pieces` & `@navin_hill/ascii/pieces/<slug>` — 267 tree-shakeable animated pieces
+- `@navin_hill/ascii/pieces` & `@navin_hill/ascii/pieces/<slug>` — 246 tree-shakeable animated pieces
 - `@navin_hill/ascii/react` — `<Ascii />` and `<Banner />` React components with `colorMode="native" | "theme-ink" | "theme-palette"`
 - `@navin_hill/ascii/element` — `<ascii-art>` zero-dependency Web Component
 - `@navin_hill/ascii/banner` — Animated block-letter banner generator

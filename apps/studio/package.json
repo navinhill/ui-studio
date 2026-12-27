@@ -10,6 +10,7 @@
     "catalog": "node scripts/build-catalog.mjs",
     "test:library": "node scripts/validate-library.mjs",
     "test:e2e": "node scripts/validate-library.mjs && node scripts/verify-workbench.mjs",
+    "test:ascii": "node scripts/verify-ascii.mjs",
     "walk": "node scripts/walk-showcase.mjs",
     "typecheck": "node scripts/build-catalog.mjs && tsc --noEmit"
   },

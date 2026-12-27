@@ -1409,7 +1409,7 @@ const asciiGroup: StudioGroup = {
   id: "ascii",
   kind: "ascii",
   title: "ASCII",
-  description: "267 animated ASCII scenes, UI widgets, charts, logos, distros, and generative pieces powered by @navin_hill/ascii.",
+  description: "246 animated ASCII scenes, UI widgets, charts, logos, distros, and generative pieces powered by @navin_hill/ascii.",
   subgroups: asciiSubgroups,
   items: collectItems(asciiSubgroups),
 }

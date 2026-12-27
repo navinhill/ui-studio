@@ -1,7 +1,7 @@
 {
   "name": "@navin_hill/ascii",
-  "version": "0.1.0",
-  "description": "Framework-agnostic animated ASCII art engine: 267 pieces (scenes, UI widgets, charts, logos, distros, 3D/physics), layered Scene Studio, Image/SVG synthesizer, Banner composer, authoring kit, SVG & terminal output, and ui-studio theme bridge.",
+  "version": "0.1.1",
+  "description": "Framework-agnostic animated ASCII art engine: 246 animated pieces (scenes, UI widgets, charts, logos, distros, 3D/physics), layered Scene Studio, Image/SVG synthesizer, Banner composer, authoring kit, SVG & terminal output, and ui-studio theme bridge.",
   "license": "MIT",
   "author": "James Navin Hill (@navin_hill)",
   "repository": {

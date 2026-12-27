@@ -158,12 +158,17 @@ export function mount(el: HTMLElement, piece: Piece | Piece["default"], options:
       // place in its row: env.color holds one colour a character, row by row, with none for the newlines, so its colour
       // is at `y * cols + j`. `x` is the display column it is drawn from, which runs ahead of `j` past a wide glyph.
       next.fill(-1);
+      const flat = text.length === cols * rows && !text.includes("\n");
       for (let k = 0, j = 0, x = 0, y = 0; k < text.length; k++) {
         const c = text.charCodeAt(k);
         if (c === 10) {
           x = j = 0;
           y++;
           continue;
+        }
+        if (flat && x >= cols) {
+          x = j = 0;
+          y++;
         }
         const at = y * cols + j++;
         const cells = cellWidth(c);
