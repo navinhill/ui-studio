@@ -13,6 +13,8 @@ function candidateDirs() {
     "packages/shell",
     "packages/theme",
     "packages/builder",
+    "packages/motion",
+    "packages/templates",
     "packages/ascii",
     "packages/mcp",
   ];

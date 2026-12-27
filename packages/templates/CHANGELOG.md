@@ -1,0 +1,11 @@
+# @navin_hill/ui-studio-templates
+
+## 0.1.0
+
+### Minor Changes
+
+- First public release. Template model (manifest + replaceable content slots + media store) and built-in site templates for ui-studio:
+  - pure entry (`@navin_hill/ui-studio-templates`): schema, slot accessors, validation, built-in manifests + content
+  - React entry (`@navin_hill/ui-studio-templates/react`): `TemplateProvider`, `useTemplate`, `TemplateLink`, `Slot`, `Media`
+  - five converted Framer templates with pure `routes.ts` helpers: `padel-club` (12 pages), `morrow` (15 pages), `hive` (6 pages), `morph` (7 pages), `relay` (2 pages)
+  - templates use semantic theme tokens only and `@navin_hill/ui-studio-motion` for motion.

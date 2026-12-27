@@ -8,7 +8,8 @@
   "files": [
     "dist",
     "assets",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md"
   ],
   "main": "./src/index.ts",
   "types": "./src/index.ts",
