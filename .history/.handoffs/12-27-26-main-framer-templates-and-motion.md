@@ -214,3 +214,53 @@ User follow-ups: *"DO NOT stop until completion..."*, *"DO NOT run full suite te
 ### Local git state
 
 - `origin/main` is ahead of local `main` (`9341fe8`) by the commits above. Local fast-forward is still blocked by the other agent's dirty files (preserved untouched): `apps/studio/package.json`, `packages/builder/package.json`, `packages/mcp/package.json`, `packages/mcp/src/mcp.test.ts`, `packages/templates/package.json` (zod line), `pnpm-lock.yaml`, untracked `_ops/references/`, `vendor/daisyui/`. All work in this pass was committed from a clean temp worktree and pushed to `origin/main`.
+
+---
+
+## Addendum 3 - 12-28: Zod 3 → 4 Migration Folded In, Published, and Local Main Synced
+
+User follow-ups: *"fold in the other agents work - finiishiing where needed and verfify thru publishing, depployments, documentation"*, *"--NEVER leave local work unpushed."*
+
+### Commits (pushed to `origin/main`)
+
+- `ae595d7` - `chore(deps): migrate builder, mcp, templates and studio to Zod 4`
+  - Folded in the other agent's uncommitted Zod 3 → 4 migration on top of `186280c` from a clean sibling worktree (`ui-studio-worktree-zod4`), then finished the remaining typecheck gaps.
+  - `zod` bumped `^3.25.76` → `^4.6.7` in `apps/studio/package.json`, `packages/builder/package.json`, `packages/mcp/package.json`, `packages/templates/package.json` + `pnpm-lock.yaml`. The other agent's lockfile and `packages/mcp/src/mcp.test.ts` ASCII test tightening are preserved verbatim (`tokyo-rain` listed, draft `tokyo-night` stays unlisted).
+  - `packages/builder/src/validate.ts` — all 8 one-argument `z.record(...)` calls converted to Zod 4's two-argument `z.record(z.string(), valueSchema)` (widget/marketing `props` + `actions`, `fieldMap`, screen `state`, `nodes`, `dataSources`).
+  - `apps/studio/src/showcase/forms/hooks.ts` — `useZodForm<TSchema extends z.ZodType<FieldValues, FieldValues>>` so RHF input/output types satisfy `FieldValues`.
+  - `.changeset/zod-4-migration.md` — patch for `@navin_hill/ui-studio-builder`, `@navin_hill/ui-studio-mcp`, `@navin_hill/ui-studio-templates`.
+- `f07a3f3` - `chore: version packages` (Changesets bot: builder `0.1.0` → `0.1.1`, mcp `0.1.0` → `0.1.1`, templates `0.1.2` → `0.1.3`, CHANGELOGs updated, changeset consumed).
+- Final docs commit (this addendum) — `docs: record Zod 4 release and sync published versions`: `docs/publishing.md` publication status (builder `0.1.1`, mcp `0.1.1`, templates `0.1.3`, Zod 4 note, npm read-path lag + `release.yml` re-dispatch note), `docs/README.md` (status date, full engine/ASCII package list with current versions, 12-tool → 15-tool MCP link text), this addendum.
+
+### Verification (only touched systems + release-required root typecheck)
+
+- Builder: `pnpm --filter @navin_hill/ui-studio-builder typecheck` pass; test **8/8 pass**.
+- Templates: `pnpm --filter @navin_hill/ui-studio-templates typecheck` pass; test **29/29 pass**.
+- MCP: `pnpm --filter @navin_hill/ascii build` first (standalone MCP typecheck otherwise surfaces pre-existing ascii `noUncheckedIndexedAccess` errors because ascii disables the flag); then `pnpm --filter @navin_hill/ui-studio-mcp typecheck` pass; `pnpm build:registry` → 154 items; `pnpm --filter @navin_hill/ui-studio-mcp test` **5/5 pass**.
+- Studio: `pnpm --filter @navin_hill/studio typecheck` pass.
+- Root `pnpm typecheck` exit 0 — broader run justified because the workspace lockfile + zod resolution changed across all packages and Release CI runs `pnpm typecheck`.
+- Builds: `pnpm build:registry` (154 items), builder/mcp/templates package builds, `pnpm --filter @navin_hill/studio build` exit 0 (pre-existing chunk-size and `use no memo` directive warnings only).
+- Browser Zod 4 forms smoke on dev server `:4330` (headless Chrome; temporary `apps/studio/.probe-forms.mjs`, deleted before commit): `#/forms/registration-form` empty submit → 5 invalid fields with exact messages (`Full name must be at least 3 characters.`, `Enter a valid email address.`, `Password must be at least 8 characters.`, `Select a primary role.`, `You must accept the terms to continue.`); valid submit → success JSON includes `ada@example.com`, password redacted; `#/forms/form-hooks` loads (`h1=Form Hooks`); `ERRORS []`. Build-catalog generated tracked files (`apps/studio/src/catalog/generated.json`, `apps/studio/src/showcase/generated-modules.ts`, `apps/studio/src/styles/fonts.css`) were restored to HEAD (build-catalog rewrites them; no genuine diff).
+
+### CI & release
+
+- Changesets run `52233483161` on `ae595d7`: **success** → bot commit `f07a3f3` + automatic `release.yml` dispatch `52233563699`.
+- Release run `52233563699` (dispatch on `f07a3f3`): **success** (5m58s job / ~6m17s run). Published `@navin_hill/ui-studio-templates@0.1.3` (npm time 05:47:51Z), `@navin_hill/ui-studio-mcp@0.1.1` (npm time 05:47:05Z), and `@navin_hill/ui-studio-builder@0.1.1` (npm time 05:51:54Z, ~6 minutes after its publish call). The tag step's 12×10s poll timed out for builder → `skip tag @navin_hill/ui-studio-builder@0.1.1 (not on npm yet after retries)`; templates and mcp tags + GitHub releases were created (templates release 05:48:04Z, mcp release 05:50:12Z).
+- Release run `52234772384` (manual `gh workflow run release.yml --ref main` re-dispatch, 2m57s): **success** — builder already visible so publish skipped; created tag + GitHub release `@navin_hill/ui-studio-builder@0.1.1` (05:54:13Z), anchored at `f07a3f3`.
+- Push Release run `52233483120` on `ae595d7` (pre-version commit): success, no-op (published versions unchanged).
+- Published tarball verification (`npm pack` + direct registry read after release):
+  - `@navin_hill/ui-studio-builder@0.1.1` — 44 entries / 77.3 KB, `package/LICENSE` + `dist/index.js` + `dist/index.d.ts`, `dependencies.zod = ^4.6.7`, theme pinned `0.1.0`; `latest: 0.1.1`, license MIT.
+  - `@navin_hill/ui-studio-mcp@0.1.1` — 20 entries / 23.5 KB, `package/LICENSE` + `dist/index.js` + `dist/index.d.ts`, `dependencies.zod = ^4.6.7`, builder pinned `0.1.1`, ascii `0.1.1`, theme `0.1.0`; `latest: 0.1.1`, license MIT, homepage set.
+  - `@navin_hill/ui-studio-templates@0.1.3` — 411 entries / 28.8 MB, `package/LICENSE` + `dist/index.js` + `dist/index.d.ts`, `dependencies.zod = ^4.6.7`, motion pinned `0.1.1`; `latest: 0.1.3`, license MIT, homepage/bugs set.
+  - GitHub tags/releases exist for all three anchored at `f07a3f3`.
+- No app deployment workflow exists in this repo; the Changesets → Release pipeline (npm + per-package GitHub tags/releases) is the shipping target.
+
+### Local git state
+
+- The untracked external reference clones (`_ops/references/m3e-canvas`, `vendor/daisyui` — research notes mark them "not ours") were preserved untouched and never committed.
+- Local `C:\Users\james\projects\software\ui-studio` `main` reset to the final `origin/main` docs commit; the local uncommitted copies of the Zod migration (`apps/studio/package.json`, `packages/builder/package.json`, `packages/mcp/package.json`, `packages/mcp/src/mcp.test.ts`, `packages/templates/package.json`, `pnpm-lock.yaml`) and earlier local docs edits (`docs/publishing.md`, `docs/README.md`, this handoff) are all incorporated upstream in `ae595d7` / `f07a3f3` / the final docs commit.
+- `ui-studio-worktree-zod4` removed; dev server on `:4330` stopped (port closed); temp `zod4-verify` / `zod4-patch` dirs and release log cleaned. Local `git status --short` shows only `?? _ops/references/` and `?? vendor/daisyui/`.
+
+### Final CI
+
+- The final docs commit triggers fresh Changesets (no changesets → versioning skipped, release dispatch), Release (no-op) and CodeQL runs on `origin/main`.
