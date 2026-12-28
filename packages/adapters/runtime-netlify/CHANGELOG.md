@@ -1,5 +1,13 @@
 # @navin_hill/runtime-netlify
 
+## 0.2.4
+
+### Patch Changes
+
+- Updated dependencies
+  - @navin_hill/contracts@0.5.0
+  - @navin_hill/runtime-node@0.2.4
+
 ## 0.2.3
 
 ### Patch Changes

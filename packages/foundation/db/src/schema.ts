@@ -550,6 +550,8 @@ export const agentApprovals = pgTable(
     agentId: text("agent_id").references(() => agents.id, { onDelete: "set null" }),
     toolName: text("tool_name").notNull(),
     input: text("input"),
+    /** SHA-256 hex digest of the input arguments at approval-request time; verified on execute. */
+    inputDigest: text("input_digest"),
     permission: text("permission").notNull(),
     risk: text("risk").notNull().default("write"),
     status: text("status").notNull().default("pending"),

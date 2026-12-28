@@ -1,0 +1,64 @@
+{
+  "name": "@navin_hill/ui-studio-generative",
+  "version": "0.2.0",
+  "description": "Pure headless generative-UI engine for ui-studio: UiCatalog (Zod 4 → JSON Schema 2020-12), A2UI 1.0 translator, clean-room prose+tag tokenizer, reactive JSON-Pointer StateStore, RFC 6902 stream compiler, StudioDocument promotion bridge, AgentStreamPort seam with Mock/Scenario adapter — plus React bindings (GenerativeSurface, StreamingProseSurface, SandboxedAppFrame, ArtifactInspector).",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./react": "./src/react.tsx"
+  },
+  "publishConfig": {
+    "access": "public",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      },
+      "./react": {
+        "types": "./dist/react.d.ts",
+        "import": "./dist/react.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "node scripts/build.mjs",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test src/*.test.ts"
+  },
+  "dependencies": {
+    "@navin_hill/ui-studio-builder": "workspace:*",
+    "@navin_hill/ui-studio-theme": "workspace:*",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.18",
+    "react": "^19.2.3",
+    "typescript": "^7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/navinhill/ui-studio.git",
+    "directory": "packages/generative"
+  },
+  "homepage": "https://github.com/navinhill/ui-studio#readme",
+  "bugs": "https://github.com/navinhill/ui-studio/issues"
+}

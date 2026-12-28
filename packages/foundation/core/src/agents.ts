@@ -948,6 +948,7 @@ export async function executeToolCall(
     }
     if (result.outcome === "require_approval") {
       const ttl = options.approvalTtlSeconds ?? 900;
+      const inputDigest = await sha256Hex(JSON.stringify(parsed.data));
       const [approval] = await db
         .insert(agentApprovals)
         .values({
@@ -956,6 +957,7 @@ export async function executeToolCall(
           agentId: ctx.agentId ?? null,
           toolName: tool.name,
           input: JSON.stringify(parsed.data),
+          inputDigest,
           permission: tool.permission,
           risk: tool.risk,
           status: "pending",
@@ -1159,6 +1161,25 @@ export async function decideApproval(
     return toApproval(failed ?? approved);
   }
   const input = parseJson(approved.input) ?? {};
+  if (approved.inputDigest) {
+    const currentDigest = await sha256Hex(JSON.stringify(input));
+    if (currentDigest !== approved.inputDigest) {
+      const [failed] = await db
+        .update(agentApprovals)
+        .set({ status: "failed", error: "Input arguments do not match approved digest" })
+        .where(eq(agentApprovals.id, row.id))
+        .returning();
+      await recordAudit(db, {
+        organizationId: params.organizationId,
+        actorUserId: params.actorUserId,
+        action: "agent.approval_approved",
+        resourceType: "agent",
+        resourceId: row.id,
+        metadata: { tool: row.toolName, executed: false, error: "input_digest_mismatch", approvalId: approved.id },
+      });
+      return toApproval(failed ?? approved);
+    }
+  }
   const executed = await runToolHandler(tool, input, ctx);
   if (!executed.ok) {
     const [failed] = await db

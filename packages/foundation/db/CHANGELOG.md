@@ -1,5 +1,11 @@
 # @navin_hill/db
 
+## 0.2.2
+
+### Patch Changes
+
+- Add `input_digest` column to `agent_approvals` for approval argument-digest binding.
+
 ## 0.2.1
 
 ### Patch Changes

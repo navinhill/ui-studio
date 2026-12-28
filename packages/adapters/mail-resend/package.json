@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/mail-resend",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Resend mail adapter (HTTP API, Workers/Node compatible) with normalized error classification.",
   "license": "MIT",
   "type": "module",

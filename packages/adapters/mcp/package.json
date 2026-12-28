@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/mcp",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "MCP server factory: JSON-RPC tools/list + tools/call over the shared tool registry, scoped bearer auth, approval-aware.",
   "license": "MIT",
   "type": "module",

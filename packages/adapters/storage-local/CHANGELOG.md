@@ -1,5 +1,12 @@
 # @navin_hill/storage-local
 
+## 0.2.4
+
+### Patch Changes
+
+- Updated dependencies
+  - @navin_hill/contracts@0.5.0
+
 ## 0.2.3
 
 ### Patch Changes

@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/mail-console",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Console mail adapter for local/browser development and tests.",
   "license": "MIT",
   "type": "module",

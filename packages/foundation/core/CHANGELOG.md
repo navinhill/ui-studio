@@ -1,5 +1,18 @@
 # @navin_hill/core
 
+## 0.3.0
+
+### Minor Changes
+
+- Bind approval input arguments to a SHA-256 digest (`inputDigest` on `agent_approvals`) and verify it before executing an approved tool call, so approved arguments cannot be swapped at execution time.
+
+### Patch Changes
+
+- Updated dependencies
+- Updated dependencies
+  - @navin_hill/contracts@0.5.0
+  - @navin_hill/db@0.2.2
+
 ## 0.2.3
 
 ### Patch Changes

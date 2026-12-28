@@ -1,5 +1,11 @@
 # @navin_hill/contracts
 
+## 0.5.0
+
+### Minor Changes
+
+- Add optional `outputSchema` and `ui.visibility` to `ToolDescriptor` for tool-result validation and model/app exposure control.
+
 ## 0.4.0
 
 ### Minor Changes

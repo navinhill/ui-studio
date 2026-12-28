@@ -1,5 +1,12 @@
 # @navin_hill/db-neon
 
+## 0.2.2
+
+### Patch Changes
+
+- Updated dependencies
+  - @navin_hill/db@0.2.2
+
 ## 0.2.1
 
 ### Patch Changes

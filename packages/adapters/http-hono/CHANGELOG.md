@@ -1,5 +1,16 @@
 # @navin_hill/http-hono
 
+## 0.3.1
+
+### Patch Changes
+
+- Updated dependencies
+- Updated dependencies
+- Updated dependencies
+  - @navin_hill/contracts@0.5.0
+  - @navin_hill/core@0.3.0
+  - @navin_hill/db@0.2.2
+
 ## 0.3.0
 
 ### Minor Changes

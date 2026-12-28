@@ -381,10 +381,12 @@ export type ToolRisk = "read" | "write" | "destructive";
  * Tool descriptor (port of studio-admin's tool registry shape). The same descriptor
  * feeds the in-app tool runner, MCP tools/list and headless approval policy.
  */
-export interface ToolDescriptor<Input = unknown> {
+export interface ToolDescriptor<Input = unknown, Output = unknown> {
   name: string;
   description: string;
   inputSchema: z.ZodType<Input>;
+  /** Optional output schema (Zod), used for tool-result validation and MCP tool annotations. */
+  outputSchema?: z.ZodType<Output>;
   /** Permission key from the single registry. */
   permission: string;
   risk: ToolRisk;
@@ -393,6 +395,8 @@ export interface ToolDescriptor<Input = unknown> {
   scopes: string[];
   /** Hide sensitive tools from model-facing tool lists when false. */
   agentTool: boolean;
+  /** Where the tool may be exposed: "model" (agent-facing), "app" (UI-facing), or both. */
+  ui?: { visibility: readonly ("model" | "app")[] };
 }
 
 /** Port for approval policy evaluation: deny (default) | allowlist | allow. */

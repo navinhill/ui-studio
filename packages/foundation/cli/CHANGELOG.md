@@ -1,5 +1,18 @@
 # @navin_hill/cli
 
+## 0.4.1
+
+### Patch Changes
+
+- Updated dependencies
+- Updated dependencies
+  - @navin_hill/contracts@0.5.0
+  - @navin_hill/db@0.2.2
+  - @navin_hill/db-pglite@0.2.2
+  - @navin_hill/db-memory@0.2.2
+  - @navin_hill/db-neon@0.2.2
+  - @navin_hill/db-pg@0.2.2
+
 ## 0.4.0
 
 ### Minor Changes
