@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/cli",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "CLI for @navin_hill platform packages: navin init, navin doctor, navin migrate (loads navinhill.config.ts).",
   "license": "MIT",
   "type": "module",
