@@ -1,5 +1,11 @@
 # @navin_hill/ui-studio-motion
 
+## 0.1.1
+
+### Patch Changes
+
+- 3d8313a: Ship the MIT `LICENSE` in both published npm packages and add the repository homepage/bugs metadata to their manifests; point the motion README's Framer archive audit note at in-repo worked audits.
+
 ## 0.1.0
 
 ### Minor Changes
