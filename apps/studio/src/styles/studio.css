@@ -256,7 +256,6 @@
 .studio-main-overlay > * { pointer-events: none; }
 .studio-main-overlay button,
 .studio-main-overlay a { pointer-events: auto; }
-.studio-main-actions { pointer-events: none; }
 .studio-icon-button {
   display: inline-flex;
   width: 2rem;
