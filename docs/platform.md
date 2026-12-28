@@ -4,7 +4,7 @@ The reusable backend/system layer for apps built with ui-studio: MakerKit-style 
 
 - **Feature packages** — `@navin_hill/<feature>`: pure `.` entry + optional `./react` entry built on `@navin_hill/ui-studio` primitives and semantic tokens only (no styling forks). Domain logic lives in `@navin_hill/core`; feature packages re-export focused APIs and provide screens.
 - **Adapter packages** — `@navin_hill/<port>-<provider>`: one port each, implementing a contract from `@navin_hill/contracts`. Adapters never import feature packages.
-- **Config** — `navinhill.config.ts` (`defineConfig` from `@navin_hill/contracts`) consumed by `@navin_hill/cli` (`navin init`, `navin doctor`, `navin migrate`).
+- **Config** - `navinhill.config.ts` (`defineConfig` from `@navin_hill/contracts`) consumed by `@navin_hill/cli` (`navin init`, `navin add|enable|stage|remove`, `navin profile add|list`, `navin scaffold`, `navin doctor`, `navin migrate`). See [install-flows.md](./install-flows.md).
 - All packages are publishable (`publishConfig.access = "public"`, MIT) and release together through Changesets + the release workflow. Platform packages compile to `dist/` (ESM + `.d.ts`) on `prepack`, and `publishConfig` swaps `main`, `types`, `exports` and `bin` to `./dist/*` in the published tarball, so they run on plain Node and bundlers; workspace development, tests and typecheck keep resolving `src/*.ts`. See [Publishing](#publishing) for release auth and status.
 
 ## Package map
@@ -13,10 +13,10 @@ The reusable backend/system layer for apps built with ui-studio: MakerKit-style 
 
 | Package | What it is |
 |---|---|
-| `@navin_hill/contracts` | One permission registry (17 resources, `resource:action` keys), built-in role definitions, `ALL_PERMISSIONS`, `intersectPermissions`, `normalizePermissions`, `permissionsForScopes`; Zod schemas for every feature input; `Session` / `AuthAdapter` / `RuntimeAdapter` and all service ports (mail, storage, billing, commerce, sharing, content, webhooks, agents, policies, alerts); `MODE_PRESETS`, `defineConfig`, `validateConfig`. |
+| `@navin_hill/contracts` | One permission registry (17 resources, `resource:action` keys), built-in role definitions, `ALL_PERMISSIONS`, `intersectPermissions`, `normalizePermissions`, `permissionsForScopes`; Zod schemas for every feature input; `Session` / `AuthAdapter` / `RuntimeAdapter` and all service ports (mail, storage, billing, commerce, sharing, content, webhooks, agents, policies, alerts); `MODE_PRESETS`, `defineConfig`, `validateConfig`; install-flow registries (`ARCHETYPES`, `CAPABILITY_PORTS`, `HORIZONTAL_APPS`, `DOMAIN_STUDIOS`, `APP_CATALOG`, `WEBSITE_TEMPLATES`), resolvers/mutations (`resolveCapabilities`, `setCapability`, `mergeConfigs`, `applyArchetypeDefaults`, `planPackages`, `installFlowIssues`) and deterministic config/env renderers. |
 | `@navin_hill/db` | One Drizzle schema + embedded idempotent SQL migrations (`0001_initial`, `0002_platform_features`): Better Auth tables (user, session, account, verification, organization, member, invitation, team, teamMember, organizationRole), projects, project_members, resource_shares, tasks, audit_events, subscriptions, entitlements, usage_records, processed_webhooks, notifications, notification_preferences, outbox, webhook_endpoints, agents, agent_grants, api_keys, approvals, tool_calls, content_entries, products, prices, orders, order_items, oauth_clients/codes/access_tokens/refresh_tokens. Every tenant row carries `organization_id`. |
 | `@navin_hill/core` | Pure domain core: permissions/roles, organizations/members/invitations, teams, resource sharing, policy engine, projects/members/tasks, notifications/outbox/webhooks/alerts, billing/entitlements/usage/webhooks, approval policy, agents/tools/API keys/approvals, OAuth 2.1 server, content service + SEO builders, commerce, admin, audit, tokens (PKCE/timing-safe), local owner, DomainError. |
-| `@navin_hill/cli` | `navin` binary: `init` (presets + overrides, `--force`, `--dry-run`), `doctor` (env/adapter checks), `migrate` (pglite / pg / neon-http / memory / none), JSON output, loads `navinhill.config.ts` via jiti. |
+| `@navin_hill/cli` | `navin` binary: `init` (6 archetypes, flavors, domain studios, apps, templates, capability specs, Pattern A profiles, 3-tier interactive wizard), `add|enable|stage|remove` (3-state lifecycle, alias/wrapper resolution, `--force` for enabled/dependent removal), `profile add|list`, `scaffold`, capability-aware `doctor`, profile-aware `migrate` (pglite / pg / neon-http / memory / none), JSON output, loads `navinhill.config.ts` via jiti; ships runnable project templates in `templates/`. |
 | `@navin_hill/testing` | Database adapter contract suite (`runDbContractTests`) with randomized ids and fixtures, safe on a scratch database. |
 
 ### Features (11)
@@ -146,14 +146,29 @@ Cloud deployments are live from the same `server/app.ts` source and Neon project
 ## CLI (`@navin_hill/cli`)
 
 ```sh
-navin init [dir] [--mode browser|local|cloud|static|hybrid] [--runtime cloudflare|vercel|netlify|node]
-           [--database neon-http|pg|pglite|memory|none] [--auth better-auth|none|oidc]
-           [--mail resend|cloudflare|smtp|console] [--storage s3|local|memory] [--force] [--dry-run]
-navin doctor [--config navinhill.config.ts] [--json]
-navin migrate [--config navinhill.config.ts] [--data-dir ./.data/navin] [--json]
+navin init [dir] [--archetype apps|website|store|tool|ui-studio|studio] [--flavor <id>]
+           [--studio <domain-studio>] [--apps a,b,c] [--template <slug>] [--theme <preset>]
+           [--authoring bundled|dev-only|stripped] [--mode browser|local|cloud|static|hybrid]
+           [--runtime cloudflare|vercel|netlify|node] [--database ...] [--auth ...] [--mail ...] [--storage ...]
+           [--capability <port=state[:adapter[:fallback]][@scope]>]... [--scope <port>=shared|per-profile]...
+           [--profile <name>] [--config-only] [--interactive] [--force] [--dry-run] [--json]
+navin add|enable|stage|remove <capability|package> [--state ...] [--adapter <id>] [--fallback mock|hidden]
+           [--scope shared|per-profile] [--force] [--config <file> | --profile <name>] [--dry-run] [--json]
+navin profile add <name> [--theme <preset>] [--apps a,b] [--authoring <mode>] [--capability ...] [--force] [--json]
+navin profile list [--json]
+navin scaffold [--config <file> | --profile <name>] [--json]
+navin doctor [--config navinhill.config.ts | --profile <name>] [--json]
+navin migrate [--config navinhill.config.ts | --profile <name>] [--data-dir ./.data/navin] [--json]
 ```
 
-`init` writes `navinhill.config.ts` from a mode preset plus overrides; `doctor` validates the config and reports required environment variables / optional peer adapters; `migrate` applies embedded migrations to PGlite (file or `memory://`), Postgres (`pg`), Neon HTTP or no-op (`none`).
+`init` writes `navinhill.config.ts` + `src/generated.ts` from an archetype/mode preset plus overrides and scaffolds a runnable project; `doctor` validates the config (including the 16-port capability lifecycle, staged fallbacks, adapter/mode conflicts, capability dependencies and env requirements per profile) and reports optional peer adapters; `migrate` applies embedded migrations to PGlite (file or `memory://`), Postgres (`pg`), Neon HTTP or no-op (`none`) using the resolved database `activeAdapter`.
+
+### Install flows, scaffolds & Studio GUI (2026-12-28)
+
+- **Archetypes & scaffolds** - `apps`, `store`, `ui-studio` and `studio` scaffold a React "Project Console" (Overview, Capabilities, Runtime, Theme Studio + selected apps) on a deterministic port (4400–4459); `local`/`hybrid` modes add a dynamic-adapter Hono server (`server/app.ts`, `server/node.ts`) serving the built UI plus `/api/project/health` and `/api/project/status`; `browser`/`static` build client-only bundles. `website` scaffolds a real `@navin_hill/ui-studio-templates` site (Tailwind v4 bridge + asset copy script); `tool` scaffolds a headless Hono API/MCP/CLI project.
+- **Capability lifecycle** - 16 ports (`auth`, `db`, `storage`, `organizations`, `access`, `telemetry`, `mail`, `notifications`, `billing`, `commerce`, `content`, `agents`, `audit`, `admin`, `runtime`, `offline`) with `absent | staged | enabled` state, `per-profile | shared` scope, adapter + staged fallback (`mock | hidden`); legacy `NavinConfig` fields stay in sync and missing `capabilities` resolve from them. Pattern A profiles use `navin profile add` (`profiles/<name>.ts` extending `../navinhill.config.ts`).
+- **Studio GUI** - `#/apps/installer` (3-tier installer + deterministic config/env/package/preflight inspector) and `#/apps/mission-control` (capability matrix + live `navin doctor`, profiles/deployments, signals/outbox, OAuth/API keys/MCP policy). Both consume `@navin_hill/contracts` registries/renderers so the GUI and CLI emit identical `navinhill.config.ts` and `.env.example`.
+- **Verification** - local pre-publish smoke across all 6 archetypes, 5 modes, Pattern A profiles, browser/server runtimes and CLI lifecycle mutations; published self-install verification in [install-flows.md](./install-flows.md#9-implementation-status-2026-12-28).
 
 ## Verification (2026-12-26)
 

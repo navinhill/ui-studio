@@ -54,9 +54,9 @@ stateDiagram-v2
 ### Example `navinhill.config.ts` Capability Block
 
 ```ts
-import { defineStudioConfig } from "@navin_hill/contracts"
+import { defineConfig } from "@navin_hill/contracts"
 
-export default defineStudioConfig({
+export default defineConfig({
   archetype: "studio",
   studio: "wedding-planner",
   mode: "local",
@@ -201,3 +201,40 @@ flowchart TB
 - **Profiles & Deployments**: Track multi-target deployments (`Cloudflare Workers`, `Cloudflare Pages`, `Vercel`, `Netlify`, `Node`) across every client `profile` inheriting from the Studio.
 - **Observability & Audit Stream**: Unified cross-linked view of Sentry errors/traces, PostHog product telemetry, `@navin_hill/audit` records, and `@navin_hill/notifications` outbox/webhook dead-letter inspection.
 - **Connections, Agents & MCP**: Manage OAuth 2.1 clients, scoped API keys, MCP tool exposure, and headless agent approval policies (`deny` | `allowlist` | `allow`) from one consistent Studio surface.
+
+---
+
+## 9. Implementation Status (2026-12-28)
+
+The full milestone is shipped; this section records the owning sources and the exact behavior both surfaces rely on.
+
+### Contracts (`@navin_hill/contracts`)
+
+- `packages/foundation/contracts/src/install-flows.ts` owns every registry: `ARCHETYPES` (6 archetypes + flavors), `CAPABILITY_PORTS` (16 ports, adapters, env requirements, mock/hidden fallbacks, dependency rules), `HORIZONTAL_APPS` (12 apps), `DOMAIN_STUDIOS` (`wedding-planner` + 13 domain apps), `APP_CATALOG`, `WEBSITE_TEMPLATES` (5 built-in ui-studio templates) and `TEMPLATE_SUGGESTED_PRESETS`.
+- Resolvers and mutations: `resolveCapabilities`, `effectiveCoreAdapters`, `resolveProjectApps`, `planPackages`, `setCapability`, `mergeConfigs`, `applyArchetypeDefaults`, `installFlowIssues`.
+- Deterministic renderers shared by CLI and GUI: `renderNavinConfigSource` (root config or `extends` profile), `capabilityEnvRequirements` and `renderEnvExample`.
+- `NavinConfig` (`src/config.ts`) adds `archetype`, `flavor`, `studio`, `apps`, `authoring`, `capabilities`, `extends` and `ui.template`/`ui.theme`. Legacy `mode/runtime/database/auth/mail/storage/features` stay in sync through `setCapability`; configs without `capabilities` resolve from the legacy fields for backward compatibility. `validateConfig` validates effective adapters and appends `installFlowIssues`.
+- Resolution rules: `staged` + `fallback: "mock"` resolves `activeAdapter` to the mock adapter (e.g. `auth-none`, `pglite`, `mail-console`), `staged` + `fallback: "hidden"` resolves `"hidden"`, `absent` resolves `"absent"`. `scope` defaults to `per-profile`; `shared` is recorded in config, config snapshots, doctor output and `/api/project/status`.
+
+### CLI (`@navin_hill/cli`)
+
+- `navin init [dir]` scaffolds a runnable project for all 6 archetypes and 5 modes, with `--flavor`, `--studio`, `--apps`, `--template`, `--theme`, `--authoring`, repeatable `--capability <port=state[:adapter[:fallback]][@scope]>`, `--scope <port>=shared|per-profile`, `--profile <name>`, `--config-only`, `--force`, `--dry-run`, `--json` and `--interactive` (3-tier wizard: archetype → shape → capability overview). Legacy flags (`--runtime`, `--database`, `--auth`, `--mail`, `--storage`) still work.
+- `navin add | enable | stage | remove <capability|package>` mutate `navinhill.config.ts`, refresh the `src/generated.ts` snapshot and keep legacy fields in sync. Specs accept `port[=state[:adapter[:fallback]]][@scope]`; adapter packages and unambiguous adapter aliases resolve to their capability port (ambiguous aliases such as `stripe` are rejected with guidance). `add` defaults to `staged`; the chosen adapter is remembered after `remove`. `remove` requires `--force` when the capability is `enabled` or when removal leaves dependent capabilities invalid.
+- `navin profile add <name>` writes a Pattern A profile (`profiles/<name>.ts` extending `../navinhill.config.ts`) with optional `--theme`, `--apps`, `--authoring`, `--capability`; `navin profile list` summarises profiles. `doctor` and `migrate` accept `--profile <name> | --config <file>`.
+- `navin scaffold` regenerates the project snapshot and templates from the current config.
+- `doctor` is capability-aware: it reports per-port state/scope, staged fallback messages, env requirements for enabled adapters (including profile-enabled adapters), adapter/mode conflicts and capability dependency errors. `migrate` uses the resolved `db` `activeAdapter`.
+- Generated projects (templates live in `packages/foundation/cli/templates/`):
+  - `apps`, `store`, `ui-studio`, `studio` → React "Project Console" (Overview, Capabilities, Runtime, Theme Studio + apps such as Mission Control, Kanban, Mail, Storefront, RSVP, Budget) on a deterministic port (4400–4459). Server modes include a dynamic-adapter Hono server (`server/app.ts`, `server/node.ts`) exposing `/api/project/health` and `/api/project/status` alongside the built UI; `browser`/`static` modes build a client-only bundle.
+  - `website` → real `@navin_hill/ui-studio-templates` site (Tailwind v4 bridge + `scripts/prepare.mjs` copying the template assets).
+  - `tool` → headless Hono API / MCP or CLI entrypoint with no UI chrome.
+
+### Studio GUI (`apps/studio`)
+
+- `#/apps/installer` (`src/showcase/apps/installer-app.tsx`, catalog item `installer` under Apps → SaaS & Productivity) implements the 3-tier installer with the same contracts registries and renderers as the CLI: archetype cards, flavor/template/domain-studio/app/authoring/mode selectors, 16 capability cards with an on-demand drawer (lifecycle, scope, adapter, staged fallback), and Tier 3 tabs for `navinhill.config.ts`, `.env.example`, the package plan + equivalent `navin init` command, and preflight results.
+- `#/apps/mission-control` (`src/showcase/apps/mission-control-app.tsx`, catalog item `mission-control`) is the operational command center: capability matrix (`ProDataTable`) with one-click stage/promote wired to `setCapability` + live `TerminalSurface` `navin doctor` output, client profiles & deployment targets, open Sentry/PostHog/audit signals and outbox/webhook deliveries, and OAuth 2.1 clients, scoped API keys, MCP tool exposure and agent approval policy.
+- `apps/studio` depends on `@navin_hill/contracts` so the GUI and CLI cannot drift: both emit identical config/env/package plans.
+
+### Verification
+
+- Focused tests: `@navin_hill/contracts` 11/11 (`install-flows.test.ts` 6 + permissions 5), `@navin_hill/cli` 7/7 (init/doctor/migrate/runCli/wizard/studio profiles/capability lifecycle). Studio `typecheck`, `test:library` (catalog now 25 apps) and production build pass; `#/apps/installer` and `#/apps/mission-control` verified in Playwright with zero console/page errors (including capability promotion updating doctor output).
+- Local pre-publish smoke (packed tarballs, generated → install → typecheck → build → doctor → run → Playwright → stop): apps/local (server + API + 5 routes), website/static/marketing (Relay template), store/local (storefront + staged ports), tool/local/mcp (API + `navin migrate` 2 migrations / 37 tables), ui-studio/local/self-install, studio/local/wedding-planner (server + `profile add north` + `doctor --profile north`), apps/browser (client-only preview), apps/cloud/cloudflare (build + doctor reports missing env errors and exits 1). CLI lifecycle mutations (`add`, `enable`, `stage`, `remove`, `remove --force`, wrapper-package alias resolution) verified on a generated project.
