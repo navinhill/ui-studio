@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/content-db",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Postgres/Drizzle content adapter for cloud mode (content_entries table).",
   "license": "MIT",
   "type": "module",

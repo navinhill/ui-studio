@@ -1,5 +1,13 @@
 # @navin_hill/runtime-vercel
 
+## 0.2.2
+
+### Patch Changes
+
+- Updated dependencies [1b5cf20]
+  - @navin_hill/contracts@0.3.0
+  - @navin_hill/runtime-node@0.2.2
+
 ## 0.2.1
 
 ### Patch Changes

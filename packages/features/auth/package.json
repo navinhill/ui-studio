@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/auth",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Auth feature: session helpers + ui-studio React screens (sign in / sign up / forgot / reset password, UserBadge).",
   "license": "MIT",
   "type": "module",

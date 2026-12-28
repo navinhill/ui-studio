@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/runtime-netlify",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Netlify runtime adapter.",
   "license": "MIT",
   "type": "module",

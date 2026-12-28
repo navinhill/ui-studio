@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/mail-cloudflare",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Cloudflare Email binding mail adapter for Workers.",
   "license": "MIT",
   "type": "module",

@@ -1,5 +1,12 @@
 # @navin_hill/db-none
 
+## 0.2.2
+
+### Patch Changes
+
+- Updated dependencies [1b5cf20]
+  - @navin_hill/contracts@0.3.0
+
 ## 0.2.1
 
 ### Patch Changes
