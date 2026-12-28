@@ -7,6 +7,7 @@ Documentation for **ui-studio**: the OKLCH parametric theme engine, 4-layer UI c
 | Doc | What it covers |
 | --- | --- |
 | [architecture.md](./architecture.md) | Layers, single sources of truth, vendor boundary, theme/builder/MCP flow, and how to extend. |
+| [generative-ui-integration-audit.md](./generative-ui-integration-audit.md) | Pre-decision audit of 14 agent/generative-UI vendors, current protocol standards, canonical data mapping, progressive disclosure, unified installs, UI Studio surface impacts, and user decision gate. |
 | [styling-states.md](./styling-states.md) | Canonical state matrix across interactive, color/surface, shell/chrome, typography/radius, accessibility, and builder domains (enabled vs available). |
 | [builder-dnd-architecture.md](./builder-dnd-architecture.md) | Visual Builder DnD root-cause audit and durable `@dnd-kit/core` 2D grid placement, multi-edge resize, and container-fill architecture. |
 | [configuration.md](./configuration.md) | Every option exposed in the Theme Workbench (Theme / Type / Shell / Prefs), vertical OKLCH color picker with opacity & readout, dev source persistence, 1/2/3-color shader mix, WCAG AA accessibility, auto font pairing, chrome settings, and per-app configurators. |
