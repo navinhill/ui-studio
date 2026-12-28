@@ -178,7 +178,7 @@ stay small:
 
 | Page | Set | Count | Controls |
 | --- | --- | --- | --- |
-| Phosphor | `@phosphor-icons/react/dist/csr/<Name>` | 48 gallery icons | Color swatches; Size and Weight as current-value popover selectors (no chevron, listbox centered below) |
+| Phosphor | `@phosphor-icons/react/dist/csr/<Name>` | 48 gallery icons | Color swatches; Size and Weight as current-value popover selectors (single chevron, listbox centered below) |
 | Tabler | `@tabler/icons-react/icons/<Name>` | 48 icons | Color swatches; Size and Stroke popover selectors |
 | Iconoir | `iconoir-react/regular` | 48 icons | Color swatch, Size S/M/L, Stroke 1 / 1.5 / 2 |
 | Planning Kit | Mixed | 36 picked icons | Fixed mixed weights (Phosphor duotone, Tabler 1.5, Iconoir 1.5) |

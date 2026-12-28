@@ -62,7 +62,7 @@ Color readouts for the workbench `ColorPicker` come from `toneFormats()` in
   ratios, picks the higher-contrast ink for filled surfaces (`pickInk`, used by
   `inkOn` in the resolver), audits 11 emitted text/fill pairs per mode
   (`auditMode`), and repairs failing sources minimally (`fixContrast`).
-- Default theme (**Navin Teal**) passes all 11 checks in both modes
+- Default theme (**Navin Teal**) passes all 12 checks in both modes
   (`inkMuted` 0.62 light / 0.66 dark). The muted check composites ink at `inkMuted`
   opacity, matching the emitted `--muted-foreground` (`color-mix(ink inkMuted, transparent)`).
   `fixContrast()` walks each edited tone monotonically toward the lightness end that

@@ -98,7 +98,7 @@
 | Feature | Default | Status | Notes |
 | --- | --- | --- | --- |
 | `accessibility.autoInk` | `true` | **Enabled** | Flips dark/light ink automatically on surface/background edits |
-| WCAG AA Live Audit (11 checks) + `Fix Contrast` | Always active | **Enabled** | Repairs failing pairs monotonically without disturbing passing ones |
+| WCAG AA Live Audit (12 checks) + `Fix Contrast` | Always active | **Enabled** | Repairs failing pairs monotonically without disturbing passing ones |
 | Local Workspace Persistence | `localStorage` (`WORKSPACE_REVISION`) | **Enabled** | Stores user drafts & named themes locally |
 | Developer Source Preset Persistence | Dev server only (`/__studio_api/theme-presets/*`) | **Enabled in Dev / Disabled in Prod** | Writes directly to `packages/theme/scripts/sources/preset-overrides.json` + rebuilds `preset-data.json` |
 
