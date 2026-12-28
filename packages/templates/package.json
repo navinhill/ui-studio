@@ -67,7 +67,7 @@
   },
   "dependencies": {
     "@navin_hill/ui-studio-motion": "workspace:*",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "peerDependencies": {
     "motion": ">=12",

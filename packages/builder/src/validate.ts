@@ -152,16 +152,16 @@ export const builderNodeSchema = z.discriminatedUnion("kind", [
     ...baseNodeFields,
     kind: z.literal("widget"),
     blockType: z.string().min(1),
-    props: z.record(z.unknown()),
-    dataBinding: z.object({ sourceId: z.string().min(1), fieldMap: z.record(z.string()).optional() }).optional(),
-    actions: z.record(actionBindingSchema).optional(),
+    props: z.record(z.string(), z.unknown()),
+    dataBinding: z.object({ sourceId: z.string().min(1), fieldMap: z.record(z.string(), z.string()).optional() }).optional(),
+    actions: z.record(z.string(), actionBindingSchema).optional(),
   }),
   z.object({
     ...baseNodeFields,
     kind: z.literal("marketing"),
     blockType: z.string().min(1),
-    props: z.record(z.unknown()),
-    actions: z.record(actionBindingSchema).optional(),
+    props: z.record(z.string(), z.unknown()),
+    actions: z.record(z.string(), actionBindingSchema).optional(),
   }),
   z.object({
     ...baseNodeFields,
@@ -241,7 +241,7 @@ export const studioDocumentSchema = z.object({
             padding: z.enum(PADDING_SCALES).optional(),
           })
           .optional(),
-        state: z.record(z.unknown()).optional(),
+        state: z.record(z.string(), z.unknown()).optional(),
       }),
     )
     .min(1),
@@ -257,8 +257,8 @@ export const studioDocumentSchema = z.object({
       rootIds: z.array(z.string()),
     }),
   ),
-  nodes: z.record(builderNodeSchema),
-  dataSources: z.record(dataSourceSchema),
+  nodes: z.record(z.string(), builderNodeSchema),
+  dataSources: z.record(z.string(), dataSourceSchema),
   updatedAt: z.string(),
 })
 

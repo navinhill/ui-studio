@@ -14,7 +14,7 @@ import type { z } from "zod"
  * Type-safe React Hook Form wrapper pre-wired with Zod schema validation.
  * Zero framework or router assumptions — works anywhere React runs.
  */
-export function useZodForm<TSchema extends z.ZodType<FieldValues>>(
+export function useZodForm<TSchema extends z.ZodType<FieldValues, FieldValues>>(
   schema: TSchema,
   options?: Omit<UseFormProps<z.input<TSchema>, unknown, z.output<TSchema>>, "resolver">,
 ): UseFormReturn<z.input<TSchema>, unknown, z.output<TSchema>> {

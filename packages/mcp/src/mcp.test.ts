@@ -56,13 +56,15 @@ test("MCP server initializes cleanly with all agent builder tools", () => {
   assert.ok(server)
 })
 
-test("MCP ASCII search covers all 267 pieces including upstream additions and landmarks", async () => {
+test("MCP ASCII search covers the listed pieces, upstream additions, and keeps draft landmarks unlisted", async () => {
   const winter = await searchAsciiPieces("winter-night", "scenes", 5)
   assert.ok(winter.some((p) => p.slug === "winter-night"))
   const charts = await searchAsciiPieces("", "data", 10)
   assert.ok(charts.length >= 5)
-  const landmarks = await searchAsciiPieces("tokyo-rain", "scenes", 5)
-  assert.ok(landmarks.some((p) => p.slug === "tokyo-rain"))
+  const rain = await searchAsciiPieces("tokyo-rain", "scenes", 5)
+  assert.ok(rain.some((p) => p.slug === "tokyo-rain"))
+  const draft = await searchAsciiPieces("tokyo-night", "scenes", 5)
+  assert.ok(!draft.some((p) => p.slug === "tokyo-night"), "draft landmarks stay hidden until listed in scripts/gen.ts")
 })
 
 test("MCP template tools expose built-in templates from the Open-Code Registry", (t) => {
