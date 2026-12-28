@@ -9,7 +9,7 @@ import { EChartsRadialChart } from "@/registry/charts/echarts-radial-chart"
 import { EChartsSankeyChart, type SankeyData } from "@/registry/charts/echarts-sankey-chart"
 import type { ChartConfig } from "@/registry/ui/echarts-chart"
 
-import { useThemeRevision } from "./theme-sync"
+import { useThemeRevision } from "@/theme/theme-sync"
 
 const tokenColor = (slot: 1 | 2 | 3 | 4 | 5) => ({
   light: [`var(--chart-${slot})`],

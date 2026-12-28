@@ -7,21 +7,51 @@ import { RotateCcw, Terminal as TerminalIcon } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { useThemeRevision } from "@/theme/theme-sync"
 
-function resolveCssColor(el: HTMLElement, token: string, fallback: string): string {
+/**
+ * xterm only parses hex/rgb()/rgba() (no oklch/oklab), while ThemeParams resolve to
+ * CSS Color 4 values. Convert the computed token color through a 1x1 canvas into sRGB.
+ */
+function toXtermColor(value: string, fallback: string, opaque = false): string {
+  if (!value || value === "rgba(0, 0, 0, 0)" || value === "transparent") return fallback
+  if (/^(#|rgba?\()/i.test(value)) return value
+  try {
+    if (typeof CSS !== "undefined" && typeof CSS.supports === "function" && !CSS.supports("color", value)) return fallback
+    const canvas = document.createElement("canvas")
+    canvas.width = 1
+    canvas.height = 1
+    const ctx = canvas.getContext("2d", { willReadFrequently: true })
+    if (!ctx) return fallback
+    ctx.fillStyle = value
+    ctx.fillRect(0, 0, 1, 1)
+    const data = ctx.getImageData(0, 0, 1, 1).data
+    const r = data[0] ?? 0
+    const g = data[1] ?? 0
+    const b = data[2] ?? 0
+    const a = data[3] ?? 0
+    if (a === 0) return fallback
+    if (opaque || a === 255) return `rgb(${r}, ${g}, ${b})`
+    return `rgba(${r}, ${g}, ${b}, ${Number((a / 255).toFixed(3))})`
+  } catch {
+    return fallback
+  }
+}
+
+function resolveCssColor(el: HTMLElement, token: string, fallback: string, opaque = false): string {
   const probe = document.createElement("span")
   probe.style.color = `var(${token})`
   probe.style.display = "none"
   el.appendChild(probe)
   const resolved = getComputedStyle(probe).color
   el.removeChild(probe)
-  return resolved && resolved !== "rgba(0, 0, 0, 0)" ? resolved : fallback
+  return toXtermColor(resolved, fallback, opaque)
 }
 
 function buildTerminalTheme(el: HTMLElement) {
   return {
-    background: resolveCssColor(el, "--card", "#111115"),
-    foreground: resolveCssColor(el, "--foreground", "#e4e4e7"),
+    background: resolveCssColor(el, "--code", "#111115", true),
+    foreground: resolveCssColor(el, "--code-foreground", "#e4e4e7"),
     cursor: resolveCssColor(el, "--primary", "#a855f7"),
     selectionBackground: resolveCssColor(el, "--accent", "#3f3f46"),
     brightBlack: resolveCssColor(el, "--muted-foreground", "#71717a"),
@@ -96,6 +126,7 @@ export function TerminalSurface({
 }: TerminalSurfaceProps) {
   const hostRef = useRef<HTMLDivElement>(null)
   const termRef = useRef<Terminal | null>(null)
+  const revision = useThemeRevision()
   const onCommandRef = useRef(onCommand)
   onCommandRef.current = onCommand
 
@@ -173,23 +204,24 @@ export function TerminalSurface({
     })
     ro.observe(host)
 
-    // Re-sync terminal palette when dark mode or ThemeParams attributes change
-    const mo = new MutationObserver(() => {
-      term.options.theme = buildTerminalTheme(host)
-    })
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style", "data-theme-mode"] })
-
     termRef.current = term
 
     return () => {
       sub.dispose()
       ro.disconnect()
-      mo.disconnect()
       term.dispose()
       termRef.current = null
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cwd])
+
+  // Re-sync the xterm palette whenever the live <style id="ui-studio-theme"> sheet or dark class changes.
+  useEffect(() => {
+    const term = termRef.current
+    const host = hostRef.current
+    if (!term || !host) return
+    term.options.theme = buildTerminalTheme(host)
+  }, [revision])
 
   return (
     <div className={cn("border-border bg-card flex w-full flex-col overflow-hidden rounded-[var(--ui-radius-panel)] border", className)}>

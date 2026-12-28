@@ -19,7 +19,7 @@ import type { ChartConfig as RechartsConfig } from "@/registry/ui/recharts-chart
 import type { ChartConfig as EChartsConfig } from "@/registry/ui/echarts-chart"
 import type { SankeyData } from "recharts"
 
-import { useThemeRevision } from "./theme-sync"
+import { useThemeRevision } from "@/theme/theme-sync"
 
 const tokenColor = (slot: 1 | 2 | 3 | 4 | 5) => ({
   light: [`var(--chart-${slot})`],

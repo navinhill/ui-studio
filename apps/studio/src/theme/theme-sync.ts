@@ -2,9 +2,9 @@ import { useEffect, useState } from "react"
 
 /**
  * Increments whenever ui-studio's live `<style id="ui-studio-theme">` or the
- * `dark` class on `<html>` changes, so canvas/ECharts charts re-resolve
- * CSS custom properties (`--chart-1..5`, `--border`, `--foreground`, etc.)
- * immediately when presets or workbench controls change.
+ * `dark` class on `<html>` changes, so canvas/DOM widgets that must resolve
+ * CSS custom properties in JavaScript (terminal palettes, ECharts/TanStack
+ * charts) re-sync immediately when presets or workbench controls change.
  */
 export function useThemeRevision(): number {
   const [revision, setRevision] = useState(0)
