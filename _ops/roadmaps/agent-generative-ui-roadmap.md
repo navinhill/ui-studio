@@ -134,7 +134,7 @@ Neither is a UI library. They are the two standard transport event pipes apps us
 
 ### Plane 1 — one cohesive UI library (build now: consolidate existing + harvested UX)
 
-Existing pieces to unify (do not fork): `apps/studio/src/primitives/ai/ai-chat-primitives.tsx`, `apps/studio/src/showcase/ai/`, `apps/studio/src/showcase/boardui/ai-suite.tsx` (`AgentThinking`), 20 legacy primitives in `packages/shell/src/ai-elements/` (frozen at 0.1.6 for `studio-admin`; harvest cleanly forward), 94 unmounted upstream AI demos in `vendor/shadcn/examples/base/`.
+Existing pieces to unify (do not fork): `apps/studio/src/primitives/ai/ai-chat-primitives.tsx`, `apps/studio/src/showcase/ai/`, `apps/studio/src/showcase/boardui/ai-suite.tsx` (`AgentThinking`), 20 legacy primitives in `packages/shell/src/ai-elements/` (frozen at 0.1.6 for `studio-admin`; harvest cleanly forward), 84 unmounted non-RTL example files in `vendor/shadcn/examples/base/` (measured 2026-12-28: 538 files, 454 mounted; the session note cited 94 AI demos at an earlier audit).
 
 | Layer | Standard Agentic | Generative Agentic |
 | --- | --- | --- |
@@ -166,7 +166,7 @@ One lightweight framework-clean package; `packages/theme` and `packages/builder`
 
 ## 7. Package structure (locked)
 
-**`@navin_hill/ui-studio-generative`** — same dual-entry pattern as `ui-studio-templates`, `ui-studio-motion`, and every `packages/features/*`.
+**`@navin_hill/ui-studio-generative`** — same dual-entry pattern as `ui-studio-templates`, `ui-studio-motion`, and 10 of the 11 `packages/features/*` packages (all except `@navin_hill/content`, which is `.` only).
 
 | Entry | Contents | Runs in |
 | --- | --- | --- |
@@ -250,6 +250,30 @@ Framer Waves 2–4: independent (see framer-templates-roadmap.md)
 - Second design system or legacy 0.1.6 customizer revival.
 - Full Plane 4 agent runtime — contract only.
 
+---
+
+## 14. Verification record (measured against the code, 2026-12-28)
+
+Every number below was measured directly in this repository, not copied from another document.
+
+| Claim | How it was measured | Result |
+| --- | --- | --- |
+| Separation principle holds | Import scan of `packages/features/{agents,access}/src/react.tsx` | **0** imports of Drizzle / Better Auth / OpenFGA / Hono / MCP. Panels present: `AgentsPanel`, `ApprovalsPanel`, `ToolRunnerPanel`, `PermissionGate`. |
+| `AppCapability` / `ChatTransport` | `packages/shell/src/{manifest,context}.ts` | `'data' \| 'storage' \| 'chat'`; `ChatTransport` present. |
+| Governance exists | `packages/foundation/contracts/src/{ports,install-flows}.ts`, `core/src/agents.ts` | `ToolDescriptor`, `ApprovalPolicy`, `executeToolCall`, `absent \| staged \| enabled` all present. |
+| Presets | `packages/theme/src/preset-data.json` | **125** across **6** badge groups (`navin_hill` 3, `Templates` 17, `Brands` 5, `Atelier` 35, `TweakCN` 38, `DaisyUI` 27). |
+| Style profiles | `packages/theme/src/styles.ts` | **8** |
+| Motion | `packages/motion/src/{catalog,react}.ts(x)` | **20** recipes, **15** React components |
+| Templates / harvested | `packages/templates/src/templates/*/manifest.ts`, `apps/studio/public/r/harvested-*.json` | **17** templates, **8** harvested components, **8** registry items |
+| Open-code registry | `apps/studio/public/r/*.json` + `index.json` | **174** items across **17** categories |
+| Publishable packages | `node scripts/release-packages.mjs` | **51** |
+| Builder exporters | `packages/builder/src/export.ts` | **5**: `exportScreenTsx`, `exportStaticHtml`, `exportCliInstall`, `exportAppManifest`, `exportDocumentJson` |
+| Apps | `apps/studio/src/showcase/curated-groups.json` → `apps` | **25**, including `Project Installer` and `Mission Control` |
+| Legacy AI primitives | `packages/shell/src/ai-elements/*` | **20** files |
+| Dual-entry packages | `exports` in each `package.json` | `ui-studio-templates`, `ui-studio-motion`, and **10 of 11** feature packages have `.` + `./react`. **`@navin_hill/content` is `.` only.** |
+| Unmounted upstream examples | `vendor/shadcn/examples/base/*.tsx` vs `showcase/generated-modules.ts` | **538** non-RTL files, **454** mounted, **84** not mounted. |
+
+**Not independently measured (pre-existing doc figures, unchanged by this roadmap):** font counts (261 families / 47 bundled / 457 self-hosted assets), per-package test counts, deploy and live-verification claims, and the Framer archive counts in `framer-templates-roadmap.md`.
 ---
 
 ## 13. Change log

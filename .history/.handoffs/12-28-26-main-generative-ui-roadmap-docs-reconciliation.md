@@ -56,6 +56,9 @@ Wrote the **full** generative-UI roadmap (`_ops/roadmaps/agent-generative-ui-roa
 ## Verification record
 
 - Docs-only change. No runtime code touched.
+- Every count asserted by the roadmap was measured against the code on 2026-12-28 (roadmap §14): presets 125/6 groups, styles 8, motion 20/15, templates 17, harvested 8, registry 174/17, packages 51, exporters 5, apps 25, legacy AI primitives 20.
+- Two copied claims were wrong and corrected: `@navin_hill/content` has no `./react` entry (10 of 11 features are dual-entry); unmounted upstream examples measure 84, not 94.
+- Font counts (261/47/457) were not independently measured; left as pre-existing doc figures.
 - `agent-gen.md` restore verified: `git hash-object` == `git rev-parse HEAD:` (blob `3b5d9b7`).
 - Version pins cross-checked against `packages/*/package.json`.
 - `docs/generative-ui-integration-audit.md` was deliberately deleted in `8bd3b1c` (658 deletions); content lives at `_ops/audits/12-18-ingest/agent-generative-ui/audit-report.md`. Link redirected there, file not restored.
