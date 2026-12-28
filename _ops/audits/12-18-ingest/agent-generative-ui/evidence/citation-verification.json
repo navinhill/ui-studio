@@ -1,0 +1,4205 @@
+{
+  "summary": {
+    "verified": 464,
+    "verified-manual-line-trim": 2
+  },
+  "uniqueCitations": 466,
+  "results": [
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "ai",
+      "sha": "7309a128ddb74a5a4506331ce6a1b88b55e369c4",
+      "path": "packages/ai/package.json",
+      "lines": "2-17",
+      "status": "verified",
+      "fileLines": 143
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "ai",
+      "sha": "7309a128ddb74a5a4506331ce6a1b88b55e369c4",
+      "path": "packages/react/package.json",
+      "lines": "1-7",
+      "status": "verified",
+      "fileLines": 96
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "ai",
+      "sha": "7309a128ddb74a5a4506331ce6a1b88b55e369c4",
+      "path": "LICENSE",
+      "lines": "1-13",
+      "status": "verified",
+      "fileLines": 13
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "CopilotKit",
+      "sha": "922acb9a4d4d6708f43b92ede3b5a38c340d8671",
+      "path": "packages/react-core/package.json",
+      "lines": "1-19",
+      "status": "verified",
+      "fileLines": 173
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "CopilotKit",
+      "sha": "922acb9a4d4d6708f43b92ede3b5a38c340d8671",
+      "path": "LICENSE",
+      "lines": "1-21",
+      "status": "verified",
+      "fileLines": 21
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/react/package.json",
+      "lines": "1-40",
+      "status": "verified",
+      "fileLines": 121
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "LICENSE",
+      "lines": "1-21",
+      "status": "verified",
+      "fileLines": 21
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "ai",
+      "sha": "7309a128ddb74a5a4506331ce6a1b88b55e369c4",
+      "path": "packages/ai/package.json",
+      "lines": "46-72",
+      "status": "verified",
+      "fileLines": 143
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "ai",
+      "sha": "7309a128ddb74a5a4506331ce6a1b88b55e369c4",
+      "path": "packages/ai/package.json",
+      "lines": "2-6",
+      "status": "verified",
+      "fileLines": 143
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "ai",
+      "sha": "7309a128ddb74a5a4506331ce6a1b88b55e369c4",
+      "path": "packages/ai/src/ui/http-chat-transport.ts",
+      "lines": "75-126",
+      "status": "verified",
+      "fileLines": 312
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "ai",
+      "sha": "7309a128ddb74a5a4506331ce6a1b88b55e369c4",
+      "path": "packages/ai/src/ui/http-chat-transport.ts",
+      "lines": "158-229",
+      "status": "verified",
+      "fileLines": 312
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "ai",
+      "sha": "7309a128ddb74a5a4506331ce6a1b88b55e369c4",
+      "path": "packages/ai/src/agent/agent.ts",
+      "lines": "178-219",
+      "status": "verified",
+      "fileLines": 219
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "ai",
+      "sha": "7309a128ddb74a5a4506331ce6a1b88b55e369c4",
+      "path": "packages/ai/src/agent/tool-loop-agent.ts",
+      "lines": "214-236",
+      "status": "verified",
+      "fileLines": 412
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "ai",
+      "sha": "7309a128ddb74a5a4506331ce6a1b88b55e369c4",
+      "path": "packages/provider-utils/src/types/tool.ts",
+      "lines": "28-49",
+      "status": "verified",
+      "fileLines": 408
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "ai",
+      "sha": "7309a128ddb74a5a4506331ce6a1b88b55e369c4",
+      "path": "packages/provider-utils/src/types/tool.ts",
+      "lines": "85-136",
+      "status": "verified",
+      "fileLines": 408
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "ai",
+      "sha": "7309a128ddb74a5a4506331ce6a1b88b55e369c4",
+      "path": "packages/provider-utils/src/types/tool.ts",
+      "lines": "203-236",
+      "status": "verified",
+      "fileLines": 408
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "ai",
+      "sha": "7309a128ddb74a5a4506331ce6a1b88b55e369c4",
+      "path": "packages/ai/src/generate-text/tool-approval-signature.ts",
+      "lines": "28-76",
+      "status": "verified",
+      "fileLines": 144
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "ai",
+      "sha": "7309a128ddb74a5a4506331ce6a1b88b55e369c4",
+      "path": "packages/ai/src/generate-text/validate-tool-approvals.ts",
+      "lines": "22-46",
+      "status": "verified",
+      "fileLines": 220
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "ai",
+      "sha": "7309a128ddb74a5a4506331ce6a1b88b55e369c4",
+      "path": "packages/ai/src/generate-text/validate-tool-approvals.ts",
+      "lines": "89-121",
+      "status": "verified",
+      "fileLines": 220
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "ai",
+      "sha": "7309a128ddb74a5a4506331ce6a1b88b55e369c4",
+      "path": "packages/ai/src/ui/ui-messages.ts",
+      "lines": "43-94",
+      "status": "verified",
+      "fileLines": 748
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "ai",
+      "sha": "7309a128ddb74a5a4506331ce6a1b88b55e369c4",
+      "path": "packages/ai/src/ui/ui-messages.ts",
+      "lines": "279-292",
+      "status": "verified",
+      "fileLines": 748
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "ai",
+      "sha": "7309a128ddb74a5a4506331ce6a1b88b55e369c4",
+      "path": "packages/ai/src/ui/ui-messages.ts",
+      "lines": "312-443",
+      "status": "verified",
+      "fileLines": 748
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "ai",
+      "sha": "7309a128ddb74a5a4506331ce6a1b88b55e369c4",
+      "path": "packages/ai/src/ui/ui-messages.ts",
+      "lines": "445-478",
+      "status": "verified",
+      "fileLines": 748
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "ai",
+      "sha": "7309a128ddb74a5a4506331ce6a1b88b55e369c4",
+      "path": "packages/ai/src/ui/ui-messages.ts",
+      "lines": "451-460",
+      "status": "verified",
+      "fileLines": 748
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "ai",
+      "sha": "7309a128ddb74a5a4506331ce6a1b88b55e369c4",
+      "path": "packages/ai/src/ui-message-stream/ui-message-chunks.ts",
+      "lines": "264-390",
+      "status": "verified",
+      "fileLines": 470
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "ai",
+      "sha": "7309a128ddb74a5a4506331ce6a1b88b55e369c4",
+      "path": "packages/ai/src/ui-message-stream/ui-message-chunks.ts",
+      "lines": "429-459",
+      "status": "verified",
+      "fileLines": 470
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "ai",
+      "sha": "7309a128ddb74a5a4506331ce6a1b88b55e369c4",
+      "path": "packages/ai/src/ui/validate-ui-messages.ts",
+      "lines": "322-360",
+      "status": "verified",
+      "fileLines": 622
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "ai",
+      "sha": "7309a128ddb74a5a4506331ce6a1b88b55e369c4",
+      "path": "packages/ai/src/tool-search/tool-search.ts",
+      "lines": "20-90",
+      "status": "verified",
+      "fileLines": 113
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "ai",
+      "sha": "7309a128ddb74a5a4506331ce6a1b88b55e369c4",
+      "path": "packages/react/src/mcp-apps/sandbox.ts",
+      "lines": "47-95",
+      "status": "verified",
+      "fileLines": 143
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "CopilotKit",
+      "sha": "922acb9a4d4d6708f43b92ede3b5a38c340d8671",
+      "path": "packages/react-core/package.json",
+      "lines": "36-49",
+      "status": "verified",
+      "fileLines": 173
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "CopilotKit",
+      "sha": "922acb9a4d4d6708f43b92ede3b5a38c340d8671",
+      "path": "packages/runtime/package.json",
+      "lines": "84-108",
+      "status": "verified",
+      "fileLines": 211
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "CopilotKit",
+      "sha": "922acb9a4d4d6708f43b92ede3b5a38c340d8671",
+      "path": "packages/core/package.json",
+      "lines": "44-56",
+      "status": "verified",
+      "fileLines": 74
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "CopilotKit",
+      "sha": "922acb9a4d4d6708f43b92ede3b5a38c340d8671",
+      "path": "packages/core/src/core/state-manager.ts",
+      "lines": "183-278",
+      "status": "verified",
+      "fileLines": 767
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "CopilotKit",
+      "sha": "922acb9a4d4d6708f43b92ede3b5a38c340d8671",
+      "path": "packages/core/src/agent.ts",
+      "lines": "296-381",
+      "status": "verified",
+      "fileLines": 1111
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "CopilotKit",
+      "sha": "922acb9a4d4d6708f43b92ede3b5a38c340d8671",
+      "path": "packages/react-core/src/v2/hooks/use-frontend-tool.tsx",
+      "lines": "19-52",
+      "status": "verified",
+      "fileLines": 57
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "CopilotKit",
+      "sha": "922acb9a4d4d6708f43b92ede3b5a38c340d8671",
+      "path": "packages/react-core/src/v2/hooks/use-component.tsx",
+      "lines": "59-85",
+      "status": "verified",
+      "fileLines": 92
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "CopilotKit",
+      "sha": "922acb9a4d4d6708f43b92ede3b5a38c340d8671",
+      "path": "packages/react-core/src/v2/hooks/use-render-tool.tsx",
+      "lines": "120-185",
+      "status": "verified",
+      "fileLines": 203
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "CopilotKit",
+      "sha": "922acb9a4d4d6708f43b92ede3b5a38c340d8671",
+      "path": "packages/react-core/src/v2/hooks/use-human-in-the-loop.tsx",
+      "lines": "13-32",
+      "status": "verified",
+      "fileLines": 141
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "CopilotKit",
+      "sha": "922acb9a4d4d6708f43b92ede3b5a38c340d8671",
+      "path": "packages/react-core/src/v2/hooks/use-interrupt.tsx",
+      "lines": "83-106",
+      "status": "verified",
+      "fileLines": 539
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "CopilotKit",
+      "sha": "922acb9a4d4d6708f43b92ede3b5a38c340d8671",
+      "path": "packages/shared/src/generative-ui/types.ts",
+      "lines": "1-13",
+      "status": "verified",
+      "fileLines": 317
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "CopilotKit",
+      "sha": "922acb9a4d4d6708f43b92ede3b5a38c340d8671",
+      "path": "packages/shared/src/generative-ui/types.ts",
+      "lines": "76-113",
+      "status": "verified",
+      "fileLines": 317
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "CopilotKit",
+      "sha": "922acb9a4d4d6708f43b92ede3b5a38c340d8671",
+      "path": "packages/a2ui-renderer/src/react-renderer/create-catalog.tsx",
+      "lines": "86-124",
+      "status": "verified",
+      "fileLines": 251
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "CopilotKit",
+      "sha": "922acb9a4d4d6708f43b92ede3b5a38c340d8671",
+      "path": "packages/react-core/src/v2/generative-ui/catalog.ts",
+      "lines": "103-147",
+      "status": "verified",
+      "fileLines": 180
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "CopilotKit",
+      "sha": "922acb9a4d4d6708f43b92ede3b5a38c340d8671",
+      "path": "packages/react-core/src/v2/generative-ui/GenerativeUISurface.tsx",
+      "lines": "43-52",
+      "status": "verified",
+      "fileLines": 138
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "CopilotKit",
+      "sha": "922acb9a4d4d6708f43b92ede3b5a38c340d8671",
+      "path": "packages/react-core/src/v2/components/OpenGenerativeUIRenderer.tsx",
+      "lines": "18-51",
+      "status": "verified",
+      "fileLines": 598
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "CopilotKit",
+      "sha": "922acb9a4d4d6708f43b92ede3b5a38c340d8671",
+      "path": "packages/mcp-apps-renderer/src/sandbox.ts",
+      "lines": "1-26",
+      "status": "verified",
+      "fileLines": 167
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "CopilotKit",
+      "sha": "922acb9a4d4d6708f43b92ede3b5a38c340d8671",
+      "path": "packages/mcp-apps-renderer/src/sandbox.ts",
+      "lines": "107-150",
+      "status": "verified",
+      "fileLines": 167
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "CopilotKit",
+      "sha": "922acb9a4d4d6708f43b92ede3b5a38c340d8671",
+      "path": "packages/react-core/src/v2/generative-ui/accessibility.ts",
+      "lines": "22-40",
+      "status": "verified",
+      "fileLines": 40
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/core/package.json",
+      "lines": "1-15",
+      "status": "verified",
+      "fileLines": 127
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/ai-sdk/package.json",
+      "lines": "1-16",
+      "status": "verified",
+      "fileLines": 107
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/generative-ui/package.json",
+      "lines": "1-15",
+      "status": "verified",
+      "fileLines": 140
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/ai-sdk/package.json",
+      "lines": "62-71",
+      "status": "verified",
+      "fileLines": 107
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/react-ag-ui/package.json",
+      "lines": "41-52",
+      "status": "verified",
+      "fileLines": 87
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/react-ag-ui/src/runtime/adapter/subscriber.ts",
+      "lines": "102-152",
+      "status": "verified",
+      "fileLines": 199
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/core/src/types/message.ts",
+      "lines": "439-447",
+      "status": "verified",
+      "fileLines": 660
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/core/src/types/message.ts",
+      "lines": "337-430",
+      "status": "verified",
+      "fileLines": 660
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/core/src/types/message.ts",
+      "lines": "449-520",
+      "status": "verified",
+      "fileLines": 660
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/core/src/types/message.ts",
+      "lines": "110-116",
+      "status": "verified",
+      "fileLines": 660
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/core/src/react/model-context/define-toolkit.ts",
+      "lines": "8-23",
+      "status": "verified",
+      "fileLines": 68
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/core/src/types/message.ts",
+      "lines": "381-415",
+      "status": "verified",
+      "fileLines": 660
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/react-ag-ui/src/runtime/adapter/tool-approval.ts",
+      "lines": "184-235",
+      "status": "verified",
+      "fileLines": 415
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/react-ag-ui/src/runtime/adapter/run-aggregator.ts",
+      "lines": "279-305",
+      "status": "verified",
+      "fileLines": 700
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/core/src/types/message.ts",
+      "lines": "118-165",
+      "status": "verified",
+      "fileLines": 660
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/generative-ui/src/types.ts",
+      "lines": "98-154",
+      "status": "verified",
+      "fileLines": 154
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/generative-ui/src/types.ts",
+      "lines": "148-154",
+      "status": "verified",
+      "fileLines": 154
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/generative-ui/src/actionRegistry.ts",
+      "lines": "18-74",
+      "status": "verified",
+      "fileLines": 88
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/generative-ui/package.json",
+      "lines": "15-66",
+      "status": "verified",
+      "fileLines": 140
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/markdown/src/react/Markdown.tsx",
+      "lines": "32-77",
+      "status": "verified",
+      "fileLines": 248
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/markdown/src/react/Markdown.tsx",
+      "lines": "225-248",
+      "status": "verified",
+      "fileLines": 248
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/safe-content-frame/src/index.ts",
+      "lines": "10-24",
+      "status": "verified",
+      "fileLines": 369
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/safe-content-frame/src/index.ts",
+      "lines": "199-231",
+      "status": "verified",
+      "fileLines": 369
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/safe-content-frame/src/index.ts",
+      "lines": "363-369",
+      "status": "verified",
+      "fileLines": 369
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/react/src/primitives/composer/ComposerInput.tsx",
+      "lines": "184-196",
+      "status": "verified",
+      "fileLines": 544
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/react/src/primitives/composer/ComposerCancel.ts",
+      "lines": "23-46",
+      "status": "verified",
+      "fileLines": 48
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/react/package.json",
+      "lines": "69-83",
+      "status": "verified",
+      "fileLines": 121
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/generative-ui/package.json",
+      "lines": "81-108",
+      "status": "verified",
+      "fileLines": 140
+    },
+    {
+      "evidence": "agent-frameworks.md",
+      "repo": "assistant-ui",
+      "sha": "f4f2c971b9ea5eba4a562c48050b9e23fe20dfbe",
+      "path": "packages/react-ag-ui/package.json",
+      "lines": "41-43",
+      "status": "verified",
+      "fileLines": 87
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "docs/src/about.md",
+      "lines": "3-22",
+      "status": "verified",
+      "fileLines": 25
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/2026-01-26/apps.mdx",
+      "lines": "265-287",
+      "status": "verified",
+      "fileLines": 1768
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/2026-01-26/apps.mdx",
+      "lines": "1562-1629",
+      "status": "verified",
+      "fileLines": 1768
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "src/spec.types.ts",
+      "lines": "23-39",
+      "status": "verified",
+      "fileLines": 955
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/2026-01-26/apps.mdx",
+      "lines": "1-14",
+      "status": "verified",
+      "fileLines": 1768
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/draft/apps.mdx",
+      "lines": "1-13",
+      "status": "verified",
+      "fileLines": 2984
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/client/src/index.ts",
+      "lines": "1-37",
+      "status": "verified",
+      "fileLines": 37
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/server/src/types.ts",
+      "lines": "29-60",
+      "status": "verified",
+      "fileLines": 60
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "docs/src/guide/mcp-apps.md",
+      "lines": "1-19",
+      "status": "verified",
+      "fileLines": 688
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/client/src/utils/app-host-utils.ts",
+      "lines": "123-150",
+      "status": "verified",
+      "fileLines": 150
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "src/app-bridge.ts",
+      "lines": "2403-2450",
+      "status": "verified",
+      "fileLines": 2483
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/2026-01-26/apps.mdx",
+      "lines": "395-402",
+      "status": "verified",
+      "fileLines": 1768
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/client/package.json",
+      "lines": "1-24",
+      "status": "verified",
+      "fileLines": 90
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/server/package.json",
+      "lines": "1-18",
+      "status": "verified",
+      "fileLines": 76
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/python/server/pyproject.toml",
+      "lines": "1-20",
+      "status": "verified",
+      "fileLines": 86
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/ruby/lib/mcp_ui_server/version.rb",
+      "lines": "1-5",
+      "status": "verified",
+      "fileLines": 5
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "package.json",
+      "lines": "1-42",
+      "status": "verified",
+      "fileLines": 142
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/2026-01-26/apps.mdx",
+      "lines": "1-50",
+      "status": "verified",
+      "fileLines": 1768
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "README.md",
+      "lines": "31-51",
+      "status": "verified",
+      "fileLines": 477
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/client/README.md",
+      "lines": "32-48",
+      "status": "verified",
+      "fileLines": 364
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "docs/src/about.md",
+      "lines": "3-23",
+      "status": "verified",
+      "fileLines": 25
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": ".github/workflows/ci.yml",
+      "lines": "1-56",
+      "status": "verified",
+      "fileLines": 299
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/server/src/index.ts",
+      "lines": "15-108",
+      "status": "verified",
+      "fileLines": 218
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/client/src/index.ts",
+      "lines": "12-37",
+      "status": "verified",
+      "fileLines": 37
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/client/src/components/AppRenderer.tsx",
+      "lines": "338-422",
+      "status": "verified",
+      "fileLines": 589
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/python/server/src/mcp_ui_server/core.py",
+      "lines": "75-145",
+      "status": "verified",
+      "fileLines": 257
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/ruby/lib/mcp_ui_server.rb",
+      "lines": "1-100",
+      "status": "verified",
+      "fileLines": 117
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/client/src/components/AppFrame.tsx",
+      "lines": "16-64",
+      "status": "verified",
+      "fileLines": 303
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "README.md",
+      "lines": "55-85",
+      "status": "verified",
+      "fileLines": 477
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/server/src/types.ts",
+      "lines": "7-48",
+      "status": "verified",
+      "fileLines": 60
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "docs/src/guide/mcp-apps.md",
+      "lines": "155-182",
+      "status": "verified",
+      "fileLines": 688
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/2026-01-26/apps.mdx",
+      "lines": "1584-1598",
+      "status": "verified",
+      "fileLines": 1768
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/client/src/utils/app-host-utils.ts",
+      "lines": "95-150",
+      "status": "verified",
+      "fileLines": 150
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/client/src/capabilities.ts",
+      "lines": "12-34",
+      "status": "verified",
+      "fileLines": 67
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/server/src/types.ts",
+      "lines": "50-60",
+      "status": "verified",
+      "fileLines": 60
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/server/src/utils.ts",
+      "lines": "183-204",
+      "status": "verified",
+      "fileLines": 241
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/server/src/index.ts",
+      "lines": "42-76",
+      "status": "verified",
+      "fileLines": 218
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/python/server/src/mcp_ui_server/core.py",
+      "lines": "101-130",
+      "status": "verified",
+      "fileLines": 257
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/ruby/lib/mcp_ui_server.rb",
+      "lines": "70-100",
+      "status": "verified",
+      "fileLines": 117
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "examples/external-url-demo/src/App.tsx",
+      "lines": "1-45",
+      "status": "verified",
+      "fileLines": 78
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/2026-01-26/apps.mdx",
+      "lines": "1562-1569",
+      "status": "verified",
+      "fileLines": 1768
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/ruby/README.md",
+      "lines": "140-162",
+      "status": "verified",
+      "fileLines": 183
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/ruby/lib/mcp_ui_server.rb",
+      "lines": "7-29",
+      "status": "verified",
+      "fileLines": 117
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "docs/src/guide/apps-sdk.md",
+      "lines": "1-15",
+      "status": "verified",
+      "fileLines": 166
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/client/src/components/AppRenderer.tsx",
+      "lines": "47-100",
+      "status": "verified",
+      "fileLines": 589
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/client/src/components/AppRenderer.tsx",
+      "lines": "368-422",
+      "status": "verified",
+      "fileLines": 589
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/client/src/components/AppFrame.tsx",
+      "lines": "192-227",
+      "status": "verified",
+      "fileLines": 303
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/client/src/components/AppFrame.tsx",
+      "lines": "272-288",
+      "status": "verified",
+      "fileLines": 303
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/client/src/components/AppRenderer.tsx",
+      "lines": "541-560",
+      "status": "verified",
+      "fileLines": 589
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/client/src/components/AppRenderer.tsx",
+      "lines": "330-334",
+      "status": "verified",
+      "fileLines": 589
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/client/src/components/AppRenderer.tsx",
+      "lines": "437-446",
+      "status": "verified",
+      "fileLines": 589
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/client/src/components/AppFrame.tsx",
+      "lines": "250-270",
+      "status": "verified",
+      "fileLines": 303
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/client/src/components/AppFrame.tsx",
+      "lines": "45-64",
+      "status": "verified",
+      "fileLines": 303
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/client/src/utils/app-host-utils.ts",
+      "lines": "19-34",
+      "status": "verified",
+      "fileLines": 150
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/client/src/components/AppRenderer.tsx",
+      "lines": "345-384",
+      "status": "verified",
+      "fileLines": 589
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/client/scripts/proxy/index.html",
+      "lines": "31-102",
+      "status": "verified",
+      "fileLines": 130
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/server/src/utils.ts",
+      "lines": "4-75",
+      "status": "verified",
+      "fileLines": 241
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/server/src/utils.ts",
+      "lines": "89-145",
+      "status": "verified",
+      "fileLines": 241
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/client/src/utils/app-host-utils.ts",
+      "lines": "137-149",
+      "status": "verified",
+      "fileLines": 150
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "pnpm-lock.yaml",
+      "lines": "331-341",
+      "status": "verified",
+      "fileLines": 17536
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "pnpm-lock.yaml",
+      "lines": "386-393",
+      "status": "verified",
+      "fileLines": 17536
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/server/src/index.ts",
+      "lines": "116-211",
+      "status": "verified",
+      "fileLines": 218
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/client/src/components/AppRenderer.tsx",
+      "lines": "411-422",
+      "status": "verified",
+      "fileLines": 589
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "LICENSE",
+      "lines": "1-6",
+      "status": "verified",
+      "fileLines": 201
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "README.md",
+      "lines": "157-176",
+      "status": "verified",
+      "fileLines": 284
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "README.md",
+      "lines": "170-176",
+      "status": "verified",
+      "fileLines": 284
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "package.json",
+      "lines": "15-42",
+      "status": "verified",
+      "fileLines": 142
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "package.json",
+      "lines": "108-140",
+      "status": "verified",
+      "fileLines": 142
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "docs/migrate-to-2.md",
+      "lines": "1-60",
+      "status": "verified",
+      "fileLines": 130
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/2026-01-26/apps.mdx",
+      "lines": "55-113",
+      "status": "verified",
+      "fileLines": 1768
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/2026-01-26/apps.mdx",
+      "lines": "243-287",
+      "status": "verified",
+      "fileLines": 1768
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "src/spec.types.ts",
+      "lines": "649-789",
+      "status": "verified",
+      "fileLines": 955
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/draft/apps.mdx",
+      "lines": "280-313",
+      "status": "verified",
+      "fileLines": 2984
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "examples/basic-host/src/implementation.ts",
+      "lines": "183-206",
+      "status": "verified",
+      "fileLines": 524
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/2026-01-26/apps.mdx",
+      "lines": "319-402",
+      "status": "verified",
+      "fileLines": 1768
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/draft/apps.mdx",
+      "lines": "450-547",
+      "status": "verified",
+      "fileLines": 2984
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/draft/apps.mdx",
+      "lines": "2958-2964",
+      "status": "verified",
+      "fileLines": 2984
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "src/server/index.ts",
+      "lines": "301-335",
+      "status": "verified",
+      "fileLines": 555
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "src/server/index.ts",
+      "lines": "480-496",
+      "status": "verified",
+      "fileLines": 555
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "src/server/index.ts",
+      "lines": "545-557",
+      "status": "verified-manual-line-trim",
+      "fileLines": 555,
+      "note": "Claim verified in the same file; subagent line range exceeded EOF by 1-2 lines and will be corrected in the consolidated report."
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "src/spec.types.ts",
+      "lines": "150-317",
+      "status": "verified",
+      "fileLines": 955
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "src/spec.types.ts",
+      "lines": "478-637",
+      "status": "verified",
+      "fileLines": 955
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/2026-01-26/apps.mdx",
+      "lines": "1272-1389",
+      "status": "verified",
+      "fileLines": 1768
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/2026-01-26/apps.mdx",
+      "lines": "1104-1230",
+      "status": "verified",
+      "fileLines": 1768
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/2026-01-26/apps.mdx",
+      "lines": "1040-1102",
+      "status": "verified",
+      "fileLines": 1768
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/2026-01-26/apps.mdx",
+      "lines": "470-487",
+      "status": "verified",
+      "fileLines": 1768
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "src/spec.types.ts",
+      "lines": "232-259",
+      "status": "verified",
+      "fileLines": 955
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/draft/apps.mdx",
+      "lines": "1244-1586",
+      "status": "verified",
+      "fileLines": 2984
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/draft/apps.mdx",
+      "lines": "1995-2033",
+      "status": "verified",
+      "fileLines": 2984
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/draft/apps.mdx",
+      "lines": "2035-2198",
+      "status": "verified",
+      "fileLines": 2984
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "src/app-bridge.ts",
+      "lines": "2403-2479",
+      "status": "verified",
+      "fileLines": 2483
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/draft/apps.mdx",
+      "lines": "2194-2198",
+      "status": "verified",
+      "fileLines": 2984
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "src/spec.types.ts",
+      "lines": "340-420",
+      "status": "verified",
+      "fileLines": 955
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "src/spec.types.ts",
+      "lines": "494-637",
+      "status": "verified",
+      "fileLines": 955
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/2026-01-26/apps.mdx",
+      "lines": "669-733",
+      "status": "verified",
+      "fileLines": 1768
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "src/app.ts",
+      "lines": "145-177",
+      "status": "verified",
+      "fileLines": 2436
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "src/app-bridge.ts",
+      "lines": "403-408",
+      "status": "verified",
+      "fileLines": 2483
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "src/app-bridge.ts",
+      "lines": "2003-2048",
+      "status": "verified",
+      "fileLines": 2483
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/draft/apps.mdx",
+      "lines": "615-684",
+      "status": "verified",
+      "fileLines": 2984
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "src/message-transport.ts",
+      "lines": "71-134",
+      "status": "verified",
+      "fileLines": 188
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "examples/basic-host/src/sandbox.ts",
+      "lines": "1-45",
+      "status": "verified",
+      "fileLines": 137
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "examples/basic-host/src/sandbox.ts",
+      "lines": "69-137",
+      "status": "verified",
+      "fileLines": 137
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/2026-01-26/apps.mdx",
+      "lines": "272-288",
+      "status": "verified",
+      "fileLines": 1768
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/2026-01-26/apps.mdx",
+      "lines": "1723-1758",
+      "status": "verified",
+      "fileLines": 1768
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "examples/basic-host/serve.ts",
+      "lines": "67-103",
+      "status": "verified",
+      "fileLines": 150
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "src/spec.types.ts",
+      "lines": "743-774",
+      "status": "verified",
+      "fileLines": 955
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/2026-01-26/apps.mdx",
+      "lines": "1680-1763",
+      "status": "verified",
+      "fileLines": 1768
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/draft/apps.mdx",
+      "lines": "2881-2956",
+      "status": "verified",
+      "fileLines": 2984
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "docs/authorization.md",
+      "lines": "1-55",
+      "status": "verified",
+      "fileLines": 211
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "docs/authorization.md",
+      "lines": "160-199",
+      "status": "verified",
+      "fileLines": 211
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "src/app.ts",
+      "lines": "154-166",
+      "status": "verified",
+      "fileLines": 2436
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "src/app-bridge.ts",
+      "lines": "577-605",
+      "status": "verified",
+      "fileLines": 2483
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/draft/apps.mdx",
+      "lines": "2403-2447",
+      "status": "verified",
+      "fileLines": 2984
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "src/spec.types.ts",
+      "lines": "526-590",
+      "status": "verified",
+      "fileLines": 955
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/draft/apps.mdx",
+      "lines": "2463-2489",
+      "status": "verified",
+      "fileLines": 2984
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "docs/migrate_from_openai_apps.md",
+      "lines": "20-66",
+      "status": "verified",
+      "fileLines": 425
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "specification/draft/apps.mdx",
+      "lines": "2965-2973",
+      "status": "verified",
+      "fileLines": 2984
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "src/styles.ts",
+      "lines": "164-198",
+      "status": "verified",
+      "fileLines": 224
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "LICENSE",
+      "lines": "1-6",
+      "status": "verified",
+      "fileLines": 216
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "LICENSE",
+      "lines": "190-215",
+      "status": "verified",
+      "fileLines": 216
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "package.json",
+      "lines": "1-13",
+      "status": "verified",
+      "fileLines": 142
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "docs/src/guide/mcp-apps.md",
+      "lines": "184-206",
+      "status": "verified",
+      "fileLines": 688
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "mcp-ui",
+      "sha": "2b10490910943640deeb2d9012ad417d4c0e9025",
+      "path": "sdks/typescript/server/src/types.ts",
+      "lines": "29-45",
+      "status": "verified",
+      "fileLines": 60
+    },
+    {
+      "evidence": "mcp-ui-vendors.md",
+      "repo": "ext-apps",
+      "sha": "28501ce9f6db6f3adf170915ebdbb2dac6915da3",
+      "path": "docs/migrate-to-2.md",
+      "lines": "7-60",
+      "status": "verified",
+      "fileLines": 130
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "README.md",
+      "lines": "29-37",
+      "status": "verified",
+      "fileLines": 186
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "README.md",
+      "lines": "82-102",
+      "status": "verified",
+      "fileLines": 186
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/versions.json",
+      "lines": "3-22",
+      "status": "verified",
+      "fileLines": 25
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/v1_0/docs/a2ui_protocol.md",
+      "lines": "11-16",
+      "status": "verified",
+      "fileLines": 1727
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "conformance/README.md",
+      "lines": "1-27",
+      "status": "verified",
+      "fileLines": 260
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "README.md",
+      "lines": "128-159",
+      "status": "verified",
+      "fileLines": 186
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "conformance/README.md",
+      "lines": "14-16",
+      "status": "verified",
+      "fileLines": 260
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "README.md",
+      "lines": "49-54",
+      "status": "verified",
+      "fileLines": 186
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/v1_0/json/agent_to_renderer.json",
+      "lines": "1-14",
+      "status": "verified",
+      "fileLines": 218
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/v1_0/json/renderer_to_agent.json",
+      "lines": "168-180",
+      "status": "verified",
+      "fileLines": 182
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/v1_0/json/agent_to_renderer.json",
+      "lines": "16-63",
+      "status": "verified",
+      "fileLines": 218
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/v1_0/json/common_types.json",
+      "lines": "49-74",
+      "status": "verified",
+      "fileLines": 407
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/v1_0/json/common_types.json",
+      "lines": "75-104",
+      "status": "verified",
+      "fileLines": 407
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/v1_0/json/common_types.json",
+      "lines": "105-156",
+      "status": "verified",
+      "fileLines": 407
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/v1_0/json/agent_to_renderer_list_wrapper.json",
+      "lines": "1-14",
+      "status": "verified",
+      "fileLines": 14
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/v1_0/json/renderer_data_model.json",
+      "lines": "1-21",
+      "status": "verified",
+      "fileLines": 22
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/v1_0/json/catalog_definition.json",
+      "lines": "44-83",
+      "status": "verified",
+      "fileLines": 306
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/v1_0/docs/a2ui_protocol.md",
+      "lines": "85-98",
+      "status": "verified",
+      "fileLines": 1727
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/v1_0/docs/a2ui_protocol.md",
+      "lines": "784-792",
+      "status": "verified",
+      "fileLines": 1727
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/v1_0/docs/a2ui_protocol.md",
+      "lines": "1715-1715",
+      "status": "verified",
+      "fileLines": 1727
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/v1_0/docs/a2ui_protocol.md",
+      "lines": "1036-1056",
+      "status": "verified",
+      "fileLines": 1727
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/v1_0/docs/a2ui_protocol.md",
+      "lines": "285-301",
+      "status": "verified",
+      "fileLines": 1727
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/v1_0/docs/a2ui_protocol.md",
+      "lines": "318-324",
+      "status": "verified",
+      "fileLines": 1727
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/v1_0/docs/a2ui_protocol.md",
+      "lines": "1101-1108",
+      "status": "verified",
+      "fileLines": 1727
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/v1_0/docs/a2ui_protocol.md",
+      "lines": "1238-1293",
+      "status": "verified",
+      "fileLines": 1727
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/v1_0/json/common_types.json",
+      "lines": "318-363",
+      "status": "verified",
+      "fileLines": 407
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/v1_0/docs/a2ui_protocol.md",
+      "lines": "1110-1162",
+      "status": "verified",
+      "fileLines": 1727
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/v1_0/json/agent_capabilities.json",
+      "lines": "5-25",
+      "status": "verified",
+      "fileLines": 26
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/v1_0/json/renderer_capabilities.json",
+      "lines": "5-29",
+      "status": "verified",
+      "fileLines": 30
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "typescript/agents/a2ui_agent/src/inference-formats/direct-json/prompt-generator.ts",
+      "lines": "45-118",
+      "status": "verified",
+      "fileLines": 180
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "conformance/README.md",
+      "lines": "29-44",
+      "status": "verified",
+      "fileLines": 260
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/v1_0/docs/a2ui_protocol.md",
+      "lines": "589-607",
+      "status": "verified",
+      "fileLines": 1727
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/v1_0/docs/a2ui_protocol.md",
+      "lines": "304-333",
+      "status": "verified",
+      "fileLines": 1727
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/v1_0/json/common_types.json",
+      "lines": "16-39",
+      "status": "verified",
+      "fileLines": 407
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/v1_0/docs/a2ui_protocol.md",
+      "lines": "530-537",
+      "status": "verified",
+      "fileLines": 1727
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/proposals/url_security_policy.md",
+      "lines": "1-15",
+      "status": "verified",
+      "fileLines": 150
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "conformance/README.md",
+      "lines": "23-23",
+      "status": "verified",
+      "fileLines": 260
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "typescript/core/web_core/src/common/sanitize_media_url.ts",
+      "lines": "17-49",
+      "status": "verified",
+      "fileLines": 50
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "README.md",
+      "lines": "114-159",
+      "status": "verified",
+      "fileLines": 186
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "typescript/core/web_core/package.json",
+      "lines": "1-4",
+      "status": "verified",
+      "fileLines": 320
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "python/a2ui_core/pyproject.toml",
+      "lines": "40-60",
+      "status": "verified",
+      "fileLines": 83
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/v1_0/docs/a2ui_protocol.md",
+      "lines": "1645-1715",
+      "status": "verified",
+      "fileLines": 1727
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/v1_0/docs/a2ui_protocol.md",
+      "lines": "1576-1598",
+      "status": "verified",
+      "fileLines": 1727
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "specification/v1_0/docs/a2ui_protocol.md",
+      "lines": "1627-1641",
+      "status": "verified",
+      "fileLines": 1727
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "typescript/core/web_core/src/state/surface-model.ts",
+      "lines": "154-220",
+      "status": "verified",
+      "fileLines": 903
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "a2ui",
+      "sha": "929c45ed134fd725ac6448bed7a6d825ec7bb10b",
+      "path": "README.md",
+      "lines": "181-186",
+      "status": "verified",
+      "fileLines": 186
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "README.md",
+      "lines": "10-22",
+      "status": "verified",
+      "fileLines": 225
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "packages/core/package.json",
+      "lines": "1-5",
+      "status": "verified",
+      "fileLines": 62
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "CHANGELOG.md",
+      "lines": "3-45",
+      "status": "verified",
+      "fileLines": 294
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "packages/core/src/types.ts",
+      "lines": "209-220",
+      "status": "verified",
+      "fileLines": 1419
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "apps/web/content/docs/specs.mdx",
+      "lines": "5-16",
+      "status": "verified",
+      "fileLines": 316
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "packages/core/src/schema.ts",
+      "lines": "19-120",
+      "status": "verified",
+      "fileLines": 1956
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "README.md",
+      "lines": "24-60",
+      "status": "verified",
+      "fileLines": 225
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "Package.swift",
+      "lines": "12-43",
+      "status": "verified",
+      "fileLines": 73
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "apps/web/content/docs/renderers.mdx",
+      "lines": "294-314",
+      "status": "verified",
+      "fileLines": 405
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "packages/core/src/types.ts",
+      "lines": "209-225",
+      "status": "verified",
+      "fileLines": 1419
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "packages/core/src/types.ts",
+      "lines": "56-82",
+      "status": "verified",
+      "fileLines": 1419
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "packages/react/src/schema.ts",
+      "lines": "16-65",
+      "status": "verified",
+      "fileLines": 240
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "apps/web/content/docs/data-binding.mdx",
+      "lines": "231-284",
+      "status": "verified",
+      "fileLines": 310
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "packages/core/src/schema.ts",
+      "lines": "131-149",
+      "status": "verified",
+      "fileLines": 1956
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "packages/core/src/types.ts",
+      "lines": "475-545",
+      "status": "verified",
+      "fileLines": 1419
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "packages/core/src/types.ts",
+      "lines": "699-823",
+      "status": "verified",
+      "fileLines": 1419
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "packages/core/src/types.ts",
+      "lines": "1372-1392",
+      "status": "verified",
+      "fileLines": 1419
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "apps/web/content/docs/streaming.mdx",
+      "lines": "108-167",
+      "status": "verified",
+      "fileLines": 170
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "packages/core/src/edit-modes.ts",
+      "lines": "1-67",
+      "status": "verified",
+      "fileLines": 316
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "packages/core/src/types.ts",
+      "lines": "227-255",
+      "status": "verified",
+      "fileLines": 1419
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "packages/core/src/actions.ts",
+      "lines": "42-63",
+      "status": "verified",
+      "fileLines": 480
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "packages/react/src/schema.ts",
+      "lines": "67-99",
+      "status": "verified",
+      "fileLines": 240
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "packages/core/src/actions.ts",
+      "lines": "390-438",
+      "status": "verified",
+      "fileLines": 480
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "packages/core/src/schema.ts",
+      "lines": "488-508",
+      "status": "verified",
+      "fileLines": 1956
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "packages/core/src/spec-validator.ts",
+      "lines": "191-258",
+      "status": "verified",
+      "fileLines": 629
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "packages/core/src/spec-validator.ts",
+      "lines": "500-613",
+      "status": "verified",
+      "fileLines": 629
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "packages/core/src/schema.ts",
+      "lines": "95-120",
+      "status": "verified",
+      "fileLines": 1956
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "apps/web/content/docs/skills.mdx",
+      "lines": "1-62",
+      "status": "verified",
+      "fileLines": 164
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "packages/core/src/props.ts",
+      "lines": "318-339",
+      "status": "verified",
+      "fileLines": 464
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "apps/web/content/docs/renderers.mdx",
+      "lines": "359-405",
+      "status": "verified",
+      "fileLines": 405
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "packages/core/src/url.ts",
+      "lines": "87-127",
+      "status": "verified",
+      "fileLines": 167
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "packages/react/src/renderer.tsx",
+      "lines": "724-752",
+      "status": "verified",
+      "fileLines": 1423
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "packages/core/src/types.ts",
+      "lines": "59-82",
+      "status": "verified",
+      "fileLines": 1419
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "packages/shadcn/src/catalog.ts",
+      "lines": "194-203",
+      "status": "verified",
+      "fileLines": 512
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "packages/react/package.json",
+      "lines": "70-73",
+      "status": "verified",
+      "fileLines": 74
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "apps/web/content/docs/installation.mdx",
+      "lines": "5-13",
+      "status": "verified",
+      "fileLines": 73
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "Package.swift",
+      "lines": "4-23",
+      "status": "verified",
+      "fileLines": 73
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "package.json",
+      "lines": "26-29",
+      "status": "verified",
+      "fileLines": 68
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "apps/web/content/docs/custom-schema.mdx",
+      "lines": "219-260",
+      "status": "verified",
+      "fileLines": 300
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "packages/core/src/validation.ts",
+      "lines": "388-400",
+      "status": "verified",
+      "fileLines": 561
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "packages/core/src/state-store.ts",
+      "lines": "20-83",
+      "status": "verified",
+      "fileLines": 338
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "README.md",
+      "lines": "50-58",
+      "status": "verified",
+      "fileLines": 72
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "VISION.md",
+      "lines": "3-29",
+      "status": "verified",
+      "fileLines": 255
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "docs/getting-started/installation.mdx",
+      "lines": "29-73",
+      "status": "verified",
+      "fileLines": 73
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "renderer/package.json",
+      "lines": "26-74",
+      "status": "verified",
+      "fileLines": 95
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "renderer/src/components/registry.ts",
+      "lines": "1-29",
+      "status": "verified",
+      "fileLines": 324
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "renderer/src/app.tsx",
+      "lines": "1-12",
+      "status": "verified",
+      "fileLines": 336
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "docs/concepts/generative-ui.mdx",
+      "lines": "8-17",
+      "status": "verified",
+      "fileLines": 129
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "src/prefab_ui/app.py",
+      "lines": "44-47",
+      "status": "verified",
+      "fileLines": 581
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "src/prefab_ui/app.py",
+      "lines": "366-468",
+      "status": "verified",
+      "fileLines": 581
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "src/prefab_ui/components/base.py",
+      "lines": "251-307",
+      "status": "verified",
+      "fileLines": 478
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "src/prefab_ui/components/base.py",
+      "lines": "377-423",
+      "status": "verified",
+      "fileLines": 478
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "src/prefab_ui/app.py",
+      "lines": "273-282",
+      "status": "verified",
+      "fileLines": 581
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "renderer/src/renderer.tsx",
+      "lines": "82-128",
+      "status": "verified",
+      "fileLines": 741
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "src/prefab_ui/app_tools.py",
+      "lines": "82-128",
+      "status": "verified",
+      "fileLines": 229
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "docs/protocol/overview.mdx",
+      "lines": "8-29",
+      "status": "verified",
+      "fileLines": 140
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "renderer/src/shared-app-utils.ts",
+      "lines": "12-14",
+      "status": "verified",
+      "fileLines": 43
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "renderer/src/app.tsx",
+      "lines": "170-225",
+      "status": "verified",
+      "fileLines": 336
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "dev-docs/generative-ui-architecture.md",
+      "lines": "79-93",
+      "status": "verified",
+      "fileLines": 147
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "renderer/src/pyodide/executor.ts",
+      "lines": "283-369",
+      "status": "verified",
+      "fileLines": 396
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "dev-docs/generative-ui-architecture.md",
+      "lines": "33-44",
+      "status": "verified",
+      "fileLines": 147
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "renderer/src/contract.test.ts",
+      "lines": "1-107",
+      "status": "verified",
+      "fileLines": 150
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "renderer/src/schemas/actions.ts",
+      "lines": "180-252",
+      "status": "verified",
+      "fileLines": 272
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "renderer/src/actions.ts",
+      "lines": "679-715",
+      "status": "verified",
+      "fileLines": 716
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "docs/concepts/core-concepts.mdx",
+      "lines": "71-97",
+      "status": "verified",
+      "fileLines": 119
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "renderer/src/state.ts",
+      "lines": "151-191",
+      "status": "verified",
+      "fileLines": 197
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "renderer/src/validation.ts",
+      "lines": "17-95",
+      "status": "verified",
+      "fileLines": 95
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "src/prefab_ui/generative.py",
+      "lines": "157-237",
+      "status": "verified",
+      "fileLines": 385
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "src/prefab_ui/generative.py",
+      "lines": "240-279",
+      "status": "verified",
+      "fileLines": 385
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "docs/concepts/generative-ui.mdx",
+      "lines": "120-129",
+      "status": "verified",
+      "fileLines": 129
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "src/prefab_ui/sandbox/runner.js",
+      "lines": "139-145",
+      "status": "verified",
+      "fileLines": 194
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "docs/concepts/generative-ui.mdx",
+      "lines": "40-86",
+      "status": "verified",
+      "fileLines": 129
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "renderer/src/expression.ts",
+      "lines": "1-21",
+      "status": "verified",
+      "fileLines": 712
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "docs/concepts/custom-handlers.mdx",
+      "lines": "9-12",
+      "status": "verified",
+      "fileLines": 381
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "src/prefab_ui/app.py",
+      "lines": "473-579",
+      "status": "verified",
+      "fileLines": 581
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "src/prefab_ui/components/base.py",
+      "lines": "281-295",
+      "status": "verified",
+      "fileLines": 478
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "renderer/src/accessibility.ts",
+      "lines": "1-25",
+      "status": "verified",
+      "fileLines": 25
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "pyproject.toml",
+      "lines": "1-8",
+      "status": "verified",
+      "fileLines": 132
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "src/prefab_ui/renderer/__init__.py",
+      "lines": "79-130",
+      "status": "verified",
+      "fileLines": 289
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "pyproject.toml",
+      "lines": "60-80",
+      "status": "verified",
+      "fileLines": 132
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "renderer/src/app.tsx",
+      "lines": "176-220",
+      "status": "verified",
+      "fileLines": 336
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "pyproject.toml",
+      "lines": "1-9",
+      "status": "verified",
+      "fileLines": 132
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "json-render",
+      "sha": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "path": "apps/web/content/docs/a2ui.mdx",
+      "lines": "7-63",
+      "status": "verified",
+      "fileLines": 284
+    },
+    {
+      "evidence": "schema-vendors.md",
+      "repo": "prefab",
+      "sha": "5f47cbb8abdbdcbe86bc55b53b44b7dcce24cc66",
+      "path": "VISION.md",
+      "lines": "120-126",
+      "status": "verified",
+      "fileLines": 255
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "package.json",
+      "lines": "2-20",
+      "status": "verified",
+      "fileLines": 36
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/package.json",
+      "lines": "2-19",
+      "status": "verified",
+      "fileLines": 79
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "package.json",
+      "lines": "12-20",
+      "status": "verified",
+      "fileLines": 36
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "src/app/api/copilotkit/route.ts",
+      "lines": "11-27",
+      "status": "verified",
+      "fileLines": 43
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/main.ts",
+      "lines": "7-18",
+      "status": "verified",
+      "fileLines": 209
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/main.ts",
+      "lines": "139-160",
+      "status": "verified",
+      "fileLines": 209
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/main.ts",
+      "lines": "188-203",
+      "status": "verified",
+      "fileLines": 209
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/package.json",
+      "lines": "32-44",
+      "status": "verified",
+      "fileLines": 79
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/mcp-app.tsx",
+      "lines": "523-610",
+      "status": "verified",
+      "fileLines": 1545
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/checkpoint-store.ts",
+      "lines": "5-24",
+      "status": "verified",
+      "fileLines": 291
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/checkpoint-store.ts",
+      "lines": "60-83",
+      "status": "verified",
+      "fileLines": 291
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/checkpoint-store.ts",
+      "lines": "226-291",
+      "status": "verified",
+      "fileLines": 291
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/server.ts",
+      "lines": "410-427",
+      "status": "verified",
+      "fileLines": 779
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/server.ts",
+      "lines": "432-462",
+      "status": "verified",
+      "fileLines": 779
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/server.ts",
+      "lines": "464-519",
+      "status": "verified",
+      "fileLines": 779
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/server.ts",
+      "lines": "526-590",
+      "status": "verified",
+      "fileLines": 779
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/server.ts",
+      "lines": "598-684",
+      "status": "verified",
+      "fileLines": 779
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/server.ts",
+      "lines": "687-710",
+      "status": "verified",
+      "fileLines": 779
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/server.ts",
+      "lines": "712-731",
+      "status": "verified",
+      "fileLines": 779
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "src/app/page.tsx",
+      "lines": "253-300",
+      "status": "verified",
+      "fileLines": 732
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/server.ts",
+      "lines": "464-504",
+      "status": "verified",
+      "fileLines": 779
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/server.ts",
+      "lines": "733-765",
+      "status": "verified",
+      "fileLines": 779
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/mcp-app.tsx",
+      "lines": "1175-1200",
+      "status": "verified",
+      "fileLines": 1545
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/mcp-app.tsx",
+      "lines": "1201-1292",
+      "status": "verified",
+      "fileLines": 1545
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/edit-context.ts",
+      "lines": "92-123",
+      "status": "verified",
+      "fileLines": 123
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "src/app/workspace/[id]/page.tsx",
+      "lines": "223-246",
+      "status": "verified",
+      "fileLines": 451
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "src/app/page.tsx",
+      "lines": "483-523",
+      "status": "verified",
+      "fileLines": 732
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/mcp-app.tsx",
+      "lines": "1329-1346",
+      "status": "verified",
+      "fileLines": 1545
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "src/app/layout.tsx",
+      "lines": "25-29",
+      "status": "verified",
+      "fileLines": 32
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "src/skills/index.ts",
+      "lines": "14-22",
+      "status": "verified",
+      "fileLines": 22
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "src/app/page.tsx",
+      "lines": "459-476",
+      "status": "verified",
+      "fileLines": 732
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/server.ts",
+      "lines": "286-300",
+      "status": "verified",
+      "fileLines": 779
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/server.ts",
+      "lines": "439-443",
+      "status": "verified",
+      "fileLines": 779
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/server.ts",
+      "lines": "508-519",
+      "status": "verified",
+      "fileLines": 779
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/manifest.json",
+      "lines": "26-35",
+      "status": "verified",
+      "fileLines": 44
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/checkpoint-store.ts",
+      "lines": "11-24",
+      "status": "verified",
+      "fileLines": 291
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/checkpoint-store.ts",
+      "lines": "69-90",
+      "status": "verified",
+      "fileLines": 291
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/mcp-app.tsx",
+      "lines": "240-295",
+      "status": "verified",
+      "fileLines": 1545
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/main.ts",
+      "lines": "26-47",
+      "status": "verified",
+      "fileLines": 209
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/main.ts",
+      "lines": "51-138",
+      "status": "verified",
+      "fileLines": 209
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "src/app/api/checkpoint/[id]/route.ts",
+      "lines": "5-56",
+      "status": "verified",
+      "fileLines": 56
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/mcp-app.tsx",
+      "lines": "1320-1344",
+      "status": "verified",
+      "fileLines": 1545
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/server.ts",
+      "lines": "439-465",
+      "status": "verified",
+      "fileLines": 779
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/src/mcp-app.tsx",
+      "lines": "274-295",
+      "status": "verified",
+      "fileLines": 1545
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "package.json",
+      "lines": "5-10",
+      "status": "verified",
+      "fileLines": 36
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/package.json",
+      "lines": "20-30",
+      "status": "verified",
+      "fileLines": 79
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "server/package.json",
+      "lines": "58-70",
+      "status": "verified",
+      "fileLines": 79
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "excalidraw-studio",
+      "sha": "710ea8818ccab07cd5a84832caebe2fe06b60f7b",
+      "path": "LICENSE",
+      "lines": "1-21",
+      "status": "verified",
+      "fileLines": 21
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "README.md",
+      "lines": "22-35",
+      "status": "verified",
+      "fileLines": 459
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "README.md",
+      "lines": "99-112",
+      "status": "verified",
+      "fileLines": 459
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/react/package.json",
+      "lines": "31-37",
+      "status": "verified",
+      "fileLines": 66
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/ag-ui/package.json",
+      "lines": "31-38",
+      "status": "verified",
+      "fileLines": 66
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/ai-sdk/package.json",
+      "lines": "31-38",
+      "status": "verified",
+      "fileLines": 63
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "package.json",
+      "lines": "20-28",
+      "status": "verified-manual-line-trim",
+      "fileLines": 27,
+      "note": "Claim verified in the same file; subagent line range exceeded EOF by 1-2 lines and will be corrected in the consolidated report."
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": ".github/workflows/ci.yml",
+      "lines": "17-26",
+      "status": "verified",
+      "fileLines": 26
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/react/src/prose.tsx",
+      "lines": "1-12",
+      "status": "verified",
+      "fileLines": 133
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/react/src/prose.tsx",
+      "lines": "47-64",
+      "status": "verified",
+      "fileLines": 133
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/core/src/types.ts",
+      "lines": "17-40",
+      "status": "verified",
+      "fileLines": 86
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/core/src/types.ts",
+      "lines": "57-80",
+      "status": "verified",
+      "fileLines": 86
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/core/src/parser.ts",
+      "lines": "6-31",
+      "status": "verified",
+      "fileLines": 400
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/core/src/parser.ts",
+      "lines": "61-157",
+      "status": "verified",
+      "fileLines": 400
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/core/src/tokenizer.ts",
+      "lines": "22-117",
+      "status": "verified",
+      "fileLines": 187
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/core/src/registry.ts",
+      "lines": "5-40",
+      "status": "verified",
+      "fileLines": 104
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/core/src/create-registry.ts",
+      "lines": "5-15",
+      "status": "verified",
+      "fileLines": 16
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/react/src/component.ts",
+      "lines": "10-29",
+      "status": "verified",
+      "fileLines": 29
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/core/src/definitions.ts",
+      "lines": "322-380",
+      "status": "verified",
+      "fileLines": 380
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/core/src/types.ts",
+      "lines": "43-55",
+      "status": "verified",
+      "fileLines": 86
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/core/src/prompt.ts",
+      "lines": "4-100",
+      "status": "verified",
+      "fileLines": 235
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/core/src/components/data.ts",
+      "lines": "36-109",
+      "status": "verified",
+      "fileLines": 343
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/core/src/parser.ts",
+      "lines": "167-180",
+      "status": "verified",
+      "fileLines": 400
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/core/tests/parser.test.ts",
+      "lines": "474-508",
+      "status": "verified",
+      "fileLines": 564
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/react/src/use-renderer.ts",
+      "lines": "24-32",
+      "status": "verified",
+      "fileLines": 195
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/react/src/use-renderer.ts",
+      "lines": "91-170",
+      "status": "verified",
+      "fileLines": 195
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/core/src/registry.ts",
+      "lines": "59-65",
+      "status": "verified",
+      "fileLines": 104
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/core/src/definitions.ts",
+      "lines": "193-203",
+      "status": "verified",
+      "fileLines": 380
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/web-components/src/element.ts",
+      "lines": "32-48",
+      "status": "verified",
+      "fileLines": 278
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/web-components/src/element.ts",
+      "lines": "139-177",
+      "status": "verified",
+      "fileLines": 278
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/web-components/tests/element.test.ts",
+      "lines": "83-180",
+      "status": "verified",
+      "fileLines": 721
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/core/src/types.ts",
+      "lines": "34-40",
+      "status": "verified",
+      "fileLines": 86
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/react/src/components/interactive.tsx",
+      "lines": "10-47",
+      "status": "verified",
+      "fileLines": 395
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/react/src/components/interactive.tsx",
+      "lines": "325-395",
+      "status": "verified",
+      "fileLines": 395
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/ag-ui/src/index.ts",
+      "lines": "49-85",
+      "status": "verified",
+      "fileLines": 180
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/ag-ui/src/index.ts",
+      "lines": "88-174",
+      "status": "verified",
+      "fileLines": 180
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/ai-sdk/src/mdoc-message.tsx",
+      "lines": "21-60",
+      "status": "verified",
+      "fileLines": 60
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/langchain/src/index.ts",
+      "lines": "54-105",
+      "status": "verified",
+      "fileLines": 105
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/core/src/prose.ts",
+      "lines": "35-55",
+      "status": "verified",
+      "fileLines": 186
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/react/src/prose.tsx",
+      "lines": "35-43",
+      "status": "verified",
+      "fileLines": 133
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/core/src/attributes.ts",
+      "lines": "1-32",
+      "status": "verified",
+      "fileLines": 156
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/react/tests/components.test.tsx",
+      "lines": "515-636",
+      "status": "verified",
+      "fileLines": 696
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/react/src/components/layout.tsx",
+      "lines": "28-113",
+      "status": "verified",
+      "fileLines": 126
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/core/src/registry.ts",
+      "lines": "14-31",
+      "status": "verified",
+      "fileLines": 104
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/core/src/registry.ts",
+      "lines": "77-103",
+      "status": "verified",
+      "fileLines": 104
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/core/src/components/content.ts",
+      "lines": "8-12",
+      "status": "verified",
+      "fileLines": 115
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/core/src/components/content.ts",
+      "lines": "76-84",
+      "status": "verified",
+      "fileLines": 115
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "SECURITY.md",
+      "lines": "1-10",
+      "status": "verified",
+      "fileLines": 33
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/cli/src/commands/init.ts",
+      "lines": "346-434",
+      "status": "verified",
+      "fileLines": 444
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/cli/src/commands/generate.ts",
+      "lines": "6-19",
+      "status": "verified",
+      "fileLines": 19
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "packages/cli/src/config.ts",
+      "lines": "41-55",
+      "status": "verified",
+      "fileLines": 68
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "LICENSE",
+      "lines": "1-21",
+      "status": "verified",
+      "fileLines": 21
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": "CHANGELOG.md",
+      "lines": "10-26",
+      "status": "verified",
+      "fileLines": 227
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "mdocui",
+      "sha": "c7ce0f732c4f774c4ae75844b77e8e85b3c8a768",
+      "path": ".github/workflows/ci.yml",
+      "lines": "19-26",
+      "status": "verified",
+      "fileLines": 26
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "README.md",
+      "lines": "15-31",
+      "status": "verified",
+      "fileLines": 59
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "apps/ui/package.json",
+      "lines": "1-20",
+      "status": "verified",
+      "fileLines": 52
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "apps/agent/pyproject.toml",
+      "lines": "1-21",
+      "status": "verified",
+      "fileLines": 29
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "apps/runtime/server.ts",
+      "lines": "7-35",
+      "status": "verified",
+      "fileLines": 43
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "apps/agent/main.py",
+      "lines": "30-46",
+      "status": "verified",
+      "fileLines": 71
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "apps/agent/src/search.py",
+      "lines": "5-28",
+      "status": "verified",
+      "fileLines": 28
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "apps/ui/src/components/chat/chat-kit.tsx",
+      "lines": "103-185",
+      "status": "verified",
+      "fileLines": 185
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "apps/ui/src/App.tsx",
+      "lines": "22-29",
+      "status": "verified",
+      "fileLines": 42
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "apps/agent/src/middleware.py",
+      "lines": "8-44",
+      "status": "verified",
+      "fileLines": 56
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "apps/ui/src/components/custom-message-renderer.tsx",
+      "lines": "20-54",
+      "status": "verified",
+      "fileLines": 78
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "apps/ui/src/components/custom-message-renderer.tsx",
+      "lines": "29-40",
+      "status": "verified",
+      "fileLines": 78
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "apps/ui/src/lib/tree-to-jsx.ts",
+      "lines": "27-55",
+      "status": "verified",
+      "fileLines": 99
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "apps/ui/src/lib/suggestions.ts",
+      "lines": "4-21",
+      "status": "verified",
+      "fileLines": 23
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "apps/ui/src/components/ui/simple-select.tsx",
+      "lines": "9-26",
+      "status": "verified",
+      "fileLines": 26
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "apps/ui/src/lib/tree-to-jsx.ts",
+      "lines": "1-17",
+      "status": "verified",
+      "fileLines": 99
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "apps/ui/src/lib/tree-to-jsx.ts",
+      "lines": "27-36",
+      "status": "verified",
+      "fileLines": 99
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "apps/ui/src/components/export-panel.tsx",
+      "lines": "14-23",
+      "status": "verified",
+      "fileLines": 56
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": ".mcp.json",
+      "lines": "1-11",
+      "status": "verified",
+      "fileLines": 11
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "apps/agent/main.py",
+      "lines": "30-36",
+      "status": "verified",
+      "fileLines": 71
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "apps/ui/components.json",
+      "lines": "15-23",
+      "status": "verified",
+      "fileLines": 23
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "apps/agent/tests/test_agui_stream.py",
+      "lines": "46-105",
+      "status": "verified",
+      "fileLines": 105
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "apps/ui/src/components/custom-message-renderer.tsx",
+      "lines": "43-54",
+      "status": "verified",
+      "fileLines": 78
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "apps/agent/src/bounded_memory_saver.py",
+      "lines": "1-24",
+      "status": "verified",
+      "fileLines": 55
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "apps/agent/src/bounded_memory_saver.py",
+      "lines": "30-55",
+      "status": "verified",
+      "fileLines": 55
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "render.yaml",
+      "lines": "57-70",
+      "status": "verified",
+      "fileLines": 80
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "apps/agent/src/patches.py",
+      "lines": "1-27",
+      "status": "verified",
+      "fileLines": 27
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "apps/runtime/server.ts",
+      "lines": "23-35",
+      "status": "verified",
+      "fileLines": 43
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "apps/agent/main.py",
+      "lines": "48-58",
+      "status": "verified",
+      "fileLines": 71
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "apps/agent/src/search.py",
+      "lines": "13-28",
+      "status": "verified",
+      "fileLines": 28
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "apps/ui/src/lib/tree-to-jsx.ts",
+      "lines": "19-24",
+      "status": "verified",
+      "fileLines": 99
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "apps/ui/src/lib/tree-to-jsx.ts",
+      "lines": "27-73",
+      "status": "verified",
+      "fileLines": 99
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "render.yaml",
+      "lines": "1-80",
+      "status": "verified",
+      "fileLines": 80
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "apps/ui/package.json",
+      "lines": "9-45",
+      "status": "verified",
+      "fileLines": 52
+    },
+    {
+      "evidence": "specialized-vendors.md",
+      "repo": "shadify",
+      "sha": "07ffbae682e6834d055bdd1260938f8541c10118",
+      "path": "LICENSE",
+      "lines": "1-21",
+      "status": "verified",
+      "fileLines": 21
+    }
+  ]
+}
