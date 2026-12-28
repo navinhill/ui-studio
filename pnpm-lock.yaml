@@ -375,6 +375,9 @@ importers:
       '@navin_hill/ascii':
         specifier: workspace:*
         version: link:../../packages/ascii
+      '@navin_hill/contracts':
+        specifier: workspace:*
+        version: link:../../packages/foundation/contracts
       '@navin_hill/ui-studio-builder':
         specifier: workspace:*
         version: link:../../packages/builder

@@ -32,6 +32,8 @@ export interface ShellDefinition {
  * live values through ShellConfigContext, so each shell can be dialed in place.
  */
 export const SHELL_DEFINITIONS: Record<string, ShellDefinition> = {
+  installer: { hasHeader: false, hasNav: false, sections: [] },
+  "mission-control": { hasHeader: false, hasNav: false, sections: [] },
   "mail-app": { hasHeader: false, hasNav: false, sections: [] },
   "messages-app": { hasHeader: false, hasNav: false, sections: [] },
   "ide-workbench-app": { hasHeader: false, hasNav: false, sections: [] },

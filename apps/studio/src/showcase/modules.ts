@@ -1352,6 +1352,8 @@ const blocksGroup: StudioGroup = {
 
 const baseApps = curatedById.get("apps")!
 const SAAS_APP_NAMES = new Set([
+  "installer",
+  "mission-control",
   "mail-app",
   "messages-app",
   "ide-workbench-app",

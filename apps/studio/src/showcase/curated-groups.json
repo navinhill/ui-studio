@@ -240,6 +240,26 @@
       "description": "Complete SaaS, productivity, developer, and celebration apps built from ui-studio theme tokens and primitives.",
       "items": [
         {
+          "name": "installer",
+          "title": "Project Installer",
+          "description": "Three-tier project installer: archetype and app cards, on-demand capability drawer for lifecycle, scope, adapter and staged fallback, plus live config, env, package plan and preflight output.",
+          "source": "src/showcase/apps/installer-app.tsx",
+          "docs": false,
+          "demos": [
+            { "id": "shell-installer", "file": "showcase/shells#installer", "rtl": false, "mountable": true, "blockedBy": [] }
+          ]
+        },
+        {
+          "name": "mission-control",
+          "title": "Mission Control",
+          "description": "Operational command center for capability health and one-click promotion, client profile deployments, traces and outbox retries, OAuth clients, API keys and MCP agent policy.",
+          "source": "src/showcase/apps/mission-control-app.tsx",
+          "docs": false,
+          "demos": [
+            { "id": "shell-mission-control", "file": "showcase/shells#mission-control", "rtl": false, "mountable": true, "blockedBy": [] }
+          ]
+        },
+        {
           "name": "mail-app",
           "title": "Mail",
           "description": "Three-pane inbox with folders, labels, search, star/archive actions, reading pane, and quick composer.",

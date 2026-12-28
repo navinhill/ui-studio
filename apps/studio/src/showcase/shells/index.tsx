@@ -14,10 +14,14 @@ const InvoiceBuilderApp = lazy(() => import("../apps/invoice-builder-app").then(
 const AnalyticsCrmApp = lazy(() => import("../apps/analytics-crm-app").then((m) => ({ default: m.AnalyticsCrmApp })))
 const FinanceOpsApp = lazy(() => import("../apps/finance-ops-app").then((m) => ({ default: m.FinanceOpsApp })))
 const WorkflowGraphStudioApp = lazy(() => import("../apps/workflow-graph-studio-app").then((m) => ({ default: m.WorkflowGraphStudioApp })))
+const InstallerApp = lazy(() => import("../apps/installer-app").then((m) => ({ default: m.InstallerApp })))
+const MissionControlApp = lazy(() => import("../apps/mission-control-app").then((m) => ({ default: m.MissionControlApp })))
 
 /** Catalog item name → complete app preview component. */
 export const SHELLS: Record<string, ComponentType> = {
   // Layer 4: Curated Generic SaaS & Productivity Apps
+  installer: InstallerApp,
+  "mission-control": MissionControlApp,
   "mail-app": MailApp,
   "messages-app": MessagesApp,
   "ide-workbench-app": IdeWorkbenchApp,

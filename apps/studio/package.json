@@ -85,6 +85,7 @@
     "@iconify-json/tabler": "^1.2.53",
     "@iconify-json/temaki": "^1.2.7",
     "@navin_hill/ascii": "workspace:*",
+    "@navin_hill/contracts": "workspace:*",
     "@navin_hill/ui-studio-builder": "workspace:*",
     "@navin_hill/ui-studio-theme": "workspace:*",
     "@navin_hill/ui-studio-motion": "workspace:*",
