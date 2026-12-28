@@ -26,6 +26,9 @@ test("default theme resolves shadcn colors, charts, typography and shell geometr
   assert.equal(root["--spacing"]!, "calc(0.25rem * var(--ui-density))")
   assert.equal(root["--font-ui-scale"]!, "0.88")
   assert.equal(root["--text-sm"]!, "0.875rem")
+  assert.equal(root["--code"]!, "var(--card)")
+  assert.equal(root["--code-foreground"]!, "var(--card-foreground)")
+  assert.equal(dark["--code"]!, "var(--card)")
   assert.notEqual(dark["--background"]!, root["--background"]!)
 })
 

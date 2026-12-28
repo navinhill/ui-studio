@@ -125,8 +125,8 @@
   --sidebar-ring: oklch(0.708 0 0);
   --surface: oklch(0.98 0 0);
   --surface-foreground: var(--foreground);
-  --code: var(--surface);
-  --code-foreground: var(--surface-foreground);
+  --code: var(--card);
+  --code-foreground: var(--card-foreground);
   --code-highlight: oklch(0.96 0 0);
   --code-number: oklch(0.56 0 0);
   --selection: oklch(0 0 0);
@@ -171,8 +171,8 @@
   --sidebar-ring: oklch(0.439 0 0);
   --surface: oklch(0.2 0 0);
   --surface-foreground: oklch(0.708 0 0);
-  --code: var(--surface);
-  --code-foreground: var(--surface-foreground);
+  --code: var(--card);
+  --code-foreground: var(--card-foreground);
   --code-highlight: oklch(0.27 0 0);
   --code-number: oklch(0.72 0 0);
   --selection: oklch(0.922 0 0);

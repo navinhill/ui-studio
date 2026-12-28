@@ -135,7 +135,7 @@ export function resolveMode(colors: ModeColors, graphsFallback: string, options:
     "--sidebar-border": "var(--ui-divider)", "--sidebar-ring": "var(--primary)",
 
     "--selection": "var(--ui-ink)", "--selection-foreground": "var(--background)",
-    "--code": "var(--surface)", "--code-foreground": "var(--surface-foreground)",
+    "--code": "var(--card)", "--code-foreground": "var(--card-foreground)",
     "--code-highlight": "var(--muted)", "--code-number": "var(--muted-foreground)",
 
     "--ui-shell": surfaceColor(surfaces.shell), "--ui-rail": surfaceColor(surfaces.rail),
