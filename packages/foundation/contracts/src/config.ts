@@ -1,3 +1,6 @@
+import { effectiveCoreAdapters, installFlowIssues } from "./install-flows.ts";
+import type { NavinArchetype, NavinAuthoring, NavinCapabilityMap } from "./install-flows.ts";
+
 export type NavinMode = "browser" | "local" | "cloud" | "static" | "hybrid";
 export type NavinRuntime = "cloudflare" | "vercel" | "netlify" | "node";
 /** `neon` is kept as an alias of `neon-http` for early adopters. */
@@ -7,6 +10,20 @@ export type NavinMailAdapter = "resend" | "cloudflare" | "smtp" | "console";
 export type NavinStorageAdapter = "s3" | "local" | "memory";
 
 export interface NavinConfig {
+  /** Project display name (defaults to the project directory name). */
+  name?: string;
+  archetype?: NavinArchetype;
+  flavor?: string;
+  /** Domain studio id when archetype === "studio" (e.g. "wedding-planner"). */
+  studio?: string;
+  /** Selected horizontal/domain apps (domain studio apps are implied by `studio`). */
+  apps?: string[];
+  /** Authoring Suite mode: bundled in the deploy, dev-only or stripped. */
+  authoring?: NavinAuthoring;
+  /** 3-state capability lifecycle overlay (absent | staged | enabled). */
+  capabilities?: NavinCapabilityMap;
+  /** Relative path to a base config; profile files extend the root config. */
+  extends?: string;
   mode: NavinMode;
   runtime: NavinRuntime;
   database: NavinDatabase;
@@ -51,6 +68,8 @@ export interface NavinConfig {
   ui?: {
     primitives?: "@navin_hill/ui-studio";
     theme?: string;
+    /** Built-in ui-studio site template slug (website archetype). */
+    template?: string;
   };
 }
 
@@ -177,9 +196,13 @@ export interface ConfigIssue {
 /** Static validation shared by `navin doctor` and host boot code. */
 export function validateConfig(config: NavinConfig): ConfigIssue[] {
   const issues: ConfigIssue[] = [];
-  const database = config.database === "neon" ? "neon-http" : config.database;
+  const effective = effectiveCoreAdapters(config);
+  const database = effective.database === "neon" ? "neon-http" : effective.database;
+  const auth = effective.auth;
+  const mail = effective.mail;
+  const runtime = effective.runtime;
 
-  if (config.mode === "browser" && database !== "pglite" && database !== "memory") {
+  if (config.mode === "browser" && database !== "pglite" && database !== "memory" && database !== "none") {
     issues.push({
       severity: "error",
       path: "database",
@@ -200,21 +223,21 @@ export function validateConfig(config: NavinConfig): ConfigIssue[] {
       message: "Cloud mode needs a networked database: \"neon-http\" or \"pg\".",
     });
   }
-  if (config.runtime === "cloudflare" && database === "pg") {
+  if (runtime === "cloudflare" && database === "pg") {
     issues.push({
       severity: "error",
       path: "database",
       message: "Cloudflare Workers cannot use node-postgres; use database \"neon-http\".",
     });
   }
-  if (config.runtime !== "node" && database === "pglite") {
+  if (runtime !== "node" && database === "pglite") {
     issues.push({
       severity: "error",
       path: "database",
       message: "PGlite needs a Node/browser runtime; edge runtimes should use \"neon-http\".",
     });
   }
-  if ((config.runtime === "vercel" || config.runtime === "netlify") && database === "neon-http") {
+  if ((runtime === "vercel" || runtime === "netlify") && database === "neon-http") {
     issues.push({
       severity: "warning",
       path: "database",
@@ -249,14 +272,14 @@ export function validateConfig(config: NavinConfig): ConfigIssue[] {
       message: "Content DB adapter needs a database; use content \"files\" for static mode.",
     });
   }
-  if (config.auth.adapter === "better-auth" && config.mode === "static") {
+  if (auth === "better-auth" && config.mode === "static") {
     issues.push({
       severity: "error",
       path: "auth.adapter",
       message: "Static mode cannot run Better Auth; use auth adapter \"none\".",
     });
   }
-  if (config.mail === "cloudflare" && config.runtime !== "cloudflare") {
+  if (mail === "cloudflare" && runtime !== "cloudflare") {
     issues.push({
       severity: "warning",
       path: "mail",
@@ -274,8 +297,9 @@ export function validateConfig(config: NavinConfig): ConfigIssue[] {
     issues.push({
       severity: "warning",
       path: "mode",
-      message: "Hybrid local→cloud sync is experimental; core local and cloud modes are production-ready.",
+      message: "Hybrid local-to-cloud sync is experimental; core local and cloud modes are production-ready.",
     });
   }
+  issues.push(...installFlowIssues(config));
   return issues;
 }

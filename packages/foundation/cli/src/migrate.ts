@@ -1,5 +1,5 @@
 import { migrate, schema } from "@navin_hill/db";
-import { type NavinConfig } from "@navin_hill/contracts";
+import { type NavinConfig, resolveCapabilities } from "@navin_hill/contracts";
 
 import { loadConfig } from "./config.ts";
 
@@ -39,13 +39,21 @@ export async function migrateCommand(options: MigrateOptions): Promise<MigrateRe
     ? { config: options.config, path: "(inline)" }
     : await loadConfig(options.cwd, options.configFile);
   const config = loaded.config;
-  const database = config.database === "neon" ? "neon-http" : config.database;
+  const dbCapability = resolveCapabilities(config).db;
+  const activeDatabase = dbCapability.state === "absent" || dbCapability.activeAdapter === "hidden" ? "none" : dbCapability.activeAdapter;
+  const database = activeDatabase === "neon" ? "neon-http" : activeDatabase;
   const migrations = (await import("@navin_hill/db")).migrations;
   const statementCount = migrations.reduce((sum, migration) => sum + migration.statements.length, 0);
   const tables = Object.keys(schema).filter((key) => key !== "authSchema" && !key.endsWith("Schema"));
 
-  if (database === "none") {
-    return { database, migrations: migrations.length, statements: 0, target: "static (no database)", tables: [] };
+  if (database === "none" || database === "absent") {
+    return {
+      database: "none",
+      migrations: migrations.length,
+      statements: 0,
+      target: dbCapability.state === "absent" ? "no database (db capability absent)" : "no database (db capability hidden)",
+      tables: [],
+    };
   }
   if (database === "pglite") {
     const dataDir = options.dataDir ?? env.PGLITE_DATA_DIR ?? "./.data/navin";
