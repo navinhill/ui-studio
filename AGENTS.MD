@@ -46,6 +46,7 @@
 | `apps/studio` | 4-layer showcase + dedicated `ASCII` section (5 subgroups) + Templates Hub (`#/templates/templates-catalog`, `#/templates/harvested-components`), live Theme Workbench (`Navin Teal` default), 3 Builders (Visual Builder, Backgrounds, ASCII Studio), GUI Installer (`#/apps/installer`) + Mission Control (`#/apps/mission-control`), 174-item open-code registry (`public/r/`), Playwright verification |
 | `vendor/` | Verbatim MIT upstream copies (`shadcn`, `evilcharts`, `base-ui`, reference `daisyui`). Never hand-edit; adapt via aliases or `apps/studio/src/vendor/` |
 | `docs/` | Durable architecture, configuration, radius, catalog, publishing, observability, platform, install-flows, and roadmap docs (start at `docs/README.md`) |
+| `_ops/roadmaps/` | Authoritative roadmaps (`roadmap.md`, `framer-templates-roadmap.md`, `agent-generative-ui-roadmap.md`). `_ops/user-notes/` is **user-owned, read-only** — never edit or overwrite files there. |
 | `.agents/skills/` | Project-scoped skills (internal dev skills + flagship product skills like `hue` intended for distribution with MCP workflows) |
 
 ## Skill Map (Load On Demand)
