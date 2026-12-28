@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/ui-studio-builder",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Framework-agnostic visual app & bento builder data model, operations, history, block registry, presets, and multi-target exporters (React TSX, static HTML+CSS, CLI, AppManifest, JSON).",
   "license": "MIT",
   "type": "module",

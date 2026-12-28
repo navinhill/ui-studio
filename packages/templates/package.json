@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/ui-studio-templates",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Template model and built-in page templates for ui-studio: framework-agnostic manifest + content slots, media/navigation runtime, and React sections built on semantic theme tokens and @navin_hill/ui-studio-motion.",
   "license": "MIT",
   "type": "module",
