@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { PROJECT } from "../generated";
+import { PROJECT, type GeneratedCapability } from "../generated";
 import { Icon } from "../icons";
 
 type Tab = "health" | "profiles" | "outbox" | "agents";
@@ -11,6 +11,11 @@ const TABS: { id: Tab; label: string }[] = [
   { id: "outbox", label: "Outbox" },
   { id: "agents", label: "Agents" },
 ];
+
+function adapterServing(capability: GeneratedCapability): string {
+  const serving = capability.state === "staged" ? capability.fallbackLabel : capability.activeLabel;
+  return serving && serving !== capability.adapterLabel ? `${capability.adapterLabel} → ${serving}` : capability.adapterLabel;
+}
 
 const POLICIES = ["deny", "allowlist", "allow"] as const;
 const MCP_ENDPOINTS: [string, string][] = [
@@ -47,7 +52,7 @@ export function MissionControlApp() {
             <div className="table-wrap">
               <table className="table">
                 <thead>
-                  <tr><th>Capability</th><th>State</th><th>Scope</th><th>Adapter</th><th>Serving</th><th>Promote</th></tr>
+                  <tr><th>Capability</th><th>State</th><th>Scope</th><th>Adapter</th><th>Promote</th></tr>
                 </thead>
                 <tbody>
                   {active.map((capability) => (
@@ -55,8 +60,7 @@ export function MissionControlApp() {
                       <td><strong>{capability.label}</strong></td>
                       <td><span className={`badge badge-${capability.state}`}>{capability.state}</span></td>
                       <td className="small muted">{capability.scope === "shared" ? "shared" : "per-profile"}</td>
-                      <td>{capability.adapterLabel}</td>
-                      <td>{capability.state === "staged" ? capability.fallbackLabel : capability.activeLabel}</td>
+                      <td>{adapterServing(capability)}</td>
                       <td>
                         {capability.state === "staged" ? <span className="kbd">navin enable {capability.id}</span> : null}
                       </td>
@@ -125,7 +129,7 @@ export function MissionControlApp() {
               <span className={`badge badge-${notifications?.state ?? "absent"}`}>{notifications?.state ?? "absent"}</span>
             </div>
             {notifications && notifications.state !== "absent" ? (
-              <div className="card-pad small">{notifications.adapterLabel} · {notifications.activeLabel}</div>
+              <div className="card-pad small">{adapterServing(notifications)}</div>
             ) : null}
           </section>
           <section className="card" aria-label="Telemetry">
@@ -134,7 +138,7 @@ export function MissionControlApp() {
               <span className={`badge badge-${telemetry?.state ?? "absent"}`}>{telemetry?.state ?? "absent"}</span>
             </div>
             {telemetry && telemetry.state !== "absent" ? (
-              <div className="card-pad small">{telemetry.adapterLabel} · {telemetry.activeLabel}</div>
+              <div className="card-pad small">{adapterServing(telemetry)}</div>
             ) : null}
           </section>
         </div>

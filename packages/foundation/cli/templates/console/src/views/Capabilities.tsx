@@ -23,7 +23,12 @@ function StateBadge({ state }: { state: GeneratedCapability["state"] }) {
   return <span className={`badge badge-${state}`}>{state}</span>;
 }
 
+function servingLabel(capability: GeneratedCapability): string {
+  return capability.state === "staged" ? capability.fallbackLabel : capability.activeLabel;
+}
+
 function CapabilityDrawer({ capability, onClose }: { capability: GeneratedCapability; onClose: () => void }) {
+  const serving = servingLabel(capability);
   return (
     <div className="drawer-backdrop" role="dialog" aria-modal="true" aria-label={`${capability.label} details`} onClick={onClose}>
       <div className="drawer" onClick={(event) => event.stopPropagation()}>
@@ -41,7 +46,9 @@ function CapabilityDrawer({ capability, onClose }: { capability: GeneratedCapabi
           <table className="table">
             <tbody>
               <tr><td className="muted">Adapter</td><td>{capability.adapterLabel}</td></tr>
-              <tr><td className="muted">{capability.state === "staged" ? "Fallback" : "Serving"}</td><td>{capability.state === "staged" ? capability.fallbackLabel : capability.activeLabel}</td></tr>
+              {serving !== capability.adapterLabel ? (
+                <tr><td className="muted">{capability.state === "staged" ? "Fallback" : "Serving"}</td><td>{serving}</td></tr>
+              ) : null}
               {capability.requires.length > 0 ? (
                 <tr><td className="muted">Requires</td><td className="mono">{capability.requires.join(", ")}</td></tr>
               ) : null}
@@ -122,7 +129,8 @@ export function Capabilities() {
               <StateBadge state={capability.state} />
             </div>
             <div className="small muted">
-              {capability.state === "staged" ? `${capability.adapterLabel} → ${capability.fallbackLabel}` : capability.adapterLabel}
+              {capability.adapterLabel}
+              {capability.state === "staged" && capability.fallbackLabel !== capability.adapterLabel ? ` → ${capability.fallbackLabel}` : ""}
             </div>
             {capability.scope === "shared" ? <span className="badge badge-shared">shared</span> : null}
           </button>
