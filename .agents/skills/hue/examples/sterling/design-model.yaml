@@ -1,0 +1,100 @@
+name: "Sterling"
+description: "Executive consulting palette from the Sterling Framer archive project: crisp alabaster ground, cool architectural slate surfaces, midnight ink typography, deep navy primary and cobalt highlight."
+philosophy: "Boardroom clarity and executive restraint — high-contrast navy structure on crisp white paper for strategy, case metrics, and leadership briefings."
+
+ui_studio:
+  id: "sterling"
+  title: "Sterling"
+  group: "Templates"
+  order: 16
+  inherit_defaults: false
+  fonts:
+    ui: "plus-jakarta-sans"
+    display: "manrope"
+    label: "plus-jakarta-sans"
+    mono: "ibm-plex-mono"
+
+primitives:
+  colors:
+    paper: "#FFFFFF"
+    mist: "#F5F7FA"
+    ice: "#EBF1FA"
+    hairline: "#D2DCE8"
+    ink: "#0B1324"
+    ink_soft: "#3B4B66"
+    ink_muted: "#586884"
+    navy: "#0E285D"
+    cobalt: "#0D409B"
+    cobalt_hover: "#1652BD"
+    night: "#09101E"
+    night_panel: "#101A2E"
+    night_surface: "#17243D"
+    night_raised: "#203050"
+    night_line: "#2E4166"
+    night_text: "#F5F8FC"
+    night_soft: "#C6D1E4"
+    night_muted: "#96A7C4"
+    sky_dark: "#82B0FA"
+    ice_dark: "#A9C8FC"
+
+tokens:
+  colors:
+    light:
+      background: "{paper}"
+      surface1: "{paper}"
+      surface2: "{mist}"
+      surface3: "{ice}"
+      border: "{hairline}"
+      text1: "{ink}"
+      text2: "{ink_soft}"
+      text3: "{ink_muted}"
+      text4: "{ink_muted}"
+      accent: "{navy}"
+      highlight: "{cobalt}"
+      secondary: "{ice}"
+      accent_hover: "{cobalt_hover}"
+      info: "{cobalt}"
+      success: "#1E6B4B"
+      warning: "#A66A14"
+      error: "#B53838"
+    dark:
+      background: "{night}"
+      surface1: "{night_panel}"
+      surface2: "{night_surface}"
+      surface3: "{night_raised}"
+      border: "{night_line}"
+      text1: "{night_text}"
+      text2: "{night_soft}"
+      text3: "{night_muted}"
+      text4: "{night_muted}"
+      accent: "{sky_dark}"
+      highlight: "{ice_dark}"
+      secondary: "{night_surface}"
+      accent_hover: "{ice_dark}"
+      info: "{sky_dark}"
+      success: "#5DC293"
+      warning: "#E5B454"
+      error: "#EC7A7A"
+
+  radii:
+    element: 4
+    control: 6
+    component: 10
+    container: 14
+    pill: 999
+
+  typography:
+    display:
+      family: "manrope"
+      weight: 600
+      line_height: 1.04
+      letter_spacing: "-0.03em"
+    body:
+      family: "plus-jakarta-sans"
+      size: "16px"
+      weight: 400
+      line_height: 1.6
+    mono:
+      family: "ibm-plex-mono"
+      size: "13px"
+      weight: 500

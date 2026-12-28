@@ -566,15 +566,205 @@ export function getDomainStudio(id: string): DomainStudioDefinition | undefined 
   return DOMAIN_STUDIOS.find((studio) => studio.id === id);
 }
 
-export const WEBSITE_TEMPLATES = ["padel-club", "morrow", "hive", "morph", "relay"] as const;
+export interface SiteTemplateDefinition {
+  slug: string;
+  name: string;
+  component: string;
+  manifestExport: string;
+  suggestedPreset: string;
+  category: string;
+  compatibleArchetypes: readonly NavinArchetype[];
+  defaultArchetype: NavinArchetype;
+  domainStudio?: string;
+}
 
-export const TEMPLATE_SUGGESTED_PRESETS: Record<string, string> = {
-  "padel-club": "padel-club",
-  morrow: "morrow",
-  hive: "hive",
-  morph: "morph",
-  relay: "relay-saas",
-};
+export const SITE_TEMPLATES: readonly SiteTemplateDefinition[] = [
+  {
+    slug: "padel-club",
+    name: "Padel Club",
+    component: "PadelClubTemplate",
+    manifestExport: "PADEL_CLUB_MANIFEST",
+    suggestedPreset: "padel-club",
+    category: "community",
+    compatibleArchetypes: ["website"],
+    defaultArchetype: "website",
+  },
+  {
+    slug: "morrow",
+    name: "Morrow",
+    component: "MorrowTemplate",
+    manifestExport: "MORROW_MANIFEST",
+    suggestedPreset: "morrow",
+    category: "agency",
+    compatibleArchetypes: ["website"],
+    defaultArchetype: "website",
+  },
+  {
+    slug: "hive",
+    name: "Hive",
+    component: "HiveTemplate",
+    manifestExport: "HIVE_MANIFEST",
+    suggestedPreset: "hive",
+    category: "saas",
+    compatibleArchetypes: ["website"],
+    defaultArchetype: "website",
+  },
+  {
+    slug: "morph",
+    name: "Morph",
+    component: "MorphTemplate",
+    manifestExport: "MORPH_MANIFEST",
+    suggestedPreset: "morph",
+    category: "portfolio",
+    compatibleArchetypes: ["website"],
+    defaultArchetype: "website",
+  },
+  {
+    slug: "relay",
+    name: "Relay",
+    component: "RelayTemplate",
+    manifestExport: "RELAY_MANIFEST",
+    suggestedPreset: "relay-saas",
+    category: "saas",
+    compatibleArchetypes: ["website"],
+    defaultArchetype: "website",
+  },
+  {
+    slug: "wedding",
+    name: "Wedding",
+    component: "WeddingTemplate",
+    manifestExport: "WEDDING_MANIFEST",
+    suggestedPreset: "wedding",
+    category: "editorial",
+    compatibleArchetypes: ["website", "studio"],
+    defaultArchetype: "website",
+    domainStudio: "wedding-planner",
+  },
+  {
+    slug: "fin",
+    name: "Fin",
+    component: "FinTemplate",
+    manifestExport: "FIN_MANIFEST",
+    suggestedPreset: "fin",
+    category: "marketing",
+    compatibleArchetypes: ["website"],
+    defaultArchetype: "website",
+  },
+  {
+    slug: "mucho",
+    name: "Mucho",
+    component: "MuchoTemplate",
+    manifestExport: "MUCHO_MANIFEST",
+    suggestedPreset: "mucho",
+    category: "hospitality",
+    compatibleArchetypes: ["website"],
+    defaultArchetype: "website",
+  },
+  {
+    slug: "listening-room",
+    name: "Listening Room",
+    component: "ListeningRoomTemplate",
+    manifestExport: "LISTENING_ROOM_MANIFEST",
+    suggestedPreset: "listening-room",
+    category: "portfolio",
+    compatibleArchetypes: ["website"],
+    defaultArchetype: "website",
+  },
+  {
+    slug: "terminal",
+    name: "Terminal",
+    component: "TerminalTemplate",
+    manifestExport: "TERMINAL_MANIFEST",
+    suggestedPreset: "terminal",
+    category: "portfolio",
+    compatibleArchetypes: ["website"],
+    defaultArchetype: "website",
+  },
+  {
+    slug: "forma",
+    name: "Forma",
+    component: "FormaTemplate",
+    manifestExport: "FORMA_MANIFEST",
+    suggestedPreset: "forma",
+    category: "portfolio",
+    compatibleArchetypes: ["website"],
+    defaultArchetype: "website",
+  },
+  {
+    slug: "amber",
+    name: "Amber",
+    component: "AmberTemplate",
+    manifestExport: "AMBER_MANIFEST",
+    suggestedPreset: "amber",
+    category: "portfolio",
+    compatibleArchetypes: ["website"],
+    defaultArchetype: "website",
+  },
+  {
+    slug: "stubwork",
+    name: "Stubwork",
+    component: "StubworkTemplate",
+    manifestExport: "STUBWORK_MANIFEST",
+    suggestedPreset: "stubwork",
+    category: "agency",
+    compatibleArchetypes: ["website"],
+    defaultArchetype: "website",
+  },
+  {
+    slug: "dentao",
+    name: "Dentao",
+    component: "DentaoTemplate",
+    manifestExport: "DENTAO_MANIFEST",
+    suggestedPreset: "dentao",
+    category: "healthcare",
+    compatibleArchetypes: ["website"],
+    defaultArchetype: "website",
+  },
+  {
+    slug: "alba",
+    name: "Alba",
+    component: "AlbaTemplate",
+    manifestExport: "ALBA_MANIFEST",
+    suggestedPreset: "alba",
+    category: "editorial",
+    compatibleArchetypes: ["website"],
+    defaultArchetype: "website",
+  },
+  {
+    slug: "sterling",
+    name: "Sterling",
+    component: "SterlingTemplate",
+    manifestExport: "STERLING_MANIFEST",
+    suggestedPreset: "sterling",
+    category: "agency",
+    compatibleArchetypes: ["website"],
+    defaultArchetype: "website",
+  },
+  {
+    slug: "kalmo",
+    name: "Kalmo",
+    component: "KalmoTemplate",
+    manifestExport: "KALMO_MANIFEST",
+    suggestedPreset: "kalmo",
+    category: "commerce",
+    compatibleArchetypes: ["store", "website"],
+    defaultArchetype: "store",
+  },
+];
+
+export function getSiteTemplate(slug: string): SiteTemplateDefinition | undefined {
+  return SITE_TEMPLATES.find((entry) => entry.slug === slug);
+}
+
+export function templatesForArchetype(archetype: NavinArchetype): SiteTemplateDefinition[] {
+  return SITE_TEMPLATES.filter((entry) => entry.compatibleArchetypes.includes(archetype));
+}
+
+export const WEBSITE_TEMPLATES: readonly string[] = templatesForArchetype("website").map((entry) => entry.slug);
+
+export const TEMPLATE_SUGGESTED_PRESETS: Record<string, string> = Object.fromEntries(
+  SITE_TEMPLATES.map((entry) => [entry.slug, entry.suggestedPreset]),
+);
 
 /* -------------------------------------------------------------------------- */
 /* Archetypes (6)                                                              */
@@ -1149,11 +1339,23 @@ export function applyArchetypeDefaults(
   let template: string | undefined;
   if (archetype.id === "website") {
     template = options.template ?? flavor.template ?? "relay";
-    if (!(WEBSITE_TEMPLATES as readonly string[]).includes(template)) {
+    const tpl = getSiteTemplate(template);
+    if (!tpl || !tpl.compatibleArchetypes.includes("website")) {
       throw new Error(`Unknown template "${template}". Choose: ${WEBSITE_TEMPLATES.join(", ")}`);
     }
+  } else if (options.template) {
+    const tpl = getSiteTemplate(options.template);
+    if (!tpl) {
+      throw new Error(`Unknown template "${options.template}". Choose: ${SITE_TEMPLATES.map((entry) => entry.slug).join(", ")}`);
+    }
+    if (!tpl.compatibleArchetypes.includes(archetype.id)) {
+      throw new Error(
+        `Template "${tpl.slug}" is not compatible with archetype "${archetype.id}". Compatible archetypes: ${tpl.compatibleArchetypes.join(", ")}.`,
+      );
+    }
+    template = tpl.slug;
   }
-  const theme = options.theme ?? (template ? TEMPLATE_SUGGESTED_PRESETS[template] : undefined) ?? studio?.defaultTheme ?? "navin-teal";
+  const theme = options.theme ?? (template ? getSiteTemplate(template)?.suggestedPreset : undefined) ?? studio?.defaultTheme ?? "navin-teal";
   config.ui = { ...config.ui, theme, ...(template ? { template } : {}) };
   return config;
 }
@@ -1186,8 +1388,21 @@ export function installFlowIssues(config: NavinConfig): ConfigIssue[] {
       issues.push({ severity: "error", path: "apps", message: `Unknown app "${appId}". Choose: ${APP_CATALOG.map((app) => app.id).join(", ")}.` });
     }
   }
-  if (config.ui?.template && !(WEBSITE_TEMPLATES as readonly string[]).includes(config.ui.template)) {
-    issues.push({ severity: "error", path: "ui.template", message: `Unknown template "${config.ui.template}". Choose: ${WEBSITE_TEMPLATES.join(", ")}.` });
+  if (config.ui?.template) {
+    const tpl = getSiteTemplate(config.ui.template);
+    if (!tpl) {
+      issues.push({
+        severity: "error",
+        path: "ui.template",
+        message: `Unknown template "${config.ui.template}". Choose: ${SITE_TEMPLATES.map((entry) => entry.slug).join(", ")}.`,
+      });
+    } else if (config.archetype && !tpl.compatibleArchetypes.includes(config.archetype)) {
+      issues.push({
+        severity: "error",
+        path: "ui.template",
+        message: `Template "${tpl.slug}" is not compatible with archetype "${config.archetype}". Compatible archetypes: ${tpl.compatibleArchetypes.join(", ")}.`,
+      });
+    }
   }
 
   for (const [key, entry] of Object.entries(config.capabilities ?? {})) {

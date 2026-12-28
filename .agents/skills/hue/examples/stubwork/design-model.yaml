@@ -1,0 +1,99 @@
+name: "Stubwork"
+description: "Tactile ticket-grid studio palette from the Stubwork (Nodd Rotterdam) Framer archive project: warm paper, ink black, pill grey, night charcoal, and vermilion stub highlight."
+philosophy: "Rotterdam print-shop clarity — warm paper stock, crisp job-ticket rules, Funnel Display wordmarks, and a single vermilion stamp that marks what shipped."
+
+ui_studio:
+  id: "stubwork"
+  title: "Stubwork"
+  group: "Templates"
+  order: 13
+  inherit_defaults: false
+  fonts:
+    ui: "funnel-sans"
+    display: "funnel-display"
+    label: "funnel-sans"
+    mono: "jetbrains-mono"
+
+primitives:
+  colors:
+    paper: "#FBFAF7"
+    white: "#FFFFFF"
+    pill: "#ECEBE5"
+    stone: "#E2E0D8"
+    line: "#D8D6CE"
+    ink: "#101114"
+    ink_soft: "#3B3E45"
+    muted: "#5F6269"
+    vermilion: "#FF6B3D"
+    vermilion_deep: "#C4421A"
+    night: "#121317"
+    night_panel: "#1A1C21"
+    night_raised: "#22242A"
+    night_lift: "#2C2F37"
+    night_line: "#3A3D46"
+    on_night: "#F3F2ED"
+    on_night_soft: "#CFD1D6"
+    on_night_muted: "#A9ABB1"
+    vermilion_dark: "#FF7D54"
+
+tokens:
+  colors:
+    light:
+      background: "{paper}"
+      surface1: "{white}"
+      surface2: "{pill}"
+      surface3: "{stone}"
+      border: "{line}"
+      text1: "{ink}"
+      text2: "{ink_soft}"
+      text3: "{muted}"
+      text4: "{muted}"
+      accent: "{ink}"
+      highlight: "{vermilion}"
+      secondary: "{pill}"
+      accent_hover: "{vermilion_deep}"
+      info: "#2A5C8F"
+      success: "#2B6A49"
+      warning: "#A66316"
+      error: "#B83B2A"
+    dark:
+      background: "{night}"
+      surface1: "{night_panel}"
+      surface2: "{night_raised}"
+      surface3: "{night_lift}"
+      border: "{night_line}"
+      text1: "{on_night}"
+      text2: "{on_night_soft}"
+      text3: "{on_night_muted}"
+      text4: "{on_night_muted}"
+      accent: "{on_night}"
+      highlight: "{vermilion_dark}"
+      secondary: "{night_raised}"
+      accent_hover: "{vermilion}"
+      info: "#7BB0E6"
+      success: "#72BC90"
+      warning: "#E6B25E"
+      error: "#EC7D6E"
+
+  radii:
+    element: 6
+    control: 8
+    component: 12
+    container: 18
+    pill: 999
+
+  typography:
+    display:
+      family: "funnel-display"
+      weight: 500
+      line_height: 0.96
+      letter_spacing: "-0.025em"
+    body:
+      family: "funnel-sans"
+      size: "17px"
+      weight: 400
+      line_height: 1.55
+    mono:
+      family: "jetbrains-mono"
+      size: "13px"
+      weight: 500

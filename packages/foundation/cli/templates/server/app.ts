@@ -213,10 +213,35 @@ export async function createProjectServer(port: number): Promise<ProjectServer> 
         warnings.push(`agents capability could not mount MCP: ${error instanceof Error ? error.message : String(error)}`);
       }
     }
+    const telemetryActive =
+      caps.telemetry.state === "enabled" ||
+      (caps.telemetry.state === "staged" && caps.telemetry.fallback === "mock");
     app = createHttpApp({
       db: db as never,
       auth: auth as never,
       runtime: runtime as never,
+      ...(telemetryActive
+        ? {
+            telemetry: {
+              onRequest: (event) => {
+                console.info(JSON.stringify({ level: "info", kind: "http.request", ...event }));
+              },
+              onError: (event) => {
+                console.error(
+                  JSON.stringify({
+                    level: "error",
+                    kind: "http.error",
+                    requestId: event.requestId,
+                    method: event.method,
+                    path: event.path,
+                    status: event.status,
+                    message: event.error instanceof Error ? event.error.message : String(event.error),
+                  }),
+                );
+              },
+            },
+          }
+        : {}),
       mail: mail as never,
       mailFrom: process.env.MAIL_FROM ?? `${CONFIG.name ?? "Navin Project"} <no-reply@navin.local>`,
       mailAppName: CONFIG.name ?? "Navin Project",

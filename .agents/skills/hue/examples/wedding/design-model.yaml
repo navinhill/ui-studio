@@ -1,0 +1,101 @@
+name: "Wedding"
+description: "Editorial wedding stationery palette from the Wedding Framer archive project: warm ivory paper, oat secondary, ink charcoal type, terracotta umber primary and blush rose highlight."
+philosophy: "Lake Como cotton paper and quiet serif type — romantic, calm, and legible across ceremony schedules, travel notes, and RSVPs."
+
+ui_studio:
+  id: "wedding"
+  title: "Wedding"
+  group: "Templates"
+  order: 6
+  inherit_defaults: false
+  fonts:
+    ui: "inter"
+    display: "cormorant-garamond"
+    label: "inter"
+    mono: "geist-mono"
+
+primitives:
+  colors:
+    ivory: "#FAF9F6"
+    paper: "#FFFFFF"
+    muted: "#F0EEE7"
+    oat: "#E8E3DA"
+    hairline: "#C7C3B9"
+    ink: "#2C2D29"
+    ink_soft: "#5B5749"
+    ink_muted: "#696452"
+    umber: "#745143"
+    rose: "#BD8172"
+    sage: "#59644D"
+    night: "#1B1C19"
+    night_panel: "#232520"
+    night_surface: "#2C2E28"
+    night_raised: "#353830"
+    night_line: "#46493F"
+    night_text: "#FAF9F6"
+    night_soft: "#CFCBC0"
+    night_muted: "#A6A192"
+    rose_dark: "#D99B8C"
+    peach_dark: "#E5B0A0"
+
+tokens:
+  colors:
+    light:
+      background: "{ivory}"
+      surface1: "{paper}"
+      surface2: "{muted}"
+      surface3: "{oat}"
+      border: "{hairline}"
+      text1: "{ink}"
+      text2: "{ink_soft}"
+      text3: "{ink_muted}"
+      text4: "{ink_muted}"
+      accent: "{umber}"
+      highlight: "{rose}"
+      secondary: "{oat}"
+      accent_hover: "{sage}"
+      info: "{sage}"
+      success: "#3F6A4A"
+      warning: "#B87A2B"
+      error: "#B54434"
+    dark:
+      background: "{night}"
+      surface1: "{night_panel}"
+      surface2: "{night_surface}"
+      surface3: "{night_raised}"
+      border: "{night_line}"
+      text1: "{night_text}"
+      text2: "{night_soft}"
+      text3: "{night_muted}"
+      text4: "{night_muted}"
+      accent: "{rose_dark}"
+      highlight: "{peach_dark}"
+      secondary: "{night_surface}"
+      accent_hover: "{peach_dark}"
+      info: "#AEBDAA"
+      success: "#77B284"
+      warning: "#E0AF5E"
+      error: "#E87A6B"
+
+  radii:
+    element: 6
+    control: 8
+    component: 14
+    container: 20
+    pill: 999
+
+  typography:
+    display:
+      family: "cormorant-garamond"
+      weight: 500
+      line_height: 0.96
+      letter_spacing: "-0.02em"
+    body:
+      family: "inter"
+      size: "16px"
+      weight: 400
+      line_height: 1.6
+    mono:
+      family: "geist-mono"
+      size: "13px"
+      weight: 500

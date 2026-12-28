@@ -12,10 +12,11 @@ Documentation for **ui-studio**: the OKLCH parametric theme engine, 4-layer UI c
 | [configuration.md](./configuration.md) | Every option exposed in the Theme Workbench (Theme / Type / Shell / Prefs), vertical OKLCH color picker with opacity & readout, dev source persistence, 1/2/3-color shader mix, WCAG AA accessibility, auto font pairing, chrome settings, and per-app configurators. |
 | [radius-system.md](./radius-system.md) | Confirmed 4-tier semantic radius mapping (Shell / Panel / Control / 999px Pill) and the verbatim-vendor bridge. |
 | [catalog.md](./catalog.md) | Full 4-layer showcase coverage: components, Studio primitives, charts (shadcn, EvilCharts, TanStack Charts), forms & hooks, blocks, shells, apps, builders, icons (4 Studio galleries + 34,201 MCP icons), and pipeline integrity. |
-| [publishing.md](./publishing.md) | Framework-agnostic distribution: standalone CSS, compiled theme & builder packages, 154-item open-code registry (`/r/*.json`), MCP server, and preserving `packages/ui` & `packages/shell` for `studio-admin`. |
-| [observability.md](./observability.md) | Cross-linked Sentry + PostHog instrumentation across Studio (`@sentry/react`, `posthog-js`, source maps, replay, tracing, logs, metrics) and MCP (`@sentry/node`, `posthog-node`, `wrapMcpServerWithSentry`) from root `.env`. |
+| [publishing.md](./publishing.md) | Framework-agnostic distribution: standalone CSS, compiled theme & builder packages, 174-item open-code registry (`/r/*.json`), R2 CDN media hosting, MCP server, and preserving `packages/ui` & `packages/shell` for `studio-admin`. |
+| [observability.md](./observability.md) | Cross-linked Sentry + PostHog instrumentation across Studio and MCP from root `.env`, plus vendor-agnostic `@navin_hill/http-hono` `HttpTelemetryHooks` + `x-request-id` middleware. |
 | [platform.md](./platform.md) | Platform package family (43 publishable packages: foundation, features, adapters) + example app: tenancy/RBAC, sharing, policies, billing, notifications, agents/MCP, OAuth, content/SEO, commerce, admin, CLI, modes, HTTP API, verification, publication. |
 | [install-flows.md](./install-flows.md) | Canonical install flows: 6 project archetypes, 3-state capability lifecycle (`absent \| staged \| enabled`), per-client `profiles` vs shared control plane, 16 package ports, Domain Studios + Authoring Suite toggle, 3-tier progressive non-disclosure UX, and Mission Control blueprint. |
+| [framer-templates-roadmap.md](./framer-templates-roadmap.md) | Framer archive extraction & porting roadmap: Wave 1 (17/57 templates shipped), Cloudflare R2 Media CDN, harvested components registry, orthogonal CLI wiring, and Waves 2–4 backlog. |
 | [roadmap.md](./roadmap.md) | Shipped platform milestones, architectural guardrails, and upcoming phases. |
 | [../packages/theme/MAPPING.md](../packages/theme/MAPPING.md) | Exact `ThemeParams` → CSS variable contract for the theme engine, preset, and font adapters. |
 | [../packages/builder/README.md](../packages/builder/README.md) | Pure-TS `StudioDocument` model, operations, history, presets, share links, and 5 exporters. |
@@ -36,13 +37,14 @@ Run from `ui-studio/`:
 
 ```sh
 pnpm --filter @navin_hill/ui-studio-theme test     # 26/26 unit tests
-pnpm --filter @navin_hill/ui-studio-motion test    # 7/7 unit tests
-pnpm --filter @navin_hill/ui-studio-templates test # 29/29 unit tests
+pnpm --filter @navin_hill/ui-studio-motion test    # 8/8 unit tests
+pnpm --filter @navin_hill/ui-studio-templates test # 67/67 unit tests
 pnpm --filter @navin_hill/ascii test               # 17/17 unit tests
 pnpm --filter @navin_hill/ui-studio-builder test   # 8/8 unit tests
 pnpm --filter @navin_hill/ui-studio-mcp test       # 5/5 unit tests
-pnpm --filter @navin_hill/contracts test           # 11/11 contracts tests (permissions + install flows)
-pnpm --filter @navin_hill/cli test                 # 7/7 CLI tests (init, doctor, migrate, wizard, profiles, lifecycle)
+pnpm --filter @navin_hill/contracts test           # 12/12 contracts tests (permissions + install flows)
+pnpm --filter @navin_hill/cli test                 # 9/9 CLI tests (init, doctor, migrate, wizard, profiles, lifecycle, templates)
+pnpm --filter @navin_hill/http-hono test           # 5/5 HTTP adapter + telemetry hook tests
 pnpm --filter "./packages/foundation/*" --filter "./packages/adapters/*" --filter "./packages/features/*" test   # platform unit + integration suites
 pnpm build:platform                              # compile all 43 platform packages to dist/
 pnpm --filter @navin_hill/example build:http      # example app wired to the HTTP API
@@ -50,7 +52,7 @@ pnpm --filter @navin_hill/example worker:dry-run  # Cloudflare Worker bundle che
 pnpm --filter @navin_hill/example pages:build    # Cloudflare Pages dist-pages/ (_worker.js + _routes.json)
 pnpm --filter @navin_hill/example netlify:build  # Netlify dist-netlify/ (publish/ + functions/api.mjs)
 pnpm --filter @navin_hill/example vercel:build   # Vercel .vercel/output (prebuilt Build Output)
-pnpm --filter @navin_hill/studio test:library     # 113 presets, 8 styles, 261 fonts, catalog integrity
+pnpm --filter @navin_hill/studio test:library     # 125 presets, 8 styles, 261 fonts, catalog integrity
 pnpm typecheck
 pnpm --filter @navin_hill/studio build
 ```
@@ -63,4 +65,4 @@ pnpm --filter @navin_hill/studio test:e2e         # library + 15 workbench check
 pnpm --filter @navin_hill/studio walk             # full showcase walk
 ```
 
-Verified baseline: **113 presets** across 6 groups (`navin_hill` first with `Navin Teal` default, `Templates` 5), **8 style profiles**, **261 font families** (47 bundled + 457 self-hosted assets), **10 background engines** (4 CSS + 6 WebGL shaders), **67 upstream components + 9 MIT Studio primitives**, **70 shadcn + 18 EvilCharts + 5 TanStack charts**, **5 forms & hooks pages**, **9 blocks**, **7 structural shells**, **25 apps** (including Project Installer and Mission Control), **3 builders** (Visual Builder + Backgrounds Builder + ASCII Studio), **dedicated ASCII catalog** (246 animated pieces across 5 subgroups via `@navin_hill/ascii`), **4 Studio icon galleries + 34,201 MCP icons across 13 libraries**, **15 MCP tools**, **17 motion recipes + 12 motion components**, **5 site templates**, **154 open-code registry items across 16 categories**, **51 publishable npm packages**, and **601 upstream demos (524 mountable, 77 listed blockers; all 499 documented previews catalogued)**.
+Verified baseline: **125 presets** across 6 groups (`navin_hill` first with `Navin Teal` default, `Templates` 17), **8 style profiles**, **261 font families** (47 bundled + 457 self-hosted assets), **10 background engines** (4 CSS + 6 WebGL shaders), **67 upstream components + 9 MIT Studio primitives**, **70 shadcn + 18 EvilCharts + 5 TanStack charts**, **5 forms & hooks pages**, **9 blocks**, **7 structural shells**, **25 apps** (including Project Installer and Mission Control), **3 builders** (Visual Builder + Backgrounds Builder + ASCII Studio), **dedicated ASCII catalog** (246 animated pieces across 5 subgroups via `@navin_hill/ascii`), **4 Studio icon galleries + 34,201 MCP icons across 13 libraries**, **15 MCP tools**, **20 motion recipes + 15 motion components**, **17 site templates + 8 harvested standalone components** (media hosted on Cloudflare R2 CDN `https://ui-studio-media.navinhill.com`), **174 open-code registry items across 17 categories**, **51 publishable npm packages**, and **601 upstream demos (524 mountable, 77 listed blockers; all 499 documented previews catalogued)**.

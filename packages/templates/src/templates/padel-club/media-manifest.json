@@ -1,0 +1,523 @@
+{
+  "schemaVersion": 1,
+  "slug": "padel-club",
+  "generatedAt": "2026-12-28T08:12:19.446Z",
+  "cdnBase": "https://ui-studio-media.navinhill.com/templates/padel-club",
+  "credit": "padel-club Framer template author",
+  "notice": "Optimized and delivered via ui-studio-media.navinhill.com R2 CDN; original design credited to its Framer author.",
+  "totals": {
+    "files": 49,
+    "originalBytes": 16405363,
+    "optimizedBytes": 5869208,
+    "savedPct": 64.2
+  },
+  "files": {
+    "about-hero.jpg": {
+      "bytes": 209655,
+      "originalBytes": 330847,
+      "width": 1200,
+      "height": 800,
+      "sha256": "6bbdd70732f95f2ae823d0c8c715b4fdf35a1ec7836a544d254b2cd1ca155705",
+      "contentType": "image/jpeg",
+      "webp": "about-hero.webp",
+      "webpBytes": 209408,
+      "status": "optimized-reference"
+    },
+    "about-story.jpg": {
+      "bytes": 267767,
+      "originalBytes": 493597,
+      "width": 1600,
+      "height": 750,
+      "sha256": "1c9beb21251cfd5df0d02395415fbd3784a6f335a4912f160ca0b7c25052f3ab",
+      "contentType": "image/jpeg",
+      "status": "optimized-reference"
+    },
+    "avatar-1.jpg": {
+      "bytes": 3422,
+      "originalBytes": 16927,
+      "width": 150,
+      "height": 150,
+      "sha256": "f8dfb92fc31b1a63f325ecc2e9b52ab59350451ef4d501f9a156528a7d50971b",
+      "contentType": "image/jpeg",
+      "webp": "avatar-1.webp",
+      "webpBytes": 2618,
+      "status": "optimized-reference"
+    },
+    "avatar-2.jpg": {
+      "bytes": 5600,
+      "originalBytes": 28933,
+      "width": 150,
+      "height": 150,
+      "sha256": "99cfbbc4fac51e487af6fdba9a47d305ebf846a1b588657d89a3af4210c33697",
+      "contentType": "image/jpeg",
+      "status": "optimized-reference"
+    },
+    "avatar-3.jpg": {
+      "bytes": 4161,
+      "originalBytes": 22316,
+      "width": 150,
+      "height": 150,
+      "sha256": "437fdedd8cfccb60ffaab7f3816f6fd44a5783d56cd332b3f0f8d36ddd5aa812",
+      "contentType": "image/jpeg",
+      "webp": "avatar-3.webp",
+      "webpBytes": 3392,
+      "status": "optimized-reference"
+    },
+    "avatar-4.jpg": {
+      "bytes": 2905,
+      "originalBytes": 14264,
+      "width": 113,
+      "height": 150,
+      "sha256": "81b4cfe6bd66371d124129b2037cf0317d96745180b945c775ccbe2726b5fcde",
+      "contentType": "image/jpeg",
+      "webp": "avatar-4.webp",
+      "webpBytes": 2158,
+      "status": "optimized-reference"
+    },
+    "avatar-5.jpg": {
+      "bytes": 4925,
+      "originalBytes": 23235,
+      "width": 150,
+      "height": 150,
+      "sha256": "93210dbbd928e373b031f31aaffafb98871f3ca48dc2e11aab94780abd16909e",
+      "contentType": "image/jpeg",
+      "webp": "avatar-5.webp",
+      "webpBytes": 4356,
+      "status": "optimized-reference"
+    },
+    "avatar-6.jpg": {
+      "bytes": 5579,
+      "originalBytes": 25298,
+      "width": 150,
+      "height": 150,
+      "sha256": "75a0387cf9db9dc9317c9d8ecf3cc342db8863776eb183741978dc7d89f9be1b",
+      "contentType": "image/jpeg",
+      "webp": "avatar-6.webp",
+      "webpBytes": 5198,
+      "status": "optimized-reference"
+    },
+    "avatar-7.jpg": {
+      "bytes": 4608,
+      "originalBytes": 20246,
+      "width": 150,
+      "height": 150,
+      "sha256": "fcdddd9652031b9906ea0a390047510d514d3337f92398d72e2da510864ba292",
+      "contentType": "image/jpeg",
+      "webp": "avatar-7.webp",
+      "webpBytes": 4252,
+      "status": "optimized-reference"
+    },
+    "avatar-8.jpg": {
+      "bytes": 4743,
+      "originalBytes": 23587,
+      "width": 150,
+      "height": 150,
+      "sha256": "c679ac9d002179a60b8e515bbcfdf5c22c8e568fa3e99045688f5047b17ade0d",
+      "contentType": "image/jpeg",
+      "webp": "avatar-8.webp",
+      "webpBytes": 4142,
+      "status": "optimized-reference"
+    },
+    "ball.png": {
+      "bytes": 5266,
+      "originalBytes": 12102,
+      "width": 84,
+      "height": 80,
+      "sha256": "1be1fb475c6c86006ff020e9b0a14ac7d0d455be18dc944b00910778932ad8fa",
+      "contentType": "image/png",
+      "webp": "ball.webp",
+      "webpBytes": 2628,
+      "status": "optimized-reference"
+    },
+    "coach-elena.jpg": {
+      "bytes": 179903,
+      "originalBytes": 466773,
+      "width": 1200,
+      "height": 1440,
+      "sha256": "ce9785385b23280c6a174feb590f4e8c960bd11a9a5644ff1267579700bac82c",
+      "contentType": "image/jpeg",
+      "webp": "coach-elena.webp",
+      "webpBytes": 138822,
+      "status": "optimized-reference"
+    },
+    "coach-hannah.jpg": {
+      "bytes": 281578,
+      "originalBytes": 537889,
+      "width": 1200,
+      "height": 1440,
+      "sha256": "b697d9e187c89275b1114fd3037fb7a089ea8473823d22c8f8600a649eb3b8cd",
+      "contentType": "image/jpeg",
+      "status": "optimized-reference"
+    },
+    "coach-jordan.jpg": {
+      "bytes": 194770,
+      "originalBytes": 485469,
+      "width": 1200,
+      "height": 1440,
+      "sha256": "c0fcfdb8d17fccb157249c47dd52ae90f4aa91833c4235d29758d5b532bf66e6",
+      "contentType": "image/jpeg",
+      "webp": "coach-jordan.webp",
+      "webpBytes": 153206,
+      "status": "optimized-reference"
+    },
+    "coach-marcus.jpg": {
+      "bytes": 162062,
+      "originalBytes": 421762,
+      "width": 1200,
+      "height": 1440,
+      "sha256": "4f0be8684149fe237fdef662f58ea721d2b2c11793a22b09161cee6378adc9e4",
+      "contentType": "image/jpeg",
+      "webp": "coach-marcus.webp",
+      "webpBytes": 119482,
+      "status": "optimized-reference"
+    },
+    "coach-maya.jpg": {
+      "bytes": 189824,
+      "originalBytes": 597246,
+      "width": 1200,
+      "height": 1440,
+      "sha256": "9996f2b529421e1eb056237cf8ddcc8804ba2b1ccb17fcb14a1aa377303f34d2",
+      "contentType": "image/jpeg",
+      "webp": "coach-maya.webp",
+      "webpBytes": 150294,
+      "status": "optimized-reference"
+    },
+    "coach-patricia.jpg": {
+      "bytes": 134231,
+      "originalBytes": 319160,
+      "width": 1200,
+      "height": 1440,
+      "sha256": "6cd840affb948cf208ca52ad9aba46821fc96102dcef7c83e76cc142efb64638",
+      "contentType": "image/jpeg",
+      "webp": "coach-patricia.webp",
+      "webpBytes": 89554,
+      "status": "optimized-reference"
+    },
+    "coaching-expect.jpg": {
+      "bytes": 190915,
+      "originalBytes": 302007,
+      "width": 1200,
+      "height": 1080,
+      "sha256": "adf19dbc1a9b8182ef93a1cca2f4a368996b0e1dbde269fb9d107b56bd2f37fa",
+      "contentType": "image/jpeg",
+      "webp": "coaching-expect.webp",
+      "webpBytes": 160612,
+      "status": "optimized-reference"
+    },
+    "coaching-hero.jpg": {
+      "bytes": 165053,
+      "originalBytes": 251665,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "1637673a4785e0f30e340b0c893fb31655a831e2b2200b3229d8b61f15df244c",
+      "contentType": "image/jpeg",
+      "webp": "coaching-hero.webp",
+      "webpBytes": 99794,
+      "status": "optimized-reference"
+    },
+    "court-bg.jpg": {
+      "bytes": 212130,
+      "originalBytes": 562254,
+      "width": 1920,
+      "height": 1500,
+      "sha256": "386f68a3c98a55b56cc0eca7345f8e145716e9f5a8062c911cff780557724e5f",
+      "contentType": "image/jpeg",
+      "webp": "court-bg.webp",
+      "webpBytes": 132934,
+      "status": "optimized-reference"
+    },
+    "court-cafe.jpg": {
+      "bytes": 181729,
+      "originalBytes": 453919,
+      "width": 1200,
+      "height": 850,
+      "sha256": "7071c43f5822db428e8c2e46a641b3fbf2eef1b1693ceb56580fec31bba45e91",
+      "contentType": "image/jpeg",
+      "webp": "court-cafe.webp",
+      "webpBytes": 165164,
+      "status": "optimized-reference"
+    },
+    "court-indoor.jpg": {
+      "bytes": 152945,
+      "originalBytes": 390448,
+      "width": 1200,
+      "height": 850,
+      "sha256": "a97be7cfae557294022bed51a125e271e047f07bd7c9b1dca08164eaab78b42f",
+      "contentType": "image/jpeg",
+      "status": "optimized-reference"
+    },
+    "court-outdoor.jpg": {
+      "bytes": 176214,
+      "originalBytes": 429073,
+      "width": 1200,
+      "height": 850,
+      "sha256": "d315b3dc003ee35230b3457b033696dfcb03db53b7cadafbcba9d515310a9eac",
+      "contentType": "image/jpeg",
+      "webp": "court-outdoor.webp",
+      "webpBytes": 171496,
+      "status": "optimized-reference"
+    },
+    "court-proshop.jpg": {
+      "bytes": 164237,
+      "originalBytes": 410363,
+      "width": 1200,
+      "height": 850,
+      "sha256": "3d03a86b9737ad2754e6ca44fa39a736f17afb4dfb2b716620385d515d913931",
+      "contentType": "image/jpeg",
+      "webp": "court-proshop.webp",
+      "webpBytes": 153124,
+      "status": "optimized-reference"
+    },
+    "courts-hero.jpg": {
+      "bytes": 143389,
+      "originalBytes": 222802,
+      "width": 1200,
+      "height": 800,
+      "sha256": "e97cca97a639cd371480b29f4bca66c27aa7070a83f07b8d8b07756f1c10a508",
+      "contentType": "image/jpeg",
+      "webp": "courts-hero.webp",
+      "webpBytes": 116032,
+      "status": "optimized-reference"
+    },
+    "courts-pricing.jpg": {
+      "bytes": 512959,
+      "originalBytes": 718832,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "215416d98a73d6a99adb58a2e01ff0ae2f1fbafa5a39a864df3f526b61c0b6da",
+      "contentType": "image/jpeg",
+      "status": "optimized-reference"
+    },
+    "cta-detail.jpg": {
+      "bytes": 221032,
+      "originalBytes": 562306,
+      "width": 1920,
+      "height": 800,
+      "sha256": "088f6e3b9fef74a8bc40dd1c4bf1412fd7bed26042fc5d07b9706b2bb6c22bf5",
+      "contentType": "image/jpeg",
+      "webp": "cta-detail.webp",
+      "webpBytes": 192598,
+      "status": "optimized-reference"
+    },
+    "cta-photo.jpg": {
+      "bytes": 117323,
+      "originalBytes": 317870,
+      "width": 1400,
+      "height": 820,
+      "sha256": "5ac2b7652c3c00fd948cbb2512813c3756518a4d4646357a918cf2a9b816bb43",
+      "contentType": "image/jpeg",
+      "webp": "cta-photo.webp",
+      "webpBytes": 103262,
+      "status": "optimized-reference"
+    },
+    "cta-texture.png": {
+      "bytes": 15885,
+      "originalBytes": 263781,
+      "width": 1388,
+      "height": 725,
+      "sha256": "d37e99df701b71cd09549165f4407563adfa03657062bf2e19bf4ec4b5511336",
+      "contentType": "image/png",
+      "status": "optimized-reference"
+    },
+    "event-beginner-clinic-night.jpg": {
+      "bytes": 82522,
+      "originalBytes": 384664,
+      "width": 800,
+      "height": 530,
+      "sha256": "5303800e40231916df9c315505dc67c158085cd5acff94064a144ee4b30188e8",
+      "contentType": "image/jpeg",
+      "status": "optimized-reference"
+    },
+    "event-club-championship-finals.jpg": {
+      "bytes": 96641,
+      "originalBytes": 477076,
+      "width": 800,
+      "height": 530,
+      "sha256": "cbcb4a8bf314d97b23165b5d2b71ccf5ba052ef5eb6c6e9df54c118c205df179",
+      "contentType": "image/jpeg",
+      "status": "optimized-reference"
+    },
+    "event-corporate-team-day.jpg": {
+      "bytes": 69595,
+      "originalBytes": 373131,
+      "width": 800,
+      "height": 530,
+      "sha256": "9de67ea070740fb15754eb213e5ab2be0ac2b426f306e8830ae00becdf429ce1",
+      "contentType": "image/jpeg",
+      "webp": "event-corporate-team-day.webp",
+      "webpBytes": 67260,
+      "status": "optimized-reference"
+    },
+    "event-detail-spring-doubles-open.jpg": {
+      "bytes": 287947,
+      "originalBytes": 563046,
+      "width": 1600,
+      "height": 900,
+      "sha256": "dfc293b9b9bfcfb33b886f14705ab5096eff2c75c56c7ae2666841cbf98067bf",
+      "contentType": "image/jpeg",
+      "webp": "event-detail-spring-doubles-open.webp",
+      "webpBytes": 281782,
+      "status": "optimized-reference"
+    },
+    "event-junior-skills-camp.jpg": {
+      "bytes": 60697,
+      "originalBytes": 293324,
+      "width": 800,
+      "height": 530,
+      "sha256": "a0c4e3623c799175ec8aab12c744b41e6c3cacca2698fa11081e3ea7fe08704b",
+      "contentType": "image/jpeg",
+      "webp": "event-junior-skills-camp.webp",
+      "webpBytes": 46302,
+      "status": "optimized-reference"
+    },
+    "event-ladies-night-social.jpg": {
+      "bytes": 57245,
+      "originalBytes": 299887,
+      "width": 800,
+      "height": 530,
+      "sha256": "6b721495bea7e9f925bfcc3de863d1469221fc5cc84193235c0d8dbfbe44593c",
+      "contentType": "image/jpeg",
+      "webp": "event-ladies-night-social.webp",
+      "webpBytes": 42224,
+      "status": "optimized-reference"
+    },
+    "event-spring-doubles-open.jpg": {
+      "bytes": 107437,
+      "originalBytes": 584051,
+      "width": 800,
+      "height": 530,
+      "sha256": "912b6ea0d892deffcc3999e3609d0a2c842f08debddd0311b0186077d71386f8",
+      "contentType": "image/jpeg",
+      "status": "optimized-reference"
+    },
+    "event-sunday-social-mixer.jpg": {
+      "bytes": 90042,
+      "originalBytes": 423962,
+      "width": 800,
+      "height": 530,
+      "sha256": "9fb87a8ee1c405f15b8c6b2b4a577ecd0afaa47aab99e465dd690f41161bd09e",
+      "contentType": "image/jpeg",
+      "webp": "event-sunday-social-mixer.webp",
+      "webpBytes": 85430,
+      "status": "optimized-reference"
+    },
+    "event-winter-americano.jpg": {
+      "bytes": 97220,
+      "originalBytes": 496249,
+      "width": 800,
+      "height": 530,
+      "sha256": "475dd9c508167e26f4ab9199e7972fc1a3b02b268de3af66c1af95baad406832",
+      "contentType": "image/jpeg",
+      "status": "optimized-reference"
+    },
+    "gallery-1.jpg": {
+      "bytes": 73915,
+      "originalBytes": 353795,
+      "width": 800,
+      "height": 400,
+      "sha256": "6d7fe6e94b9d0c8535de5d09be86f9247321ed7239a43c5b73268f5e38869acc",
+      "contentType": "image/jpeg",
+      "status": "optimized-reference"
+    },
+    "gallery-2.jpg": {
+      "bytes": 48649,
+      "originalBytes": 304892,
+      "width": 800,
+      "height": 400,
+      "sha256": "36f169eedc53e7ae166ed1701500fdfa088ac5326070cfcd7e69404ed91eb888",
+      "contentType": "image/jpeg",
+      "status": "optimized-reference"
+    },
+    "gallery-3.jpg": {
+      "bytes": 57135,
+      "originalBytes": 293685,
+      "width": 800,
+      "height": 400,
+      "sha256": "ca767ff33e850a3f237e0da8b6be29b25be871e619122ed3d4f39755a4897773",
+      "contentType": "image/jpeg",
+      "webp": "gallery-3.webp",
+      "webpBytes": 52354,
+      "status": "optimized-reference"
+    },
+    "gallery-4.jpg": {
+      "bytes": 69961,
+      "originalBytes": 354361,
+      "width": 800,
+      "height": 400,
+      "sha256": "281ea77a0a7a3bf9c05a7f0fcc3334df1c2d7ec2d1d556c75843d15f71fbbaac",
+      "contentType": "image/jpeg",
+      "status": "optimized-reference"
+    },
+    "junior-14-17.jpg": {
+      "bytes": 101869,
+      "originalBytes": 363791,
+      "width": 800,
+      "height": 900,
+      "sha256": "8c38fc9301dcfab43b24193864355c1b2d8c36201ea7cf8b45f5711b3d7cc926",
+      "contentType": "image/jpeg",
+      "webp": "junior-14-17.webp",
+      "webpBytes": 88646,
+      "status": "optimized-reference"
+    },
+    "junior-5-8.jpg": {
+      "bytes": 110703,
+      "originalBytes": 401831,
+      "width": 800,
+      "height": 900,
+      "sha256": "2ae416f7df246b23d9b6ef47cb7cb2d34378469a338b9e51b61f4f42add2f442",
+      "contentType": "image/jpeg",
+      "webp": "junior-5-8.webp",
+      "webpBytes": 99480,
+      "status": "optimized-reference"
+    },
+    "junior-9-13.jpg": {
+      "bytes": 136992,
+      "originalBytes": 461073,
+      "width": 800,
+      "height": 900,
+      "sha256": "6930eff888fb6cf87d60ccd0c69a8cefdb3d484cbfc6574778702774bca3ba8f",
+      "contentType": "image/jpeg",
+      "status": "optimized-reference"
+    },
+    "not-found-bg.jpg": {
+      "bytes": 217680,
+      "originalBytes": 599418,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "5ea5fbba2ede3aa7a0e9f42cb712e4ef5e7f6e07157fcc64ba704ca55e582821",
+      "contentType": "image/jpeg",
+      "webp": "not-found-bg.webp",
+      "webpBytes": 178390,
+      "status": "optimized-reference"
+    },
+    "paddle.png": {
+      "bytes": 2683,
+      "originalBytes": 8308,
+      "width": 100,
+      "height": 100,
+      "sha256": "9264ad79157e8f85ab456354ef7e6a97fa58c56d5f9ce633bdfd6ba0d04cc63d",
+      "contentType": "image/png",
+      "status": "optimized-reference"
+    },
+    "texture-blue.jpg": {
+      "bytes": 11962,
+      "originalBytes": 87250,
+      "width": 200,
+      "height": 200,
+      "sha256": "a1bf7594c7180b7f2aaa020019d08f403145669da4571122332e9cc9943dc59b",
+      "contentType": "image/jpeg",
+      "status": "optimized-reference"
+    },
+    "week-bg.jpg": {
+      "bytes": 173503,
+      "originalBytes": 556598,
+      "width": 1920,
+      "height": 1200,
+      "sha256": "d4987bf3be51477e48a172f57239cee44d05c1ba2171d38e4116b6e693b7a804",
+      "contentType": "image/jpeg",
+      "webp": "week-bg.webp",
+      "webpBytes": 109994,
+      "status": "optimized-reference"
+    }
+  }
+}

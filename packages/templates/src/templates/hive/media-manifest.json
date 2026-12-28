@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "slug": "hive",
+  "generatedAt": "2026-12-28T08:11:46.237Z",
+  "cdnBase": "https://ui-studio-media.navinhill.com/templates/hive",
+  "credit": "hive Framer template author",
+  "notice": "Optimized and delivered via ui-studio-media.navinhill.com R2 CDN; original design credited to its Framer author.",
+  "totals": {
+    "files": 16,
+    "originalBytes": 12194,
+    "optimizedBytes": 11739,
+    "savedPct": 3.7
+  },
+  "files": {
+    "ai-chatgpt-blue.png": {
+      "bytes": 215,
+      "originalBytes": 265,
+      "width": 28,
+      "height": 28,
+      "sha256": "ab14b48b2fb09de53a28f19d9e19d4ca9dd01b65ba53276fa3db295f7bccfa1e",
+      "contentType": "image/png",
+      "status": "optimized-reference"
+    },
+    "ai-chatgpt-cream.png": {
+      "bytes": 205,
+      "originalBytes": 255,
+      "width": 28,
+      "height": 28,
+      "sha256": "d1269051e550e6618d3a82bd7b007679f63ad9403435d0b650342e601ac5f24e",
+      "contentType": "image/png",
+      "status": "optimized-reference"
+    },
+    "ai-claude-blue.png": {
+      "bytes": 207,
+      "originalBytes": 232,
+      "width": 28,
+      "height": 28,
+      "sha256": "efd0e38721cbd9aa3220dde247912d94f5bfd221c21dbdcfd0fabde39e633b25",
+      "contentType": "image/png",
+      "status": "optimized-reference"
+    },
+    "ai-claude-cream.png": {
+      "bytes": 203,
+      "originalBytes": 265,
+      "width": 28,
+      "height": 28,
+      "sha256": "ab2e9012552ed880f04db754055703a85a46f62e2817ddf479c5846797e570af",
+      "contentType": "image/png",
+      "status": "optimized-reference"
+    },
+    "ai-elevenlabs-blue.png": {
+      "bytes": 213,
+      "originalBytes": 256,
+      "width": 28,
+      "height": 28,
+      "sha256": "f9a4b1f4f8d0922d41d57804b228003cce7bd0a85801da54b86bf5d3d28c9b59",
+      "contentType": "image/png",
+      "status": "optimized-reference"
+    },
+    "ai-elevenlabs-cream.png": {
+      "bytes": 213,
+      "originalBytes": 260,
+      "width": 28,
+      "height": 28,
+      "sha256": "c653afbc8811090aaabd080e1a6df570ac022822421cd2d63f9c1c0fb30db9c9",
+      "contentType": "image/png",
+      "status": "optimized-reference"
+    },
+    "ai-gemini-blue.png": {
+      "bytes": 201,
+      "originalBytes": 210,
+      "width": 28,
+      "height": 28,
+      "sha256": "540a392a606534f18c0248cbe8c131be6a85f30f27e6808362b9e5bcd592841e",
+      "contentType": "image/png",
+      "status": "optimized-reference"
+    },
+    "ai-gemini-cream.png": {
+      "bytes": 199,
+      "originalBytes": 216,
+      "width": 28,
+      "height": 28,
+      "sha256": "b4c3383c0e32d70ee60009a0753f0b6cab6ec5b8758b5cd655f29533edf8ed6f",
+      "contentType": "image/png",
+      "status": "optimized-reference"
+    },
+    "ai-grok-blue.png": {
+      "bytes": 197,
+      "originalBytes": 240,
+      "width": 28,
+      "height": 28,
+      "sha256": "a58ba2d1d458d12ef473d7ee5cfee7a262e67479c1915600bc3ed6077ae95e26",
+      "contentType": "image/png",
+      "status": "optimized-reference"
+    },
+    "ai-grok-cream.png": {
+      "bytes": 197,
+      "originalBytes": 226,
+      "width": 28,
+      "height": 28,
+      "sha256": "a1b09536ef26ecf40673c4da91389ebe47b12c64a3856806c30f357d720fce4b",
+      "contentType": "image/png",
+      "status": "optimized-reference"
+    },
+    "ai-perplexity-blue.png": {
+      "bytes": 208,
+      "originalBytes": 250,
+      "width": 28,
+      "height": 28,
+      "sha256": "9d8a9a01a36b07fd6c890ae5b5e021cf2020efeaaf9f1d3ffcb025c0a4da459d",
+      "contentType": "image/png",
+      "status": "optimized-reference"
+    },
+    "ai-perplexity-cream.png": {
+      "bytes": 204,
+      "originalBytes": 242,
+      "width": 28,
+      "height": 28,
+      "sha256": "be0c9763e793932c487d283f95f449c0b7f6aab33c29ca894445ef20d999e0a7",
+      "contentType": "image/png",
+      "status": "optimized-reference"
+    },
+    "team-ben.png": {
+      "bytes": 2084,
+      "originalBytes": 2084,
+      "width": 888,
+      "height": 888,
+      "sha256": "e2d8b5e3e812166a462fc8d48bddb44455b73680017a39d301fc3c3609d4acaa",
+      "contentType": "image/png",
+      "status": "optimized-reference"
+    },
+    "team-lena.png": {
+      "bytes": 2029,
+      "originalBytes": 2029,
+      "width": 888,
+      "height": 888,
+      "sha256": "81bad34c7091f8adfbb85552895a18a22f11375b2e51c76c6379ad2e2cb3f159",
+      "contentType": "image/png",
+      "status": "optimized-reference"
+    },
+    "team-maya.png": {
+      "bytes": 2674,
+      "originalBytes": 2674,
+      "width": 888,
+      "height": 888,
+      "sha256": "5c2296622be447d281201d7195dd597a25f2e03d3ebf5c238462cf1bc85de76f",
+      "contentType": "image/png",
+      "status": "optimized-reference"
+    },
+    "team-sam.png": {
+      "bytes": 2490,
+      "originalBytes": 2490,
+      "width": 888,
+      "height": 888,
+      "sha256": "211245fd28eb83ca6447ccb6b333b290e860aab3cc7d87cef95ec537172b967c",
+      "contentType": "image/png",
+      "status": "optimized-reference"
+    }
+  }
+}

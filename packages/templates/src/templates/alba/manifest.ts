@@ -1,0 +1,103 @@
+import { TEMPLATE_CDN_BASE, type TemplateManifest } from "../../schema.ts"
+
+/** Alba — Warm limestone editorial architecture studio template converted from `Alba — Architecture Template (copy) [dpB7E5D61l4WvukKUMnM]`. */
+export const ALBA_MANIFEST: TemplateManifest = {
+  schemaVersion: 1,
+  slug: "alba",
+  name: "Alba",
+  version: "0.1.0",
+  description:
+    "Warm limestone editorial site for Alba Atelier — Architecture for warm places. Nine routes covering an architectural home page, filterable Projects index and six CMS project monographs, Journal index and all seven CMS architectural essays on light and material, Studio profile (Lisbon & Palma), Contact enquiry form, Privacy policy, and 404.",
+  tags: ["architecture", "editorial", "interiors", "studio", "portfolio", "journal", "limestone"],
+  category: "editorial",
+  vertical: "Architecture & Interiors",
+  style: "Warm Limestone Editorial",
+  compatibleArchetypes: ["website"],
+  defaultArchetype: "website",
+  assetBase: `${TEMPLATE_CDN_BASE}/alba`,
+  pages: [
+    {
+      id: "home",
+      route: "/",
+      title: "Home",
+      kind: "page",
+      sections: ["nav", "hero", "who-we-are", "selected-projects", "approach", "journal-preview", "cta", "footer"],
+    },
+    {
+      id: "projects",
+      route: "/projects",
+      title: "Projects",
+      kind: "collection",
+      collection: "projects",
+      sections: ["nav", "hero", "featured-project", "projects-grid", "archive-table", "cta", "footer"],
+    },
+    {
+      id: "project-detail",
+      route: "/projects/:slug",
+      title: "Project",
+      kind: "item",
+      collection: "projects",
+      sections: ["nav", "hero", "specs", "overview", "gallery", "quote", "materials-team", "next-project", "footer"],
+    },
+    {
+      id: "journal",
+      route: "/journal",
+      title: "Journal",
+      kind: "collection",
+      collection: "journal",
+      sections: ["nav", "hero", "featured-essay", "essays-grid", "footer"],
+    },
+    {
+      id: "journal-detail",
+      route: "/journal/:slug",
+      title: "Essay",
+      kind: "item",
+      collection: "journal",
+      sections: ["nav", "essay-header", "essay-body", "related-essays", "footer"],
+    },
+    {
+      id: "studio",
+      route: "/studio",
+      title: "Studio",
+      kind: "page",
+      sections: ["nav", "hero", "mission", "metrics", "beliefs", "disciplines", "cta", "footer"],
+    },
+    {
+      id: "contact",
+      route: "/contact",
+      title: "Contact",
+      kind: "page",
+      sections: ["nav", "hero", "enquiry-form", "offices", "footer"],
+    },
+    {
+      id: "privacy",
+      route: "/privacy",
+      title: "Privacy",
+      kind: "page",
+      sections: ["nav", "privacy-body", "footer"],
+    },
+    {
+      id: "not-found",
+      route: "/404",
+      title: "404",
+      kind: "page",
+      sections: ["nav", "not-found", "footer"],
+    },
+  ],
+  nav: [
+    { label: "Projects", href: "/projects" },
+    { label: "Journal", href: "/journal" },
+    { label: "Studio", href: "/studio" },
+    { label: "Contact", href: "/contact" },
+  ],
+  motion: ["reveal-rise", "reveal-up", "reveal-fade", "stagger", "image-curtain", "hover-lift", "scroll-progress"],
+  suggestedPreset: "alba",
+  provenance: {
+    origin: "framer-archive",
+    archive: "framer-templates/Alba — Architecture Template (copy) [dpB7E5D61l4WvukKUMnM]",
+    rebuilt: "framer-templates-rebuilt/alba",
+    originalOwner: "Alba Atelier Framer template author",
+    notice:
+      "Adapted into ui-studio React sections, semantic OKLCH tokens, @navin_hill/ui-studio-motion recipes, and optimized R2 CDN media.",
+  },
+}

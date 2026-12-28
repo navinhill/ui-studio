@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "slug": "fin",
+  "generatedAt": "2026-12-28T08:35:56.786Z",
+  "cdnBase": "https://ui-studio-media.navinhill.com/templates/fin",
+  "credit": "Fin Framer template author",
+  "notice": "Adapted into ui-studio semantic OKLCH tokens and R2 CDN media.",
+  "totals": {
+    "files": 9,
+    "originalBytes": 1164456,
+    "optimizedBytes": 368051,
+    "savedPct": 68.4
+  },
+  "files": {
+    "avatar-1.png": {
+      "bytes": 31507,
+      "originalBytes": 31507,
+      "width": 400,
+      "height": 400,
+      "sha256": "d34cb7393403ab07eed50fe02877ee5d360d8e210a60a4b76e46070041f9a6e4",
+      "contentType": "image/png",
+      "webp": "avatar-1.webp",
+      "webpBytes": 18050,
+      "status": "optimized-reference"
+    },
+    "avatar-2.png": {
+      "bytes": 29738,
+      "originalBytes": 29738,
+      "width": 400,
+      "height": 400,
+      "sha256": "1bc647aa23f30f87dd527a69e49e9117300dbc9965cce8718831782d8c931b62",
+      "contentType": "image/png",
+      "webp": "avatar-2.webp",
+      "webpBytes": 16394,
+      "status": "optimized-reference"
+    },
+    "avatar-3.png": {
+      "bytes": 25132,
+      "originalBytes": 25132,
+      "width": 400,
+      "height": 400,
+      "sha256": "bc4f119ffd4636bc370db1d74998a95b5e421da248bb5a5623c608a539786125",
+      "contentType": "image/png",
+      "webp": "avatar-3.webp",
+      "webpBytes": 12166,
+      "status": "optimized-reference"
+    },
+    "avatar-4.png": {
+      "bytes": 24193,
+      "originalBytes": 24193,
+      "width": 400,
+      "height": 400,
+      "sha256": "e36745dad228ce034e0257c17957b6c9d56aeb0aa5dbb617666a3bce7d8433ee",
+      "contentType": "image/png",
+      "webp": "avatar-4.webp",
+      "webpBytes": 11438,
+      "status": "optimized-reference"
+    },
+    "founder-alex.png": {
+      "bytes": 48845,
+      "originalBytes": 117993,
+      "width": 400,
+      "height": 400,
+      "sha256": "26d26e98b3d4b31c0da226ccc39e9054ec3e589ca199fe0dd592d29c97289341",
+      "contentType": "image/png",
+      "webp": "founder-alex.webp",
+      "webpBytes": 13678,
+      "status": "optimized-reference"
+    },
+    "founder-cindrella.png": {
+      "bytes": 45864,
+      "originalBytes": 103555,
+      "width": 400,
+      "height": 400,
+      "sha256": "ecb6428ecb50e52d08479e8f4e8e501f84df41c626f1875b9f0aee37de0bf790",
+      "contentType": "image/png",
+      "webp": "founder-cindrella.webp",
+      "webpBytes": 10392,
+      "status": "optimized-reference"
+    },
+    "screen-automation.png": {
+      "bytes": 29470,
+      "originalBytes": 171255,
+      "width": 800,
+      "height": 646,
+      "sha256": "bc36682823fa23acba7768d3daf0c587c31e75107683ab1934e856a7dfab5465",
+      "contentType": "image/png",
+      "webp": "screen-automation.webp",
+      "webpBytes": 10802,
+      "status": "optimized-reference"
+    },
+    "screen-insights.png": {
+      "bytes": 63998,
+      "originalBytes": 333555,
+      "width": 800,
+      "height": 646,
+      "sha256": "06e0254fc91b1f53ddf00ce0edd526a1ba1bb147a243f17555457e6873dbf9fc",
+      "contentType": "image/png",
+      "webp": "screen-insights.webp",
+      "webpBytes": 10600,
+      "status": "optimized-reference"
+    },
+    "screen-teamwork.png": {
+      "bytes": 69304,
+      "originalBytes": 327528,
+      "width": 800,
+      "height": 646,
+      "sha256": "8c59e104a2baba6d96edb9cd8abd7978ec9d3adc316684de89c57347d311635b",
+      "contentType": "image/png",
+      "webp": "screen-teamwork.webp",
+      "webpBytes": 16810,
+      "status": "optimized-reference"
+    }
+  }
+}

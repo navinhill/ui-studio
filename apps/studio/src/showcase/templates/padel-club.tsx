@@ -59,6 +59,7 @@ export function PadelClubTemplateDemo() {
 
   return (
     <TemplateDemoChrome
+      slug={PADEL_CLUB_MANIFEST.slug}
       pages={PAGES}
       activePage={page}
       onSelectPage={selectPage}
@@ -66,6 +67,7 @@ export function PadelClubTemplateDemo() {
       activeDetail={slug}
       onSelectDetail={setSlug}
       suggestedPreset={PADEL_CLUB_MANIFEST.suggestedPreset}
+      provenance={PADEL_CLUB_MANIFEST.provenance}
     >
       <PadelClubTemplate page={page} slug={slug} onNavigate={handleNavigate} />
     </TemplateDemoChrome>

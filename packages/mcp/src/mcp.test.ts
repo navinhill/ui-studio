@@ -72,7 +72,25 @@ test("MCP template tools expose built-in templates from the Open-Code Registry",
   if (templates.length === 0) return t.skip("Open-Code Registry not built - run pnpm build:registry")
   assert.deepEqual(
     templates.map((t) => t.slug).sort(),
-    ["hive", "morph", "morrow", "padel-club", "relay"],
+    [
+      "alba",
+      "amber",
+      "dentao",
+      "fin",
+      "forma",
+      "hive",
+      "kalmo",
+      "listening-room",
+      "morph",
+      "morrow",
+      "mucho",
+      "padel-club",
+      "relay",
+      "sterling",
+      "stubwork",
+      "terminal",
+      "wedding",
+    ],
   )
   const padel = templates.find((t) => t.slug === "padel-club")
   assert.ok(padel, "padel-club template missing from registry index")
@@ -85,5 +103,8 @@ test("MCP template tools expose built-in templates from the Open-Code Registry",
   assert.equal(listTemplates("no-such-template-xyz").length, 0)
   const item = readRegistryItem("template-padel-club")
   assert.ok(item && item.name === "template-padel-club")
+  assert.ok(Array.isArray(item.files) && item.files.length > 0, "template registry item should include starter wrapper files")
+  const harvested = readRegistryItem("harvested-interactive-book")
+  assert.ok(harvested && harvested.name === "harvested-interactive-book")
   assert.equal(readRegistryItem("../package"), null)
 })

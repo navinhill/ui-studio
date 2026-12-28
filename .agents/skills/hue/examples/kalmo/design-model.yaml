@@ -1,0 +1,99 @@
+name: "Kalmo"
+description: "Scandinavian craft storefront palette from the Kalmo Framer archive project: warm limestone paper, oat stone surfaces, charcoal ink primary, and signature workshop lime highlight."
+philosophy: "Tactile calm for made-to-order solid wood furniture — warm architectural stone and crisp charcoal type punctuated by a single confident chartreuse highlight."
+
+ui_studio:
+  id: "kalmo"
+  title: "Kalmo"
+  group: "Templates"
+  order: 17
+  inherit_defaults: false
+  fonts:
+    ui: "geist"
+    display: "geist"
+    label: "geist"
+    mono: "geist-mono"
+
+primitives:
+  colors:
+    limestone: "#FAFAF8"
+    paper: "#FFFFFF"
+    stone: "#ECEBE6"
+    oat: "#E4E2DD"
+    hairline: "#D5D2CA"
+    charcoal: "#242424"
+    charcoal_soft: "#4E4E4A"
+    charcoal_muted: "#666660"
+    lime: "#B6F24A"
+    lime_deep: "#9ED936"
+    night: "#171715"
+    night_panel: "#20201D"
+    night_surface: "#292925"
+    night_raised: "#34342F"
+    night_line: "#44443D"
+    night_text: "#FAFAF8"
+    night_soft: "#D1D0CA"
+    night_muted: "#A4A39B"
+    stone_dark: "#E7E5DE"
+
+tokens:
+  colors:
+    light:
+      background: "{limestone}"
+      surface1: "{paper}"
+      surface2: "{stone}"
+      surface3: "{oat}"
+      border: "{hairline}"
+      text1: "{charcoal}"
+      text2: "{charcoal_soft}"
+      text3: "{charcoal_muted}"
+      text4: "{charcoal_muted}"
+      accent: "{charcoal}"
+      highlight: "{lime}"
+      secondary: "{stone}"
+      accent_hover: "#3A3A36"
+      info: "#476A58"
+      success: "#2F6B48"
+      warning: "#9C6A1B"
+      error: "#AD3E33"
+    dark:
+      background: "{night}"
+      surface1: "{night_panel}"
+      surface2: "{night_surface}"
+      surface3: "{night_raised}"
+      border: "{night_line}"
+      text1: "{night_text}"
+      text2: "{night_soft}"
+      text3: "{night_muted}"
+      text4: "{night_muted}"
+      accent: "{stone_dark}"
+      highlight: "{lime}"
+      secondary: "{night_surface}"
+      accent_hover: "{limestone}"
+      info: "#8DB8A2"
+      success: "#6EC290"
+      warning: "#E2B25E"
+      error: "#E87A6E"
+
+  radii:
+    element: 4
+    control: 6
+    component: 10
+    container: 14
+    pill: 999
+
+  typography:
+    display:
+      family: "geist"
+      weight: 500
+      line_height: 1.05
+      letter_spacing: "-0.03em"
+    body:
+      family: "geist"
+      size: "15px"
+      weight: 400
+      line_height: 1.6
+    mono:
+      family: "geist-mono"
+      size: "13px"
+      weight: 500

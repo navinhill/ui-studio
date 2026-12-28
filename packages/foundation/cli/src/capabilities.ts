@@ -6,9 +6,11 @@ import {
   CAPABILITY_PORTS,
   getCapabilityAdapter,
   getCapabilityPort,
+  getSiteTemplate,
   mergeConfigs,
   resolveCapabilities,
   setCapability,
+  SITE_TEMPLATES,
   validateConfig,
   type ConfigIssue,
   type NavinCapabilityConfig,
@@ -18,6 +20,7 @@ import {
   type NavinCapabilityState,
   type NavinConfig,
   type ResolvedCapability,
+  type SiteTemplateDefinition,
 } from "@navin_hill/contracts";
 
 import { CONFIG_FILE, PROFILES_DIR, configPathFor, listProfileFiles, loadConfig, renderConfigFile, writeConfigFile } from "./config.ts";
@@ -202,6 +205,73 @@ export function stageCapabilityCommand(options: CapabilityMutationOptions): Prom
 /** `navin remove <capability|package> [--force]` — set capability state to absent. */
 export function removeCapabilityCommand(options: CapabilityMutationOptions): Promise<CapabilityMutationResult> {
   return runMutation(options, "remove");
+}
+
+/* ------------------------------ Templates --------------------------------- */
+
+export interface AttachTemplateOptions {
+  cwd: string;
+  slug: string;
+  configFile?: string;
+  theme?: string;
+  dryRun?: boolean;
+}
+
+export interface AttachTemplateResult {
+  path: string;
+  written: boolean;
+  config: NavinConfig;
+  template: SiteTemplateDefinition;
+  packages: string[];
+  issues: ConfigIssue[];
+}
+
+/** `navin add template:<slug> [--theme <preset>]` — attach a compatible site template to an existing project. */
+export async function attachTemplateCommand(options: AttachTemplateOptions): Promise<AttachTemplateResult> {
+  const tpl = getSiteTemplate(options.slug);
+  if (!tpl) {
+    throw new Error(`Unknown template "${options.slug}". Choose: ${SITE_TEMPLATES.map((entry) => entry.slug).join(", ")}.`);
+  }
+  const loaded = await loadConfig(options.cwd, options.configFile ?? CONFIG_FILE);
+  if (loaded.config.archetype && !tpl.compatibleArchetypes.includes(loaded.config.archetype)) {
+    throw new Error(
+      `Template "${tpl.slug}" is not compatible with archetype "${loaded.config.archetype}". Compatible archetypes: ${tpl.compatibleArchetypes.join(", ")}.`,
+    );
+  }
+  const next: NavinConfig = {
+    ...loaded.config,
+    ui: {
+      ...loaded.config.ui,
+      template: tpl.slug,
+      theme: options.theme ?? tpl.suggestedPreset,
+    },
+  };
+  const issues = validateConfig(next);
+  const errors = issues.filter((issue) => issue.severity === "error");
+  if (errors.length > 0) {
+    throw new Error(`Invalid template change for "${tpl.slug}":\n${formatIssues(errors)}`);
+  }
+  let written = false;
+  if (!options.dryRun) {
+    const targetConfigFile = options.configFile ?? CONFIG_FILE;
+    writeConfigFile(options.cwd, next, { configFile: targetConfigFile });
+    written = true;
+    if (targetConfigFile === CONFIG_FILE) {
+      try {
+        await refreshScaffold(options.cwd);
+      } catch {
+        /* scaffold refresh is best-effort for config-only projects */
+      }
+    }
+  }
+  return {
+    path: loaded.path,
+    written,
+    config: next,
+    template: tpl,
+    packages: ["@navin_hill/ui-studio-templates", "@navin_hill/ui-studio-motion", "motion"],
+    issues,
+  };
 }
 
 /* ------------------------------ Profiles ---------------------------------- */

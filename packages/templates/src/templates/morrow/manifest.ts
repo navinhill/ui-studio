@@ -1,4 +1,4 @@
-import type { TemplateManifest } from "../../schema.ts"
+import { TEMPLATE_CDN_BASE, type TemplateManifest } from "../../schema.ts"
 
 /** Morrow — consultant website template converted from the Framer archive project `Morrow - Consultant Website Template (copy) [jrx14Q26o9sxQasIR4lE]`. */
 export const MORROW_MANIFEST: TemplateManifest = {
@@ -9,7 +9,12 @@ export const MORROW_MANIFEST: TemplateManifest = {
   description:
     "Strategy and operations consultancy site with a results-timeline hero, statement intro with count-up stats, client logo marquee, six-service CMS index, case-study cards, process timeline, company-size pricing switch, review ticker with a featured case, team grid, insights filters, FAQ accordions, contact and application forms, legal pages and 404.",
   tags: ["consulting", "agency", "editorial", "cms", "pricing", "insights", "careers", "forms"],
-  assetBase: "/templates/morrow",
+  category: "editorial",
+  vertical: "Consulting & Advisory",
+  style: "Editorial Swiss",
+  compatibleArchetypes: ["website"],
+  defaultArchetype: "website",
+  assetBase: `${TEMPLATE_CDN_BASE}/morrow`,
   suggestedPreset: "morrow",
   pages: [
     {
@@ -138,6 +143,8 @@ export const MORROW_MANIFEST: TemplateManifest = {
     origin: "framer-archive",
     archive: "framer-templates/Morrow - Consultant Website Template (copy) [jrx14Q26o9sxQasIR4lE]",
     rebuilt: "framer-templates-rebuilt/morrow",
+    originalOwner: "Morrow Framer template author",
+    notice: "Adapted into ui-studio React sections, semantic OKLCH tokens, @navin_hill/ui-studio-motion recipes, and optimized R2 CDN media; original design credited to its Framer author.",
     notes:
       "All 36 source routes are covered by 15 template pages: 11 static pages (Home, About, Services, Work, Pricing, Insights, Careers, Contact, Privacy, Terms, 404) and 25 CMS detail pages rendered by 4 item templates (Service 6, Case study 6, Post 9, Role 4). All 9 archive collections are modelled: services, cases, posts and roles drive lists and detail pages; team, reviews, questions, clients and topics feed shared sections. 10 TSX code components: ResultsTimeline -> interactive 52-week bar chart with hover readout, Counter and Stagger; TierSwitch -> keyboard-accessible company-size radiogroup that rolls plan prices; CountUp -> Counter on intro stats; TextFill -> TextReveal word reveal; ChromaRing -> token gradient hover rim on dark buttons; ColourOnHover -> greyscale team photos that regain colour on hover; DrawLine -> staggered gradient-free step dots on the process timeline; SpectrumLines -> hover-lit hairline spectrum in the CTA plate; ThemeToggle is intentionally omitted because the host theme owns light/dark; GlowField is unused in the archive. Client logos and review rows scroll with Marquee, detail photos drift with Parallax, and ScrollProgress is added as the reading indicator. Framer appear effects map to reveal-rise (hero/page headers), reveal-up, reveal-fade, reveal-scale and stagger.",
   },

@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "slug": "stubwork",
+  "generatedAt": "2026-12-28T08:44:20.972Z",
+  "cdnBase": "https://ui-studio-media.navinhill.com/templates/stubwork",
+  "credit": "Nodd / Stubwork Framer template author",
+  "notice": "Adapted into ui-studio semantic OKLCH tokens and R2 CDN media.",
+  "totals": {
+    "files": 25,
+    "originalBytes": 9518323,
+    "optimizedBytes": 3286325,
+    "savedPct": 65.5
+  },
+  "files": {
+    "service-brand.jpg": {
+      "bytes": 184388,
+      "originalBytes": 538572,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "363e2f80da4067e6b34477f972b4aafcdb8465b0266560cb2d4ea042ef3fc938",
+      "contentType": "image/jpeg",
+      "webp": "service-brand.webp",
+      "webpBytes": 168410,
+      "status": "optimized-reference"
+    },
+    "service-digital.jpg": {
+      "bytes": 108592,
+      "originalBytes": 289852,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "98bc937d5ff0acf197b1c916d0ec07645c7c34a7edb19452e1774ffb668000d1",
+      "contentType": "image/jpeg",
+      "webp": "service-digital.webp",
+      "webpBytes": 65154,
+      "status": "optimized-reference"
+    },
+    "service-launch.jpg": {
+      "bytes": 129698,
+      "originalBytes": 359456,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "4aa3382534d53eb9b40fa49be907f27cfe934c397f9ffcb8c993ef66879b8283",
+      "contentType": "image/jpeg",
+      "webp": "service-launch.webp",
+      "webpBytes": 95380,
+      "status": "optimized-reference"
+    },
+    "service-print.jpg": {
+      "bytes": 52804,
+      "originalBytes": 237558,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "f8a4af398f1cc4ed120e37511afca19b31094abc19d21724ee2fa55ec93a858a",
+      "contentType": "image/jpeg",
+      "webp": "service-print.webp",
+      "webpBytes": 29450,
+      "status": "optimized-reference"
+    },
+    "studio-table.jpg": {
+      "bytes": 283947,
+      "originalBytes": 664240,
+      "width": 1536,
+      "height": 1024,
+      "sha256": "294d5f0a9ed827771d26ee6cbf756133e2d054fe146290054e38ffb29479744d",
+      "contentType": "image/jpeg",
+      "webp": "studio-table.webp",
+      "webpBytes": 271966,
+      "status": "optimized-reference"
+    },
+    "team-amara.jpg": {
+      "bytes": 121837,
+      "originalBytes": 385689,
+      "width": 1122,
+      "height": 1402,
+      "sha256": "8d94136e514a5fb6e3ce7e05a001ad262ed86c9a1cb7958a728205feca014d15",
+      "contentType": "image/jpeg",
+      "webp": "team-amara.webp",
+      "webpBytes": 93076,
+      "status": "optimized-reference"
+    },
+    "team-ilse.jpg": {
+      "bytes": 183761,
+      "originalBytes": 467973,
+      "width": 1120,
+      "height": 1400,
+      "sha256": "1f59cb9c799ffdaa557033d00b6d2648ac79f923204850648dbdc4020cad9a27",
+      "contentType": "image/jpeg",
+      "webp": "team-ilse.webp",
+      "webpBytes": 165978,
+      "status": "optimized-reference"
+    },
+    "team-jonas.jpg": {
+      "bytes": 83767,
+      "originalBytes": 289735,
+      "width": 1120,
+      "height": 1400,
+      "sha256": "29799d4092b66c1fd1014b75acbc36c5f090ea4aa549dc6cd39173b2e2607cab",
+      "contentType": "image/jpeg",
+      "webp": "team-jonas.webp",
+      "webpBytes": 62658,
+      "status": "optimized-reference"
+    },
+    "team-ruben.jpg": {
+      "bytes": 106708,
+      "originalBytes": 313474,
+      "width": 1120,
+      "height": 1400,
+      "sha256": "30cc331e6ea638519304445103318f775acda06b9a1cecc9e8c003f7cc18815f",
+      "contentType": "image/jpeg",
+      "webp": "team-ruben.webp",
+      "webpBytes": 90362,
+      "status": "optimized-reference"
+    },
+    "work-atlas-rope-2.jpg": {
+      "bytes": 87307,
+      "originalBytes": 310236,
+      "width": 1122,
+      "height": 1402,
+      "sha256": "8ece170bfc74be52e563301b5cbde5562e4df09910e9ed37f43aa6793d3e9990",
+      "contentType": "image/jpeg",
+      "webp": "work-atlas-rope-2.webp",
+      "webpBytes": 75724,
+      "status": "optimized-reference"
+    },
+    "work-atlas-rope.jpg": {
+      "bytes": 115699,
+      "originalBytes": 337982,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "78e04f80d6e01b197895aeacaa74c06eb0f9620f254685fbb1dc9516ab013f7d",
+      "contentType": "image/jpeg",
+      "webp": "work-atlas-rope.webp",
+      "webpBytes": 115640,
+      "status": "optimized-reference"
+    },
+    "work-brine-2.jpg": {
+      "bytes": 172118,
+      "originalBytes": 468032,
+      "width": 1122,
+      "height": 1402,
+      "sha256": "056d4ab8a5242d2c3a8cb8e35f956031ffd6efa57e305bca7c76497bc28af881",
+      "contentType": "image/jpeg",
+      "webp": "work-brine-2.webp",
+      "webpBytes": 152034,
+      "status": "optimized-reference"
+    },
+    "work-brine.jpg": {
+      "bytes": 122378,
+      "originalBytes": 342701,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "4e347793268fee42cf63c40f397fd0ee6ba28d7956e0a7e97c87bdd8cd153d0c",
+      "contentType": "image/jpeg",
+      "webp": "work-brine.webp",
+      "webpBytes": 92434,
+      "status": "optimized-reference"
+    },
+    "work-good-fern-2.jpg": {
+      "bytes": 90525,
+      "originalBytes": 311290,
+      "width": 1122,
+      "height": 1402,
+      "sha256": "d9c8c51eef174ae45abf98779e51c5fb443cb7ddd9357569a5a940d0231cf5b5",
+      "contentType": "image/jpeg",
+      "webp": "work-good-fern-2.webp",
+      "webpBytes": 78488,
+      "status": "optimized-reference"
+    },
+    "work-good-fern.jpg": {
+      "bytes": 131757,
+      "originalBytes": 361960,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "644435ba2ce0284dcd2bdec530ab6bad912f021a40b24685878f0679a47d6863",
+      "contentType": "image/jpeg",
+      "webp": "work-good-fern.webp",
+      "webpBytes": 114010,
+      "status": "optimized-reference"
+    },
+    "work-harbour-baths-2.jpg": {
+      "bytes": 96393,
+      "originalBytes": 328559,
+      "width": 1122,
+      "height": 1402,
+      "sha256": "8c241c1088a04898a94dc992dafff0b9c86dc4768096babc6bd5eef828e6187f",
+      "contentType": "image/jpeg",
+      "webp": "work-harbour-baths-2.webp",
+      "webpBytes": 56036,
+      "status": "optimized-reference"
+    },
+    "work-harbour-baths.jpg": {
+      "bytes": 174990,
+      "originalBytes": 457922,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "6c21892f5ea2ec26964eebbcfca51aba45d0518dc3af1e2e52c3db18006753f0",
+      "contentType": "image/jpeg",
+      "status": "optimized-reference"
+    },
+    "work-kade-archive-2.jpg": {
+      "bytes": 65524,
+      "originalBytes": 285414,
+      "width": 1122,
+      "height": 1402,
+      "sha256": "339b6453737c69c6b53210806563ebe0e298db15e4094af66abd514de13f29ff",
+      "contentType": "image/jpeg",
+      "webp": "work-kade-archive-2.webp",
+      "webpBytes": 41954,
+      "status": "optimized-reference"
+    },
+    "work-kade-archive.jpg": {
+      "bytes": 70790,
+      "originalBytes": 280115,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "7cf6be84f5b96d22461ba35c6cf4469a764f568ea9bdcfb2b950e6f00decc4c6",
+      "contentType": "image/jpeg",
+      "webp": "work-kade-archive.webp",
+      "webpBytes": 51416,
+      "status": "optimized-reference"
+    },
+    "work-lantern-hall-2.jpg": {
+      "bytes": 155485,
+      "originalBytes": 421033,
+      "width": 1122,
+      "height": 1402,
+      "sha256": "d7d848ab927c0fd61b788bdc8ed82049e1b7ab201ebdac94a5fe1bb779983f1f",
+      "contentType": "image/jpeg",
+      "webp": "work-lantern-hall-2.webp",
+      "webpBytes": 140446,
+      "status": "optimized-reference"
+    },
+    "work-lantern-hall.jpg": {
+      "bytes": 195093,
+      "originalBytes": 583409,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "379508b6d555bdd3325434950712198510947d8546575047380d34e94b02155d",
+      "contentType": "image/jpeg",
+      "status": "optimized-reference"
+    },
+    "work-northline-ferries-2.jpg": {
+      "bytes": 165037,
+      "originalBytes": 407970,
+      "width": 1122,
+      "height": 1402,
+      "sha256": "d911f09632a6e5486ad0ca97d68693ef0a7c2747859c04600115306886326114",
+      "contentType": "image/jpeg",
+      "webp": "work-northline-ferries-2.webp",
+      "webpBytes": 135904,
+      "status": "optimized-reference"
+    },
+    "work-northline-ferries.jpg": {
+      "bytes": 75973,
+      "originalBytes": 277854,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "773a5bd8dbf3d7f3aa4b565553872f48d784fa4831f269f185b6d436e3fe7177",
+      "contentType": "image/jpeg",
+      "webp": "work-northline-ferries.webp",
+      "webpBytes": 73406,
+      "status": "optimized-reference"
+    },
+    "work-polder-cycles-2.jpg": {
+      "bytes": 196953,
+      "originalBytes": 481042,
+      "width": 1122,
+      "height": 1402,
+      "sha256": "d3a7333afcc02e703c0f03243c943e128c853910667e49f0d0bac482a92966a7",
+      "contentType": "image/jpeg",
+      "webp": "work-polder-cycles-2.webp",
+      "webpBytes": 148660,
+      "status": "optimized-reference"
+    },
+    "work-polder-cycles.jpg": {
+      "bytes": 114801,
+      "originalBytes": 316255,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "914e682094587674317a0dcef06a80b5c7d28adf543ef0793ddab2e7516d757d",
+      "contentType": "image/jpeg",
+      "webp": "work-polder-cycles.webp",
+      "webpBytes": 89034,
+      "status": "optimized-reference"
+    }
+  }
+}

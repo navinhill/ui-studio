@@ -1,5 +1,8 @@
 import type { MediaRef, SlotValue, TemplateContent, TemplateManifest } from "./schema.ts"
 
+const CDN_ORIGIN = "https://ui-studio-media.navinhill.com"
+const RASTER_EXT_RE = /\.(?:jpe?g|png|webp|avif)(?:[?#].*)?$/i
+
 export function isMediaRef(value: unknown): value is MediaRef {
   return (
     typeof value === "object" &&
@@ -62,6 +65,21 @@ export function assetUrl(base: string, src: string): string {
   return left + src.replace(/^\.?\//, "")
 }
 
+/**
+ * Build a Cloudflare Image Transformations URL (`/cdn-cgi/image/...`) for raster images hosted
+ * on `ui-studio-media.navinhill.com`. Returns `null` for SVGs, GIFs, local paths, or other origins.
+ */
+export function cloudflareImageUrl(
+  src: string,
+  opts: { width: number; quality?: number; format?: "auto" | "avif" | "webp" },
+): string | null {
+  if (!src.startsWith(`${CDN_ORIGIN}/`) || src.includes("/cdn-cgi/image/")) return null
+  if (!RASTER_EXT_RE.test(src)) return null
+  const relPath = src.slice(CDN_ORIGIN.length + 1)
+  const params = [`width=${Math.round(opts.width)}`, `quality=${opts.quality ?? 82}`, `format=${opts.format ?? "auto"}`, "fit=scale-down"]
+  return `${CDN_ORIGIN}/cdn-cgi/image/${params.join(",")}/${relPath}`
+}
+
 /** Collect every slot id in insertion order (for editors, validation, docs). */
 export function listSlotIds(content: TemplateContent): string[] {
   return Object.keys(content.slots)
@@ -86,7 +104,7 @@ export interface TemplateIssue {
 
 /**
  * Validate a manifest + content pair. `hasAsset` is optional: when provided, every media ref is checked
- * against the template's asset store so missing replacement media is caught at build time.
+ * against the template's asset store or media manifest so missing replacement media is caught at build time.
  */
 export function validateTemplate(
   manifest: TemplateManifest,
@@ -107,6 +125,3 @@ export function validateTemplate(
   }
   return issues
 }
-
-// Re-export the schema for convenience without a second import in validators.
-import { templateManifestSchema } from "./schema.ts"

@@ -122,7 +122,7 @@ export function createUiStudioMcpServer(options: CreateServerOptions = {}) {
     "List available ui-studio builder blocks, starter presets, shell variants, and Open-Code Registry components/charts/blocks.",
     {
       query: z.string().optional().describe("Optional keyword filter"),
-      category: z.string().optional().describe("Optional registry category filter (ui, charts, tables, ai, motion, backgrounds, forms, blocks, shells, apps, templates, ascii)"),
+      category: z.string().optional().describe("Optional registry category filter (ui, charts, tables, ai, motion, backgrounds, forms, blocks, shells, apps, templates, harvested, ascii)"),
     },
     async ({ query, category }) => {
       const q = query?.trim().toLowerCase() ?? ""
@@ -564,6 +564,8 @@ export function createUiStudioMcpServer(options: CreateServerOptions = {}) {
           packages: template.dependencies,
           command: `pnpm add ${template.dependencies.join(" ")}`,
           registry: `npx shadcn@latest add ${template.name}`,
+          cli: `navin init my-site --template ${template.slug}`,
+          addToExisting: `navin add template:${template.slug}`,
         },
         usage: `import { ${component} } from "${template.package}"\n\n<${component} page="${template.pages[0] ?? "home"}" />`,
         notes:

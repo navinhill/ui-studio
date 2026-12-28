@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "slug": "amber",
+  "generatedAt": "2026-12-28T08:44:21.830Z",
+  "cdnBase": "https://ui-studio-media.navinhill.com/templates/amber",
+  "credit": "Thaer (Amber Framer template)",
+  "notice": "Adapted into ui-studio semantic OKLCH tokens and R2 CDN media.",
+  "totals": {
+    "files": 18,
+    "originalBytes": 10213091,
+    "optimizedBytes": 3202815,
+    "savedPct": 68.6
+  },
+  "files": {
+    "about-story.jpg": {
+      "bytes": 48864,
+      "originalBytes": 115188,
+      "width": 1920,
+      "height": 1280,
+      "sha256": "c8fc631e423a533032b98bd547f77c6fa91a5c6655b0507a742a67cc165630d6",
+      "contentType": "image/jpeg",
+      "webp": "about-story.webp",
+      "webpBytes": 25406,
+      "status": "optimized-reference"
+    },
+    "about-studio.jpg": {
+      "bytes": 364042,
+      "originalBytes": 562735,
+      "width": 1920,
+      "height": 1280,
+      "sha256": "4ecff3f4bda11bea3e47c5d67fe3db207cb3ea01d3c276a27afb8a96fbea3712",
+      "contentType": "image/jpeg",
+      "webp": "about-studio.webp",
+      "webpBytes": 319728,
+      "status": "optimized-reference"
+    },
+    "hero-reel.jpg": {
+      "bytes": 38198,
+      "originalBytes": 294233,
+      "width": 1200,
+      "height": 630,
+      "sha256": "30357d4a073ac069cb57f59598672ba8b258a4550ebf687035ab7a7c0f7bd443",
+      "contentType": "image/jpeg",
+      "webp": "hero-reel.webp",
+      "webpBytes": 22878,
+      "status": "optimized-reference"
+    },
+    "proj-after-the-quiet-2.jpg": {
+      "bytes": 76604,
+      "originalBytes": 124009,
+      "width": 756,
+      "height": 857,
+      "sha256": "9394f9e3ebd6ba38574b1ae3f7b5a85b40018a46855ef61d70a5fb0f3c3a9617",
+      "contentType": "image/jpeg",
+      "webp": "proj-after-the-quiet-2.webp",
+      "webpBytes": 53070,
+      "status": "optimized-reference"
+    },
+    "proj-after-the-quiet.jpg": {
+      "bytes": 119667,
+      "originalBytes": 322550,
+      "width": 1920,
+      "height": 1008,
+      "sha256": "af8fb48569e5eeb27f80b2b1f0a88d5702b4e464813e3ff42fc30e1b15f21e44",
+      "contentType": "image/jpeg",
+      "webp": "proj-after-the-quiet.webp",
+      "webpBytes": 73624,
+      "status": "optimized-reference"
+    },
+    "proj-echoes-of-us.jpg": {
+      "bytes": 134572,
+      "originalBytes": 1534030,
+      "width": 1920,
+      "height": 1440,
+      "sha256": "c8c55857f88024f9c55e319f5a72d1a4f202eab8adcbae6f144e8ef728279a06",
+      "contentType": "image/jpeg",
+      "webp": "proj-echoes-of-us.webp",
+      "webpBytes": 78058,
+      "status": "optimized-reference"
+    },
+    "proj-heirloom-hands-2.jpg": {
+      "bytes": 187734,
+      "originalBytes": 187734,
+      "width": 1920,
+      "height": 1272,
+      "sha256": "c0346d17386a625511ed86ca64c6eca799620f9559d6c74c2c23b8d1d72708c2",
+      "contentType": "image/jpeg",
+      "webp": "proj-heirloom-hands-2.webp",
+      "webpBytes": 132150,
+      "status": "optimized-reference"
+    },
+    "proj-heirloom-hands.jpg": {
+      "bytes": 182425,
+      "originalBytes": 182425,
+      "width": 1920,
+      "height": 1083,
+      "sha256": "4298c4be468e9d3152257da7269f08903914010ce418a821b481467f7df3f9a4",
+      "contentType": "image/jpeg",
+      "webp": "proj-heirloom-hands.webp",
+      "webpBytes": 156916,
+      "status": "optimized-reference"
+    },
+    "proj-of-earth.jpg": {
+      "bytes": 109997,
+      "originalBytes": 111974,
+      "width": 1920,
+      "height": 1280,
+      "sha256": "e5dfa9336c8c80194e84d5bdbf12af951a48dd7d28a2412d8eca9bed53b93644",
+      "contentType": "image/jpeg",
+      "webp": "proj-of-earth.webp",
+      "webpBytes": 65632,
+      "status": "optimized-reference"
+    },
+    "proj-portraits-in-stillness.jpg": {
+      "bytes": 61319,
+      "originalBytes": 67586,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "6940949f3bccdcabacb35e97d89c69827f4898d6151e04154c447876786a911d",
+      "contentType": "image/jpeg",
+      "webp": "proj-portraits-in-stillness.webp",
+      "webpBytes": 41372,
+      "status": "optimized-reference"
+    },
+    "proj-scent-silence.jpg": {
+      "bytes": 73514,
+      "originalBytes": 776943,
+      "width": 1920,
+      "height": 1440,
+      "sha256": "f8c135010e394e775ceae8df4aa5fc45eaf5af106db4c34cf348ac770f2bc9c2",
+      "contentType": "image/jpeg",
+      "webp": "proj-scent-silence.webp",
+      "webpBytes": 36402,
+      "status": "optimized-reference"
+    },
+    "proj-still-breathing.jpg": {
+      "bytes": 140785,
+      "originalBytes": 1482894,
+      "width": 1920,
+      "height": 1440,
+      "sha256": "a9b4a2a758031896e4476c8477d512878da0e71bf4ca161b64611a58186d14b4",
+      "contentType": "image/jpeg",
+      "webp": "proj-still-breathing.webp",
+      "webpBytes": 75598,
+      "status": "optimized-reference"
+    },
+    "proj-the-light-between.jpg": {
+      "bytes": 247769,
+      "originalBytes": 247769,
+      "width": 1919,
+      "height": 1281,
+      "sha256": "fdb3febf076328dc7c6039413d632f292467cab6a0ce4ab86616fc7dcf491b94",
+      "contentType": "image/jpeg",
+      "webp": "proj-the-light-between.webp",
+      "webpBytes": 184610,
+      "status": "optimized-reference"
+    },
+    "proj-wild-interiors.jpg": {
+      "bytes": 317046,
+      "originalBytes": 317046,
+      "width": 1920,
+      "height": 1280,
+      "sha256": "e4c0463ecbcf6393a121d72f97d530d28baca7c0dde4ad3c2259a8d0a4a77687",
+      "contentType": "image/jpeg",
+      "webp": "proj-wild-interiors.webp",
+      "webpBytes": 306346,
+      "status": "optimized-reference"
+    },
+    "team-clara.png": {
+      "bytes": 348764,
+      "originalBytes": 1243277,
+      "width": 1200,
+      "height": 904,
+      "sha256": "b7cdda068049a85f38c2b421f8316fbcf4b47b6a2c4e8170f3fcf41508987399",
+      "contentType": "image/png",
+      "webp": "team-clara.webp",
+      "webpBytes": 35346,
+      "status": "optimized-reference"
+    },
+    "team-julian.png": {
+      "bytes": 88892,
+      "originalBytes": 658988,
+      "width": 1200,
+      "height": 693,
+      "sha256": "4054ec93ef43cbb6adef33d5d548c5aab74f04e8a1fed3c907de735aec1f9ba6",
+      "contentType": "image/png",
+      "webp": "team-julian.webp",
+      "webpBytes": 14224,
+      "status": "optimized-reference"
+    },
+    "team-mila.png": {
+      "bytes": 591302,
+      "originalBytes": 1877996,
+      "width": 1200,
+      "height": 1200,
+      "sha256": "479919f313a1ce1e4267f7c1ca598f82ea67f9b325cfb0bc701a3c8a1748699f",
+      "contentType": "image/png",
+      "webp": "team-mila.webp",
+      "webpBytes": 87650,
+      "status": "optimized-reference"
+    },
+    "team-theo.jpg": {
+      "bytes": 71321,
+      "originalBytes": 105714,
+      "width": 673,
+      "height": 1200,
+      "sha256": "2f5acee253cd03cee41e3cbef6675c793cb2cc63a5d1d0c8802b15849ca7a2f5",
+      "contentType": "image/jpeg",
+      "webp": "team-theo.webp",
+      "webpBytes": 51044,
+      "status": "optimized-reference"
+    }
+  }
+}

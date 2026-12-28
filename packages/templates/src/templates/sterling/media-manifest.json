@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "slug": "sterling",
+  "generatedAt": "2026-12-28T08:43:51.492Z",
+  "cdnBase": "https://ui-studio-media.navinhill.com/templates/sterling",
+  "credit": "Flux / Sterling Framer template author",
+  "notice": "Adapted into ui-studio semantic OKLCH tokens and R2 CDN media.",
+  "totals": {
+    "files": 20,
+    "originalBytes": 8374244,
+    "optimizedBytes": 2774310,
+    "savedPct": 66.9
+  },
+  "files": {
+    "about-editorial.webp": {
+      "bytes": 547060,
+      "originalBytes": 1315168,
+      "width": 1920,
+      "height": 2089,
+      "sha256": "5c8d21c5d5c698dd471fa9e7542f7db9f95a9903d04f622bf4cf00c300c6856d",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "about-studio.webp": {
+      "bytes": 324334,
+      "originalBytes": 704050,
+      "width": 1920,
+      "height": 2245,
+      "sha256": "f1b47062c19c16829f493663ea3a4343308d946586ba052066a5e3f9f19b79c2",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "blog-growth.webp": {
+      "bytes": 56286,
+      "originalBytes": 170060,
+      "width": 1920,
+      "height": 1362,
+      "sha256": "1873d2b896a13ec22767f28c5c21b12398e427bd57a1bbcaae6693009a93a4a3",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "blog-leadership.webp": {
+      "bytes": 47306,
+      "originalBytes": 212642,
+      "width": 1920,
+      "height": 1131,
+      "sha256": "733d87c1ecde609f1c6b5bbc52e3e1e0f0a66d585bfdce0f289e078fb483e0a4",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "blog-operations.webp": {
+      "bytes": 50704,
+      "originalBytes": 293596,
+      "width": 1920,
+      "height": 1072,
+      "sha256": "cce5e27eb87f5824d45e822640ddf24f15bf8452d9d18e4b50faf020fe82003d",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "case-apex.webp": {
+      "bytes": 57516,
+      "originalBytes": 217988,
+      "width": 1920,
+      "height": 1440,
+      "sha256": "c130f898b4135b7279de3a35dd230874dc69f26929ab04979ecb11cb6b0674e6",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "case-everwell.webp": {
+      "bytes": 173610,
+      "originalBytes": 203692,
+      "width": 1920,
+      "height": 1440,
+      "sha256": "d572af02cfa52c7832cb3519ccc9e64e13f0276c2a25c32e966b2000a35c4766",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "case-horizon.webp": {
+      "bytes": 73908,
+      "originalBytes": 358800,
+      "width": 1920,
+      "height": 1097,
+      "sha256": "773add17d77afe796257dcfc9600a33d17463e3290f87d8556c243ca974c2af8",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "case-northbridge.webp": {
+      "bytes": 149746,
+      "originalBytes": 870462,
+      "width": 1920,
+      "height": 1281,
+      "sha256": "1e8c4f53b70b35b093a6079cbd9ea00a2c3488f41993fd31b684a3bf3d2908e4",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "case-vertex.webp": {
+      "bytes": 69194,
+      "originalBytes": 420380,
+      "width": 1920,
+      "height": 1075,
+      "sha256": "ac4d490c3b65fe1061df5e53fd489467a2aafab5d80dca35559280482502e9f6",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "contact-office.webp": {
+      "bytes": 47630,
+      "originalBytes": 269924,
+      "width": 1920,
+      "height": 1505,
+      "sha256": "45d031ad301a059d0b58aefe2103e37aea3ee8ffb3010b357ca0b40ba563ab07",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "hero-boardroom.webp": {
+      "bytes": 140078,
+      "originalBytes": 426354,
+      "width": 1920,
+      "height": 1441,
+      "sha256": "f069981cb0bd31742fc511f0199efec9364c61e3b0c599c16f1e645baa4cd323",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "hero-featured.webp": {
+      "bytes": 242020,
+      "originalBytes": 626084,
+      "width": 1920,
+      "height": 1920,
+      "sha256": "93501b36570bd3f2cda92d61f1201c6c1949fe2eb37f6ec219952b861ecaf578",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "service-advisory.webp": {
+      "bytes": 28528,
+      "originalBytes": 285946,
+      "width": 1920,
+      "height": 1169,
+      "sha256": "ed7f61e165a746a48c927282b26af9d85eb9d2c97305b6f153d372b12bfe4044",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "service-digital.webp": {
+      "bytes": 182916,
+      "originalBytes": 373012,
+      "width": 1920,
+      "height": 1538,
+      "sha256": "ab07601fbec6f97d9e06a8628a6e314db6b7e32d0c4b0eed41e890e3996ea331",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "service-strategy.webp": {
+      "bytes": 142622,
+      "originalBytes": 1004230,
+      "width": 1920,
+      "height": 1344,
+      "sha256": "77be0494981f0fe16d37c0c42944451d3ff936f1e15b8f8eb55971d31221afd2",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "team-elizabeth.webp": {
+      "bytes": 147874,
+      "originalBytes": 147874,
+      "width": 1534,
+      "height": 1891,
+      "sha256": "737621731d69f5e61367b151e4c17e7b1a1061daff89ca33af8a4e18989d87e3",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "team-jordan.webp": {
+      "bytes": 62878,
+      "originalBytes": 190434,
+      "width": 1920,
+      "height": 1280,
+      "sha256": "9009a4a461e4a5f732020f6386529f04ee6655503578a3d92d89b6fad522e142",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "team-joshua.webp": {
+      "bytes": 62122,
+      "originalBytes": 115570,
+      "width": 1920,
+      "height": 1265,
+      "sha256": "c97d3d346ff2d397fdf15c38863e508309bf3d4dc75fffb7b940265b69cd1162",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "team-lucien.webp": {
+      "bytes": 167978,
+      "originalBytes": 167978,
+      "width": 1920,
+      "height": 2055,
+      "sha256": "4ca3f0dab5bda459c6957604b43e3875555ef7b1d07109e70e7736b4e9dcc629",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    }
+  }
+}

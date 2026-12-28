@@ -1,0 +1,99 @@
+name: "Fin"
+description: "Fintech and web product palette from the Fin Framer archive project: crisp white paper, soft sage-mist panels, deep slate-teal ink, ocean teal primary and sea-glass highlight."
+philosophy: "Clarity, speed, and results — high-contrast dark teal framing paired with airy light sections and disciplined metric typography."
+
+ui_studio:
+  id: "fin"
+  title: "Fin"
+  group: "Templates"
+  order: 7
+  inherit_defaults: false
+  fonts:
+    ui: "inter"
+    display: "plus-jakarta-sans"
+    label: "inter"
+    mono: "geist-mono"
+
+primitives:
+  colors:
+    white: "#FFFFFF"
+    mist: "#F3F6F5"
+    sage_surface: "#E3E8E4"
+    sage_deep: "#D5DCDD"
+    line: "#C7D1CA"
+    ink: "#192424"
+    ink_soft: "#3E5052"
+    ink_muted: "#5C6F71"
+    teal: "#23575C"
+    seaglass: "#669699"
+    night: "#131C1C"
+    night_panel: "#192424"
+    night_surface: "#1F2D2E"
+    night_raised: "#28393B"
+    night_line: "#33484A"
+    night_text: "#EEF3F2"
+    night_soft: "#BAC8C9"
+    night_muted: "#8CA2A4"
+    teal_dark: "#8FC2C6"
+
+tokens:
+  colors:
+    light:
+      background: "{white}"
+      surface1: "{white}"
+      surface2: "{mist}"
+      surface3: "{sage_surface}"
+      border: "{line}"
+      text1: "{ink}"
+      text2: "{ink_soft}"
+      text3: "{ink_muted}"
+      text4: "{ink_muted}"
+      accent: "{teal}"
+      highlight: "{seaglass}"
+      secondary: "{sage_surface}"
+      accent_hover: "{seaglass}"
+      info: "{teal}"
+      success: "#1E8E62"
+      warning: "#C6861E"
+      error: "#CC3B33"
+    dark:
+      background: "{night}"
+      surface1: "{night_panel}"
+      surface2: "{night_surface}"
+      surface3: "{night_raised}"
+      border: "{night_line}"
+      text1: "{night_text}"
+      text2: "{night_soft}"
+      text3: "{night_muted}"
+      text4: "{night_muted}"
+      accent: "{teal_dark}"
+      highlight: "{seaglass}"
+      secondary: "{night_surface}"
+      accent_hover: "{teal_dark}"
+      info: "{teal_dark}"
+      success: "#47C48F"
+      warning: "#E9B54F"
+      error: "#F2746B"
+
+  radii:
+    element: 6
+    control: 8
+    component: 14
+    container: 20
+    pill: 999
+
+  typography:
+    display:
+      family: "plus-jakarta-sans"
+      weight: 700
+      line_height: 1.05
+      letter_spacing: "-0.025em"
+    body:
+      family: "inter"
+      size: "16px"
+      weight: 400
+      line_height: 1.55
+    mono:
+      family: "geist-mono"
+      size: "13px"
+      weight: 500

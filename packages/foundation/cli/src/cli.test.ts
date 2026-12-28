@@ -9,7 +9,7 @@ import { loadConfig, MODE_PRESETS, renderConfigFile } from "./config.ts";
 import { doctorCommand } from "./doctor.ts";
 import { initCommand } from "./init.ts";
 import { migrateCommand } from "./migrate.ts";
-import { CLI_VERSION, runCli } from "./index.ts";
+import { CLI_VERSION, runCli, TEMPLATE_COMPONENTS } from "./index.ts";
 import {
   addCapabilityCommand,
   enableCapabilityCommand,
@@ -392,6 +392,27 @@ test("capability lifecycle commands add, enable, stage, remove and keep config +
     const errors: string[] = [];
     assert.equal(await runCli(["add", "stripe"], { cwd: dir, stderr: (line) => errors.push(line) }), 1);
     assert.ok(errors.join("\n").includes("matches multiple capabilities"));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("orthogonal template flow: init --template infers archetype and add template:<slug> attaches template", async () => {
+  const dir = tempDir();
+  try {
+    const inferred = await initCommand({ cwd: dir, template: "morph" });
+    assert.equal(inferred.archetype, "website");
+    assert.equal(inferred.config.ui?.template, "morph");
+    assert.equal(inferred.config.ui?.theme, "morph");
+    assert.equal(TEMPLATE_COMPONENTS.morph?.component, "MorphTemplate");
+
+    const lines: string[] = [];
+    const code = await runCli(["add", "template:hive", "--json"], { cwd: dir, stdout: (line) => lines.push(line) });
+    assert.equal(code, 0, lines.join("\n"));
+    const attached = JSON.parse(lines.join("\n")) as { template: { slug: string }; config: { ui?: { template?: string; theme?: string } } };
+    assert.equal(attached.template.slug, "hive");
+    assert.equal(attached.config.ui?.template, "hive");
+    assert.equal(attached.config.ui?.theme, "hive");
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

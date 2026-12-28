@@ -1,4 +1,4 @@
-import type { TemplateManifest } from "../../schema.ts"
+import { TEMPLATE_CDN_BASE, type TemplateManifest } from "../../schema.ts"
 
 /** Hive — AI-brief workspace template converted from the Framer archive project `Hive (copy) [hT8oP5eWr7AxBxZm8jkA]`. */
 export const HIVE_MANIFEST: TemplateManifest = {
@@ -9,7 +9,12 @@ export const HIVE_MANIFEST: TemplateManifest = {
   description:
     "Editorial product site for Hive, one chat for every AI. Six pages with a brief-splitting hero, a scroll-driven dashboard story, an interactive brief-to-jobs diagram, AI roster, receipt record, approval flow, live-numbers counter, briefs-per-month slider, pricing plans and comparison table, contact form with status board, tabbed legal documents and a pixel 404.",
   tags: ["saas", "ai", "landing", "editorial", "interactive", "forms", "legal"],
-  assetBase: "/templates/hive",
+  category: "docs",
+  vertical: "AI & Productivity SaaS",
+  style: "Sharp Editorial Grid",
+  compatibleArchetypes: ["website"],
+  defaultArchetype: "website",
+  assetBase: `${TEMPLATE_CDN_BASE}/hive`,
   pages: [
     {
       id: "home",
@@ -90,6 +95,8 @@ export const HIVE_MANIFEST: TemplateManifest = {
     origin: "framer-archive",
     archive: "framer-templates/Hive (copy) [hT8oP5eWr7AxBxZm8jkA]",
     rebuilt: "framer-templates-rebuilt/hive",
+    originalOwner: "Hive Framer template author",
+    notice: "Adapted into ui-studio React sections, semantic OKLCH tokens, @navin_hill/ui-studio-motion recipes, and optimized R2 CDN media; original design credited to its Framer author.",
     notes:
       "Six source routes become six template pages; the archive has no CMS collections. Legal is one page with three tabbed documents (Terms, Privacy, Cookies). Motion recipes replace the Framer appear/text effects and the DitherBG, Preloader, SplitBox, BriefPanel, OverviewStory, TimeTally, SplitFlow, ApprovalCard, Receipt, Counter, SquaresSlider, Falling404, Legal, TopicChoice and Pixel code components.",
   },

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "slug": "relay",
+  "generatedAt": "2026-12-28T08:11:43.570Z",
+  "cdnBase": "https://ui-studio-media.navinhill.com/templates/relay",
+  "credit": "relay Framer template author",
+  "notice": "Optimized and delivered via ui-studio-media.navinhill.com R2 CDN; original design credited to its Framer author.",
+  "totals": {
+    "files": 4,
+    "originalBytes": 196643,
+    "optimizedBytes": 163029,
+    "savedPct": 17.1
+  },
+  "files": {
+    "favicon.jpg": {
+      "bytes": 734,
+      "originalBytes": 1233,
+      "width": 32,
+      "height": 33,
+      "sha256": "9b6d7b8c922fabd387278377559044183a9ea4c2ab2fc41a73f0c935c9b96c56",
+      "contentType": "image/jpeg",
+      "webp": "favicon.webp",
+      "webpBytes": 464,
+      "status": "optimized-reference"
+    },
+    "product-preview-desktop.jpg": {
+      "bytes": 69189,
+      "originalBytes": 83048,
+      "width": 1200,
+      "height": 884,
+      "sha256": "4d2767a63d2d72c1a412c4f1baa1446a699ae0160dc0f4e8f214772aa2fd9704",
+      "contentType": "image/jpeg",
+      "webp": "product-preview-desktop.webp",
+      "webpBytes": 47328,
+      "status": "optimized-reference"
+    },
+    "product-preview-mobile.jpg": {
+      "bytes": 39090,
+      "originalBytes": 46551,
+      "width": 390,
+      "height": 928,
+      "sha256": "b0385a5268244af8b1fb9d6a310ec06d77b4fd6faafbcc566eaa43640eea2e27",
+      "contentType": "image/jpeg",
+      "webp": "product-preview-mobile.webp",
+      "webpBytes": 29240,
+      "status": "optimized-reference"
+    },
+    "social-preview.jpg": {
+      "bytes": 54016,
+      "originalBytes": 65811,
+      "width": 1200,
+      "height": 630,
+      "sha256": "400e71961dbf335acd233654fc7f2c936b4599e6cb5a140c794757942a6caffa",
+      "contentType": "image/jpeg",
+      "webp": "social-preview.webp",
+      "webpBytes": 39508,
+      "status": "optimized-reference"
+    }
+  }
+}

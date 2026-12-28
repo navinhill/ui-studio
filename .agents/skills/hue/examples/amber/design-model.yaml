@@ -1,0 +1,100 @@
+name: "Amber"
+description: "Minimal cinematic film studio palette from the Amber Framer archive project: warm alabaster paper, gallery stone, obsidian ink, deep bronze primary, and golden-hour amber highlight."
+philosophy: "Restrained cinema-gallery minimalism where condensed titles, quiet monochrome surfaces, and warm golden-hour highlights let every film frame breathe."
+
+ui_studio:
+  id: "amber"
+  title: "Amber"
+  group: "Templates"
+  order: 12
+  inherit_defaults: false
+  fonts:
+    ui: "inter"
+    display: "league-gothic"
+    label: "inter"
+    mono: "geist-mono"
+
+primitives:
+  colors:
+    alabaster: "#FAF9F7"
+    paper: "#FFFFFF"
+    stone: "#F1EFEA"
+    linen: "#E5E2DB"
+    hairline: "#CCC8BE"
+    obsidian: "#0A0A0A"
+    charcoal: "#474747"
+    slate_muted: "#63615C"
+    bronze: "#8A5320"
+    amber_gold: "#C88435"
+    noir: "#0A0A0A"
+    noir_panel: "#141414"
+    noir_surface: "#1E1E1D"
+    noir_raised: "#282826"
+    noir_line: "#3A3936"
+    noir_text: "#F7F5F0"
+    noir_soft: "#C9C5BC"
+    noir_muted: "#9C988F"
+    amber_dark: "#E6A552"
+    amber_glow: "#F0BC74"
+
+tokens:
+  colors:
+    light:
+      background: "{alabaster}"
+      surface1: "{paper}"
+      surface2: "{stone}"
+      surface3: "{linen}"
+      border: "{hairline}"
+      text1: "{obsidian}"
+      text2: "{charcoal}"
+      text3: "{slate_muted}"
+      text4: "{slate_muted}"
+      accent: "{obsidian}"
+      highlight: "{amber_gold}"
+      secondary: "{linen}"
+      accent_hover: "{bronze}"
+      info: "{bronze}"
+      success: "#2F6846"
+      warning: "#9C6419"
+      error: "#AD3A2B"
+    dark:
+      background: "{noir}"
+      surface1: "{noir_panel}"
+      surface2: "{noir_surface}"
+      surface3: "{noir_raised}"
+      border: "{noir_line}"
+      text1: "{noir_text}"
+      text2: "{noir_soft}"
+      text3: "{noir_muted}"
+      text4: "{noir_muted}"
+      accent: "{noir_text}"
+      highlight: "{amber_dark}"
+      secondary: "{noir_surface}"
+      accent_hover: "{amber_glow}"
+      info: "{amber_glow}"
+      success: "#6CB887"
+      warning: "#E6B25C"
+      error: "#E87A6B"
+
+  radii:
+    element: 2
+    control: 4
+    component: 6
+    container: 10
+    pill: 999
+
+  typography:
+    display:
+      family: "league-gothic"
+      weight: 500
+      line_height: 0.94
+      letter_spacing: "-0.01em"
+    body:
+      family: "inter"
+      size: "16px"
+      weight: 400
+      line_height: 1.6
+    mono:
+      family: "geist-mono"
+      size: "13px"
+      weight: 500

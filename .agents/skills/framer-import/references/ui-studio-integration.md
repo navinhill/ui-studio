@@ -4,29 +4,30 @@
 
 | Package | Path | Entry | Owns |
 |---|---|---|---|
-| `@navin_hill/ui-studio-motion` | `packages/motion` | `.` pure (`catalog.ts`, `css.ts`) · `./react` (`react.tsx`) | tokens, recipe catalogue, CSS emitter, motion components |
-| `@navin_hill/ui-studio-templates` | `packages/templates` | `.` pure (`schema.ts`, `slots.ts`, manifests/content) · `./react` (`react.tsx`) · `./padel-club` · `./morrow` · `./hive` · `./morph` · `./relay` | template model, runtime primitives, built-in templates, assets |
+| `@navin_hill/ui-studio-motion` | `packages/motion` | `.` pure (`catalog.ts`, `css.ts`) · `./react` (`react.tsx`) | tokens, 20-recipe catalogue, CSS emitter, 15 motion components |
+| `@navin_hill/ui-studio-templates` | `packages/templates` | `.` pure (`schema.ts`, `slots.ts`, `catalog.ts`, `harvested/catalog.ts`, manifests/content) · `./react` (`react.tsx`) · `./components` (`harvested/index.ts`) · `./<slug>` (17 built-in templates) | template model, runtime primitives, single-source catalog, 17 built-in templates, 8 harvested interactive components (media hosted on Cloudflare R2 CDN `TEMPLATE_CDN_BASE`) |
 
 Both are pnpm workspace packages and are declared in `apps/studio/package.json` (`workspace:*`). After adding or renaming a package run `pnpm install --offline` at the repo root once.
 
 ## Adding a template (`<slug>`)
 
-1. `packages/templates/src/templates/<slug>/` — `manifest.ts`, `content.ts`, `chrome.tsx`, `<page>.tsx`, `index.tsx` (see `template-spec.md`).
-2. `packages/templates/assets/<slug>/` — media store (source of truth).
-3. `apps/studio/public/templates/<slug>/` — copy of the media store (Vite serves it at `/templates/<slug>/…`; `assetBase` in the manifest).
-4. `packages/templates/src/templates.tsx` — add the component to `TEMPLATE_COMPONENTS` and re-export.
-5. `packages/templates/src/index.ts` — export manifest, content, slot types.
-6. `packages/templates/package.json` → `exports` — add `"./<slug>": "./src/templates/<slug>/index.tsx"` (+ `publishConfig.exports`).
-7. `packages/templates/src/templates.test.ts` — manifest/content/asset assertions for the new template.
-8. Showcase page `apps/studio/src/showcase/templates/<slug>.tsx` — exports `<Slug>TemplateDemo` rendered inside the shared `TemplateDemoChrome` (`./template-demo-chrome.tsx`): page tabs, optional detail-slug row, and `suggestedPreset={MANIFEST.suggestedPreset}` (the toolbar's one-click preset chip applies the preset via `useStudioThemeActions`).
-9. `apps/studio/src/showcase/modules.ts`:
-   - loader: `const loadXTemplate = () => import("./templates/<slug>")`
-   - `curatedComponents`: `"showcase/templates#<slug>": pickExport(loadXTemplate, "<Slug>TemplateDemo"),`
-   - `templatesSubgroups[0].items` — `mkItem("<slug>", "Title", "Description…", "packages/templates/src/templates/<slug>/index.tsx", [mkDemo("template-<slug>", "showcase/templates#<slug>")])`
-   - `templatesGroup` is already in `groups`.
-10. `scripts/build-registry.mjs` — nothing to edit: it scans `packages/templates/src/templates/*` and registers `template-<slug>` automatically from each `manifest.ts` (pages, routes, motion, `suggestedPreset`, asset base) and the exported `<Name>Template` component in `index.tsx`.
-10b. Theme preset — add `.agents/skills/hue/examples/<preset-id>/design-model.yaml` (`group: "Templates"`, `inherit_defaults: false`, explicit font ids, `highlight` colour), run `hue-to-preset.mjs --sync` + `packages/theme/scripts/build-preset-data.mjs`, then set `suggestedPreset` in the manifest.
-11. Tailwind: `apps/studio/src/styles/index.css` already has `@source "../../../../packages/motion/src";` and `@source "../../../../packages/templates/src";` — nothing to add for new templates.
+1. `packages/templates/src/templates/<slug>/` — `manifest.ts` (`assetBase: `${TEMPLATE_CDN_BASE}/<slug>`` + `provenance.originalOwner` / `provenance.notice`), `content.ts`, `routes.ts`, `chrome.tsx`, `<page>.tsx`, `index.tsx` (see `template-spec.md`).
+2. **Cloudflare R2 Media CDN (`media-cdn.mjs`)** — optimize & upload staged media to `https://ui-studio-media.navinhill.com/templates/<slug>/` via `node .agents/skills/framer-import/scripts/media-cdn.mjs upload <slug> <dir>` (which writes `packages/templates/src/templates/<slug>/media-manifest.json`), then verify with `media-cdn.mjs verify <slug>`. Zero binary media is committed to `packages/templates/assets/` or `apps/studio/public/templates/`.
+3. **Harvested interactive components (when applicable)** — extract reusable widgets into `packages/templates/src/harvested/<name>.tsx`, export from `packages/templates/src/harvested/index.ts` (`@navin_hill/ui-studio-templates/components`), and add metadata to `HARVESTED_COMPONENTS_CATALOG` (`packages/templates/src/harvested/catalog.ts`).
+4. `packages/templates/src/catalog.ts` — add the template to `TEMPLATE_CATALOG` (single source of truth).
+5. `packages/templates/src/templates.tsx` — add the component to `TEMPLATE_COMPONENTS` and re-export.
+6. `packages/templates/src/index.ts` — export manifest, content, routes, and slot types.
+7. `packages/templates/package.json` → `exports` — add `"./<slug>": "./src/templates/<slug>/index.tsx"` (+ `publishConfig.exports`).
+8. `packages/foundation/contracts/src/install-flows.ts` — register the template in `SITE_TEMPLATES` (`compatibleArchetypes`, `defaultArchetype`, optional `domainStudio`, `suggestedPreset`) so `navin init --template <slug>`, `navin add template:<slug>`, and `#/apps/installer` pick it up.
+9. `packages/templates/src/templates.test.ts` (and `packages/foundation/contracts/src/install-flows.test.ts` + `packages/mcp/src/mcp.test.ts`) — manifest/content/R2-manifest assertions for the new template.
+10. Showcase page `apps/studio/src/showcase/templates/<slug>.tsx` — exports `<Slug>TemplateDemo` rendered inside the shared `TemplateDemoChrome` (`./template-demo-chrome.tsx`): page tabs, optional detail-slug row, and `suggestedPreset={MANIFEST.suggestedPreset}` (the toolbar's one-click preset chip applies the preset via `useStudioThemeActions`).
+11. `apps/studio/src/showcase/modules.ts`:
+    - loader: `const loadXTemplate = () => import("./templates/<slug>")`
+    - `curatedComponents`: `"showcase/templates#<slug>": pickExport(loadXTemplate, "<Slug>TemplateDemo"),`
+    - `templatesSubgroups` — add `mkItem("<slug>", "Title", "Description…", "packages/templates/src/templates/<slug>/index.tsx", [mkDemo("template-<slug>", "showcase/templates#<slug>")])` (Templates Hub `#/templates/templates-catalog` and `#/templates/harvested-components` consume `TEMPLATE_CATALOG` / `HARVESTED_COMPONENTS_CATALOG` directly).
+12. `scripts/build-registry.mjs` — nothing to edit: it scans `packages/templates/src/templates/*` and `HARVESTED_COMPONENTS_CATALOG` to emit `template-<slug>.json` and `harvested-*.json` automatically.
+12b. Theme preset — add `.agents/skills/hue/examples/<preset-id>/design-model.yaml` (`group: "Templates"`, `inherit_defaults: false`, explicit font ids, `highlight` colour), run `hue-to-preset.mjs --sync` + `packages/theme/scripts/build-preset-data.mjs`, then set `suggestedPreset` in the manifest.
+13. Tailwind: `apps/studio/src/styles/index.css` already has `@source "../../../../packages/motion/src";` and `@source "../../../../packages/templates/src";` — nothing to add for new templates.
 
 ## Commands
 
@@ -42,6 +43,14 @@ pnpm --filter @navin_hill/studio dev                     # http://127.0.0.1:4330
 ```
 
 ## Browser check recipe (headless Chrome)
+
+Run the in-repo verification harness against a live Studio dev server (`http://127.0.0.1:4330`):
+
+```bash
+node .agents/skills/framer-import/scripts/verify-templates-studio.mjs <slug> <preset>
+DARK=1 node .agents/skills/framer-import/scripts/verify-templates-studio.mjs <slug> <preset>
+node .agents/skills/framer-import/scripts/verify-preset-chip.mjs
+```
 
 - Studio routes are hash based: `#/<group>/<item-name>` → `http://127.0.0.1:4330/#/templates/padel-club`.
 - The workspace scrolls inside `.studio-workspace-main` (not `window`); scroll that element in steps so `whileInView` reveals fire before screenshotting.

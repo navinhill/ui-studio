@@ -8,11 +8,13 @@ import {
   CAPABILITY_IDS,
   CAPABILITY_PORTS,
   DOMAIN_STUDIOS,
+  SITE_TEMPLATES,
   TEMPLATE_SUGGESTED_PRESETS,
   WEBSITE_TEMPLATES,
   applyArchetypeDefaults,
   getCapabilityAdapter,
   getCapabilityPort,
+  getSiteTemplate,
   mergeConfigs,
   planPackages,
   renderEnvExample,
@@ -20,6 +22,7 @@ import {
   resolveCapabilities,
   resolveProjectApps,
   setCapability,
+  templatesForArchetype,
 } from "./install-flows.ts";
 
 const errorsOf = (config: NavinConfig) => validateConfig(config).filter((issue) => issue.severity === "error");
@@ -207,4 +210,24 @@ test("planPackages, env example and config renderers are deterministic", () => {
   assert.match(profileSource, /extends: "\.\.\/navinhill\.config\.ts"/);
   assert.match(profileSource, /"theme": "morph"/);
   assert.ok(getCapabilityPort("db"));
+});
+
+test("SITE_TEMPLATES enforces orthogonal archetype compatibility", () => {
+  assert.equal(SITE_TEMPLATES.length, 17);
+  assert.equal(getSiteTemplate("morph")?.component, "MorphTemplate");
+  assert.equal(templatesForArchetype("website").length, 17);
+  assert.ok(templatesForArchetype("store").some((entry) => entry.slug === "kalmo"));
+  assert.ok(templatesForArchetype("studio").some((entry) => entry.slug === "wedding"));
+  assert.equal(getSiteTemplate("kalmo")?.defaultArchetype, "store");
+  assert.equal(getSiteTemplate("wedding")?.domainStudio, "wedding-planner");
+  assert.equal(templatesForArchetype("tool").length, 0);
+  assert.throws(
+    () => applyArchetypeDefaults(MODE_PRESETS.local, "tool", { template: "padel-club" }),
+    /not compatible with archetype "tool"/,
+  );
+  const invalidConfig: NavinConfig = {
+    ...applyArchetypeDefaults(MODE_PRESETS.local, "tool"),
+    ui: { theme: "navin-teal", template: "padel-club" },
+  };
+  assert.ok(errorsOf(invalidConfig).some((issue) => issue.path === "ui.template" && /not compatible/.test(issue.message)));
 });

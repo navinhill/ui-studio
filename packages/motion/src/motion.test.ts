@@ -19,7 +19,7 @@ test("recipe ids are unique and match the recipes list", () => {
 })
 
 test("every recipe declares a component, trigger, provenance and defaults", () => {
-  const components = new Set(["Reveal", "Stagger", "TextReveal", "Marquee", "CircularText", "Counter", "ScrollProgress", "Parallax", "Float", "Grain", "PixelWipe"])
+  const components = new Set(["Reveal", "Stagger", "TextReveal", "Marquee", "CircularText", "Counter", "ScrollProgress", "Parallax", "Float", "Grain", "PixelWipe", "Handwriting", "ImageCurtain", "HoverLift"])
   for (const recipe of MOTION_RECIPES) {
     assert.ok(components.has(recipe.component), `${recipe.id} has unknown component ${recipe.component}`)
     assert.ok(["inView", "mount", "hover", "scroll", "always"].includes(recipe.trigger))
@@ -56,7 +56,7 @@ test("zero-JS utilities include keyframes and a reduced-motion guard", () => {
   assert.ok(css.includes("prefers-reduced-motion: reduce"))
   assert.ok(css.includes("animation-timeline: view()"))
   assert.equal(motionCss(), motionTokensCss() + "\n" + motionUtilitiesCss())
-  for (const token of ['@keyframes ui-float', '[data-loop="float"]', '[data-grain]']) assert.ok(css.includes(token), `missing zero-JS utility ${token}`)
+  for (const token of ['@keyframes ui-float', '[data-loop="float"]', '[data-grain]', '[data-motion="image-curtain"]', '[data-hover="lift"]']) assert.ok(css.includes(token), `missing zero-JS utility ${token}`)
 })
 
 test("recipe id guard", () => {
@@ -75,4 +75,11 @@ test("archive-backed recipes cover ambient float, grain and pixel wipe", () => {
   assert.equal(getMotionRecipe("float")?.component, "Float")
   assert.equal(getMotionRecipe("grain")?.component, "Grain")
   assert.equal(getMotionRecipe("pixel-wipe")?.component, "PixelWipe")
+})
+
+test("harvested wave-1 motion recipes cover handwriting, image-curtain and hover-lift", () => {
+  assert.equal(MOTION_RECIPES.length, 20)
+  assert.equal(getMotionRecipe("handwriting")?.component, "Handwriting")
+  assert.equal(getMotionRecipe("image-curtain")?.component, "ImageCurtain")
+  assert.equal(getMotionRecipe("hover-lift")?.component, "HoverLift")
 })

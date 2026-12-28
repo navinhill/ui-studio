@@ -1,0 +1,97 @@
+import { TEMPLATE_CDN_BASE, type TemplateManifest } from "../../schema.ts"
+
+/** Dentao — Calm clinical modern dental clinic template converted from `Dentao - Dental (copy) [juC8RFNbRtoXGuTMdS5B]`. */
+export const DENTAO_MANIFEST: TemplateManifest = {
+  schemaVersion: 1,
+  slug: "dentao",
+  name: "Dentao",
+  version: "0.1.0",
+  description:
+    "Calm clinical modern website for Oravio / Dentao Dental Clinic. Eight routes covering a patient-first home page with service index, care pillars, specialist spotlights, patient guides, an About page featuring the harvested SectionVideo clinic tour and four-doctor team, Services list and CMS service detail pages, Blog list and seven CMS oral-care guides, Contact booking page, and 404.",
+  tags: ["dental", "healthcare", "clinic", "medical", "booking", "editorial", "video"],
+  category: "healthcare",
+  vertical: "Healthcare & Dental",
+  style: "Calm Clinical Modern",
+  compatibleArchetypes: ["website"],
+  defaultArchetype: "website",
+  assetBase: `${TEMPLATE_CDN_BASE}/dentao`,
+  pages: [
+    {
+      id: "home",
+      route: "/",
+      title: "Home",
+      kind: "page",
+      sections: ["nav", "hero", "pillars", "services-preview", "approach", "guides-preview", "cta", "footer"],
+    },
+    {
+      id: "about",
+      route: "/about",
+      title: "About",
+      kind: "page",
+      sections: ["nav", "hero", "clinic-video", "approach-steps", "doctors", "cta", "footer"],
+    },
+    {
+      id: "services",
+      route: "/services",
+      title: "Services",
+      kind: "collection",
+      collection: "services",
+      sections: ["nav", "hero", "services-grid", "cta", "footer"],
+    },
+    {
+      id: "service-detail",
+      route: "/services/:slug",
+      title: "Service detail",
+      kind: "item",
+      collection: "services",
+      sections: ["nav", "hero", "overview", "included", "visit-steps", "who-its-for", "related", "cta", "footer"],
+    },
+    {
+      id: "blog",
+      route: "/blog",
+      title: "Blog",
+      kind: "collection",
+      collection: "blog",
+      sections: ["nav", "hero", "featured-guide", "guides-grid", "cta", "footer"],
+    },
+    {
+      id: "post-detail",
+      route: "/blog/:slug",
+      title: "Article",
+      kind: "item",
+      collection: "blog",
+      sections: ["nav", "article-header", "article-body", "related-guides", "cta", "footer"],
+    },
+    {
+      id: "contact",
+      route: "/contact",
+      title: "Contact",
+      kind: "page",
+      sections: ["nav", "hero", "contact-cards", "booking-form", "footer"],
+    },
+    {
+      id: "not-found",
+      route: "/404",
+      title: "404",
+      kind: "page",
+      sections: ["nav", "not-found", "footer"],
+    },
+  ],
+  nav: [
+    { label: "Home", href: "/" },
+    { label: "About", href: "/about" },
+    { label: "Services", href: "/services" },
+    { label: "Blog", href: "/blog" },
+    { label: "Contact", href: "/contact" },
+  ],
+  motion: ["reveal-rise", "reveal-up", "reveal-fade", "stagger", "image-curtain", "hover-lift", "scroll-progress"],
+  suggestedPreset: "dentao",
+  provenance: {
+    origin: "framer-archive",
+    archive: "framer-templates/Dentao - Dental (copy) [juC8RFNbRtoXGuTMdS5B]",
+    rebuilt: "framer-templates-rebuilt/dentao",
+    originalOwner: "Dentao / Oravio Framer template author",
+    notice:
+      "Adapted into ui-studio React sections, semantic OKLCH tokens, @navin_hill/ui-studio-motion recipes, harvested SectionVideo, and optimized R2 CDN media.",
+  },
+}

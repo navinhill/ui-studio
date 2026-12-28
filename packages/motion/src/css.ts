@@ -28,6 +28,9 @@ export function motionUtilitiesCss(): string {
   [data-motion="reveal-blur"] { animation-name: ui-reveal-blur; }
   [data-motion="reveal-left"] { animation-name: ui-reveal-left; }
   [data-motion="reveal-right"] { animation-name: ui-reveal-right; }
+  [data-motion="image-curtain"] { animation-name: ui-image-curtain; }
+  [data-hover="lift"] { transition: transform var(--motion-duration-quick) var(--motion-ease-out-quad); }
+  [data-hover="lift"]:hover { transform: translateY(-4px) scale(1.01); }
   [data-motion-delay="1"] { animation-delay: 80ms; }
   [data-motion-delay="2"] { animation-delay: 160ms; }
   [data-motion-delay="3"] { animation-delay: 240ms; }
@@ -45,9 +48,11 @@ export function motionUtilitiesCss(): string {
   @keyframes ui-reveal-up { from { opacity: 0; transform: translateY(var(--motion-distance-md)); } to { opacity: 1; transform: none; } }
   @keyframes ui-reveal-scale { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
   @keyframes ui-reveal-blur { from { opacity: 0; filter: blur(10px); transform: translateY(var(--motion-distance-sm)); } to { opacity: 1; filter: blur(0); transform: none; } }
+  @keyframes ui-image-curtain { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-motion] { animation: none !important; }
+  [data-hover="lift"]:hover { transform: none !important; }
 }` + "\n"
 }
 

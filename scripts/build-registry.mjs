@@ -397,7 +397,7 @@ for (const asciiItem of asciiRegistryItems) {
   })
 }
 
-// 11. Motion Library + Site Templates (@navin_hill/ui-studio-motion, @navin_hill/ui-studio-templates)
+// 11. Motion Library + Harvested Components + Site Templates (@navin_hill/ui-studio-motion, @navin_hill/ui-studio-templates)
 const motionLibraryRel = "packages/motion/src/react.tsx"
 if (fs.existsSync(path.join(repo, motionLibraryRel))) {
   const content = readText(motionLibraryRel)
@@ -406,7 +406,7 @@ if (fs.existsSync(path.join(repo, motionLibraryRel))) {
     type: "registry:block",
     title: "Motion Library",
     description:
-      "Framer-audited motion components: Reveal, Stagger, StaggerItem, TextReveal, Marquee, CircularText, Counter, ScrollProgress, Parallax — every recipe honours prefers-reduced-motion.",
+      "20 Framer-audited motion recipes and 15 React components: Reveal, Stagger, StaggerItem, TextReveal, Marquee, CircularText, Counter, ScrollProgress, Parallax, PixelWipe, Grain, Handwriting, ImageCurtain, HoverLift, and MotionProvider — every recipe honours prefers-reduced-motion.",
     dependencies: ["motion"],
     registryDependencies: [],
     uiStudio: { framework: "react", runtime: "motion", category: "motion", license: "MIT", package: "@navin_hill/ui-studio-motion" },
@@ -414,7 +414,40 @@ if (fs.existsSync(path.join(repo, motionLibraryRel))) {
   })
 }
 
-// --- Templates: every folder in packages/templates/src/templates with a manifest.ts becomes a registry item ---
+// 11b. Harvested Template Components (packages/templates/src/harvested/)
+const harvestedCatalogPath = path.join(repo, "packages/templates/src/harvested/catalog.ts")
+if (fs.existsSync(harvestedCatalogPath)) {
+  const harvestedMod = await import(pathToFileURL(harvestedCatalogPath).href)
+  const harvestedList = harvestedMod.HARVESTED_COMPONENTS_CATALOG ?? []
+  for (const entry of harvestedList) {
+    const absFile = path.join(repo, entry.file)
+    if (!fs.existsSync(absFile)) continue
+    const content = readText(entry.file)
+    registerItem({
+      name: `harvested-${entry.slug}`,
+      type: "registry:component",
+      title: entry.name,
+      description: entry.description,
+      dependencies: extractNpmDeps(content),
+      registryDependencies: [],
+      uiStudio: {
+        framework: "react",
+        runtime: "motion",
+        category: "harvested",
+        license: "MIT",
+        package: "@navin_hill/ui-studio-templates/components",
+        exports: [...entry.exports],
+        sourceTemplate: entry.sourceTemplate,
+        sourceFramerId: entry.sourceFramerId,
+        ...(entry.originalOwner ? { originalOwner: entry.originalOwner } : {}),
+        notice: entry.notice,
+      },
+      files: [{ path: entry.file, target: `components/harvested/${entry.slug}.tsx`, type: "registry:component", content }],
+    })
+  }
+}
+
+// 11c. Site Templates: every folder in packages/templates/src/templates with a manifest.ts becomes a registry item
 const templatesSrcDir = path.join(repo, "packages/templates/src/templates")
 if (fs.existsSync(templatesSrcDir)) {
   for (const dirent of fs.readdirSync(templatesSrcDir, { withFileTypes: true })) {
@@ -425,18 +458,39 @@ if (fs.existsSync(templatesSrcDir)) {
     const templateIndexPath = path.join(dir, "index.tsx")
     if (!fs.existsSync(manifestPath) || !fs.existsSync(templateIndexPath)) continue
     const mod = await import(pathToFileURL(manifestPath).href)
-    const manifest = Object.values(mod).find(
-      (value) => value && typeof value === "object" && typeof value.slug === "string" && Array.isArray(value.pages),
+    const manifestEntry = Object.entries(mod).find(
+      ([, value]) => value && typeof value === "object" && typeof value.slug === "string" && Array.isArray(value.pages),
     )
-    if (!manifest) continue
+    if (!manifestEntry) continue
+    const [manifestExport, manifest] = manifestEntry
     const indexSrc = fs.readFileSync(templateIndexPath, "utf8")
-    const component = /export function ([A-Za-z0-9_]+Template)\b/.exec(indexSrc)?.[1]
+    const component = /export function ([A-Za-z0-9_]+Template)\b/.exec(indexSrc)?.[1] ?? "SiteTemplate"
+    const creditLine = manifest.provenance?.originalOwner
+      ? `Original credit: ${manifest.provenance.originalOwner}. `
+      : ""
+    const noticeLine = manifest.provenance?.notice ?? "Adapted for ui-studio semantic OKLCH tokens and replaceable slots."
+    const starterTsx = `"use client"
+
+/**
+ * ${manifest.name} starter wrapper generated from the ui-studio Open-Code Registry.
+ * ${creditLine}${noticeLine}
+ */
+import { ${component}, ${manifestExport} } from "@navin_hill/ui-studio-templates/${slug}"
+
+export const TEMPLATE_MANIFEST = ${manifestExport}
+
+export function ${component}Page() {
+  return <${component} />
+}
+
+export default ${component}Page
+`
     registerItem({
       name: `template-${slug}`,
       type: "registry:block",
       title: `${manifest.name} Site Template`,
       description: `${manifest.description} Source ships in @navin_hill/ui-studio-templates/${slug}.`,
-      dependencies: ["@navin_hill/ui-studio-templates", "@navin_hill/ui-studio-motion"],
+      dependencies: ["@navin_hill/ui-studio-templates", "@navin_hill/ui-studio-motion", "motion"],
       registryDependencies: ["motion-library"],
       uiStudio: {
         framework: "react",
@@ -446,15 +500,29 @@ if (fs.existsSync(templatesSrcDir)) {
         template: {
           slug: manifest.slug,
           package: `@navin_hill/ui-studio-templates/${slug}`,
-          ...(component ? { component } : {}),
+          component,
           assetBase: manifest.assetBase,
           pages: manifest.pages.map((page) => page.id),
           routes: manifest.pages.map((page) => ({ id: page.id, route: page.route, kind: page.kind ?? "page" })),
           motion: manifest.motion,
           ...(manifest.suggestedPreset ? { suggestedPreset: manifest.suggestedPreset } : {}),
+          ...(manifest.category ? { category: manifest.category } : {}),
+          ...(manifest.vertical ? { vertical: manifest.vertical } : {}),
+          ...(manifest.style ? { style: manifest.style } : {}),
+          ...(manifest.compatibleArchetypes ? { compatibleArchetypes: manifest.compatibleArchetypes } : {}),
+          ...(manifest.defaultArchetype ? { defaultArchetype: manifest.defaultArchetype } : {}),
+          ...(manifest.provenance ? { provenance: manifest.provenance } : {}),
           manifest: `packages/templates/src/templates/${slug}/manifest.ts`,
         },
       },
+      files: [
+        {
+          path: `packages/templates/src/templates/${slug}/index.tsx`,
+          target: `components/templates/${slug}-site.tsx`,
+          type: "registry:block",
+          content: starterTsx,
+        },
+      ],
     })
   }
 }

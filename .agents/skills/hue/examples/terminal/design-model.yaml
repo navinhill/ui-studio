@@ -1,0 +1,100 @@
+name: "Terminal"
+description: "Minimal macOS desktop and terminal portfolio palette from the Terminal Framer archive: warm stone desktop, crisp paper window chrome, graphite ink, and burnt vermilion highlight."
+philosophy: "Quiet, plain, and defined — a calm desktop workspace where Geist typography and Geist Mono metadata let products, photography, and long-form essays lead."
+
+ui_studio:
+  id: "terminal"
+  title: "Terminal"
+  group: "Templates"
+  order: 10
+  inherit_defaults: false
+  fonts:
+    ui: "geist"
+    display: "geist"
+    label: "geist-mono"
+    mono: "geist-mono"
+
+primitives:
+  colors:
+    desktop: "#EDEDEC"
+    window: "#FBFBFA"
+    surface: "#F4F4F3"
+    tile: "#E6E6E4"
+    hairline: "#D0D0CD"
+    ink: "#191919"
+    ink_soft: "#4C4C4A"
+    ink_muted: "#62625F"
+    vermilion: "#B5442F"
+    vermilion_hover: "#993624"
+    night: "#141413"
+    night_window: "#1C1C1B"
+    night_surface: "#252524"
+    night_raised: "#30302E"
+    night_line: "#40403D"
+    night_text: "#F5F5F3"
+    night_soft: "#C9C9C5"
+    night_muted: "#9E9E99"
+    vermilion_dark: "#E2725B"
+    vermilion_dark_hover: "#ED8A75"
+
+tokens:
+  colors:
+    light:
+      background: "{desktop}"
+      surface1: "{window}"
+      surface2: "{surface}"
+      surface3: "{tile}"
+      border: "{hairline}"
+      text1: "{ink}"
+      text2: "{ink_soft}"
+      text3: "{ink_muted}"
+      text4: "{ink_muted}"
+      accent: "{ink}"
+      highlight: "{vermilion}"
+      secondary: "{tile}"
+      accent_hover: "{vermilion_hover}"
+      info: "#2F5E9E"
+      success: "#2D6A4F"
+      warning: "#A66A1F"
+      error: "#B5382A"
+    dark:
+      background: "{night}"
+      surface1: "{night_window}"
+      surface2: "{night_surface}"
+      surface3: "{night_raised}"
+      border: "{night_line}"
+      text1: "{night_text}"
+      text2: "{night_soft}"
+      text3: "{night_muted}"
+      text4: "{night_muted}"
+      accent: "{night_text}"
+      highlight: "{vermilion_dark}"
+      secondary: "{night_surface}"
+      accent_hover: "{vermilion_dark_hover}"
+      info: "#7FA9E8"
+      success: "#6FC293"
+      warning: "#E0AF5E"
+      error: "#E87A6B"
+
+  radii:
+    element: 6
+    control: 8
+    component: 12
+    container: 16
+    pill: 999
+
+  typography:
+    display:
+      family: "geist"
+      weight: 500
+      line_height: 1.04
+      letter_spacing: "-0.025em"
+    body:
+      family: "geist"
+      size: "15px"
+      weight: 400
+      line_height: 1.65
+    mono:
+      family: "geist-mono"
+      size: "12px"
+      weight: 500

@@ -1,0 +1,80 @@
+import { TEMPLATE_CDN_BASE, type TemplateManifest } from "../../schema.ts"
+
+/** Wedding — Editorial Lake Como wedding template converted from `wedding (copy) [jcNgkGPmAIBZURb82Gae]`. */
+export const WEDDING_MANIFEST: TemplateManifest = {
+  schemaVersion: 1,
+  slug: "wedding",
+  name: "Wedding",
+  version: "0.1.0",
+  description:
+    "Editorial wedding stationery site for Olivia & James at Villa Balbiano, Lake Como. Three pages covering a sky-framed couple hero, layered invitation card, live countdown, Our Story editorial split, illustrated 11-step Order of the Day, venue and hotel travel guide, garden-formal dress code palette, FAQ accordion, interactive RSVP form, a live Design System specimen page, and 404.",
+  tags: ["wedding", "editorial", "hospitality", "events", "rsvp", "stationery"],
+  category: "editorial",
+  vertical: "Events & Hospitality",
+  style: "Editorial Stationery",
+  compatibleArchetypes: ["website", "studio"],
+  defaultArchetype: "website",
+  domainStudio: "wedding-planner",
+  assetBase: `${TEMPLATE_CDN_BASE}/wedding`,
+  pages: [
+    {
+      id: "home",
+      route: "/",
+      title: "Home",
+      kind: "page",
+      sections: [
+        "nav",
+        "hero",
+        "announcement",
+        "countdown",
+        "story",
+        "schedule",
+        "venue",
+        "dress-code",
+        "faq",
+        "rsvp",
+        "footer",
+      ],
+    },
+    {
+      id: "design-system",
+      route: "/design-system",
+      title: "Design System",
+      kind: "page",
+      sections: ["nav", "palette", "typography", "components", "footer"],
+    },
+    {
+      id: "not-found",
+      route: "/404",
+      title: "404",
+      kind: "page",
+      sections: ["nav", "not-found", "footer"],
+    },
+  ],
+  nav: [
+    { label: "Our Story", href: "/#story" },
+    { label: "The Day", href: "/#schedule" },
+    { label: "Travel", href: "/#travel" },
+    { label: "RSVP", href: "/#rsvp" },
+    { label: "Design System", href: "/design-system" },
+  ],
+  motion: [
+    "reveal-rise",
+    "reveal-up",
+    "reveal-fade",
+    "stagger",
+    "handwriting",
+    "image-curtain",
+    "hover-lift",
+    "scroll-progress",
+  ],
+  suggestedPreset: "wedding",
+  provenance: {
+    origin: "framer-archive",
+    archive: "framer-templates/wedding (copy) [jcNgkGPmAIBZURb82Gae]",
+    rebuilt: "framer-templates-rebuilt/wedding",
+    originalOwner: "Wedding Framer template author",
+    notice:
+      "Adapted into ui-studio React sections, semantic OKLCH tokens, @navin_hill/ui-studio-motion recipes, and optimized R2 CDN media; original design credited to its Framer author.",
+  },
+}

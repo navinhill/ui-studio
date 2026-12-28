@@ -283,3 +283,45 @@ test("better-auth stack: sign-up, personal org, org switch, invite, RBAC, sign-i
     await stack.close();
   }
 });
+
+test("telemetry hooks receive request/error spans and never fail responses", async () => {
+  const handle = await createPgliteDb({ dataDir: "memory://", migrate: true });
+  try {
+    const runtime = createNodeRuntime({ isProduction: false, trustProxy: false });
+    const auth = createNoneAuth({ db: handle.db });
+    const requests: Array<{ requestId: string; method: string; path: string; status: number; durationMs: number }> = [];
+    const errors: Array<{ requestId: string; method: string; path: string; status: number }> = [];
+    const app = createHttpApp({
+      db: handle.db,
+      auth,
+      runtime,
+      telemetry: {
+        onRequest: (event) => {
+          requests.push(event);
+          if (event.path === "/api/orgs/throw-hook/members") throw new Error("hook boom");
+        },
+        onError: (event) => {
+          errors.push({ requestId: event.requestId, method: event.method, path: event.path, status: event.status });
+        },
+      },
+    });
+
+    const okRes = await call(app, "GET", "/api/health", { headers: { "x-request-id": "req-custom-123" } });
+    assert.equal(okRes.status, 200);
+    assert.equal(okRes.headers.get("x-request-id"), "req-custom-123");
+    assert.equal(requests[0]?.requestId, "req-custom-123");
+    assert.equal(requests[0]?.status, 200);
+    assert.equal(requests[0]?.path, "/api/health");
+
+    const errRes = await call(app, "GET", "/api/orgs/throw-hook/members");
+    assert.equal(errRes.status, 403);
+    const generatedId = errRes.headers.get("x-request-id");
+    assert.ok(generatedId && generatedId.length > 8);
+    assert.equal(errors.length, 1);
+    assert.equal(errors[0]?.requestId, generatedId);
+    assert.equal(errors[0]?.status, 403);
+    assert.equal(requests.length, 2);
+  } finally {
+    await handle.close();
+  }
+});

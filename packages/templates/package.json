@@ -7,7 +7,6 @@
   "sideEffects": false,
   "files": [
     "dist",
-    "assets",
     "README.md",
     "LICENSE",
     "CHANGELOG.md"
@@ -17,11 +16,24 @@
   "exports": {
     ".": "./src/index.ts",
     "./react": "./src/react.tsx",
+    "./components": "./src/harvested/index.ts",
     "./padel-club": "./src/templates/padel-club/index.tsx",
     "./hive": "./src/templates/hive/index.tsx",
     "./relay": "./src/templates/relay/index.tsx",
     "./morph": "./src/templates/morph/index.tsx",
-    "./morrow": "./src/templates/morrow/index.tsx"
+    "./morrow": "./src/templates/morrow/index.tsx",
+    "./wedding": "./src/templates/wedding/index.tsx",
+    "./fin": "./src/templates/fin/index.tsx",
+    "./mucho": "./src/templates/mucho/index.tsx",
+    "./listening-room": "./src/templates/listening-room/index.tsx",
+    "./terminal": "./src/templates/terminal/index.tsx",
+    "./forma": "./src/templates/forma/index.tsx",
+    "./amber": "./src/templates/amber/index.tsx",
+    "./stubwork": "./src/templates/stubwork/index.tsx",
+    "./dentao": "./src/templates/dentao/index.tsx",
+    "./alba": "./src/templates/alba/index.tsx",
+    "./sterling": "./src/templates/sterling/index.tsx",
+    "./kalmo": "./src/templates/kalmo/index.tsx"
   },
   "publishConfig": {
     "access": "public",
@@ -35,6 +47,10 @@
       "./react": {
         "types": "./dist/react.d.ts",
         "import": "./dist/react.js"
+      },
+      "./components": {
+        "types": "./dist/harvested/index.d.ts",
+        "import": "./dist/harvested/index.js"
       },
       "./padel-club": {
         "types": "./dist/templates/padel-club/index.d.ts",
@@ -55,6 +71,54 @@
       "./morrow": {
         "types": "./dist/templates/morrow/index.d.ts",
         "import": "./dist/templates/morrow/index.js"
+      },
+      "./wedding": {
+        "types": "./dist/templates/wedding/index.d.ts",
+        "import": "./dist/templates/wedding/index.js"
+      },
+      "./fin": {
+        "types": "./dist/templates/fin/index.d.ts",
+        "import": "./dist/templates/fin/index.js"
+      },
+      "./mucho": {
+        "types": "./dist/templates/mucho/index.d.ts",
+        "import": "./dist/templates/mucho/index.js"
+      },
+      "./listening-room": {
+        "types": "./dist/templates/listening-room/index.d.ts",
+        "import": "./dist/templates/listening-room/index.js"
+      },
+      "./terminal": {
+        "types": "./dist/templates/terminal/index.d.ts",
+        "import": "./dist/templates/terminal/index.js"
+      },
+      "./forma": {
+        "types": "./dist/templates/forma/index.d.ts",
+        "import": "./dist/templates/forma/index.js"
+      },
+      "./amber": {
+        "types": "./dist/templates/amber/index.d.ts",
+        "import": "./dist/templates/amber/index.js"
+      },
+      "./stubwork": {
+        "types": "./dist/templates/stubwork/index.d.ts",
+        "import": "./dist/templates/stubwork/index.js"
+      },
+      "./dentao": {
+        "types": "./dist/templates/dentao/index.d.ts",
+        "import": "./dist/templates/dentao/index.js"
+      },
+      "./alba": {
+        "types": "./dist/templates/alba/index.d.ts",
+        "import": "./dist/templates/alba/index.js"
+      },
+      "./sterling": {
+        "types": "./dist/templates/sterling/index.d.ts",
+        "import": "./dist/templates/sterling/index.js"
+      },
+      "./kalmo": {
+        "types": "./dist/templates/kalmo/index.d.ts",
+        "import": "./dist/templates/kalmo/index.js"
       }
     }
   },

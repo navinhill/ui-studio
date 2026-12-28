@@ -38,6 +38,20 @@ const loadHiveTemplate = () => import("./templates/hive")
 const loadRelayTemplate = () => import("./templates/relay")
 const loadMorphTemplate = () => import("./templates/morph")
 const loadMorrowTemplate = () => import("./templates/morrow")
+const loadWeddingTemplate = () => import("./templates/wedding")
+const loadFinTemplate = () => import("./templates/fin")
+const loadMuchoTemplate = () => import("./templates/mucho")
+const loadListeningRoomTemplate = () => import("./templates/listening-room")
+const loadTerminalTemplate = () => import("./templates/terminal")
+const loadFormaTemplate = () => import("./templates/forma")
+const loadAmberTemplate = () => import("./templates/amber")
+const loadStubworkTemplate = () => import("./templates/stubwork")
+const loadDentaoTemplate = () => import("./templates/dentao")
+const loadAlbaTemplate = () => import("./templates/alba")
+const loadSterlingTemplate = () => import("./templates/sterling")
+const loadKalmoTemplate = () => import("./templates/kalmo")
+const loadTemplatesHub = () => import("./templates/catalog-hub")
+const loadHarvestedComponents = () => import("./templates/harvested-components")
 const loadBackgrounds = () => import("./backgrounds/backgrounds-suite")
 
 // Forms, Hooks, Examples, Alerts, UI Effects, Galleries, Missing Demos
@@ -206,11 +220,25 @@ const curatedComponents: Record<string, Loader> = {
   "showcase/motion#layout-primitives": pickExport(loadMotionPrimitives, "MotionLayoutPrimitivesDemo"),
 
   // Templates
+  "showcase/templates#catalog-hub": pickExport(loadTemplatesHub, "TemplatesCatalogHubDemo"),
+  "showcase/templates#harvested-components": pickExport(loadHarvestedComponents, "HarvestedComponentsDemo"),
   "showcase/templates#padel-club": pickExport(loadPadelTemplate, "PadelClubTemplateDemo"),
   "showcase/templates#hive": pickExport(loadHiveTemplate, "HiveTemplateDemo"),
   "showcase/templates#relay": pickExport(loadRelayTemplate, "RelayTemplateDemo"),
   "showcase/templates#morph": pickExport(loadMorphTemplate, "MorphTemplateDemo"),
   "showcase/templates#morrow": pickExport(loadMorrowTemplate, "MorrowTemplateDemo"),
+  "showcase/templates#wedding": pickExport(loadWeddingTemplate, "WeddingTemplateDemo"),
+  "showcase/templates#fin": pickExport(loadFinTemplate, "FinTemplateDemo"),
+  "showcase/templates#mucho": pickExport(loadMuchoTemplate, "MuchoTemplateDemo"),
+  "showcase/templates#listening-room": pickExport(loadListeningRoomTemplate, "ListeningRoomTemplateDemo"),
+  "showcase/templates#terminal": pickExport(loadTerminalTemplate, "TerminalTemplateDemo"),
+  "showcase/templates#forma": pickExport(loadFormaTemplate, "FormaTemplateDemo"),
+  "showcase/templates#amber": pickExport(loadAmberTemplate, "AmberTemplateDemo"),
+  "showcase/templates#stubwork": pickExport(loadStubworkTemplate, "StubworkTemplateDemo"),
+  "showcase/templates#dentao": pickExport(loadDentaoTemplate, "DentaoTemplateDemo"),
+  "showcase/templates#alba": pickExport(loadAlbaTemplate, "AlbaTemplateDemo"),
+  "showcase/templates#sterling": pickExport(loadSterlingTemplate, "SterlingTemplateDemo"),
+  "showcase/templates#kalmo": pickExport(loadKalmoTemplate, "KalmoTemplateDemo"),
 
   // Backgrounds
   "showcase/backgrounds#background-canvas": pickExport(loadBackgrounds, "BackgroundCanvasDemo"),
@@ -436,6 +464,8 @@ const curatedSources: Record<string, Loader> = {
   "showcase/boardui#settings-modal": rawBoardApplication,
   "showcase/typography#scale": rawTypographyShowcase,
   "showcase/typography#library": rawTypographyShowcase,
+  "showcase/templates#catalog-hub": raw(() => import("./templates/catalog-hub.tsx?raw")),
+  "showcase/templates#harvested-components": raw(() => import("./templates/harvested-components.tsx?raw")),
 }
 
 const components: Record<string, Loader> = { ...(demoModules as Record<string, Loader>), ...curatedComponents }
@@ -1104,6 +1134,26 @@ const motionGroup: StudioGroup = {
 
 const templatesSubgroups: CatalogSubgroup[] = [
   {
+    id: "templates-overview",
+    title: "Overview & Components",
+    items: [
+      mkItem(
+        "templates-catalog",
+        "All Templates",
+        "Filterable catalog of built-in ui-studio site templates by archetype, vertical, and style, with direct demo links and CLI install commands.",
+        "src/showcase/templates/catalog-hub.tsx",
+        [mkDemo("template-catalog-hub", "showcase/templates#catalog-hub")],
+      ),
+      mkItem(
+        "harvested-components",
+        "Harvested Components",
+        "Interactive components harvested from Framer archive templates and packaged in @navin_hill/ui-studio-templates/components with semantic OKLCH tokens and reduced-motion support.",
+        "src/showcase/templates/harvested-components.tsx",
+        [mkDemo("template-harvested-components", "showcase/templates#harvested-components")],
+      ),
+    ],
+  },
+  {
     id: "templates-site",
     title: "Site Templates",
     items: [
@@ -1141,6 +1191,90 @@ const templatesSubgroups: CatalogSubgroup[] = [
         "Strategy and operations consultancy template converted from a Framer archive project, covering all 36 source routes in 15 pages: home, about, services with CMS service detail, work with CMS case studies, company-size pricing, insights with article pages, careers with open roles, contact form, privacy and terms, and 404. Copy, media and navigation live in replaceable content slots; motion comes from @navin_hill/ui-studio-motion.",
         "packages/templates/src/templates/morrow/index.tsx",
         [mkDemo("template-morrow", "showcase/templates#morrow")],
+      ),
+      mkItem(
+        "wedding",
+        "Wedding",
+        "Editorial wedding invitation and celebration weekend template with ceremony details, itinerary, travel hotels, RSVP form, FAQ, design system page, and 404. Compatible with both Website and Wedding Planner Studio archetypes.",
+        "packages/templates/src/templates/wedding/index.tsx",
+        [mkDemo("template-wedding", "showcase/templates#wedding")],
+      ),
+      mkItem(
+        "fin",
+        "Fin",
+        "High-contrast fintech product landing template featuring telemetry counters, interactive metric cards, infrastructure benchmarks, founder stories, and 404.",
+        "packages/templates/src/templates/fin/index.tsx",
+        [mkDemo("template-fin", "showcase/templates#fin")],
+      ),
+      mkItem(
+        "mucho",
+        "Mucho",
+        "Vibrant hospitality and culinary restaurant template with menu highlights, catering showcase, reservation flow, FAQ, privacy/terms legal pages, and 404.",
+        "packages/templates/src/templates/mucho/index.tsx",
+        [mkDemo("template-mucho", "showcase/templates#mucho")],
+      ),
+      mkItem(
+        "listening-room",
+        "Listening Room",
+        "Editorial audio and vinyl listening-room portfolio template integrating harvested PreviewPlayer and MenuDock components alongside an interactive listening guide and 404.",
+        "packages/templates/src/templates/listening-room/index.tsx",
+        [mkDemo("template-listening-room", "showcase/templates#listening-room")],
+      ),
+      mkItem(
+        "terminal",
+        "Terminal",
+        "Developer portfolio and writing template built around harvested WindowFrame and NotFoundTerminal components with CMS articles and keyboard-friendly chrome.",
+        "packages/templates/src/templates/terminal/index.tsx",
+        [mkDemo("template-terminal", "showcase/templates#terminal")],
+      ),
+      mkItem(
+        "forma",
+        "Forma",
+        "Minimalist product designer portfolio with interactive work index, tokenized project diagrams, CMS case-study detail pages, and 404.",
+        "packages/templates/src/templates/forma/index.tsx",
+        [mkDemo("template-forma", "showcase/templates#forma")],
+      ),
+      mkItem(
+        "amber",
+        "Amber",
+        "Photography and creative direction portfolio with editorial typography, 9 CMS project case studies, about and contact pages, and 404.",
+        "packages/templates/src/templates/amber/index.tsx",
+        [mkDemo("template-amber", "showcase/templates#amber")],
+      ),
+      mkItem(
+        "stubwork",
+        "Stubwork",
+        "Design studio template integrating harvested CaseStack and TileField components with 8 CMS work case studies, studio overview, design system page, and 404.",
+        "packages/templates/src/templates/stubwork/index.tsx",
+        [mkDemo("template-stubwork", "showcase/templates#stubwork")],
+      ),
+      mkItem(
+        "dentao",
+        "Dentao",
+        "Modern dental clinic and healthcare template integrating harvested SectionVideo clinic tour, 4 CMS service pages, 7 blog articles, about, contact, and 404.",
+        "packages/templates/src/templates/dentao/index.tsx",
+        [mkDemo("template-dentao", "showcase/templates#dentao")],
+      ),
+      mkItem(
+        "alba",
+        "Alba",
+        "Architectural practice template with ImageCurtain reveals, 6 CMS architectural projects, 7 journal essays, studio profile, contact, privacy, and 404.",
+        "packages/templates/src/templates/alba/index.tsx",
+        [mkDemo("template-alba", "showcase/templates#alba")],
+      ),
+      mkItem(
+        "sterling",
+        "Sterling",
+        "Executive business consulting template covering 9 routes: home, about, services, 5 CMS case studies, 5 insight articles, contact, and 404.",
+        "packages/templates/src/templates/sterling/index.tsx",
+        [mkDemo("template-sterling", "showcase/templates#sterling")],
+      ),
+      mkItem(
+        "kalmo",
+        "Kalmo",
+        "Scandinavian craft furniture storefront integrating harvested HeroGallery and StoreCartDrawer with 12 CMS products, finish selectors, rooms showcase, journal, info docs, and 404. Compatible with Store and Website archetypes.",
+        "packages/templates/src/templates/kalmo/index.tsx",
+        [mkDemo("template-kalmo", "showcase/templates#kalmo")],
       ),
     ],
   },

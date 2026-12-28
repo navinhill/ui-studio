@@ -3,6 +3,8 @@
 import type { ReactNode } from "react"
 import { Check, Palette } from "lucide-react"
 import { THEME_PRESETS } from "@navin_hill/ui-studio-theme"
+import type { TemplateProvenance } from "@navin_hill/ui-studio-templates"
+import { Sentry, trackStudioEvent } from "../../observability"
 import { useStudioThemeActions } from "../../workbench/theme-actions"
 
 export interface TemplateDemoPage<Id extends string = string> {
@@ -16,6 +18,8 @@ export interface TemplateDemoDetailOption {
 }
 
 export interface TemplateDemoChromeProps<Id extends string = string> {
+  /** Template slug for telemetry and attribution. */
+  slug?: string
   pages: ReadonlyArray<TemplateDemoPage<Id>>
   activePage: Id
   onSelectPage: (page: Id) => void
@@ -25,10 +29,12 @@ export interface TemplateDemoChromeProps<Id extends string = string> {
   onSelectDetail?: (value: string) => void
   /** `manifest.suggestedPreset` — the theme preset designed for this template. */
   suggestedPreset?: string
+  /** Optional provenance metadata to display original owner credit and notice of changes. */
+  provenance?: TemplateProvenance
   children: ReactNode
 }
 
-function SuggestedPresetChip({ presetId }: { presetId?: string }) {
+function SuggestedPresetChip({ presetId, slug }: { presetId?: string; slug?: string }) {
   const actions = useStudioThemeActions()
   const preset = presetId ? THEME_PRESETS.find((entry) => entry.id === presetId) : undefined
   if (!actions || !preset) return null
@@ -41,7 +47,11 @@ function SuggestedPresetChip({ presetId }: { presetId?: string }) {
       aria-label={label}
       title={label}
       onClick={() => {
-        if (!active) actions.applyPreset(preset.id)
+        if (!active) {
+          actions.applyPreset(preset.id)
+          trackStudioEvent("studio_template_preset_applied", { template_slug: slug ?? preset.id, preset_id: preset.id })
+          Sentry.addBreadcrumb({ category: "templates", message: `Applied template preset ${preset.id}`, level: "info" })
+        }
       }}
       className={
         "ml-auto inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium transition-colors " +
@@ -58,9 +68,10 @@ function SuggestedPresetChip({ presetId }: { presetId?: string }) {
 
 /**
  * Shared showcase chrome for the converted Framer templates: page tabs, detail-item
- * switcher and a one-click chip that applies the template's suggested theme preset.
+ * switcher, one-click suggested theme preset chip, observability hooks, and provenance credit.
  */
 export function TemplateDemoChrome<Id extends string>({
+  slug,
   pages,
   activePage,
   onSelectPage,
@@ -68,8 +79,20 @@ export function TemplateDemoChrome<Id extends string>({
   activeDetail,
   onSelectDetail,
   suggestedPreset,
+  provenance,
   children,
 }: TemplateDemoChromeProps<Id>) {
+  const handleSelectPage = (page: Id) => {
+    onSelectPage(page)
+    trackStudioEvent("studio_template_page_switched", { template_slug: slug ?? "unknown", page })
+    Sentry.addBreadcrumb({ category: "templates", message: `Switched template ${slug ?? "unknown"} page to ${page}`, level: "info" })
+  }
+
+  const handleSelectDetail = (value: string) => {
+    onSelectDetail?.(value)
+    trackStudioEvent("studio_template_detail_switched", { template_slug: slug ?? "unknown", page: activePage, detail_slug: value })
+  }
+
   return (
     <div className="w-full">
       <div className="mb-4 flex flex-wrap items-center gap-2">
@@ -80,7 +103,7 @@ export function TemplateDemoChrome<Id extends string>({
               key={id}
               type="button"
               aria-pressed={active}
-              onClick={() => onSelectPage(id)}
+              onClick={() => handleSelectPage(id)}
               className={
                 active
                   ? "h-9 rounded-full bg-foreground px-4 text-sm font-medium text-background"
@@ -91,7 +114,7 @@ export function TemplateDemoChrome<Id extends string>({
             </button>
           )
         })}
-        <SuggestedPresetChip presetId={suggestedPreset} />
+        <SuggestedPresetChip presetId={suggestedPreset} slug={slug} />
       </div>
       {detailOptions && detailOptions.length > 0 && onSelectDetail ? (
         <div className="mb-4 flex flex-wrap items-center gap-2" aria-label="Detail item">
@@ -102,7 +125,7 @@ export function TemplateDemoChrome<Id extends string>({
                 key={option.value}
                 type="button"
                 aria-pressed={active}
-                onClick={() => onSelectDetail(option.value)}
+                onClick={() => handleSelectDetail(option.value)}
                 className={
                   active
                     ? "h-8 rounded-sm bg-primary px-3 text-xs font-medium text-primary-foreground"
@@ -118,6 +141,12 @@ export function TemplateDemoChrome<Id extends string>({
       <div className="overflow-clip rounded-[var(--ui-radius-panel)] border border-border bg-background">
         {children}
       </div>
+      {provenance?.originalOwner || provenance?.notice ? (
+        <p className="mt-2.5 text-xs text-muted-foreground">
+          {provenance.originalOwner ? <>Credit: {provenance.originalOwner}. </> : null}
+          {provenance.notice ?? null}
+        </p>
+      ) : null}
     </div>
   )
 }

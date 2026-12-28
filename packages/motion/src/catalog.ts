@@ -43,7 +43,7 @@ export const MOTION_DISTANCES = { xs: 8, sm: 16, md: 20, lg: 24, xl: 40 } as con
 /** Stagger steps in milliseconds (audit: text-effect delays 0.08s–0.12s). */
 export const MOTION_STAGGERS = { tight: 40, base: 80, loose: 120, wide: 160 } as const
 
-export const MOTION_CATEGORIES = ["reveal", "text", "marquee", "scroll", "indicator", "ambient", "transition"] as const
+export const MOTION_CATEGORIES = ["reveal", "text", "marquee", "scroll", "indicator", "ambient", "transition", "interaction"] as const
 export type MotionCategory = (typeof MOTION_CATEGORIES)[number]
 
 export interface MotionRecipe {
@@ -53,7 +53,7 @@ export interface MotionRecipe {
   /** What starts the motion. */
   trigger: "inView" | "mount" | "hover" | "scroll" | "always"
   /** The component in `@navin_hill/ui-studio-motion/react` that implements it. */
-  component: "Reveal" | "Stagger" | "TextReveal" | "Marquee" | "CircularText" | "Counter" | "ScrollProgress" | "Parallax" | "Float" | "Grain" | "PixelWipe"
+  component: "Reveal" | "Stagger" | "TextReveal" | "Marquee" | "CircularText" | "Counter" | "ScrollProgress" | "Parallax" | "Float" | "Grain" | "PixelWipe" | "Handwriting" | "ImageCurtain" | "HoverLift"
   /** Short description of the movement. */
   summary: string
   /** Where the recipe comes from. */
@@ -151,12 +151,30 @@ export const MOTION_RECIPES: readonly MotionRecipe[] = [
     provenance: "Morph code component PixelWipe (page transitions); archive Pixel* family (PixelCycler, PixelFill, PixelNavLink)",
     defaults: { cols: 14, spread: 0.6, hold: 0.05 },
   },
+  {
+    id: "handwriting", name: "Handwriting stroke", category: "reveal", trigger: "inView", component: "Handwriting",
+    summary: "SVG path stroke-draw reveal that writes a signature, flourish or wordmark in view.",
+    provenance: "Wedding archive code component Handwriting.tsx (SVG pathLength stroke reveal)",
+    defaults: { duration: 1.4, strokeWidth: 2, easing: "outQuint" },
+  },
+  {
+    id: "image-curtain", name: "Image curtain", category: "reveal", trigger: "inView", component: "ImageCurtain",
+    summary: "Masked wipe curtain that unveils media smoothly on scroll.",
+    provenance: "Alba ScrollReveal + archive TwoStyleReveal (53), Ritaglio (27), PhotoCurtain (15)",
+    defaults: { direction: "up", duration: 0.85, easing: "outExpo" },
+  },
+  {
+    id: "hover-lift", name: "Hover lift", category: "interaction", trigger: "hover", component: "HoverLift",
+    summary: "Subtle elevation and scale micro-interaction on pointer hover and tap.",
+    provenance: "Framer hoverEffect (1,979 nodes) + tapEffect (519 nodes) archive audit",
+    defaults: { y: -4, scale: 1.01, duration: 0.24, easing: "outQuad" },
+  },
 ] as const
 
 export const MOTION_RECIPE_IDS = [
   "reveal-up", "reveal-fade", "reveal-scale", "reveal-left", "reveal-right", "reveal-blur", "reveal-rise",
   "stagger", "text-split", "marquee", "circular-text", "counter", "scroll-progress", "scroll-parallax",
-  "float", "grain", "pixel-wipe",
+  "float", "grain", "pixel-wipe", "handwriting", "image-curtain", "hover-lift",
 ] as const
 
 export type MotionRecipeId = (typeof MOTION_RECIPE_IDS)[number]

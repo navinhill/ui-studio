@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "slug": "wedding",
+  "generatedAt": "2026-12-28T08:36:12.993Z",
+  "cdnBase": "https://ui-studio-media.navinhill.com/templates/wedding",
+  "credit": "Wedding Framer template author",
+  "notice": "Adapted into ui-studio semantic OKLCH tokens and R2 CDN media.",
+  "totals": {
+    "files": 23,
+    "originalBytes": 16988449,
+    "optimizedBytes": 9063276,
+    "savedPct": 46.7
+  },
+  "files": {
+    "gallery-bridal.png": {
+      "bytes": 745718,
+      "originalBytes": 2132394,
+      "width": 1024,
+      "height": 1536,
+      "sha256": "a0b22e6d61d6a95a24264152eb91714bdc0dd1bff6976617bafb03818b2db4c3",
+      "contentType": "image/png",
+      "webp": "gallery-bridal.webp",
+      "webpBytes": 97554,
+      "status": "optimized-reference"
+    },
+    "gallery-chapel.png": {
+      "bytes": 681486,
+      "originalBytes": 727700,
+      "width": 1086,
+      "height": 1448,
+      "sha256": "8292841ea8c8895f9521e246f1b90aca41aa797f3d6101cd61350c99a24ab358",
+      "contentType": "image/png",
+      "webp": "gallery-chapel.webp",
+      "webpBytes": 201862,
+      "status": "optimized-reference"
+    },
+    "gallery-veil.png": {
+      "bytes": 524630,
+      "originalBytes": 565321,
+      "width": 1088,
+      "height": 1445,
+      "sha256": "c4b238f1e11d82c9e150973b550742fdf262db64b868df2679be7a6c820335e2",
+      "contentType": "image/png",
+      "webp": "gallery-veil.webp",
+      "webpBytes": 130362,
+      "status": "optimized-reference"
+    },
+    "hero-couple.png": {
+      "bytes": 237669,
+      "originalBytes": 883435,
+      "width": 1672,
+      "height": 941,
+      "sha256": "c0d8e2e9aa878a986c6545620a7aa54d45e18bc504ba8fbe8c86932a655ec1f1",
+      "contentType": "image/png",
+      "webp": "hero-couple.webp",
+      "webpBytes": 118170,
+      "status": "optimized-reference"
+    },
+    "hero-sky.png": {
+      "bytes": 161971,
+      "originalBytes": 173588,
+      "width": 1672,
+      "height": 941,
+      "sha256": "358289b968a8b7cf11275ed036beb08f6a0142dfed0f213b04d67fceb0969cc6",
+      "contentType": "image/png",
+      "webp": "hero-sky.webp",
+      "webpBytes": 23428,
+      "status": "optimized-reference"
+    },
+    "illus-cake.png": {
+      "bytes": 237090,
+      "originalBytes": 253446,
+      "width": 1294,
+      "height": 1216,
+      "sha256": "fcc5a4f08012b0108e05a034f0de7c505df2c3076004b8af5c91a89ae91d8165",
+      "contentType": "image/png",
+      "webp": "illus-cake.webp",
+      "webpBytes": 95850,
+      "status": "optimized-reference"
+    },
+    "illus-camera.png": {
+      "bytes": 317694,
+      "originalBytes": 369483,
+      "width": 1536,
+      "height": 1024,
+      "sha256": "1e2436d68f6d1866fd1e38f8b3804b68d2230a39d6a45ca035426dc0b8f63396",
+      "contentType": "image/png",
+      "webp": "illus-camera.webp",
+      "webpBytes": 231006,
+      "status": "optimized-reference"
+    },
+    "illus-cocktails.png": {
+      "bytes": 337899,
+      "originalBytes": 1270187,
+      "width": 1278,
+      "height": 1230,
+      "sha256": "3d9cfc89d7614312e5d2e5b450a3fc4b742fe2f21373fc1dd4674e86d28c2a1b",
+      "contentType": "image/png",
+      "webp": "illus-cocktails.webp",
+      "webpBytes": 205266,
+      "status": "optimized-reference"
+    },
+    "illus-dance.png": {
+      "bytes": 276710,
+      "originalBytes": 299354,
+      "width": 1312,
+      "height": 1199,
+      "sha256": "577d0ec43f42963a5ed475b58dbab53e39e533d3ed290fa1daa11dc3fff05ace",
+      "contentType": "image/png",
+      "webp": "illus-dance.webp",
+      "webpBytes": 117948,
+      "status": "optimized-reference"
+    },
+    "illus-dinner.png": {
+      "bytes": 341859,
+      "originalBytes": 373341,
+      "width": 1536,
+      "height": 1024,
+      "sha256": "183f6a18ca66ce3b23493e340dbf7436343b2bb4028893d1717b3a80ed2d633f",
+      "contentType": "image/png",
+      "webp": "illus-dinner.webp",
+      "webpBytes": 201224,
+      "status": "optimized-reference"
+    },
+    "illus-disco.png": {
+      "bytes": 259299,
+      "originalBytes": 287158,
+      "width": 1199,
+      "height": 1312,
+      "sha256": "cdec4e6afaf10f32cf60f9d61952e37ac85c9610cf6d097437d43ab9d142d49e",
+      "contentType": "image/png",
+      "webp": "illus-disco.webp",
+      "webpBytes": 125010,
+      "status": "optimized-reference"
+    },
+    "illus-easel.png": {
+      "bytes": 503222,
+      "originalBytes": 1514883,
+      "width": 1199,
+      "height": 1312,
+      "sha256": "94e8c6878322467141f0c837ee86c286bb3086fc2932b011810156ccab7db02e",
+      "contentType": "image/png",
+      "webp": "illus-easel.webp",
+      "webpBytes": 204530,
+      "status": "optimized-reference"
+    },
+    "illus-pizza.png": {
+      "bytes": 290635,
+      "originalBytes": 319082,
+      "width": 1536,
+      "height": 1024,
+      "sha256": "65c930e5ddfdf31b55abf30eb96955b48bce82a38fbe18b9c40719c423310ce2",
+      "contentType": "image/png",
+      "webp": "illus-pizza.webp",
+      "webpBytes": 159980,
+      "status": "optimized-reference"
+    },
+    "illus-rings.png": {
+      "bytes": 165224,
+      "originalBytes": 179566,
+      "width": 1306,
+      "height": 1205,
+      "sha256": "0fe9c61195a5c4021d32fc593a6b02d2a7f5e9e836390e4bf19ab8a25e13e4b9",
+      "contentType": "image/png",
+      "webp": "illus-rings.webp",
+      "webpBytes": 102646,
+      "status": "optimized-reference"
+    },
+    "illus-sendoff.png": {
+      "bytes": 403394,
+      "originalBytes": 442754,
+      "width": 1355,
+      "height": 1160,
+      "sha256": "3bb51fa40f85bfdee9fda82362536c783af9382e598fafc08d36e13b8a26da1a",
+      "contentType": "image/png",
+      "webp": "illus-sendoff.webp",
+      "webpBytes": 158196,
+      "status": "optimized-reference"
+    },
+    "illus-toast.png": {
+      "bytes": 220428,
+      "originalBytes": 242821,
+      "width": 1151,
+      "height": 1366,
+      "sha256": "184d3893abaa7937a8b754c4af33afa320c381fd6e968be869823ca023e7824c",
+      "contentType": "image/png",
+      "webp": "illus-toast.webp",
+      "webpBytes": 189242,
+      "status": "optimized-reference"
+    },
+    "lake-couple.png": {
+      "bytes": 633026,
+      "originalBytes": 2095629,
+      "width": 1024,
+      "height": 1536,
+      "sha256": "3d2634d6cabee1ee4c40bca10a4f488fd4f084e249bcf043de6f56a47e5a0509",
+      "contentType": "image/png",
+      "webp": "lake-couple.webp",
+      "webpBytes": 94266,
+      "status": "optimized-reference"
+    },
+    "peach-rose.png": {
+      "bytes": 185334,
+      "originalBytes": 204070,
+      "width": 1086,
+      "height": 1448,
+      "sha256": "ce2aa30d3b43a99c068a97d8050f22b6d350aefeec7495d40f1755448fa0e766",
+      "contentType": "image/png",
+      "webp": "peach-rose.webp",
+      "webpBytes": 123916,
+      "status": "optimized-reference"
+    },
+    "story-cafe.png": {
+      "bytes": 396568,
+      "originalBytes": 2231340,
+      "width": 1086,
+      "height": 1449,
+      "sha256": "dc4ca4037f340a11d31fe5f93a407f11d9d2656236ab06c980e2d629c087f961",
+      "contentType": "image/png",
+      "webp": "story-cafe.webp",
+      "webpBytes": 82372,
+      "status": "optimized-reference"
+    },
+    "story-ring.png": {
+      "bytes": 289679,
+      "originalBytes": 300498,
+      "width": 1672,
+      "height": 941,
+      "sha256": "e5a996da4314b4fdc4cb929ef026bdd67deecdf179511c29f31f7ad2640e52c3",
+      "contentType": "image/png",
+      "webp": "story-ring.webp",
+      "webpBytes": 140956,
+      "status": "optimized-reference"
+    },
+    "venue-shore.png": {
+      "bytes": 629669,
+      "originalBytes": 663426,
+      "width": 1672,
+      "height": 941,
+      "sha256": "d79377e09ed6e261f61e3b051495a9b2ec0f55f9c9246d62de621e004bb5412a",
+      "contentType": "image/png",
+      "webp": "venue-shore.webp",
+      "webpBytes": 262130,
+      "status": "optimized-reference"
+    },
+    "venue-terrace.png": {
+      "bytes": 913039,
+      "originalBytes": 946241,
+      "width": 1131,
+      "height": 1391,
+      "sha256": "e99ecdc77f21e9254fa4e9c1669cc44bb50900a896f924c3444a89f2de4f5026",
+      "contentType": "image/png",
+      "webp": "venue-terrace.webp",
+      "webpBytes": 352906,
+      "status": "optimized-reference"
+    },
+    "venue-villa.jpg": {
+      "bytes": 311033,
+      "originalBytes": 512732,
+      "width": 1080,
+      "height": 1440,
+      "sha256": "4c15617ebb3c88161df62b21638464aec35ba005a902061fc11f8beffd23f5b6",
+      "contentType": "image/jpeg",
+      "status": "optimized-reference"
+    }
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "slug": "kalmo",
+  "generatedAt": "2026-12-28T08:43:56.443Z",
+  "cdnBase": "https://ui-studio-media.navinhill.com/templates/kalmo",
+  "credit": "Kalmo Studio Framer template author",
+  "notice": "Adapted into ui-studio semantic OKLCH tokens and R2 CDN media.",
+  "totals": {
+    "files": 24,
+    "originalBytes": 14492820,
+    "optimizedBytes": 7246391,
+    "savedPct": 50
+  },
+  "files": {
+    "about-joinery.jpg": {
+      "bytes": 338370,
+      "originalBytes": 814201,
+      "width": 1920,
+      "height": 1282,
+      "sha256": "075881eb6dd6615a2a03e75f60d29b6b5854fd7cbd8013601832300f4c2c0d24",
+      "contentType": "image/jpeg",
+      "webp": "about-joinery.webp",
+      "webpBytes": 295584,
+      "status": "optimized-reference"
+    },
+    "about-porto.jpg": {
+      "bytes": 461136,
+      "originalBytes": 1248978,
+      "width": 1920,
+      "height": 1498,
+      "sha256": "1363102cb8305baac97e047169a638788a567bd3d6a89d254a0a1227b9f8a6a9",
+      "contentType": "image/jpeg",
+      "status": "optimized-reference"
+    },
+    "hero-craft.jpg": {
+      "bytes": 234780,
+      "originalBytes": 713942,
+      "width": 1920,
+      "height": 1536,
+      "sha256": "5a949160beed358d49161fda7f96419feb37e5f9623cd1c78044a9ecbaee9c9b",
+      "contentType": "image/jpeg",
+      "webp": "hero-craft.webp",
+      "webpBytes": 208448,
+      "status": "optimized-reference"
+    },
+    "hero-dining.jpg": {
+      "bytes": 778927,
+      "originalBytes": 1297503,
+      "width": 1600,
+      "height": 2413,
+      "sha256": "33e37ad366b80f368986b8db716d2473032d3f56d46a908920a45d8dcd420459",
+      "contentType": "image/jpeg",
+      "status": "optimized-reference"
+    },
+    "hero-living.jpg": {
+      "bytes": 576015,
+      "originalBytes": 1358583,
+      "width": 1920,
+      "height": 2560,
+      "sha256": "88e211bd9d53833aeb7e5a68252895dd2362496db0e0134f56bc155e1213ff24",
+      "contentType": "image/jpeg",
+      "webp": "hero-living.webp",
+      "webpBytes": 560306,
+      "status": "optimized-reference"
+    },
+    "journal-bedroom.jpg": {
+      "bytes": 275180,
+      "originalBytes": 447216,
+      "width": 1800,
+      "height": 2700,
+      "sha256": "cc7c8c890bffa968180811b05dfa9749a1ef4ebdff6b00cdada5e81e2478f1b7",
+      "contentType": "image/jpeg",
+      "webp": "journal-bedroom.webp",
+      "webpBytes": 166608,
+      "status": "optimized-reference"
+    },
+    "journal-reading.jpg": {
+      "bytes": 543389,
+      "originalBytes": 762811,
+      "width": 1800,
+      "height": 2700,
+      "sha256": "383f5c8c602f349ac3445b4ee42b18f74dd831d6e8cb47bf38b2f2e1fc690204",
+      "contentType": "image/jpeg",
+      "webp": "journal-reading.webp",
+      "webpBytes": 466520,
+      "status": "optimized-reference"
+    },
+    "journal-workshop.jpg": {
+      "bytes": 280878,
+      "originalBytes": 506065,
+      "width": 1600,
+      "height": 2000,
+      "sha256": "6601b8fde4b3fb363889c38bca9c33fab9977eadb1451bb1cc1473cb5cd0aa21",
+      "contentType": "image/jpeg",
+      "webp": "journal-workshop.webp",
+      "webpBytes": 248980,
+      "status": "optimized-reference"
+    },
+    "prod-arc-bed.jpg": {
+      "bytes": 204509,
+      "originalBytes": 330479,
+      "width": 1300,
+      "height": 1625,
+      "sha256": "1d87ecc2da25da14262727e0f3774c90ceeaa64685d50bab5055c3015b8609c6",
+      "contentType": "image/jpeg",
+      "webp": "prod-arc-bed.webp",
+      "webpBytes": 188052,
+      "status": "optimized-reference"
+    },
+    "prod-bloom-chair.jpg": {
+      "bytes": 149097,
+      "originalBytes": 279697,
+      "width": 1600,
+      "height": 1999,
+      "sha256": "5d2e41ec2ef10cb84164f782de0b7945f7b11cbd470b313cc2c2a3a3211fe045",
+      "contentType": "image/jpeg",
+      "webp": "prod-bloom-chair.webp",
+      "webpBytes": 120202,
+      "status": "optimized-reference"
+    },
+    "prod-dune-sofa.jpg": {
+      "bytes": 197938,
+      "originalBytes": 285696,
+      "width": 1600,
+      "height": 1067,
+      "sha256": "84b385aab0c6d8b88e00585a3091fe4e31ff0b84b3d92ea0d7226d281d61b558",
+      "contentType": "image/jpeg",
+      "webp": "prod-dune-sofa.webp",
+      "webpBytes": 163450,
+      "status": "optimized-reference"
+    },
+    "prod-halo-pendant.jpg": {
+      "bytes": 165789,
+      "originalBytes": 252591,
+      "width": 1200,
+      "height": 1500,
+      "sha256": "a4ec1614e524c50692215416a0ff7ebbaac65933777417da755fea4eac455a11",
+      "contentType": "image/jpeg",
+      "webp": "prod-halo-pendant.webp",
+      "webpBytes": 128602,
+      "status": "optimized-reference"
+    },
+    "prod-lune-sofa.jpg": {
+      "bytes": 224045,
+      "originalBytes": 458493,
+      "width": 1920,
+      "height": 1280,
+      "sha256": "8f798c7df33aec80f951f107e6752b098e9013c3e802a0c23b197471d61a9c40",
+      "contentType": "image/jpeg",
+      "webp": "prod-lune-sofa.webp",
+      "webpBytes": 201252,
+      "status": "optimized-reference"
+    },
+    "prod-oaken-table.jpg": {
+      "bytes": 210165,
+      "originalBytes": 292229,
+      "width": 1600,
+      "height": 1067,
+      "sha256": "685cd11a6674af05739c0791c0629692d40a2d2d50e15367f0b40403466d5571",
+      "contentType": "image/jpeg",
+      "webp": "prod-oaken-table.webp",
+      "webpBytes": 176148,
+      "status": "optimized-reference"
+    },
+    "prod-pebble-table.jpg": {
+      "bytes": 338576,
+      "originalBytes": 542368,
+      "width": 1600,
+      "height": 2400,
+      "sha256": "858d1a9104806c446ca2adc70d01760815f1b4a22a435ecc8bf770e116f3ca58",
+      "contentType": "image/jpeg",
+      "webp": "prod-pebble-table.webp",
+      "webpBytes": 261374,
+      "status": "optimized-reference"
+    },
+    "prod-rook-lamp.jpg": {
+      "bytes": 573546,
+      "originalBytes": 795167,
+      "width": 1600,
+      "height": 2323,
+      "sha256": "ffca5bacce116b9993a5ad319d42273f6a15d74615a566ba074d9057502741ca",
+      "contentType": "image/jpeg",
+      "webp": "prod-rook-lamp.webp",
+      "webpBytes": 543514,
+      "status": "optimized-reference"
+    },
+    "prod-sable-sofa.jpg": {
+      "bytes": 361693,
+      "originalBytes": 552836,
+      "width": 1600,
+      "height": 2000,
+      "sha256": "593be7f23ca4cd9588c76606ccb287e5b94425e70e1b0cc04c8a83bd6fb35d44",
+      "contentType": "image/jpeg",
+      "webp": "prod-sable-sofa.webp",
+      "webpBytes": 354388,
+      "status": "optimized-reference"
+    },
+    "prod-tern-desk.jpg": {
+      "bytes": 233914,
+      "originalBytes": 418704,
+      "width": 1600,
+      "height": 1997,
+      "sha256": "7ed19b246a32eb638504cce06f8131dfccdf730745b91041768946bb8da9f157",
+      "contentType": "image/jpeg",
+      "webp": "prod-tern-desk.webp",
+      "webpBytes": 161656,
+      "status": "optimized-reference"
+    },
+    "prod-tove-stool.jpg": {
+      "bytes": 79438,
+      "originalBytes": 211332,
+      "width": 1000,
+      "height": 1778,
+      "sha256": "f883e7049209c047d6760e565af89c7391f19a041d8650a1e4dcb4790f685db8",
+      "contentType": "image/jpeg",
+      "webp": "prod-tove-stool.webp",
+      "webpBytes": 61488,
+      "status": "optimized-reference"
+    },
+    "prod-wren-chair.jpg": {
+      "bytes": 118499,
+      "originalBytes": 199441,
+      "width": 1000,
+      "height": 1250,
+      "sha256": "dddc4131d821127c68b23178ff09edfa009e3368d9f68a8a67c98772dcfbc4e5",
+      "contentType": "image/jpeg",
+      "status": "optimized-reference"
+    },
+    "room-bedroom.jpg": {
+      "bytes": 190301,
+      "originalBytes": 594816,
+      "width": 1920,
+      "height": 1200,
+      "sha256": "5377d822ed323c85290ff1ed2b7eb4e1e8083314df7ea1bb3bfc1a4d8dc6ff25",
+      "contentType": "image/jpeg",
+      "webp": "room-bedroom.webp",
+      "webpBytes": 149010,
+      "status": "optimized-reference"
+    },
+    "room-dining.jpg": {
+      "bytes": 188582,
+      "originalBytes": 633338,
+      "width": 1920,
+      "height": 1281,
+      "sha256": "895e0af29aba02adf0376878533c926861ee25c6a57c2dd35c0ca536b2c8794d",
+      "contentType": "image/jpeg",
+      "webp": "room-dining.webp",
+      "webpBytes": 154920,
+      "status": "optimized-reference"
+    },
+    "room-living.jpg": {
+      "bytes": 203021,
+      "originalBytes": 728840,
+      "width": 1920,
+      "height": 1200,
+      "sha256": "5a600263f760aa0dc661acae31dbf0c8f36ba8ac0fe6c08f43db37c8d8b401cd",
+      "contentType": "image/jpeg",
+      "webp": "room-living.webp",
+      "webpBytes": 184274,
+      "status": "optimized-reference"
+    },
+    "room-workspace.jpg": {
+      "bytes": 318603,
+      "originalBytes": 767494,
+      "width": 1920,
+      "height": 1200,
+      "sha256": "95f511fcf1618e9e8000d6bf37acd07264b564167f7274a90453179f9d6ab303",
+      "contentType": "image/jpeg",
+      "status": "optimized-reference"
+    }
+  }
+}

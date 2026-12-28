@@ -53,6 +53,7 @@ export function HiveTemplateDemo() {
 
   return (
     <TemplateDemoChrome
+      slug={HIVE_MANIFEST.slug}
       pages={PAGES}
       activePage={page}
       onSelectPage={selectPage}
@@ -60,6 +61,7 @@ export function HiveTemplateDemo() {
       activeDetail={slug}
       onSelectDetail={setSlug}
       suggestedPreset={HIVE_MANIFEST.suggestedPreset}
+      provenance={HIVE_MANIFEST.provenance}
     >
       <HiveTemplate page={page} slug={slug} onNavigate={handleNavigate} />
     </TemplateDemoChrome>

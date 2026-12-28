@@ -1,0 +1,101 @@
+name: "Dentao"
+description: "Calm clinical modern dental palette from the Dentao / Oravio Framer archive project: crisp clinical alabaster, pure porcelain surfaces, deep botanical slate ink, clinical emerald primary, and soft mint highlight."
+philosophy: "Unrushed clinical clarity — airy porcelain surfaces, deep legible slate typography, and calm botanical mint accents that reassure patients without feeling sterile."
+
+ui_studio:
+  id: "dentao"
+  title: "Dentao"
+  group: "Templates"
+  order: 14
+  inherit_defaults: false
+  fonts:
+    ui: "inter"
+    display: "inter"
+    label: "inter"
+    mono: "ibm-plex-mono"
+
+primitives:
+  colors:
+    alabaster: "#F7FAF8"
+    porcelain: "#FFFFFF"
+    mist: "#EEF4F1"
+    sage_tint: "#E1ECE7"
+    hairline: "#CBD8D2"
+    ink: "#121C18"
+    ink_soft: "#3E4F48"
+    ink_muted: "#576860"
+    emerald: "#197352"
+    emerald_hover: "#135D42"
+    mint: "#5DC39B"
+    night: "#0F1613"
+    night_panel: "#151F1B"
+    night_surface: "#1C2924"
+    night_raised: "#24352E"
+    night_line: "#33483F"
+    night_text: "#F3F8F5"
+    night_soft: "#C2D1CA"
+    night_muted: "#8FA399"
+    mint_dark: "#5DC39B"
+    mint_bright: "#82D9B7"
+
+tokens:
+  colors:
+    light:
+      background: "{alabaster}"
+      surface1: "{porcelain}"
+      surface2: "{mist}"
+      surface3: "{sage_tint}"
+      border: "{hairline}"
+      text1: "{ink}"
+      text2: "{ink_soft}"
+      text3: "{ink_muted}"
+      text4: "{ink_muted}"
+      accent: "{emerald}"
+      highlight: "{mint}"
+      secondary: "{sage_tint}"
+      accent_hover: "{emerald_hover}"
+      info: "#246B84"
+      success: "#1D7A52"
+      warning: "#A66A14"
+      error: "#B83B33"
+    dark:
+      background: "{night}"
+      surface1: "{night_panel}"
+      surface2: "{night_surface}"
+      surface3: "{night_raised}"
+      border: "{night_line}"
+      text1: "{night_text}"
+      text2: "{night_soft}"
+      text3: "{night_muted}"
+      text4: "{night_muted}"
+      accent: "{mint_dark}"
+      highlight: "{mint_bright}"
+      secondary: "{night_surface}"
+      accent_hover: "{mint_bright}"
+      info: "#7EC2D8"
+      success: "#6CD09F"
+      warning: "#E6B45C"
+      error: "#EE7D74"
+
+  radii:
+    element: 8
+    control: 10
+    component: 16
+    container: 24
+    pill: 999
+
+  typography:
+    display:
+      family: "inter"
+      weight: 500
+      line_height: 1.04
+      letter_spacing: "-0.03em"
+    body:
+      family: "inter"
+      size: "16px"
+      weight: 400
+      line_height: 1.6
+    mono:
+      family: "ibm-plex-mono"
+      size: "13px"
+      weight: 400

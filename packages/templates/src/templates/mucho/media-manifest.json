@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "slug": "mucho",
+  "generatedAt": "2026-12-28T08:36:35.344Z",
+  "cdnBase": "https://ui-studio-media.navinhill.com/templates/mucho",
+  "credit": "NWL Designs (Mucho Framer template)",
+  "notice": "Adapted into ui-studio semantic OKLCH tokens and R2 CDN media.",
+  "totals": {
+    "files": 17,
+    "originalBytes": 43597967,
+    "optimizedBytes": 11470158,
+    "savedPct": 73.7
+  },
+  "files": {
+    "about-tacos.png": {
+      "bytes": 636824,
+      "originalBytes": 2358440,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "33bf63a8dfd1feb85d5d7e85de10ec1d20d8b77917d32fb6df95a1d8d616e1d0",
+      "contentType": "image/png",
+      "webp": "about-tacos.webp",
+      "webpBytes": 168640,
+      "status": "optimized-reference"
+    },
+    "dish-al-pastor.png": {
+      "bytes": 679407,
+      "originalBytes": 2487304,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "7cf94e808ec5067750cf8b2c4b9ca332cc1a645f957e1d457a92424c7c0e7c44",
+      "contentType": "image/png",
+      "webp": "dish-al-pastor.webp",
+      "webpBytes": 475632,
+      "status": "optimized-reference"
+    },
+    "dish-baja-fish.png": {
+      "bytes": 491507,
+      "originalBytes": 1946137,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "e4cacab0b474762d717a251522a7176ddf10f16ee144b9b3631897ba186e5a86",
+      "contentType": "image/png",
+      "webp": "dish-baja-fish.webp",
+      "webpBytes": 323780,
+      "status": "optimized-reference"
+    },
+    "dish-carnitas.png": {
+      "bytes": 634197,
+      "originalBytes": 2468687,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "50b9b52384057647b1eb7adb891fffc785d7c7aed925df1454d179f5cb4d7620",
+      "contentType": "image/png",
+      "webp": "dish-carnitas.webp",
+      "webpBytes": 439616,
+      "status": "optimized-reference"
+    },
+    "dish-chipotle-chicken.png": {
+      "bytes": 527134,
+      "originalBytes": 2019923,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "7f8ac5e2e81616c4d52fc2db720d2e84af4493917dc126cf29d917b2c4c7871c",
+      "contentType": "image/png",
+      "webp": "dish-chipotle-chicken.webp",
+      "webpBytes": 346106,
+      "status": "optimized-reference"
+    },
+    "dish-mushroom-corn.png": {
+      "bytes": 581203,
+      "originalBytes": 2208573,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "e68783b9116c4e4b3a2b07425b76f272d38e86a502f784c70e446f7974700688",
+      "contentType": "image/png",
+      "webp": "dish-mushroom-corn.webp",
+      "webpBytes": 395300,
+      "status": "optimized-reference"
+    },
+    "dish-street-tacos.png": {
+      "bytes": 612923,
+      "originalBytes": 2355532,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "4204a9278cef198821939d756e9f65d36cef4cbbf66683b5c4a1c3abc2c66e15",
+      "contentType": "image/png",
+      "webp": "dish-street-tacos.webp",
+      "webpBytes": 418792,
+      "status": "optimized-reference"
+    },
+    "hero-tacos.png": {
+      "bytes": 539686,
+      "originalBytes": 2546040,
+      "width": 1422,
+      "height": 931,
+      "sha256": "eccadefb7a0fcb109deba4102a266b5e6e52f5aed77bc7606a232e2a084077ca",
+      "contentType": "image/png",
+      "webp": "hero-tacos.webp",
+      "webpBytes": 379278,
+      "status": "optimized-reference"
+    },
+    "loc-gardens.png": {
+      "bytes": 979622,
+      "originalBytes": 3359241,
+      "width": 1536,
+      "height": 1024,
+      "sha256": "93f7862a684959ba2e4124b3addedbf939216810c76b20679f468dd904d1eee9",
+      "contentType": "image/png",
+      "webp": "loc-gardens.webp",
+      "webpBytes": 446382,
+      "status": "optimized-reference"
+    },
+    "loc-sea-point.png": {
+      "bytes": 827582,
+      "originalBytes": 3021852,
+      "width": 1536,
+      "height": 1024,
+      "sha256": "c8dd11ff0eb22ab5af19f3bd01cbf5ce3f446afbd3d9ed16387f07498679f86d",
+      "contentType": "image/png",
+      "webp": "loc-sea-point.webp",
+      "webpBytes": 346936,
+      "status": "optimized-reference"
+    },
+    "loc-waterfront.png": {
+      "bytes": 827684,
+      "originalBytes": 3148589,
+      "width": 1536,
+      "height": 1024,
+      "sha256": "922d6001d2b2557d8b66b063c49edda9dbf1aa42fc4c20b9aac66ed925c75a7f",
+      "contentType": "image/png",
+      "webp": "loc-waterfront.webp",
+      "webpBytes": 399302,
+      "status": "optimized-reference"
+    },
+    "loc-woodstock.png": {
+      "bytes": 944829,
+      "originalBytes": 3298150,
+      "width": 1536,
+      "height": 1024,
+      "sha256": "94f400d8909d59b89ce7636bb31b8cf36f623f34969d061aa269c4a6f3722739",
+      "contentType": "image/png",
+      "webp": "loc-woodstock.webp",
+      "webpBytes": 438242,
+      "status": "optimized-reference"
+    },
+    "social-1.png": {
+      "bytes": 595085,
+      "originalBytes": 2275105,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "98df3b6e08da81b399f82fde4eaee49293b079b129e3aff6c9ad019c7dd4fe33",
+      "contentType": "image/png",
+      "webp": "social-1.webp",
+      "webpBytes": 159342,
+      "status": "optimized-reference"
+    },
+    "social-2.png": {
+      "bytes": 572445,
+      "originalBytes": 2276637,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "193693b0319e0b766b8405042299fbca2ba4eee3f0c8caafe67f6eeed3b7d315",
+      "contentType": "image/png",
+      "webp": "social-2.webp",
+      "webpBytes": 131362,
+      "status": "optimized-reference"
+    },
+    "social-3.png": {
+      "bytes": 701434,
+      "originalBytes": 2614686,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "d7045dc84de797777fb410558a938f541917c6364d15d5a63f75dee3778b2f5b",
+      "contentType": "image/png",
+      "webp": "social-3.webp",
+      "webpBytes": 230866,
+      "status": "optimized-reference"
+    },
+    "social-4.png": {
+      "bytes": 706733,
+      "originalBytes": 2528802,
+      "width": 1254,
+      "height": 1254,
+      "sha256": "5b599b7aa34f0ffad5e398d62ccb001e116e41113732948594b63998610f71b8",
+      "contentType": "image/png",
+      "webp": "social-4.webp",
+      "webpBytes": 182802,
+      "status": "optimized-reference"
+    },
+    "taco-tuesday.png": {
+      "bytes": 611863,
+      "originalBytes": 2684269,
+      "width": 1774,
+      "height": 860,
+      "sha256": "a02409a0df277d93a7f3e7a83461b29c9b26e195a0c524e0f86374f22b18d21a",
+      "contentType": "image/png",
+      "webp": "taco-tuesday.webp",
+      "webpBytes": 298380,
+      "status": "optimized-reference"
+    }
+  }
+}

@@ -50,3 +50,14 @@ Initialized at startup in `packages/mcp/src/cli.ts`:
 - **Sentry (`@sentry/node`):** Errors, tracing (`tracesSampleRate: 1.0`), structured logs, and native MCP server tracing via `Sentry.wrapMcpServerWithSentry(server, { recordInputs: true, recordOutputs: true })`.
 - **PostHog (`posthog-node`):** Server startup and tool lifecycle events with graceful flush on `SIGINT` / `SIGTERM`.
 - **Test Isolation:** Telemetry is automatically disabled when running under `node --test` (`NODE_TEST_CONTEXT`) or when `UI_STUDIO_TELEMETRY=0`.
+
+### Platform HTTP Adapter (`@navin_hill/http-hono`) & Scaffolded Servers
+
+`createHttpApp` in `packages/adapters/http-hono/src/index.ts` ships vendor-agnostic request and error telemetry hooks with zero third-party SDK lock-in:
+
+- **Correlation Middleware (`x-request-id`):** Every incoming request reads an existing `x-request-id` header or generates a `crypto.randomUUID()`, stores it in a `WeakMap<Request, string>`, echoes `x-request-id` on the response, and passes `requestId` to all telemetry hooks.
+- **`HttpTelemetryHooks` (`options.telemetry`):**
+  - `onRequest(event: HttpRequestTelemetryEvent)`: receives `{ requestId, method, path, status, durationMs }` after each request completes.
+  - `onError(event: HttpErrorTelemetryEvent)`: receives `{ requestId, method, path, status, error }` on domain or unhandled errors.
+  - Both hooks are wrapped in defensive error isolation (`try/catch` + `.catch(() => undefined)`) so telemetry sinks can never fail HTTP responses.
+- **Scaffolded `server/app.ts` (`packages/foundation/cli/templates/server/app.ts`):** When the project's `telemetry` capability is `enabled` (or `staged` with `fallback: "mock"`), `createProjectServer` wires `options.telemetry` to emit structured JSON spans (`kind: "http.request"` / `kind: "http.error"`) ready for log shippers, Sentry, PostHog, or OpenTelemetry collectors.

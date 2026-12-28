@@ -1,4 +1,4 @@
-import type { TemplateManifest } from "../../schema.ts"
+import { TEMPLATE_CDN_BASE, type TemplateManifest } from "../../schema.ts"
 
 const NAV = [
   { label: "About", href: "/about" },
@@ -15,7 +15,12 @@ export const MORPH_MANIFEST: TemplateManifest = {
   description:
     "Pixel-and-glass designer portfolio: live clock hero, scroll-rolling statements, a sticky project cycler, quote and switch sections, CMS case studies with seven editorial chapters, a long-form template guide, contact page, 404, pixel stair footer with marquee, sticker pile and page-transition wipe.",
   tags: ["portfolio", "designer", "studio", "editorial", "cms", "long-form"],
-  assetBase: "/templates/morph",
+  category: "portfolio",
+  vertical: "Design & Creative Portfolio",
+  style: "Playful Pixel & Glass",
+  compatibleArchetypes: ["website"],
+  defaultArchetype: "website",
+  assetBase: `${TEMPLATE_CDN_BASE}/morph`,
   pages: [
     {
       id: "home",
@@ -98,6 +103,8 @@ export const MORPH_MANIFEST: TemplateManifest = {
     origin: "framer-archive",
     archive: "framer-templates/Morph (copy) [zivT082eYliiZYNDFE6s]",
     rebuilt: "framer-templates-rebuilt/morph",
+    originalOwner: "Morph Framer template author",
+    notice: "Adapted into ui-studio React sections, semantic OKLCH tokens, @navin_hill/ui-studio-motion recipes, and optimized R2 CDN media; original design credited to its Framer author.",
     notes:
       "All 10 source routes covered by 7 template pages: Home, Work (CMS collection list), Work detail (CMS item, 4 case studies), About, Guide, Contact and 404. Copy, facts, results, process, captions and media come from the archive tree and the Work collection. Motion recipes replace the Framer appear effects and the 16 TSX code components (GrainOverlay → grain, PixelWipe → pixel-wipe, PixelStairEdge / PixelCycler / PixelHoverTrail / ScrollWordRoll / LiveClockTicker / PixelNavLink → token sections with Reveal, Stagger, TextReveal, Marquee, Counter and Parallax, GravityPlayground → static sticker pile, GlassStory → decorative glass shapes, PixelLoader / CursorDot / SmoothScroll / ThemeToggle / BackToTop → host-level or omitted).",
   },

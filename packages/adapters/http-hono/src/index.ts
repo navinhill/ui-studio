@@ -164,10 +164,33 @@ export interface McpHttpEndpoint {
   handleRequest(request: Request): Promise<Response>;
 }
 
+export interface HttpRequestTelemetryEvent {
+  requestId: string;
+  method: string;
+  path: string;
+  status: number;
+  durationMs: number;
+}
+
+export interface HttpErrorTelemetryEvent {
+  requestId: string;
+  method: string;
+  path: string;
+  status: number;
+  error: unknown;
+}
+
+export interface HttpTelemetryHooks {
+  onRequest?: (event: HttpRequestTelemetryEvent) => void | Promise<void>;
+  onError?: (event: HttpErrorTelemetryEvent) => void | Promise<void>;
+}
+
 export interface HttpAppOptions {
   db: SystemsDb;
   auth: AuthAdapter;
   runtime: RuntimeAdapter;
+  /** Optional vendor-agnostic request/error telemetry hooks. */
+  telemetry?: HttpTelemetryHooks;
   /** Mail adapter used for invitation + notification outbox delivery. */
   mail?: import("@navin_hill/contracts").MailAdapter;
   mailFrom?: string;
@@ -296,6 +319,34 @@ export function createHttpApp(options: HttpAppOptions): HttpApp {
   app.guardedRoutes = guardedRoutes;
   const toolRegistry = options.toolRegistry ?? createDefaultToolRegistry();
   const plans = options.billingPlans ?? DEFAULT_PLANS;
+  const requestIds = new WeakMap<Request, string>();
+
+  const emitTelemetry = <T>(hook: ((event: T) => void | Promise<void>) | undefined, event: T) => {
+    if (!hook) return;
+    try {
+      const maybe = hook(event);
+      if (maybe && typeof (maybe as Promise<void>).catch === "function") {
+        void (maybe as Promise<void>).catch(() => undefined);
+      }
+    } catch {
+      /* telemetry hooks must never fail HTTP responses */
+    }
+  };
+
+  app.use("*", async (c, next) => {
+    const requestId = c.req.header("x-request-id")?.trim() || crypto.randomUUID();
+    requestIds.set(c.req.raw, requestId);
+    const startedAt = Date.now();
+    await next();
+    c.header("x-request-id", requestId);
+    emitTelemetry(options.telemetry?.onRequest, {
+      requestId,
+      method: c.req.method,
+      path: new URL(c.req.url).pathname,
+      status: c.res.status,
+      durationMs: Date.now() - startedAt,
+    });
+  });
 
   function baseUrl(c: Context): string {
     return (options.appUrl ?? new URL(c.req.url).origin).replace(/\/$/, "");
@@ -1757,6 +1808,16 @@ export function createHttpApp(options: HttpAppOptions): HttpApp {
   }
 
   app.onError((error, c) => {
+    const requestId = requestIds.get(c.req.raw) ?? c.req.header("x-request-id")?.trim() ?? crypto.randomUUID();
+    c.header("x-request-id", requestId);
+    const status = isDomainError(error) ? error.status : 500;
+    emitTelemetry(options.telemetry?.onError, {
+      requestId,
+      method: c.req.method,
+      path: new URL(c.req.url).pathname,
+      status,
+      error,
+    });
     if (isDomainError(error)) return problem(c, error);
     console.error("[http-hono] unhandled error", error);
     return c.json(

@@ -229,6 +229,12 @@ export interface TemplateRegistryEntry {
   routes?: Array<{ id: string; route: string; kind: string }>
   motion?: string[]
   suggestedPreset?: string
+  category?: string
+  vertical?: string
+  style?: string
+  compatibleArchetypes?: string[]
+  defaultArchetype?: string
+  provenance?: Record<string, unknown>
   manifest: string
   dependencies: string[]
   registryDependencies: string[]
@@ -243,6 +249,12 @@ interface RegistryTemplateMeta {
   routes?: Array<{ id: string; route: string; kind: string }>
   motion?: string[]
   suggestedPreset?: string
+  category?: string
+  vertical?: string
+  style?: string
+  compatibleArchetypes?: string[]
+  defaultArchetype?: string
+  provenance?: Record<string, unknown>
   manifest?: string
 }
 
@@ -277,6 +289,12 @@ export function listTemplates(query = ""): TemplateRegistryEntry[] {
         routes: tpl.routes,
         motion: tpl.motion,
         suggestedPreset: tpl.suggestedPreset,
+        category: tpl.category,
+        vertical: tpl.vertical,
+        style: tpl.style,
+        compatibleArchetypes: tpl.compatibleArchetypes,
+        defaultArchetype: tpl.defaultArchetype,
+        provenance: tpl.provenance,
         manifest: tpl.manifest ?? "",
         dependencies: item.dependencies ?? [],
         registryDependencies: item.registryDependencies ?? [],

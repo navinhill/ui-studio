@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "slug": "forma",
+  "generatedAt": "2026-12-28T08:43:41.053Z",
+  "cdnBase": "https://ui-studio-media.navinhill.com/templates/forma",
+  "credit": "Forma Framer template author (Alex Morgan)",
+  "notice": "Adapted into ui-studio semantic OKLCH tokens and R2 CDN media.",
+  "totals": {
+    "files": 1,
+    "originalBytes": 193147,
+    "optimizedBytes": 90144,
+    "savedPct": 53.3
+  },
+  "files": {
+    "portrait.jpg": {
+      "bytes": 90144,
+      "originalBytes": 193147,
+      "width": 1200,
+      "height": 1800,
+      "sha256": "5a7a4d32026f4c26342f6d266e7b65b9e3e209873f3f55e30c4e019476e0b892",
+      "contentType": "image/jpeg",
+      "webp": "portrait.webp",
+      "webpBytes": 66190,
+      "status": "optimized-reference"
+    }
+  }
+}

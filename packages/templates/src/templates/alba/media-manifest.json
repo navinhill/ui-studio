@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "slug": "alba",
+  "generatedAt": "2026-12-28T08:43:41.554Z",
+  "cdnBase": "https://ui-studio-media.navinhill.com/templates/alba",
+  "credit": "Alba Atelier Framer template author",
+  "notice": "Adapted into ui-studio semantic OKLCH tokens and R2 CDN media.",
+  "totals": {
+    "files": 22,
+    "originalBytes": 53033449,
+    "optimizedBytes": 14364783,
+    "savedPct": 72.9
+  },
+  "files": {
+    "hero-architecture.png": {
+      "bytes": 834466,
+      "originalBytes": 6314295,
+      "width": 1920,
+      "height": 1200,
+      "sha256": "21ed7d85dceb100878903b0f438a2f0ca1aed230544095f14e1aad4ad4f075f3",
+      "contentType": "image/png",
+      "webp": "hero-architecture.webp",
+      "webpBytes": 228776,
+      "status": "optimized-reference"
+    },
+    "journal-colonnade.png": {
+      "bytes": 1130153,
+      "originalBytes": 3542721,
+      "width": 1740,
+      "height": 1160,
+      "sha256": "d756a9de77ff676bb57e43af1d3f3c8561020555e3ef579c66e863ec60a74afc",
+      "contentType": "image/png",
+      "webp": "journal-colonnade.webp",
+      "webpBytes": 398816,
+      "status": "optimized-reference"
+    },
+    "journal-courtyards.png": {
+      "bytes": 761810,
+      "originalBytes": 2396752,
+      "width": 1740,
+      "height": 1160,
+      "sha256": "2e5c8987045f5a9e4c76f7b41701f195744b31cfa282f83a584dd2dcb9140151",
+      "contentType": "image/png",
+      "webp": "journal-courtyards.webp",
+      "webpBytes": 168380,
+      "status": "optimized-reference"
+    },
+    "journal-drawing-light.png": {
+      "bytes": 385260,
+      "originalBytes": 1541692,
+      "width": 1200,
+      "height": 904,
+      "sha256": "231a2fd6c4c911f4c4620441fcdc4c65810d5bbaac19d19f04cc327aabe11ca2",
+      "contentType": "image/png",
+      "webp": "journal-drawing-light.webp",
+      "webpBytes": 55140,
+      "status": "optimized-reference"
+    },
+    "journal-lime-stone.png": {
+      "bytes": 749340,
+      "originalBytes": 2618814,
+      "width": 1536,
+      "height": 864,
+      "sha256": "4d517a018a927c81a00b624f8b2792ce1d25617daa01f2d420cfc02fa1c01333",
+      "contentType": "image/png",
+      "webp": "journal-lime-stone.webp",
+      "webpBytes": 294580,
+      "status": "optimized-reference"
+    },
+    "journal-tide.png": {
+      "bytes": 587705,
+      "originalBytes": 2114245,
+      "width": 1536,
+      "height": 864,
+      "sha256": "bfe1d120a0a6cc556d18249578e281abdedb446b4659e0a25b3b80eccc9a05e2",
+      "contentType": "image/png",
+      "webp": "journal-tide.webp",
+      "webpBytes": 171916,
+      "status": "optimized-reference"
+    },
+    "journal-timber.png": {
+      "bytes": 564159,
+      "originalBytes": 1912727,
+      "width": 1280,
+      "height": 960,
+      "sha256": "06a18654981d51620c601a997d409dbb7b15cfdb388931061ec964c922aa0266",
+      "contentType": "image/png",
+      "webp": "journal-timber.webp",
+      "webpBytes": 119790,
+      "status": "optimized-reference"
+    },
+    "project-casa-fornace-2.png": {
+      "bytes": 770124,
+      "originalBytes": 2328786,
+      "width": 1280,
+      "height": 960,
+      "sha256": "24045d9b6c4cba7a0bd1353623e5e8e945a38ae4b80c9bad2bc93e5e52271de8",
+      "contentType": "image/png",
+      "webp": "project-casa-fornace-2.webp",
+      "webpBytes": 213268,
+      "status": "optimized-reference"
+    },
+    "project-casa-fornace.png": {
+      "bytes": 414812,
+      "originalBytes": 1582927,
+      "width": 800,
+      "height": 1200,
+      "sha256": "34a0b9a158e26a8127685242fb785255051ffd44a260d04bad68db1a40bb8695",
+      "contentType": "image/png",
+      "webp": "project-casa-fornace.webp",
+      "webpBytes": 71426,
+      "status": "optimized-reference"
+    },
+    "project-casa-ombra-2.png": {
+      "bytes": 837774,
+      "originalBytes": 3999119,
+      "width": 1920,
+      "height": 1012,
+      "sha256": "7258de6d235a4c6bbd875dc0560eca55c8958fa1ac622f0bd21962bb07847fa0",
+      "contentType": "image/png",
+      "webp": "project-casa-ombra-2.webp",
+      "webpBytes": 278282,
+      "status": "optimized-reference"
+    },
+    "project-casa-ombra.png": {
+      "bytes": 360010,
+      "originalBytes": 1304244,
+      "width": 1200,
+      "height": 600,
+      "sha256": "11b4783a4dd30a064a0a1af4ebca21f7d5292c4ef3faa1c87b623b9ba1c6befa",
+      "contentType": "image/png",
+      "webp": "project-casa-ombra.webp",
+      "webpBytes": 75732,
+      "status": "optimized-reference"
+    },
+    "project-round-court-2.png": {
+      "bytes": 621139,
+      "originalBytes": 2037973,
+      "width": 1280,
+      "height": 960,
+      "sha256": "abe7af4ff096a11cfb9c8a9a8bb7b53060a6ab5f0efe46ff4924ab4a5539d1c8",
+      "contentType": "image/png",
+      "webp": "project-round-court-2.webp",
+      "webpBytes": 139520,
+      "status": "optimized-reference"
+    },
+    "project-round-court.png": {
+      "bytes": 374555,
+      "originalBytes": 1227203,
+      "width": 1200,
+      "height": 983,
+      "sha256": "92cf568468510d991ccbb8e2ce70120f14fa4773c9420636f4d6085a752df175",
+      "contentType": "image/png",
+      "webp": "project-round-court.webp",
+      "webpBytes": 64986,
+      "status": "optimized-reference"
+    },
+    "project-salt-pavilion-2.png": {
+      "bytes": 580751,
+      "originalBytes": 1934117,
+      "width": 1280,
+      "height": 960,
+      "sha256": "4f84e6e502e97f71a0df5178d0ee91dc611894fa0b31db159aa43e93921d1a52",
+      "contentType": "image/png",
+      "webp": "project-salt-pavilion-2.webp",
+      "webpBytes": 124598,
+      "status": "optimized-reference"
+    },
+    "project-salt-pavilion.png": {
+      "bytes": 515279,
+      "originalBytes": 1779967,
+      "width": 1200,
+      "height": 800,
+      "sha256": "da32a78733d7909440eba9e60a65afd94cf3a63e852eff68a6b69f625e66c302",
+      "contentType": "image/png",
+      "webp": "project-salt-pavilion.webp",
+      "webpBytes": 130464,
+      "status": "optimized-reference"
+    },
+    "project-terrazze-2.png": {
+      "bytes": 994395,
+      "originalBytes": 3572589,
+      "width": 1776,
+      "height": 1161,
+      "sha256": "86e5bff4aad33d5dd6cf0c527cf4c6183a725bf165c6c25cba56a4f5ecb0efec",
+      "contentType": "image/png",
+      "webp": "project-terrazze-2.webp",
+      "webpBytes": 373152,
+      "status": "optimized-reference"
+    },
+    "project-terrazze.png": {
+      "bytes": 270187,
+      "originalBytes": 927727,
+      "width": 1216,
+      "height": 697,
+      "sha256": "a8e197febd17bd0df2a4c3aeebc209dd3a5d7e92200e4cbed9e360385da6ff01",
+      "contentType": "image/png",
+      "webp": "project-terrazze.webp",
+      "webpBytes": 78536,
+      "status": "optimized-reference"
+    },
+    "project-villa-calma-2.png": {
+      "bytes": 983244,
+      "originalBytes": 2890693,
+      "width": 1740,
+      "height": 1160,
+      "sha256": "3fd1cad12faf3d8fd8f8c4de0f4ab7415d8111ee2f68c807a5268012021ecd9c",
+      "contentType": "image/png",
+      "webp": "project-villa-calma-2.webp",
+      "webpBytes": 293798,
+      "status": "optimized-reference"
+    },
+    "project-villa-calma.png": {
+      "bytes": 449654,
+      "originalBytes": 1629482,
+      "width": 1200,
+      "height": 839,
+      "sha256": "0f0e8bb1b921ba8b763ffe2ed1b8f5cd48668696a2b3d6f6dfe2fc355fe13ab6",
+      "contentType": "image/png",
+      "webp": "project-villa-calma.webp",
+      "webpBytes": 151880,
+      "status": "optimized-reference"
+    },
+    "studio-atelier.png": {
+      "bytes": 623827,
+      "originalBytes": 2373052,
+      "width": 1920,
+      "height": 1067,
+      "sha256": "cb692b890db21bca9d8b984970e8a5cac8238d0ad9e7bb5c5c6d316fea4cd305",
+      "contentType": "image/png",
+      "webp": "studio-atelier.webp",
+      "webpBytes": 70430,
+      "status": "optimized-reference"
+    },
+    "studio-craft.png": {
+      "bytes": 796711,
+      "originalBytes": 2444757,
+      "width": 1536,
+      "height": 1024,
+      "sha256": "991295938417ea3e8b0087df7c49778f1a9cb376351afc496a84bfc6e6474d4e",
+      "contentType": "image/png",
+      "webp": "studio-craft.webp",
+      "webpBytes": 119390,
+      "status": "optimized-reference"
+    },
+    "studio-lisbon.png": {
+      "bytes": 759428,
+      "originalBytes": 2559567,
+      "width": 1280,
+      "height": 960,
+      "sha256": "365b798929dae6fca7362dd11f8348538a44c89a82006d22e6ce961cd9e30a3b",
+      "contentType": "image/png",
+      "webp": "studio-lisbon.webp",
+      "webpBytes": 269468,
+      "status": "optimized-reference"
+    }
+  }
+}

@@ -17,10 +17,11 @@ Framer archive dir ──► framer-rebuild.mjs ──► static oracle site (pe
                          motion-audit.mjs ──► motion vocabulary actually used (recipes to reference)
                                               │
                     port pages (this skill)   ▼
-packages/templates/src/templates/<slug>/  manifest.ts · content.ts · routes.ts · chrome.tsx · <page>.tsx · index.tsx
-packages/templates/assets/<slug>/*        replaceable media store (mirrored to apps/studio/public/templates/<slug>/)
+packages/templates/src/templates/<slug>/  manifest.ts · content.ts · routes.ts · chrome.tsx · <page>.tsx · index.tsx · media-manifest.json
+packages/templates/src/harvested/         reusable interactive widgets extracted to @navin_hill/ui-studio-templates/components
+Cloudflare R2 CDN (media-cdn.mjs)         https://ui-studio-media.navinhill.com/templates/<slug>/* (zero media in git/npm)
 .agents/skills/hue/examples/<preset>/     design-model.yaml → hue preset (suggestedPreset on the manifest)
-                                       ──►  register (package exports, showcase; registry auto-discovers) → verify in Studio
+                                       ──►  register (catalog, exports, contracts, showcase; registry auto-discovers) → verify in Studio
 ```
 
 ## Prerequisites
@@ -72,7 +73,7 @@ Acceptance: every page crawled, **code live == code total**, `ccErr == 0`, `page
 node "$S/motion-audit.mjs" "<archive>" --out "<out>/motion-audit.json" --md "<out>/MOTION-AUDIT.md"
 ```
 
-Read the project's cluster of appear signatures, text effects, tickers and code components, then choose **existing recipe ids** from `@navin_hill/ui-studio-motion` (see `references/motion-catalogue.md`): `reveal-up`, `reveal-fade`, `reveal-scale`, `reveal-left/right`, `reveal-blur`, `reveal-rise` (onMount), `stagger`, `text-split`, `marquee`, `circular-text`, `counter`, `scroll-progress`, `scroll-parallax`, `float`, `grain`, `pixel-wipe`. Only add a new recipe to `packages/motion` when the audit shows a repeating pattern with no equivalent.
+Read the project's cluster of appear signatures, text effects, tickers and code components, then choose **existing recipe ids** from `@navin_hill/ui-studio-motion` (see `references/motion-catalogue.md`): `reveal-up`, `reveal-fade`, `reveal-scale`, `reveal-left/right`, `reveal-blur`, `reveal-rise` (onMount), `stagger`, `text-split`, `marquee`, `circular-text`, `counter`, `scroll-progress`, `scroll-parallax`, `float`, `grain`, `pixel-wipe`, `handwriting`, `image-curtain`, `hover-lift`. Only add a new recipe to `packages/motion` when the audit shows a repeating pattern with no equivalent.
 
 ## Stage 5 — Port pages into a ui-studio template
 
@@ -85,22 +86,23 @@ Work page by page, section by section. `references/template-spec.md` has the ful
    - CMS collections: read `CollectionNode` children in `tree.serialized.json` (`$control__<varId>` per item); bake rendered values (e.g. formatted dates as shown in the oracle) into content slots.
    - Nav + footer: from the layout template instance / footer component.
 2. **Create the template folder** `packages/templates/src/templates/<slug>/`:
-   - `manifest.ts` — `TemplateManifest` (slug, name, tags, `assetBase: "/templates/<slug>"`, pages with `kind: page|collection|item` and route patterns (`/coach/:slug`), nav, `motion` recipe ids, `suggestedPreset`, `provenance`).
+   - `manifest.ts` — `TemplateManifest` (slug, name, tags, `assetBase: `${TEMPLATE_CDN_BASE}/<slug>`` — i.e. `https://ui-studio-media.navinhill.com/templates/<slug>`, pages with `kind: page|collection|item` and route patterns (`/coach/:slug`), nav, `motion` recipe ids, `suggestedPreset`, `compatibleArchetypes`, `defaultArchetype`, `provenance` with `originalOwner` and `notice`).
    - `content.ts` — typed slot shapes + `CONTENT: TemplateContent` (flat `slots` map keyed `"<page>.<section>.<name>"`, plus `common.*`, `footer.*`; media as `{ media: "image" | "video", src, alt }`).
    - `chrome.tsx` — nav, footer, button, FAQ accordion, CTA band, shared cards.
    - `<page>.tsx` — section components per page, then a `<Slug>HomePage`-style composition.
    - `routes.ts` — pure (no React) routing: `<SLUG>_PAGE_ROUTES`, `<SLUG>_PAGE_TITLES`, `resolve<Slug>Route(href, content)`, `<slug>DefaultSlug(page, content)` — static routes, `/section/:slug` detail routes, `#anchors` stripped, unknown → `not-found`.
    - `index.tsx` — `<Slug>Template { page, slug?, content, assetBase, onNavigate }` wrapping `<TemplateProvider>`, chrome, and a page switch; detail pages select their item by `slug` (default first item, unknown → not-found page); internal state switches pages when `onNavigate` is omitted, otherwise the host owns navigation.
-3. **Write sections with the rules below.**
-4. **Copy media** to `packages/templates/assets/<slug>/` (source of truth) and `apps/studio/public/templates/<slug>/` (served store). Every `MediaRef.src` must exist in both.
+   - `media-manifest.json` — generated by `media-cdn.mjs` listing every uploaded R2 key and its dimensions/size.
+3. **Write sections with the rules below.** Extract any reusable interactive widget (decks, players, docks, cart drawers, video sections, window frames) into `packages/templates/src/harvested/` and register it in `HARVESTED_COMPONENTS_CATALOG` (`@navin_hill/ui-studio-templates/components`).
+4. **Optimize & upload media to Cloudflare R2 CDN** via `node "$S/media-cdn.mjs" upload <slug> <staged-media-dir>` (and verify with `node "$S/media-cdn.mjs" verify <slug>`). This optimizes images/videos, uploads to `https://ui-studio-media.navinhill.com/templates/<slug>/` (with `/cdn-cgi/image` AVIF/WebP transforms), and writes `packages/templates/src/templates/<slug>/media-manifest.json`. Never commit binary media into `packages/templates/assets/` or `apps/studio/public/templates/`.
 5. **Theme preset** (identity, optional but expected): add `.agents/skills/hue/examples/<preset-id>/design-model.yaml` using the template's palette (`accent` = primary brand, `highlight` = second pop colour, `secondary` = tinted surface, light + dark), run `node --experimental-strip-types .agents/skills/hue/scripts/hue-to-preset.mjs --sync` then `node --experimental-strip-types packages/theme/scripts/build-preset-data.mjs`, and set `suggestedPreset: "<preset-id>"` on the manifest.
-6. **Register** (see `references/ui-studio-integration.md`): package exports, `packages/templates/src/templates.tsx`, root `index.ts`, showcase page `apps/studio/src/showcase/templates/<slug>.tsx`, `showcase/modules.ts` (loader + `curatedComponents` entry + `templatesSubgroups` + `groups`), `@source` already covers `packages/templates/src`, `@navin_hill/ui-studio-templates` dependency in `apps/studio/package.json` (already present). The registry item `template-<slug>` is generated automatically by `scripts/build-registry.mjs` from `manifest.ts` + `index.tsx` (no manual registry edit).
+6. **Register** (see `references/ui-studio-integration.md`): `packages/templates/src/catalog.ts` (`TEMPLATE_CATALOG`), package exports, `packages/templates/src/templates.tsx`, root `index.ts`, `packages/foundation/contracts/src/install-flows.ts` (`SITE_TEMPLATES`), showcase page `apps/studio/src/showcase/templates/<slug>.tsx`, and `showcase/modules.ts`. The registry items (`template-<slug>.json` and `harvested-*.json`) are generated automatically by `scripts/build-registry.mjs`.
 7. **Verify**:
    - `pnpm --filter @navin_hill/ui-studio-motion test && pnpm --filter @navin_hill/ui-studio-templates test`
    - `pnpm --filter @navin_hill/ui-studio-templates typecheck && pnpm --filter @navin_hill/ui-studio-motion typecheck`
    - `pnpm --filter @navin_hill/studio typecheck`
-   - `pnpm build:registry` (expects `motion-library` + `template-<slug>` items, new `templates` category)
-   - Run Studio (`pnpm --filter @navin_hill/studio dev` → `http://127.0.0.1:4330/#/templates/<slug>`), switch every page tab, check the console is clean, scroll each page (reveals fire on view), and compare against the oracle screenshots.
+   - `pnpm build:registry` (expects `motion-library` + `template-<slug>` + `harvested-*` items)
+   - Run Studio (`pnpm --filter @navin_hill/studio dev` → `http://127.0.0.1:4330/#/templates/<slug>`) and run the in-repo headless Chrome harness: `node "$S/verify-templates-studio.mjs" <slug> <preset>` (both light and `DARK=1`) plus `node "$S/verify-preset-chip.mjs"`.
 
 ## Rules (do not break)
 
@@ -118,8 +120,8 @@ Work page by page, section by section. `references/template-spec.md` has the ful
 ## Acceptance checklist
 
 - [ ] Oracle verified: `verify-report.json` totals show `ccErr 0`, `pageErrors 0`, `brokenImgs 0`, `live == cc`.
-- [ ] Manifest validates (`templateManifestSchema`) and `content.nav` equals `manifest.nav`.
-- [ ] Every `MediaRef` resolves to a file in `packages/templates/assets/<slug>/` and `apps/studio/public/templates/<slug>/` (test enforces this).
+- [ ] Manifest validates (`templateManifestSchema`), declares `provenance.originalOwner` + `provenance.notice`, `assetBase === `${TEMPLATE_CDN_BASE}/<slug>``, and `content.nav` equals `manifest.nav`.
+- [ ] Every `MediaRef.src` resolves to an uploaded R2 object recorded in `packages/templates/src/templates/<slug>/media-manifest.json` (`media-cdn.mjs verify <slug>` passes with 200 OK + AVIF transform; test enforces manifest coverage).
 - [ ] `validateTemplate(manifest, content, { hasAsset })` returns no errors.
 - [ ] No hex colours, no hardcoded copy/media in section JSX, no local keyframes.
 - [ ] Studio page `#/templates/<slug>` renders every page tab with a clean console, light and dark themes, desktop and narrow widths.

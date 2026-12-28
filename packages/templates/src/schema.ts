@@ -10,6 +10,15 @@ import { z } from "zod"
 
 export const TEMPLATE_SCHEMA_VERSION = 1 as const
 
+/** Default Cloudflare R2 custom-domain CDN root for ui-studio template media. */
+export const TEMPLATE_CDN_BASE = "https://ui-studio-media.navinhill.com/templates" as const
+
+export const templateArchetypeSchema = z.enum(["website", "store", "studio", "apps", "tool"])
+export type TemplateArchetype = z.infer<typeof templateArchetypeSchema>
+
+export const mediaStatusSchema = z.enum(["regenerated", "optimized-reference"])
+export type MediaStatus = z.infer<typeof mediaStatusSchema>
+
 /** A media slot value. `src` is relative to the template asset base (or an absolute http(s)/data URL). */
 export const mediaRefSchema = z.object({
   media: z.enum(["image", "video"]),
@@ -17,6 +26,9 @@ export const mediaRefSchema = z.object({
   alt: z.string().default(""),
   poster: z.string().optional(),
   aspect: z.string().optional(),
+  width: z.number().int().positive().optional(),
+  height: z.number().int().positive().optional(),
+  status: mediaStatusSchema.optional(),
 })
 export type MediaRef = z.infer<typeof mediaRefSchema>
 
@@ -47,9 +59,19 @@ export const templateProvenanceSchema = z.object({
   origin: z.string().min(1),
   archive: z.string().optional(),
   rebuilt: z.string().optional(),
+  originalOwner: z.string().optional(),
+  originalUrl: z.string().optional(),
+  notice: z.string().optional(),
   notes: z.string().optional(),
 })
 export type TemplateProvenance = z.infer<typeof templateProvenanceSchema>
+
+export const templateSeoSchema = z.object({
+  title: z.string().optional(),
+  description: z.string().optional(),
+  ogImage: z.string().optional(),
+})
+export type TemplateSeo = z.infer<typeof templateSeoSchema>
 
 export const templateManifestSchema = z.object({
   schemaVersion: z.literal(TEMPLATE_SCHEMA_VERSION).default(TEMPLATE_SCHEMA_VERSION),
@@ -58,7 +80,14 @@ export const templateManifestSchema = z.object({
   version: z.string().min(1),
   description: z.string().min(1),
   tags: z.array(z.string()).default([]),
-  /** Asset directory (relative to the app's public root) holding the template's replaceable media. */
+  category: z.string().optional(),
+  vertical: z.string().optional(),
+  style: z.string().optional(),
+  compatibleArchetypes: z.array(templateArchetypeSchema).optional(),
+  defaultArchetype: templateArchetypeSchema.optional(),
+  domainStudio: z.string().optional(),
+  seo: templateSeoSchema.optional(),
+  /** Asset directory or CDN URL holding the template's replaceable media. */
   assetBase: z.string().min(1),
   pages: z.array(templatePageSchema).min(1),
   nav: z.array(navItemSchema),

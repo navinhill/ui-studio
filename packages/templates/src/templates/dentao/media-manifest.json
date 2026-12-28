@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "slug": "dentao",
+  "generatedAt": "2026-12-28T08:43:51.979Z",
+  "cdnBase": "https://ui-studio-media.navinhill.com/templates/dentao",
+  "credit": "Dentao / Oravio Framer template author",
+  "notice": "Adapted into ui-studio semantic OKLCH tokens and R2 CDN media.",
+  "totals": {
+    "files": 23,
+    "originalBytes": 123851952,
+    "optimizedBytes": 23634984,
+    "savedPct": 80.9
+  },
+  "files": {
+    "about-approach.png": {
+      "bytes": 1604322,
+      "originalBytes": 8638578,
+      "width": 1920,
+      "height": 2215,
+      "sha256": "6638e14535845b0f3e75bf0bc6d1c2af018fb53b0e96b6667a93132e5e6aea7e",
+      "contentType": "image/png",
+      "webp": "about-approach.webp",
+      "webpBytes": 160582,
+      "status": "optimized-reference"
+    },
+    "blog-bleeding-gums.png": {
+      "bytes": 696860,
+      "originalBytes": 2555578,
+      "width": 1752,
+      "height": 1120,
+      "sha256": "4b9a17e9084b1cfdf254da8ab8e9651b2530d09990690589578981ef945e70e6",
+      "contentType": "image/png",
+      "webp": "blog-bleeding-gums.webp",
+      "webpBytes": 84070,
+      "status": "optimized-reference"
+    },
+    "blog-brush-floss.png": {
+      "bytes": 1026716,
+      "originalBytes": 2783416,
+      "width": 1752,
+      "height": 1120,
+      "sha256": "5fcf3a853ba87c5d78af708a703def04a49956e674a99ac5e0ba9e5b50dfe03d",
+      "contentType": "image/png",
+      "webp": "blog-brush-floss.webp",
+      "webpBytes": 129044,
+      "status": "optimized-reference"
+    },
+    "blog-child-visit.png": {
+      "bytes": 854002,
+      "originalBytes": 2936895,
+      "width": 1752,
+      "height": 1120,
+      "sha256": "546c19db591300e61d7089cef7c9eed19792bd9cdecfdcd67acb1a4aa47e64a5",
+      "contentType": "image/png",
+      "webp": "blog-child-visit.webp",
+      "webpBytes": 129932,
+      "status": "optimized-reference"
+    },
+    "blog-filling.png": {
+      "bytes": 705361,
+      "originalBytes": 2644023,
+      "width": 1752,
+      "height": 1120,
+      "sha256": "ba11a5317d3eee14afe3746ec950b6dd9e34281d5a66800b040c03c661c9601f",
+      "contentType": "image/png",
+      "webp": "blog-filling.webp",
+      "webpBytes": 91196,
+      "status": "optimized-reference"
+    },
+    "blog-first-visit.png": {
+      "bytes": 879831,
+      "originalBytes": 2872253,
+      "width": 1752,
+      "height": 1120,
+      "sha256": "19bdd04bdd2bd3afe0742515de6933b976c3ddf7ed8a58f1a0fcc7928ef9236e",
+      "contentType": "image/png",
+      "webp": "blog-first-visit.webp",
+      "webpBytes": 122454,
+      "status": "optimized-reference"
+    },
+    "blog-sensitivity.png": {
+      "bytes": 888463,
+      "originalBytes": 3004691,
+      "width": 1752,
+      "height": 1120,
+      "sha256": "60a978ede0712427d6c722622992272d9ff678fdd056407f346ba5bbbecf4888",
+      "contentType": "image/png",
+      "webp": "blog-sensitivity.webp",
+      "webpBytes": 146164,
+      "status": "optimized-reference"
+    },
+    "blog-whitening.png": {
+      "bytes": 853528,
+      "originalBytes": 2967130,
+      "width": 1752,
+      "height": 1120,
+      "sha256": "40e8fb37b0f89b29b91aa30022c23ecf7fc9879339f6033e0712dc29b95eaf5d",
+      "contentType": "image/png",
+      "webp": "blog-whitening.webp",
+      "webpBytes": 132494,
+      "status": "optimized-reference"
+    },
+    "clinic-tour-poster.png": {
+      "bytes": 541115,
+      "originalBytes": 3567705,
+      "width": 1920,
+      "height": 1058,
+      "sha256": "0e77e85360fc22f3a70ae48a107c258fc170c41be90f1631d7f13b343d014fd6",
+      "contentType": "image/png",
+      "webp": "clinic-tour-poster.webp",
+      "webpBytes": 74966,
+      "status": "optimized-reference"
+    },
+    "clinic-tour.mp4": {
+      "bytes": 1477931,
+      "originalBytes": 3664345,
+      "sha256": "5a1ff3426b1ad6fdac123278968e8cbae4aa2e4a86fac8226451ca44ce125152",
+      "contentType": "video/mp4",
+      "poster": "clinic-tour.poster.webp",
+      "posterBytes": 24572,
+      "status": "optimized-reference"
+    },
+    "cta-smile.png": {
+      "bytes": 1270955,
+      "originalBytes": 4114690,
+      "width": 1680,
+      "height": 2400,
+      "sha256": "a2fdacd1c078eb5cb5e0bf8a5a28fce04838533f264301ff6ff975ce6fc1a136",
+      "contentType": "image/png",
+      "webp": "cta-smile.webp",
+      "webpBytes": 123300,
+      "status": "optimized-reference"
+    },
+    "doctor-emma.png": {
+      "bytes": 1356666,
+      "originalBytes": 4304187,
+      "width": 1888,
+      "height": 2044,
+      "sha256": "1344fa7dc9e386baa5f871aad72de9f88b03c601a19a7051c2423f6966acd3f7",
+      "contentType": "image/png",
+      "webp": "doctor-emma.webp",
+      "webpBytes": 167688,
+      "status": "optimized-reference"
+    },
+    "doctor-michael.png": {
+      "bytes": 1260521,
+      "originalBytes": 4484121,
+      "width": 1888,
+      "height": 2044,
+      "sha256": "7692123a88f05ba60459c57598d0815d5e46c4ab1a390a13b56784a73b6f1366",
+      "contentType": "image/png",
+      "webp": "doctor-michael.webp",
+      "webpBytes": 139732,
+      "status": "optimized-reference"
+    },
+    "doctor-noah.png": {
+      "bytes": 1435216,
+      "originalBytes": 4349540,
+      "width": 1888,
+      "height": 2044,
+      "sha256": "7571b1826fb64b43a17a7153841136f4866897ce4448f7039d220c61ab6deaf4",
+      "contentType": "image/png",
+      "webp": "doctor-noah.webp",
+      "webpBytes": 180120,
+      "status": "optimized-reference"
+    },
+    "doctor-olivia.png": {
+      "bytes": 1343986,
+      "originalBytes": 4105096,
+      "width": 1888,
+      "height": 2044,
+      "sha256": "668d69ff7ecb5d691e31513e6eeeaa8bcb6b9c3e127fb337dbacaa9c264e35c6",
+      "contentType": "image/png",
+      "webp": "doctor-olivia.webp",
+      "webpBytes": 128542,
+      "status": "optimized-reference"
+    },
+    "hero-clinic.png": {
+      "bytes": 461156,
+      "originalBytes": 11398890,
+      "width": 1920,
+      "height": 920,
+      "sha256": "f7242705cf3d303b523a1c6f28d83cc52511b99dbb3cde728770a16bb3ca5f3d",
+      "contentType": "image/png",
+      "webp": "hero-clinic.webp",
+      "webpBytes": 36348,
+      "status": "optimized-reference"
+    },
+    "home-feature-1.png": {
+      "bytes": 1239422,
+      "originalBytes": 8273875,
+      "width": 1920,
+      "height": 1600,
+      "sha256": "8abbd53ef31ec14363795e3eb25596b56ccf21a78347666e1c8b4492dc41fb8a",
+      "contentType": "image/png",
+      "webp": "home-feature-1.webp",
+      "webpBytes": 92428,
+      "status": "optimized-reference"
+    },
+    "home-feature-2.png": {
+      "bytes": 1358601,
+      "originalBytes": 4658055,
+      "width": 1920,
+      "height": 2122,
+      "sha256": "fbeec37811792801a019c514639d2e7de3179c8b9b7ccbd7c51a7d56126b48ce",
+      "contentType": "image/png",
+      "webp": "home-feature-2.webp",
+      "webpBytes": 156394,
+      "status": "optimized-reference"
+    },
+    "service-detail-clinic.png": {
+      "bytes": 1245661,
+      "originalBytes": 6132713,
+      "width": 1920,
+      "height": 1920,
+      "sha256": "04d1f3275daec3138000241f928a70fdc8dc980318f5bb043b21775f1f7258e4",
+      "contentType": "image/png",
+      "webp": "service-detail-clinic.webp",
+      "webpBytes": 120402,
+      "status": "optimized-reference"
+    },
+    "service-general.png": {
+      "bytes": 724208,
+      "originalBytes": 8972682,
+      "width": 1920,
+      "height": 1067,
+      "sha256": "5a821852909a1ae6f4d02448f89c4b14586dd6febc8291ad7da3dd83ddeec5a9",
+      "contentType": "image/png",
+      "webp": "service-general.webp",
+      "webpBytes": 81272,
+      "status": "optimized-reference"
+    },
+    "service-implants.png": {
+      "bytes": 697583,
+      "originalBytes": 8732903,
+      "width": 1920,
+      "height": 1067,
+      "sha256": "6d24deb197c9351c4a58e901cdc7eeb311b44ff68e463c3d02a754b151a6870e",
+      "contentType": "image/png",
+      "webp": "service-implants.webp",
+      "webpBytes": 67260,
+      "status": "optimized-reference"
+    },
+    "service-orthodontics.png": {
+      "bytes": 979801,
+      "originalBytes": 10175463,
+      "width": 1920,
+      "height": 1067,
+      "sha256": "fbde831fa3473efa3e9c84b1c4d46aaeed6a47d65af7caef7cd375c4cb426325",
+      "contentType": "image/png",
+      "webp": "service-orthodontics.webp",
+      "webpBytes": 107164,
+      "status": "optimized-reference"
+    },
+    "service-pediatric.png": {
+      "bytes": 733079,
+      "originalBytes": 8515123,
+      "width": 1920,
+      "height": 1067,
+      "sha256": "648f5eb1024da99dea423d7ae301c3fe7147a72d4dbf6b823e066e16a0de9fb2",
+      "contentType": "image/png",
+      "webp": "service-pediatric.webp",
+      "webpBytes": 76036,
+      "status": "optimized-reference"
+    }
+  }
+}

@@ -28,10 +28,12 @@ export function RelayTemplateDemo() {
 
   return (
     <TemplateDemoChrome
+      slug={RELAY_MANIFEST.slug}
       pages={PAGES}
       activePage={page}
       onSelectPage={setPage}
       suggestedPreset={RELAY_MANIFEST.suggestedPreset}
+      provenance={RELAY_MANIFEST.provenance}
     >
       <RelayTemplate page={page} onNavigate={handleNavigate} />
     </TemplateDemoChrome>

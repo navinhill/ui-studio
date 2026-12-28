@@ -18,6 +18,7 @@ import { resolveCapabilities } from "@navin_hill/contracts";
 
 import {
   addCapabilityCommand,
+  attachTemplateCommand,
   enableCapabilityCommand,
   parseCapabilitySpec,
   profileAddCommand,
@@ -110,8 +111,8 @@ Usage:
              [--mail resend|cloudflare|smtp|console] [--storage s3|local|memory]
              [--capability <port=state[:adapter[:fallback]][@scope]>]... [--scope <port>=shared|per-profile]...
              [--profile <name>] [--config-only] [--interactive] [--force] [--dry-run] [--json]
-  navin add <capability|package> [--state staged|enabled] [--adapter <id>] [--fallback mock|hidden]
-             [--scope shared|per-profile] [--config <file> | --profile <name>] [--dry-run] [--json]
+  navin add <capability|package|template:<slug>> [--state staged|enabled] [--adapter <id>] [--fallback mock|hidden]
+             [--scope shared|per-profile] [--theme <preset>] [--config <file> | --profile <name>] [--dry-run] [--json]
   navin enable <capability|package> [--adapter <id>] [--scope ...] [--config|--profile] [--json]
   navin stage <capability|package> [--fallback mock|hidden] [--config|--profile] [--json]
   navin remove <capability|package> [--force] [--config|--profile] [--json]
@@ -138,7 +139,8 @@ Capability lifecycle (16 ports):
 
 Examples:
   navin init my-app --archetype studio --studio wedding-planner --capability billing=enabled:stripe@shared
-  navin init site --archetype website --flavor portfolio --template morph
+  navin init site --template morph
+  navin add template:hive
   navin add agents --staged --fallback hidden
   navin enable mail --adapter resend
   navin profile add north --theme brand-notion --apps mail,mission-control`;
@@ -270,6 +272,27 @@ export async function runCli(argv: readonly string[], io: CliIo = {}): Promise<n
       const target = parsed.positional[0];
       if (!target) throw new Error(`Usage: navin ${command} <capability|package>`);
       const configFile = configFileFromFlags(cwd, flags);
+      if (command === "add" && target.startsWith("template:")) {
+        const slug = target.slice("template:".length).trim();
+        if (!slug) throw new Error("Usage: navin add template:<slug>");
+        const result = await attachTemplateCommand({
+          cwd,
+          slug,
+          configFile,
+          theme: stringFlag(flags, "theme"),
+          dryRun: booleanFlag(flags, "dry-run"),
+        });
+        if (json) {
+          out(JSON.stringify(result, null, 2));
+        } else {
+          out(
+            `Attached template ${result.template.slug} (theme=${result.config.ui?.theme ?? result.template.suggestedPreset}) · ${result.written ? "wrote" : "would write"} ${result.path}`,
+          );
+          out(`  Packages: ${result.packages.join(" ")}`);
+          out(`  → pnpm add ${result.packages.join(" ")}`);
+        }
+        return 0;
+      }
       const common = {
         cwd,
         target,

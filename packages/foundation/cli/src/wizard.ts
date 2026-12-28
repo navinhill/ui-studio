@@ -3,7 +3,7 @@ import {
   CAPABILITY_PORTS,
   DOMAIN_STUDIOS,
   HORIZONTAL_APPS,
-  WEBSITE_TEMPLATES,
+  templatesForArchetype,
   type NavinAuthoring,
 } from "@navin_hill/contracts";
 
@@ -115,14 +115,24 @@ export async function runInitWizard(cwd: string, ask: Ask, print: (line: string)
   const mode = modes[modeIndex]!;
 
   let template: string | undefined;
-  if (archetype.id === "website") {
-    const templateIndex = await chooseOne(
-      ask,
-      "Tier 1 · Step 3b — Built-in site template",
-      WEBSITE_TEMPLATES.map((slug) => ({ label: slug, hint: "built-in ui-studio site template" })),
-      Math.max(0, flavor.template ? (WEBSITE_TEMPLATES as readonly string[]).indexOf(flavor.template) : 0),
-    );
-    template = WEBSITE_TEMPLATES[templateIndex]!;
+  const compatibleTemplates = templatesForArchetype(archetype.id);
+  if (compatibleTemplates.length > 0) {
+    if (archetype.id === "website") {
+      const templateIndex = await chooseOne(
+        ask,
+        "Tier 1 · Step 3b — Built-in site template",
+        compatibleTemplates.map((entry) => ({ label: entry.slug, hint: `${entry.name} (${entry.category})` })),
+        Math.max(0, flavor.template ? compatibleTemplates.findIndex((entry) => entry.slug === flavor.template) : 0),
+      );
+      template = compatibleTemplates[templateIndex]!.slug;
+    } else {
+      const options = [
+        { label: "(none)", hint: "no attached site template" },
+        ...compatibleTemplates.map((entry) => ({ label: entry.slug, hint: `${entry.name} (${entry.category})` })),
+      ];
+      const templateIndex = await chooseOne(ask, "Tier 1 · Step 3b — Optional site template", options, 0);
+      if (templateIndex > 0) template = compatibleTemplates[templateIndex - 1]!.slug;
+    }
   }
 
   const appPool = HORIZONTAL_APPS;

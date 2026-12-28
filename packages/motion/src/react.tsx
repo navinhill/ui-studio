@@ -985,3 +985,204 @@ export function PixelWipe({ active, cols = 14, spread = 0.6, hold = 0.05, color 
     </div>
   )
 }
+
+/* ------------------------------------------------------------- Handwriting */
+
+export interface HandwritingProps extends Omit<React.SVGAttributes<SVGSVGElement>, "d"> {
+  /** Single SVG path `d` string or array of strokes drawn sequentially. */
+  d: string | readonly string[]
+  viewBox?: string
+  duration?: number
+  delay?: number
+  strokeWidth?: number
+  color?: string
+  easing?: EaseInput
+  once?: boolean
+  label?: string
+}
+
+/**
+ * SVG path stroke-draw reveal harvested from Framer `Handwriting.tsx` (`wedding`).
+ * Renders static strokes immediately when `prefers-reduced-motion` is enabled.
+ */
+export function Handwriting({
+  d,
+  viewBox = "0 0 320 96",
+  duration = 1.4,
+  delay = 0,
+  strokeWidth = 2,
+  color = "currentColor",
+  easing = "outQuint",
+  once = true,
+  label,
+  className,
+  style,
+  ...rest
+}: HandwritingProps) {
+  const reduce = useReducedMotion()
+  const paths = Array.isArray(d) ? d : [d]
+  const ease = easeOf(easing)
+  const perStroke = duration / Math.max(1, paths.length)
+
+  return (
+    <svg
+      viewBox={viewBox}
+      fill="none"
+      role={label ? "img" : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+      className={className}
+      style={style}
+      {...rest}
+    >
+      {paths.map((segment, index) =>
+        reduce ? (
+          <path
+            key={index}
+            d={segment}
+            stroke={color}
+            strokeWidth={strokeWidth}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        ) : (
+          <motion.path
+            key={index}
+            d={segment}
+            stroke={color}
+            strokeWidth={strokeWidth}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            initial={{ pathLength: 0, opacity: 0.25 }}
+            whileInView={{ pathLength: 1, opacity: 1 }}
+            viewport={{ once, amount: 0.25 }}
+            transition={{
+              duration: perStroke,
+              delay: delay + index * perStroke * 0.72,
+              ease: [...ease],
+            }}
+          />
+        ),
+      )}
+    </svg>
+  )
+}
+
+/* ------------------------------------------------------------ ImageCurtain */
+
+export interface ImageCurtainProps extends React.HTMLAttributes<HTMLDivElement> {
+  direction?: "up" | "down" | "left" | "right"
+  color?: string
+  duration?: number
+  delay?: number
+  easing?: EaseInput
+  once?: boolean
+  children?: React.ReactNode
+}
+
+/**
+ * Masked curtain wipe that unveils media smoothly on scroll.
+ * Harvested from `Alba` ScrollReveal + Framer archive `TwoStyleReveal` / `PhotoCurtain`.
+ */
+export function ImageCurtain({
+  direction = "up",
+  color = "var(--background)",
+  duration = 0.85,
+  delay = 0,
+  easing = "outExpo",
+  once = true,
+  className,
+  style,
+  children,
+  ...rest
+}: ImageCurtainProps) {
+  const reduce = useReducedMotion()
+  const ease = easeOf(easing)
+
+  if (reduce) {
+    return (
+      <div className={className} style={{ position: "relative", overflow: "hidden", ...style }} {...rest}>
+        {children}
+      </div>
+    )
+  }
+
+  const origin =
+    direction === "up"
+      ? "top center"
+      : direction === "down"
+        ? "bottom center"
+        : direction === "left"
+          ? "left center"
+          : "right center"
+  const axis = direction === "up" || direction === "down" ? { scaleY: 0 } : { scaleX: 0 }
+
+  return (
+    <div className={className} style={{ position: "relative", overflow: "hidden", ...style }} {...rest}>
+      {children}
+      <motion.div
+        aria-hidden
+        initial={direction === "up" || direction === "down" ? { scaleY: 1 } : { scaleX: 1 }}
+        whileInView={axis}
+        viewport={{ once, amount: 0.2 }}
+        transition={{ duration, delay, ease: [...ease] }}
+        style={{
+          position: "absolute",
+          inset: 0,
+          background: color,
+          transformOrigin: origin,
+          pointerEvents: "none",
+        }}
+      />
+    </div>
+  )
+}
+
+/* --------------------------------------------------------------- HoverLift */
+
+export interface HoverLiftProps extends React.HTMLAttributes<HTMLDivElement> {
+  y?: number
+  scale?: number
+  tapScale?: number
+  duration?: number
+  easing?: EaseInput
+  children?: React.ReactNode
+}
+
+/**
+ * Subtle lift & scale micro-interaction covering the 1,979 hoverEffect + 519 tapEffect
+ * signatures audited in the 57-project Framer archive.
+ */
+export function HoverLift({
+  y = -4,
+  scale = 1.01,
+  tapScale = 0.99,
+  duration = 0.24,
+  easing = "outQuad",
+  className,
+  style,
+  children,
+  ...rest
+}: HoverLiftProps) {
+  const reduce = useReducedMotion()
+  if (reduce) {
+    return (
+      <div className={className} style={style} {...rest}>
+        {children}
+      </div>
+    )
+  }
+  const ease = easeOf(easing)
+  return (
+    <motion.div
+      whileHover={{ y, scale }}
+      whileTap={{ scale: tapScale }}
+      transition={{ duration, ease: [...ease] }}
+      className={className}
+      style={style}
+      {...(rest as React.ComponentPropsWithoutRef<typeof motion.div>)}
+    >
+      {children}
+    </motion.div>
+  )
+}

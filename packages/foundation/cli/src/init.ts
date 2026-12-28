@@ -4,10 +4,12 @@ import path from "node:path";
 import {
   applyArchetypeDefaults,
   getArchetype,
+  getSiteTemplate,
   MODE_PRESETS,
   renderEnvExample,
   resolveCapabilities,
   setCapability,
+  SITE_TEMPLATES,
   validateConfig,
   type NavinAuthAdapter,
   type NavinAuthoring,
@@ -71,7 +73,19 @@ function normalizeSpecs(specs: InitOptions["capabilities"]): CapabilityPatchSpec
  * Writes navinhill.config.ts, .env.example, a runnable project scaffold and README.
  */
 export async function initCommand(options: InitOptions): Promise<InitResult> {
-  const archetypeId = options.archetype ?? "apps";
+  let inferredArchetype: string | undefined;
+  let inferredStudio = options.studio;
+  if (!options.archetype && options.template) {
+    const tpl = getSiteTemplate(options.template);
+    if (!tpl) {
+      throw new Error(`Unknown template "${options.template}". Choose: ${SITE_TEMPLATES.map((entry) => entry.slug).join(", ")}`);
+    }
+    inferredArchetype = tpl.defaultArchetype;
+    if (tpl.defaultArchetype === "studio" && !inferredStudio && tpl.domainStudio) {
+      inferredStudio = tpl.domainStudio;
+    }
+  }
+  const archetypeId = options.archetype ?? inferredArchetype ?? "apps";
   const archetype = getArchetype(archetypeId);
   if (!archetype) {
     throw new Error(`Unknown archetype "${archetypeId}". Choose: ${["apps", "website", "store", "tool", "ui-studio", "studio"].join(", ")}`);
@@ -89,7 +103,7 @@ export async function initCommand(options: InitOptions): Promise<InitResult> {
   let config = applyArchetypeDefaults(base, archetype.id, {
     name,
     flavor: options.flavor,
-    studio: options.studio,
+    studio: inferredStudio,
     apps: options.apps,
     authoring: options.authoring,
     template: options.template,

@@ -1,0 +1,98 @@
+name: "Listening Room"
+description: "Minimalist hi-fi listening room palette from Ali Musa's Listening Room Framer archive project: gallery off-white, studio silver, carbon ink primary, and vinyl-orange highlight."
+philosophy: "Tactile studio neutrality where album art, typography, and a single vinyl-orange accent lead the room."
+
+ui_studio:
+  id: "listening-room"
+  title: "Listening Room"
+  group: "Templates"
+  order: 9
+  inherit_defaults: false
+  fonts:
+    ui: "figtree"
+    display: "geist"
+    label: "figtree"
+    mono: "geist-mono"
+
+primitives:
+  colors:
+    paper: "#F6F6F7"
+    white: "#FFFFFF"
+    silver: "#E9E9EC"
+    silver_deep: "#DCDCE0"
+    line: "#D0D0D6"
+    carbon: "#111111"
+    graphite: "#4A4A4F"
+    muted: "#5A5A60"
+    vinyl_orange: "#D9531E"
+    night: "#111113"
+    night_panel: "#19191D"
+    night_surface: "#232328"
+    night_raised: "#2D2D34"
+    night_line: "#3A3A43"
+    night_text: "#F6F6F7"
+    night_soft: "#C4C4CC"
+    night_muted: "#9595A0"
+    vinyl_orange_dark: "#EB6A38"
+
+tokens:
+  colors:
+    light:
+      background: "{paper}"
+      surface1: "{white}"
+      surface2: "{silver}"
+      surface3: "{silver_deep}"
+      border: "{line}"
+      text1: "{carbon}"
+      text2: "{graphite}"
+      text3: "{muted}"
+      text4: "{muted}"
+      accent: "{carbon}"
+      highlight: "{vinyl_orange}"
+      secondary: "{silver}"
+      accent_hover: "{vinyl_orange}"
+      info: "{carbon}"
+      success: "#1E8F5A"
+      warning: "#C97F1B"
+      error: "#C83A2E"
+    dark:
+      background: "{night}"
+      surface1: "{night_panel}"
+      surface2: "{night_surface}"
+      surface3: "{night_raised}"
+      border: "{night_line}"
+      text1: "{night_text}"
+      text2: "{night_soft}"
+      text3: "{night_muted}"
+      text4: "{night_muted}"
+      accent: "{night_text}"
+      highlight: "{vinyl_orange_dark}"
+      secondary: "{night_surface}"
+      accent_hover: "{vinyl_orange_dark}"
+      info: "{night_text}"
+      success: "#3DC485"
+      warning: "#EBB34E"
+      error: "#F06E63"
+
+  radii:
+    element: 8
+    control: 10
+    component: 18
+    container: 24
+    pill: 999
+
+  typography:
+    display:
+      family: "geist"
+      weight: 600
+      line_height: 1.05
+      letter_spacing: "-0.025em"
+    body:
+      family: "figtree"
+      size: "15px"
+      weight: 400
+      line_height: 1.55
+    mono:
+      family: "geist-mono"
+      size: "13px"
+      weight: 500

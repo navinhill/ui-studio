@@ -1,4 +1,4 @@
-import type { TemplateManifest } from "../../schema.ts"
+import { TEMPLATE_CDN_BASE, type TemplateManifest } from "../../schema.ts"
 
 /** Padel Club — sports-club template converted from the Framer archive project `Padel Club (copy) [hIhJtGOaMpRgO9EkLtU5]`. */
 export const PADEL_CLUB_MANIFEST: TemplateManifest = {
@@ -9,7 +9,12 @@ export const PADEL_CLUB_MANIFEST: TemplateManifest = {
   description:
     "Sports-club site with a court-booking hero, ticker marquee, coaching programs, weekly schedule, membership tiers and comparison table, coaches roster with CMS coach profiles, about and timeline, CMS events list and event detail pages, legal pages, visit form and 404.",
   tags: ["sports", "club", "booking", "editorial", "cms", "forms"],
-  assetBase: "/templates/padel-club",
+  category: "community",
+  vertical: "Sports & Recreation",
+  style: "Bold Editorial Sport",
+  compatibleArchetypes: ["website"],
+  defaultArchetype: "website",
+  assetBase: `${TEMPLATE_CDN_BASE}/padel-club`,
   pages: [
     {
       id: "home",
@@ -130,6 +135,8 @@ export const PADEL_CLUB_MANIFEST: TemplateManifest = {
     origin: "framer-archive",
     archive: "framer-templates/Padel Club (copy) [hIhJtGOaMpRgO9EkLtU5]",
     rebuilt: "framer-templates-rebuilt/padel-club",
+    originalOwner: "Padel Club Framer template author",
+    notice: "Adapted into ui-studio React sections, semantic OKLCH tokens, @navin_hill/ui-studio-motion recipes, and optimized R2 CDN media; original design credited to its Framer author.",
     notes:
       "All 26 source routes covered by 12 template pages: static pages (Home, Courts, Coaching, Memberships, About, Visit, 404), CMS lists (Events 8 items, Coaches 6 items, Legal 2 documents + empty fallback) and their detail pages. Motion recipes replace the Framer appear effects, tickerEffect and the Circular_Text / Ticker code components.",
   },

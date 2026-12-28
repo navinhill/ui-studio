@@ -1,0 +1,100 @@
+name: "Mucho"
+description: "Vibrant Mexican street-food restaurant palette from the Mucho Framer archive project: warm masa cream, chili crimson primary, deep agave green highlight, and espresso ink."
+philosophy: "Come hungry, leave happy. Warm masa paper lets chili red, agave green, and bold display typography carry the room."
+
+ui_studio:
+  id: "mucho"
+  title: "Mucho"
+  group: "Templates"
+  order: 8
+  inherit_defaults: false
+  fonts:
+    ui: "dm-sans"
+    display: "outfit"
+    label: "dm-sans"
+    mono: "geist-mono"
+
+primitives:
+  colors:
+    masa: "#FBF4E4"
+    paper: "#FFFDF7"
+    parchment: "#F3E7CC"
+    parchment_deep: "#E8D7B2"
+    line: "#D7C49B"
+    ink: "#241712"
+    ink_soft: "#574337"
+    ink_muted: "#765E50"
+    chili: "#A61C1C"
+    agave: "#05593F"
+    night: "#1A1411"
+    night_panel: "#241C18"
+    night_surface: "#2F251F"
+    night_raised: "#3B2E27"
+    night_line: "#4D3D34"
+    night_text: "#FBF4E4"
+    night_soft: "#D6C8B2"
+    night_muted: "#A8967D"
+    chili_dark: "#E5534B"
+    agave_dark: "#2BB383"
+
+tokens:
+  colors:
+    light:
+      background: "{masa}"
+      surface1: "{paper}"
+      surface2: "{parchment}"
+      surface3: "{parchment_deep}"
+      border: "{line}"
+      text1: "{ink}"
+      text2: "{ink_soft}"
+      text3: "{ink_muted}"
+      text4: "{ink_muted}"
+      accent: "{chili}"
+      highlight: "{agave}"
+      secondary: "{parchment}"
+      accent_hover: "{agave}"
+      info: "{agave}"
+      success: "#1A7A54"
+      warning: "#C98512"
+      error: "#B82222"
+    dark:
+      background: "{night}"
+      surface1: "{night_panel}"
+      surface2: "{night_surface}"
+      surface3: "{night_raised}"
+      border: "{night_line}"
+      text1: "{night_text}"
+      text2: "{night_soft}"
+      text3: "{night_muted}"
+      text4: "{night_muted}"
+      accent: "{chili_dark}"
+      highlight: "{agave_dark}"
+      secondary: "{night_surface}"
+      accent_hover: "{agave_dark}"
+      info: "{agave_dark}"
+      success: "#3BC48F"
+      warning: "#F0B64A"
+      error: "#F27168"
+
+  radii:
+    element: 8
+    control: 10
+    component: 16
+    container: 24
+    pill: 999
+
+  typography:
+    display:
+      family: "outfit"
+      weight: 800
+      line_height: 0.95
+      letter_spacing: "-0.025em"
+    body:
+      family: "dm-sans"
+      size: "16px"
+      weight: 400
+      line_height: 1.55
+    mono:
+      family: "geist-mono"
+      size: "13px"
+      weight: 500

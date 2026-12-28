@@ -43,6 +43,7 @@ export function MorphTemplateDemo() {
 
   return (
     <TemplateDemoChrome
+      slug={MORPH_MANIFEST.slug}
       pages={PAGES}
       activePage={page}
       onSelectPage={selectPage}
@@ -50,6 +51,7 @@ export function MorphTemplateDemo() {
       activeDetail={slug}
       onSelectDetail={setSlug}
       suggestedPreset={MORPH_MANIFEST.suggestedPreset}
+      provenance={MORPH_MANIFEST.provenance}
     >
       <MorphTemplate page={page} slug={slug} onNavigate={handleNavigate} />
     </TemplateDemoChrome>

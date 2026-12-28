@@ -48,6 +48,7 @@ export function MorrowTemplateDemo() {
 
   return (
     <TemplateDemoChrome
+      slug={MORROW_MANIFEST.slug}
       pages={PAGES}
       activePage={page}
       onSelectPage={selectPage}
@@ -55,6 +56,7 @@ export function MorrowTemplateDemo() {
       activeDetail={slug}
       onSelectDetail={setSlug}
       suggestedPreset={MORROW_MANIFEST.suggestedPreset}
+      provenance={MORROW_MANIFEST.provenance}
     >
       <MorrowTemplate page={page} slug={slug} onNavigate={handleNavigate} />
     </TemplateDemoChrome>

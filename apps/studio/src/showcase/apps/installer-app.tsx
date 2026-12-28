@@ -6,8 +6,6 @@ import {
   DOMAIN_STUDIOS,
   HORIZONTAL_APPS,
   MODE_PRESETS,
-  TEMPLATE_SUGGESTED_PRESETS,
-  WEBSITE_TEMPLATES,
   applyArchetypeDefaults,
   capabilityEnvRequirements,
   getApp,
@@ -15,6 +13,7 @@ import {
   getCapabilityAdapter,
   getCapabilityPort,
   getDomainStudio,
+  getSiteTemplate,
   installFlowIssues,
   planPackages,
   renderEnvExample,
@@ -22,6 +21,7 @@ import {
   resolveCapabilities,
   resolveProjectApps,
   setCapability,
+  templatesForArchetype,
   type NavinArchetype,
   type NavinAuthoring,
   type NavinCapabilityFallback,
@@ -206,6 +206,7 @@ export function InstallerApp() {
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const archetype = useMemo(() => getArchetype(config.archetype ?? "apps"), [config.archetype])
+  const compatibleTemplates = useMemo(() => templatesForArchetype(config.archetype ?? "apps"), [config.archetype])
   const resolved = useMemo(() => resolveCapabilities(config), [config])
   const projectApps = useMemo(() => resolveProjectApps(config), [config])
   const packagePlan = useMemo(() => planPackages(config), [config])
@@ -256,7 +257,7 @@ export function InstallerApp() {
       ...current,
       flavor,
       ...(template
-        ? { ui: { ...current.ui, template, theme: TEMPLATE_SUGGESTED_PRESETS[template] ?? current.ui?.theme } }
+        ? { ui: { ...current.ui, template, theme: getSiteTemplate(template)?.suggestedPreset ?? current.ui?.theme } }
         : {}),
     }))
   }
@@ -272,11 +273,18 @@ export function InstallerApp() {
     }))
   }
 
-  const chooseTemplate = (template: string) => {
-    setConfig((current) => ({
-      ...current,
-      ui: { ...current.ui, template, theme: TEMPLATE_SUGGESTED_PRESETS[template] ?? current.ui?.theme },
-    }))
+  const chooseTemplate = (template: string | undefined) => {
+    setConfig((current) => {
+      if (!template) {
+        const nextUi = { ...current.ui }
+        delete nextUi.template
+        return { ...current, ui: nextUi }
+      }
+      return {
+        ...current,
+        ui: { ...current.ui, template, theme: getSiteTemplate(template)?.suggestedPreset ?? current.ui?.theme },
+      }
+    })
   }
 
   const toggleApp = (appId: string) => {
@@ -413,23 +421,34 @@ export function InstallerApp() {
               </div>
             </div>
           ) : null}
-          {config.archetype === "website" ? (
+          {compatibleTemplates.length > 0 ? (
             <div className="flex flex-wrap items-center gap-2">
               <span className="workbench-label text-muted-foreground w-20 shrink-0 text-[10px]">Template</span>
               <div className="flex flex-wrap gap-1.5" role="group" aria-label="Template">
-                {WEBSITE_TEMPLATES.map((template) => {
-                  const active = config.ui?.template === template
+                {config.archetype !== "website" ? (
+                  <Button
+                    type="button"
+                    size="xs"
+                    variant={!config.ui?.template ? "default" : "outline"}
+                    aria-pressed={!config.ui?.template}
+                    onClick={() => chooseTemplate(undefined)}
+                  >
+                    None
+                  </Button>
+                ) : null}
+                {compatibleTemplates.map((entry) => {
+                  const active = config.ui?.template === entry.slug
                   return (
                     <Button
-                      key={template}
+                      key={entry.slug}
                       type="button"
                       size="xs"
                       variant={active ? "default" : "outline"}
                       aria-pressed={active}
-                      onClick={() => chooseTemplate(template)}
+                      onClick={() => chooseTemplate(entry.slug)}
                     >
-                      {template}
-                      <span className={cn("ml-1 text-[10px]", active ? "opacity-75" : "text-muted-foreground")}>{TEMPLATE_SUGGESTED_PRESETS[template]}</span>
+                      {entry.slug}
+                      <span className={cn("ml-1 text-[10px]", active ? "opacity-75" : "text-muted-foreground")}>{entry.suggestedPreset}</span>
                     </Button>
                   )
                 })}

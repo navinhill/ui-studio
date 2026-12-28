@@ -1,0 +1,100 @@
+name: "Forma"
+description: "Editorial minimal UX/UI portfolio palette from the Forma Framer archive: gallery white canvas, warm neutral surfaces, sharp charcoal ink, and Swiss cobalt highlight."
+philosophy: "Good design is quiet — generous whitespace, disciplined typographic hierarchy, and restrained color reserved for state, metrics, and interactive focus."
+
+ui_studio:
+  id: "forma"
+  title: "Forma"
+  group: "Templates"
+  order: 11
+  inherit_defaults: false
+  fonts:
+    ui: "inter"
+    display: "inter"
+    label: "inter"
+    mono: "geist-mono"
+
+primitives:
+  colors:
+    white: "#FFFFFF"
+    paper: "#F7F7F6"
+    muted: "#F0F0EE"
+    stone: "#E8E8E5"
+    hairline: "#DCDCD8"
+    ink: "#0A0A0A"
+    ink_soft: "#474745"
+    ink_muted: "#61615E"
+    cobalt: "#1F5FD6"
+    cobalt_hover: "#184EB3"
+    night: "#0E0E0E"
+    night_panel: "#171717"
+    night_surface: "#202020"
+    night_raised: "#2B2B2B"
+    night_line: "#3A3A38"
+    night_text: "#FAFAFA"
+    night_soft: "#CECECB"
+    night_muted: "#A1A19D"
+    cobalt_dark: "#75A8FF"
+    cobalt_dark_hover: "#96BDFF"
+
+tokens:
+  colors:
+    light:
+      background: "{white}"
+      surface1: "{paper}"
+      surface2: "{muted}"
+      surface3: "{stone}"
+      border: "{hairline}"
+      text1: "{ink}"
+      text2: "{ink_soft}"
+      text3: "{ink_muted}"
+      text4: "{ink_muted}"
+      accent: "{ink}"
+      highlight: "{cobalt}"
+      secondary: "{muted}"
+      accent_hover: "{cobalt_hover}"
+      info: "{cobalt}"
+      success: "#16803C"
+      warning: "#A66A1F"
+      error: "#B5382A"
+    dark:
+      background: "{night}"
+      surface1: "{night_panel}"
+      surface2: "{night_surface}"
+      surface3: "{night_raised}"
+      border: "{night_line}"
+      text1: "{night_text}"
+      text2: "{night_soft}"
+      text3: "{night_muted}"
+      text4: "{night_muted}"
+      accent: "{night_text}"
+      highlight: "{cobalt_dark}"
+      secondary: "{night_surface}"
+      accent_hover: "{cobalt_dark_hover}"
+      info: "{cobalt_dark}"
+      success: "#4ADE80"
+      warning: "#E0AF5E"
+      error: "#E87A6B"
+
+  radii:
+    element: 6
+    control: 8
+    component: 14
+    container: 20
+    pill: 999
+
+  typography:
+    display:
+      family: "inter"
+      weight: 500
+      line_height: 1.05
+      letter_spacing: "-0.03em"
+    body:
+      family: "inter"
+      size: "16px"
+      weight: 400
+      line_height: 1.6
+    mono:
+      family: "geist-mono"
+      size: "12px"
+      weight: 500

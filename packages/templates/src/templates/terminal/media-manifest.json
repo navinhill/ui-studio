@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "slug": "terminal",
+  "generatedAt": "2026-12-28T08:43:35.761Z",
+  "cdnBase": "https://ui-studio-media.navinhill.com/templates/terminal",
+  "credit": "Zac Nielson (Zachery Nielson)",
+  "notice": "Adapted into ui-studio semantic OKLCH tokens and R2 CDN media.",
+  "totals": {
+    "files": 12,
+    "originalBytes": 5881890,
+    "optimizedBytes": 2196039,
+    "savedPct": 62.7
+  },
+  "files": {
+    "design-archive.webp": {
+      "bytes": 336412,
+      "originalBytes": 617229,
+      "width": 1920,
+      "height": 1440,
+      "sha256": "e9f93e36a38b33fc6997a80dcb2c6b56b9cd90d01e025d6f1c38c3651b8dcb65",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "detailing-01.jpg": {
+      "bytes": 223380,
+      "originalBytes": 536198,
+      "width": 1500,
+      "height": 2000,
+      "sha256": "19c80547dfbf32a8fe3c885eb0e0e2b84a5ec68b185fa89462079e8fc952e5ed",
+      "contentType": "image/jpeg",
+      "webp": "detailing-01.webp",
+      "webpBytes": 143886,
+      "status": "optimized-reference"
+    },
+    "essay-10x-prices.jpg": {
+      "bytes": 151466,
+      "originalBytes": 303140,
+      "width": 1920,
+      "height": 768,
+      "sha256": "4a77200d43a9b9a9087392798681a00bb58966d1d631cc7e2f64434a238dfc3b",
+      "contentType": "image/jpeg",
+      "status": "optimized-reference"
+    },
+    "essay-ai-replacement.jpg": {
+      "bytes": 133693,
+      "originalBytes": 412973,
+      "width": 1920,
+      "height": 768,
+      "sha256": "feabd9b452d09595838e37c57b5ff0a950b313199c0e1e2ba88bcf93767fc99f",
+      "contentType": "image/jpeg",
+      "status": "optimized-reference"
+    },
+    "essay-no-clients-2027.jpg": {
+      "bytes": 114190,
+      "originalBytes": 258591,
+      "width": 1920,
+      "height": 768,
+      "sha256": "4242238495a6518e7f71e9dbfd57eeec84d2662df558633689c29631b93ed95e",
+      "contentType": "image/jpeg",
+      "status": "optimized-reference"
+    },
+    "essay-unfair-advantage.jpg": {
+      "bytes": 129460,
+      "originalBytes": 277307,
+      "width": 1920,
+      "height": 768,
+      "sha256": "34fea2325634d3b667e8b07a349a0e5f92ce9c456b380db623543f6440d877d9",
+      "contentType": "image/jpeg",
+      "status": "optimized-reference"
+    },
+    "photo-01.jpg": {
+      "bytes": 224200,
+      "originalBytes": 616516,
+      "width": 1920,
+      "height": 1440,
+      "sha256": "c87e2ad6cd0b5bc54616e7823b925741b12a401440b74c493be3b6cd724ef03d",
+      "contentType": "image/jpeg",
+      "webp": "photo-01.webp",
+      "webpBytes": 184950,
+      "status": "optimized-reference"
+    },
+    "photo-02.jpg": {
+      "bytes": 101043,
+      "originalBytes": 497474,
+      "width": 1920,
+      "height": 1440,
+      "sha256": "1abe4a2b6763cc3115534ac0ac407ac2346f0919903cdc827f98a1cf7c1e797d",
+      "contentType": "image/jpeg",
+      "webp": "photo-02.webp",
+      "webpBytes": 63124,
+      "status": "optimized-reference"
+    },
+    "photo-03.jpg": {
+      "bytes": 323527,
+      "originalBytes": 877541,
+      "width": 1920,
+      "height": 1440,
+      "sha256": "b44923b397bbdab0cb8b929d2ef770baed7a02f3d8e69a1ba00e559bc6ae9ac4",
+      "contentType": "image/jpeg",
+      "webp": "photo-03.webp",
+      "webpBytes": 270442,
+      "status": "optimized-reference"
+    },
+    "photo-04.jpg": {
+      "bytes": 213359,
+      "originalBytes": 661882,
+      "width": 1920,
+      "height": 1440,
+      "sha256": "0bc26fb0531cb1cc8784b124e8aa75d3f18df4dc15a9a9f412dd78a704f6ef8f",
+      "contentType": "image/jpeg",
+      "webp": "photo-04.webp",
+      "webpBytes": 177984,
+      "status": "optimized-reference"
+    },
+    "photo-05.jpg": {
+      "bytes": 182641,
+      "originalBytes": 630277,
+      "width": 1920,
+      "height": 1440,
+      "sha256": "67340b818516ed6079d0634149a3ab19c5a350548e6cad8180bbb4328797e23d",
+      "contentType": "image/jpeg",
+      "webp": "photo-05.webp",
+      "webpBytes": 145180,
+      "status": "optimized-reference"
+    },
+    "visual-explorer.webp": {
+      "bytes": 62668,
+      "originalBytes": 192762,
+      "width": 1920,
+      "height": 1203,
+      "sha256": "8b22f01485f750b0f4dc7a35d602a8a2e17eb91d537ce3d91cc0f646878c7fde",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    }
+  }
+}

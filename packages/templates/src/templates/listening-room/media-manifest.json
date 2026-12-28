@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "slug": "listening-room",
+  "generatedAt": "2026-12-28T08:35:57.558Z",
+  "cdnBase": "https://ui-studio-media.navinhill.com/templates/listening-room",
+  "credit": "Ali Musa® (alimusa.co)",
+  "notice": "Adapted into ui-studio semantic OKLCH tokens and R2 CDN media.",
+  "totals": {
+    "files": 13,
+    "originalBytes": 2029344,
+    "optimizedBytes": 1328988,
+    "savedPct": 34.5
+  },
+  "files": {
+    "cover-01.webp": {
+      "bytes": 122682,
+      "originalBytes": 180342,
+      "width": 800,
+      "height": 800,
+      "sha256": "4a689377df1d281fb0f34171eff81e153b8069f25d1336536068b143dec42e27",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "cover-02.webp": {
+      "bytes": 108424,
+      "originalBytes": 175206,
+      "width": 800,
+      "height": 800,
+      "sha256": "43b4d9260173f13b5bf1e2cdec464d0b3becffe22b724af43240a628aef51a2a",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "cover-03.webp": {
+      "bytes": 148922,
+      "originalBytes": 204871,
+      "width": 800,
+      "height": 800,
+      "sha256": "d9423e303c60e31ef4481b8306fd6f36980d3da75881986dfe14d2ac9f3127cd",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "cover-04.webp": {
+      "bytes": 15798,
+      "originalBytes": 62645,
+      "width": 800,
+      "height": 800,
+      "sha256": "ebc5000a1a48ceca2179a269393d8a377a6971db1c224775da05c7c79c840630",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "cover-05.webp": {
+      "bytes": 83840,
+      "originalBytes": 151704,
+      "width": 800,
+      "height": 800,
+      "sha256": "6a2837d1dd180999452065fe68185449d384ad5007ff4b65cf2a868b2db01d09",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "cover-06.webp": {
+      "bytes": 38876,
+      "originalBytes": 68897,
+      "width": 800,
+      "height": 800,
+      "sha256": "d63a0a7d7cbb88a90cd3f5a8f73af8fb51e4609414540e7ae70ed6dd2711ccee",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "cover-07.webp": {
+      "bytes": 170170,
+      "originalBytes": 260014,
+      "width": 800,
+      "height": 800,
+      "sha256": "9e98f64754f36d42ef106b442867e571bc895d0b6d3c4d8b6f20cf917944f21b",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "cover-08.webp": {
+      "bytes": 12426,
+      "originalBytes": 39480,
+      "width": 800,
+      "height": 800,
+      "sha256": "8814bcf7c3fb26bbe8c553392b74512104f840133e87c38482cdb3bc1d359a79",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "cover-09.webp": {
+      "bytes": 54420,
+      "originalBytes": 115367,
+      "width": 800,
+      "height": 800,
+      "sha256": "0a0004095bf11698f22a5b0c4dff71f4597650a355a7b02245ebd72666527605",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "cover-10.webp": {
+      "bytes": 77814,
+      "originalBytes": 132719,
+      "width": 800,
+      "height": 800,
+      "sha256": "95f5b72ab16c3050235fe4eb9220c2407df548c17b7ae8d97cb4ef285b2050a4",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "cover-11.webp": {
+      "bytes": 120970,
+      "originalBytes": 178126,
+      "width": 800,
+      "height": 800,
+      "sha256": "22bd61ab9618bef0a6603e50fe5a8583d82470f7c38175a1ff2c6bf97b674c98",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "cover-12.webp": {
+      "bytes": 29916,
+      "originalBytes": 78572,
+      "width": 800,
+      "height": 800,
+      "sha256": "b4999b2a4c9ebc0bfa17760ea7367997fe9c7e8be51cb098ba31e67867c2aee9",
+      "contentType": "image/webp",
+      "status": "optimized-reference"
+    },
+    "room.png": {
+      "bytes": 344730,
+      "originalBytes": 381401,
+      "width": 1536,
+      "height": 864,
+      "sha256": "950ca061702e393bee7db1a7a2ced90fe27b61dc4872a896b18a33d5d39ca180",
+      "contentType": "image/png",
+      "webp": "room.webp",
+      "webpBytes": 120584,
+      "status": "optimized-reference"
+    }
+  }
+}

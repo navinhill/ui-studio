@@ -7,7 +7,7 @@
  */
 import * as React from "react"
 
-import { assetUrl, getSlot, isMediaRef } from "./slots.ts"
+import { assetUrl, cloudflareImageUrl, getSlot, isMediaRef } from "./slots.ts"
 import type { MediaRef, SlotValue, TemplateContent, TemplateManifest } from "./schema.ts"
 
 export interface TemplateContextValue {
@@ -17,6 +17,8 @@ export interface TemplateContextValue {
   assetBase: string
   /** Optional navigation hook: called for internal links instead of letting the browser navigate. */
   onNavigate?: (href: string) => void
+  /** Optional media load error callback for host observability (e.g. Sentry). */
+  onMediaError?: (src: string, slotId?: string) => void
 }
 
 const TemplateContext = React.createContext<TemplateContextValue | null>(null)
@@ -26,17 +28,19 @@ export function TemplateProvider({
   manifest,
   assetBase,
   onNavigate,
+  onMediaError,
   children,
 }: {
   content: TemplateContent
   manifest: TemplateManifest
   assetBase?: string
   onNavigate?: (href: string) => void
+  onMediaError?: (src: string, slotId?: string) => void
   children?: React.ReactNode
 }) {
   const value = React.useMemo<TemplateContextValue>(
-    () => ({ content, manifest, assetBase: assetBase ?? manifest.assetBase, onNavigate }),
-    [content, manifest, assetBase, onNavigate],
+    () => ({ content, manifest, assetBase: assetBase ?? manifest.assetBase, onNavigate, onMediaError }),
+    [content, manifest, assetBase, onNavigate, onMediaError],
   )
   return <TemplateContext.Provider value={value}>{children}</TemplateContext.Provider>
 }
@@ -107,18 +111,47 @@ export interface MediaProps extends Omit<React.ImgHTMLAttributes<HTMLImageElemen
   assetBase?: string
   /** Decorative media is hidden from assistive tech. */
   decorative?: boolean
+  /** Mark above-the-fold hero media for eager loading and high fetch priority. */
+  priority?: boolean
   /** Props forwarded to <video> when the slot holds a video. */
   videoProps?: Omit<React.VideoHTMLAttributes<HTMLVideoElement>, "src">
 }
 
+const RESPONSIVE_WIDTHS = [640, 1024, 1600] as const
+
+function prefersReducedMotion(): boolean {
+  return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+}
+
 /** Renders an image or video slot resolved against the template asset base. */
-export function Media({ id, media, alt, assetBase, decorative, className, style, videoProps, ...imgRest }: MediaProps) {
+export function Media({
+  id,
+  media,
+  alt,
+  assetBase,
+  decorative,
+  priority = false,
+  className,
+  style,
+  videoProps,
+  onError,
+  loading,
+  decoding,
+  fetchPriority,
+  srcSet,
+  sizes,
+  width,
+  height,
+  ...imgRest
+}: MediaProps) {
   const ctx = React.useContext(TemplateContext)
   const base = assetBase ?? ctx?.assetBase ?? ""
   const value = media ?? (ctx && id ? getSlot(ctx.content, id) : undefined)
   if (!isMediaRef(value)) return null
   const src = assetUrl(base, value.src)
+
   if (value.media === "video") {
+    const reduced = prefersReducedMotion()
     return (
       <video
         src={src}
@@ -126,22 +159,44 @@ export function Media({ id, media, alt, assetBase, decorative, className, style,
         muted
         loop
         playsInline
-        autoPlay
+        autoPlay={!reduced}
         preload="metadata"
         aria-label={decorative ? undefined : (alt ?? value.alt)}
         className={className}
         style={style}
+        onError={() => ctx?.onMediaError?.(src, id)}
         {...videoProps}
       />
     )
   }
+
+  let computedSrcSet = srcSet
+  if (!computedSrcSet) {
+    const entries = RESPONSIVE_WIDTHS.map((w) => {
+      const transformed = cloudflareImageUrl(src, { width: w, quality: 82, format: "auto" })
+      return transformed ? `${transformed} ${w}w` : null
+    }).filter((entry): entry is string => entry !== null)
+    if (entries.length > 0) computedSrcSet = entries.join(", ")
+  }
+
   return (
     <img
       src={src}
+      srcSet={computedSrcSet}
+      sizes={computedSrcSet ? (sizes ?? "100vw") : sizes}
       alt={decorative ? "" : (alt ?? value.alt)}
+      width={width ?? value.width}
+      height={height ?? value.height}
+      loading={loading ?? (priority ? "eager" : "lazy")}
+      decoding={decoding ?? "async"}
+      fetchPriority={fetchPriority ?? (priority ? "high" : undefined)}
       className={className}
       style={style}
       draggable={false}
+      onError={(event) => {
+        onError?.(event)
+        ctx?.onMediaError?.(src, id)
+      }}
       {...imgRest}
     />
   )

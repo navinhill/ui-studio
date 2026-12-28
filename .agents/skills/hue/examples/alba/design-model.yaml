@@ -1,0 +1,101 @@
+name: "Alba"
+description: "Warm limestone editorial architecture palette from the Alba Atelier Framer archive project: sun-washed limestone ground, chalk surfaces, deep obsidian ink, warm charcoal primary, and Mediterranean terracotta highlight."
+philosophy: "Architecture for warm places — quiet limestone paper, unhurried geometric Jost typography, generous negative space, and sun-baked clay accents."
+
+ui_studio:
+  id: "alba"
+  title: "Alba"
+  group: "Templates"
+  order: 15
+  inherit_defaults: false
+  fonts:
+    ui: "jost"
+    display: "jost"
+    label: "jost"
+    mono: "geist-mono"
+
+primitives:
+  colors:
+    limestone: "#F5F3EE"
+    chalk: "#FFFFFF"
+    stone_soft: "#ECE8E0"
+    sand: "#E2DCD2"
+    hairline: "#CEC7BC"
+    obsidian: "#161513"
+    umber_soft: "#4E4A44"
+    umber_muted: "#656058"
+    charcoal: "#262420"
+    charcoal_hover: "#3B3832"
+    terracotta: "#A86042"
+    basalt: "#141311"
+    basalt_panel: "#1B1A17"
+    basalt_surface: "#24221E"
+    basalt_raised: "#2E2B26"
+    basalt_line: "#403C35"
+    basalt_text: "#F5F2EC"
+    basalt_soft: "#CEC8BE"
+    basalt_muted: "#9E978B"
+    sand_dark: "#DFC8AA"
+    clay_dark: "#D79272"
+
+tokens:
+  colors:
+    light:
+      background: "{limestone}"
+      surface1: "{chalk}"
+      surface2: "{stone_soft}"
+      surface3: "{sand}"
+      border: "{hairline}"
+      text1: "{obsidian}"
+      text2: "{umber_soft}"
+      text3: "{umber_muted}"
+      text4: "{umber_muted}"
+      accent: "{charcoal}"
+      highlight: "{terracotta}"
+      secondary: "{sand}"
+      accent_hover: "{charcoal_hover}"
+      info: "#4D6A73"
+      success: "#3D6B4B"
+      warning: "#A66E24"
+      error: "#AD4335"
+    dark:
+      background: "{basalt}"
+      surface1: "{basalt_panel}"
+      surface2: "{basalt_surface}"
+      surface3: "{basalt_raised}"
+      border: "{basalt_line}"
+      text1: "{basalt_text}"
+      text2: "{basalt_soft}"
+      text3: "{basalt_muted}"
+      text4: "{basalt_muted}"
+      accent: "{sand_dark}"
+      highlight: "{clay_dark}"
+      secondary: "{basalt_surface}"
+      accent_hover: "{clay_dark}"
+      info: "#8EB0BA"
+      success: "#7BB68B"
+      warning: "#DFB062"
+      error: "#E68072"
+
+  radii:
+    element: 4
+    control: 6
+    component: 10
+    container: 16
+    pill: 999
+
+  typography:
+    display:
+      family: "jost"
+      weight: 400
+      line_height: 1.02
+      letter_spacing: "-0.025em"
+    body:
+      family: "jost"
+      size: "16px"
+      weight: 400
+      line_height: 1.6
+    mono:
+      family: "geist-mono"
+      size: "13px"
+      weight: 400
