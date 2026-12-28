@@ -376,8 +376,11 @@ function computeDependencyPlan(config: NavinConfig): DependencyPlan {
   if (hasServer) {
     addDep("hono");
     addDep("@hono/node-server");
-    // The scaffolded server always runs locally on Node, even when the deployed runtime is cloudflare/vercel/netlify.
+    // The scaffolded server always runs locally on Node, even when the deployed runtime is cloudflare/vercel/netlify,
+    // and falls back to the authless owner + console mailer when auth is staged/hidden or a mail adapter has no local env/bindings.
     addDep("@navin_hill/runtime-node");
+    addDep("@navin_hill/auth-none");
+    addDep("@navin_hill/mail-console");
   }
   return { dependencies, devDependencies };
 }

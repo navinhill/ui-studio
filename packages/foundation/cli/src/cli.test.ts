@@ -30,6 +30,8 @@ test("tool scaffolds keep Node runtime locally and instructions avoid shadowed p
     const result = await initCommand({ cwd: dir, archetype: "tool", flavor: "api", mode: "cloud", runtime: "cloudflare" });
     const pkg = JSON.parse(readFileSync(path.join(dir, "package.json"), "utf8")) as { scripts: Record<string, string>; dependencies: Record<string, string> };
     assert.ok(pkg.dependencies["@navin_hill/runtime-node"], "local server needs the Node runtime package");
+    assert.ok(pkg.dependencies["@navin_hill/auth-none"], "hidden staged auth still needs the authless fallback on the server");
+    assert.ok(pkg.dependencies["@navin_hill/mail-console"], "the server falls back to the console mailer locally");
     assert.ok(pkg.dependencies["@navin_hill/runtime-cloudflare"]);
     assert.ok(result.nextSteps.includes("pnpm run doctor"));
     assert.ok(!result.nextSteps.includes("pnpm doctor"));
