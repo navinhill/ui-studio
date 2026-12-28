@@ -234,10 +234,8 @@ Framer Waves 2–4: independent (see framer-templates-roadmap.md)
 1. Package name `@navin_hill/ui-studio-generative` (`.` + `./react`).
 2. Canvas: extend `@xyflow/react` + D3; Excalidraw wrapper is a later add-on.
 3. Separation principle (§2) and 4-plane boundary (§6).
-
-**Open (not assumed):**
-1. Initial adapter set = A1 + A2 + A3 with thin B1/B2, leaving C1–C3 out — confirm.
-2. Whether `@mdocui/core` is wrapped or a clean-room parser is written.
+4. Initial adapter set = A1 + A2 + A3 with thin B1/B2, leaving C1–C3 out
+2. Wwrap `@mdocui/core` in a clean-room parser
 
 ---
 
