@@ -67,7 +67,7 @@ Only read a skill's `SKILL.md` when your task matches its trigger.
 
 1. Orient in the owning package, doc (`docs/README.md`), and relevant skill on demand.
 2. Implement completely at the owning source with full parity across consumers and docs.
-3. Verify proportionally to what changed (on Windows PowerShell, invoke `pnpm.cmd` if script execution policy blocks `pnpm`):
+3. **Test only the systems you touch.** Run targeted tests and checks for the changed system only — do not run full suite tests, unrelated package tests, or repo-wide verification "just in case." If a broader run is genuinely required by the change's risk, say why before running it. Verify proportionally to what changed (on Windows PowerShell, invoke `pnpm.cmd` if script execution policy blocks `pnpm`):
    - Theme presets / hue models: `node --experimental-strip-types .agents/skills/hue/scripts/hue-to-preset.mjs --sync` → `node --experimental-strip-types packages/theme/scripts/build-preset-data.mjs` → `pnpm --filter @navin_hill/ui-studio-theme test` → `pnpm build:theme`
    - Builder / MCP: `pnpm --filter @navin_hill/ui-studio-builder test` / `pnpm --filter @navin_hill/ui-studio-mcp test`
    - Studio & catalog: `pnpm --filter @navin_hill/studio test:library` → `pnpm typecheck` → `pnpm --filter @navin_hill/studio build`
@@ -75,7 +75,7 @@ Only read a skill's `SKILL.md` when your task matches its trigger.
    - Registry (when registry sources change): `pnpm build:registry`
 4. Keep the repo clean (never commit build caches, `.env`, or transient files) and preserve unrelated workspace changes.
 5. **Session-End Workflow (Required Every Session):**
-   - Run full verification from live traces (confirming everything implemented is wired properly, including visual screenshot proof when visual changes were made).
+   - Run focused verification for every system you touched (confirming everything implemented is wired properly, including visual screenshot proof when visual changes were made). Do not run full suite tests unless the touched system requires them.
    - Document all changes **after** verification succeeds.
    - Commit and push to `origin/main`, poll GitHub Actions CI until green — if anything fails, fix, reverify, update docs, and repeat until CI is green.
    - Write a handoff file to `.history/.handoffs/mm-dd-yy-main-topic.md` capturing commit hashes/summaries, verified changes, and user intent/notes from the conversation so any human or agent can drop into `.history` and immediately get up to speed.
