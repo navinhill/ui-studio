@@ -1,6 +1,6 @@
 # @navin_hill/ui-studio-motion
 
-Curated motion library for ui-studio. It holds the vocabulary that templates, blocks, and the Builder reference by id — grown from a 57-project Framer archive audit (`.agents/skills/framer-import/scripts/motion-audit.mjs` → `framer-templates-rebuilt/MOTION-AUDIT.md`) and the existing `motion-primitives` / `motion-ui-effects` showcases.
+Curated motion library for ui-studio. It holds the vocabulary that templates, blocks, and the Builder reference by id — grown from a 57-project Framer archive audit (run by `.agents/skills/framer-import/scripts/motion-audit.mjs`; worked per-template audits live in `.agents/skills/framer-import/examples/`) and the existing `motion-primitives` / `motion-ui-effects` showcases.
 
 - **Pure entry** `@navin_hill/ui-studio-motion` — tokens, recipe catalogue, CSS emitter (no React, no DOM).
 - **React entry** `@navin_hill/ui-studio-motion/react` — components built on `motion/react` (the `motion` package), all honouring `prefers-reduced-motion` (they render plain markup when motion is reduced).

@@ -9,6 +9,7 @@
     "dist",
     "assets",
     "README.md",
+    "LICENSE",
     "CHANGELOG.md"
   ],
   "main": "./src/index.ts",
@@ -82,5 +83,7 @@
     "type": "git",
     "url": "git+https://github.com/navinhill/ui-studio.git",
     "directory": "packages/templates"
-  }
+  },
+  "homepage": "https://github.com/navinhill/ui-studio#readme",
+  "bugs": "https://github.com/navinhill/ui-studio/issues"
 }

@@ -10,6 +10,7 @@
   "files": [
     "dist",
     "README.md",
+    "LICENSE",
     "CHANGELOG.md"
   ],
   "main": "./src/index.ts",
@@ -54,5 +55,7 @@
     "type": "git",
     "url": "git+https://github.com/navinhill/ui-studio.git",
     "directory": "packages/motion"
-  }
+  },
+  "homepage": "https://github.com/navinhill/ui-studio#readme",
+  "bugs": "https://github.com/navinhill/ui-studio/issues"
 }
