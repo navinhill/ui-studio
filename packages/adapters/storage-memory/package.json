@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/storage-memory",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "In-memory storage adapter for tests and ephemeral browser apps.",
   "license": "MIT",
   "type": "module",

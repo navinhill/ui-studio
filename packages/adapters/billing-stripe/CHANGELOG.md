@@ -1,5 +1,12 @@
 # @navin_hill/billing-stripe
 
+## 0.2.3
+
+### Patch Changes
+
+- Updated dependencies [98472e4]
+  - @navin_hill/contracts@0.4.0
+
 ## 0.2.2
 
 ### Patch Changes

@@ -1,5 +1,12 @@
 # @navin_hill/sharing-openfga
 
+## 0.2.4
+
+### Patch Changes
+
+- Updated dependencies [98472e4]
+  - @navin_hill/contracts@0.4.0
+
 ## 0.2.3
 
 ### Patch Changes

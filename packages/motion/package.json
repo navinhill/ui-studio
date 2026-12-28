@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/ui-studio-motion",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Curated motion library for ui-studio: Framer-audited motion tokens, recipe catalogue, CSS emitter, and React components (Reveal, Stagger, TextReveal, Marquee, CircularText, Counter, ScrollProgress, Parallax).",
   "license": "MIT",
   "type": "module",

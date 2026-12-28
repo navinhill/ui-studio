@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/ui-studio-theme",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Framework-agnostic parametric OKLCH theme engine for ui-studio: 113 presets, 8 style profiles, 261 fonts, 10 background engines, WCAG AA contrast audit & fixer, and standalone CSS.",
   "license": "MIT",
   "type": "module",

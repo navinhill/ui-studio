@@ -1,6 +1,6 @@
 {
   "name": "@navin_hill/db-none",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Static-mode database adapter: explicit read-only/absent database marker.",
   "license": "MIT",
   "type": "module",

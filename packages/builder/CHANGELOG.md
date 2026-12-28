@@ -1,5 +1,12 @@
 # @navin_hill/ui-studio-builder
 
+## 0.1.3
+
+### Patch Changes
+
+- Updated dependencies [98472e4]
+  - @navin_hill/ui-studio-theme@0.2.0
+
 ## 0.1.2
 
 ### Patch Changes
