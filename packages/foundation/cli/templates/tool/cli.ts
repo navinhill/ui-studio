@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 /**
  * Minimal headless CLI for this navin tool project.
- * Usage: pnpm cli -- status | capabilities | help
+ * Usage: pnpm cli status | capabilities | health | help
  */
 const baseUrl = (process.env.API_URL ?? `http://127.0.0.1:${process.env.PORT ?? __DEFAULT_PORT__}`).replace(/\/$/, "");
 
 const HELP = `__NAME__ - headless tool project
 
 Usage:
-  pnpm cli -- status         Print /api/project/status from the running API
-  pnpm cli -- health         Check /api/project/health
-  pnpm cli -- help           Show this message
+  pnpm cli status            Print /api/project/status from the running API
+  pnpm cli health            Check /api/project/health
+  pnpm cli help              Show this message
 
 Start the API with: pnpm start (or pnpm dev)`;
 
@@ -20,7 +20,8 @@ async function getJson(path: string): Promise<unknown> {
   return response.json();
 }
 
-const command = process.argv[2] ?? "help";
+const raw = process.argv[2];
+const command = !raw || raw === "--" ? (process.argv[3] ?? "help") : raw;
 
 async function main(): Promise<void> {
   if (command === "help" || command === "--help" || command === "-h") {
@@ -50,7 +51,7 @@ async function main(): Promise<void> {
     console.log(JSON.stringify(status, null, 2));
     return;
   }
-  console.error(`Unknown command "${command}". Run: pnpm cli -- help`);
+  console.error(`Unknown command "${command}". Run: pnpm cli help`);
   process.exitCode = 2;
 }
 

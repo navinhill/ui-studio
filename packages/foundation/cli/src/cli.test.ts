@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -22,6 +23,27 @@ import {
 function tempDir(): string {
   return mkdtempSync(path.join(os.tmpdir(), "navin-cli-"));
 }
+
+test("tool scaffolds keep Node runtime locally and instructions avoid shadowed pnpm commands", async () => {
+  const dir = tempDir();
+  try {
+    const result = await initCommand({ cwd: dir, archetype: "tool", flavor: "api", mode: "cloud", runtime: "cloudflare" });
+    const pkg = JSON.parse(readFileSync(path.join(dir, "package.json"), "utf8")) as { scripts: Record<string, string>; dependencies: Record<string, string> };
+    assert.ok(pkg.dependencies["@navin_hill/runtime-node"], "local server needs the Node runtime package");
+    assert.ok(pkg.dependencies["@navin_hill/runtime-cloudflare"]);
+    assert.ok(result.nextSteps.includes("pnpm run doctor"));
+    assert.ok(!result.nextSteps.includes("pnpm doctor"));
+    assert.ok(result.nextSteps.includes("pnpm cli status"));
+    const readme = readFileSync(path.join(dir, "README.md"), "utf8");
+    assert.ok(readme.includes("pnpm run doctor"));
+    assert.ok(readme.includes("pnpm cli status"));
+    assert.ok(!readme.includes("pnpm doctor"));
+    const help = execFileSync(process.execPath, [path.join(dir, "src/cli.ts"), "--", "help"], { encoding: "utf8" });
+    assert.ok(help.includes("pnpm cli status"));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
 
 test("init writes navinhill.config.ts + runnable scaffold and loadConfig reads it back", async () => {
   const dir = tempDir();

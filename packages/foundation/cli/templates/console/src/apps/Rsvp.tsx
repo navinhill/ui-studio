@@ -23,7 +23,6 @@ export function RsvpApp() {
   const [households, setHouseholds] = useState<Household[]>(INITIAL);
   const attending = households.filter((household) => household.status === "attending");
   const guestCount = attending.reduce((sum, household) => sum + household.party, 0);
-  const invited = households.reduce((sum, household) => sum + household.party, 0);
   const pending = households.filter((household) => household.status === "pending").length;
 
   const cycle = (id: string) => {
@@ -39,17 +38,13 @@ export function RsvpApp() {
 
   return (
     <>
-      <section className="stat-grid">
-        <div className="card stat"><div className="stat-label">Attending</div><div className="stat-value">{guestCount}</div><div className="stat-sub">of {invited} invited</div></div>
-        <div className="card stat"><div className="stat-label">Households</div><div className="stat-value">{households.length}</div><div className="stat-sub">{attending.length} confirmed</div></div>
-        <div className="card stat"><div className="stat-label">Awaiting reply</div><div className="stat-value">{pending}</div><div className="stat-sub">nudge from Mission Control outbox</div></div>
+      <section className="stat-grid" aria-label="RSVP summary">
+        <div className="card stat"><div className="stat-value">{guestCount}</div><div className="stat-label">Attending</div></div>
+        <div className="card stat"><div className="stat-value">{households.length}</div><div className="stat-label">Households</div></div>
+        <div className="card stat"><div className="stat-value">{pending}</div><div className="stat-label">Pending</div></div>
       </section>
 
       <section className="card" aria-label="Households">
-        <div className="card-header">
-          <span className="card-title">Guest households</span>
-          <span className="card-sub">Click a status badge to cycle it</span>
-        </div>
         <div className="table-wrap">
           <table className="table">
             <thead>

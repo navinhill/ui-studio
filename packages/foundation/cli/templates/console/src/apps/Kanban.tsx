@@ -18,11 +18,11 @@ const COLUMNS: { id: Status; label: string }[] = [
 ];
 
 const INITIAL: Card[] = [
-  { id: "c1", title: "Invite the first three clients", detail: "Profiles + shared auth are ready", status: "todo" },
-  { id: "c2", title: "Connect production mail", detail: "Fill RESEND_API_KEY then: navin enable mail", status: "todo" },
-  { id: "c3", title: "Review Mission Control", detail: "Capabilities matrix + doctor checks", status: "doing" },
-  { id: "c4", title: "Pick a brand preset", detail: "Theme Studio applies it live", status: "done" },
-  { id: "c5", title: "Run the first migration", detail: "pnpm migrate", status: "done" },
+  { id: "c1", title: "Finalize Q3 launch brief", detail: "Maya · due Friday", status: "todo" },
+  { id: "c2", title: "Review onboarding copy", detail: "Jordan · due Monday", status: "todo" },
+  { id: "c3", title: "Refresh pricing page", detail: "Sam · in review", status: "doing" },
+  { id: "c4", title: "Ship mobile nav fix", detail: "Alex · shipped", status: "done" },
+  { id: "c5", title: "Publish release notes", detail: "Priya · shipped", status: "done" },
 ];
 
 export function KanbanApp() {
@@ -44,24 +44,16 @@ export function KanbanApp() {
     event.preventDefault();
     const trimmed = title.trim();
     if (!trimmed) return;
-    setCards((current) => [{ id: `c${Date.now()}`, title: trimmed, detail: "Added in this session", status: "todo" }, ...current]);
+    setCards((current) => [{ id: `c${Date.now()}`, title: trimmed, detail: "", status: "todo" }, ...current]);
     setTitle("");
   };
 
-  const done = cards.filter((card) => card.status === "done").length;
-
   return (
     <>
-      <section className="stat-grid">
-        <div className="card stat"><div className="stat-label">Cards</div><div className="stat-value">{cards.length}</div></div>
-        <div className="card stat"><div className="stat-label">In progress</div><div className="stat-value">{cards.filter((card) => card.status === "doing").length}</div></div>
-        <div className="card stat"><div className="stat-label">Completed</div><div className="stat-value">{done}</div><div className="stat-sub">{cards.length ? Math.round((done / cards.length) * 100) : 0}% of board</div></div>
-      </section>
-
       <form className="row" onSubmit={add}>
-        <input className="input grow" value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Add a task…" aria-label="New task title" />
-        <button type="submit" className="btn btn-primary" disabled={!title.trim()}>
-          <Icon name="check" size={14} /> Add task
+        <input className="input grow" value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Add a task" aria-label="New task title" />
+        <button type="submit" className="btn btn-primary btn-icon" disabled={!title.trim()} aria-label="Add task" title="Add task">
+          <Icon name="plus" />
         </button>
       </form>
 
@@ -72,23 +64,23 @@ export function KanbanApp() {
             <div key={column.id} className="kanban-col">
               <div className="row between" style={{ padding: "2px 4px" }}>
                 <strong className="small">{column.label}</strong>
-                <span className="badge">{columnCards.length}</span>
+                <span className="small muted">{columnCards.length}</span>
               </div>
               {columnCards.map((card) => (
                 <article key={card.id} className="kanban-card">
                   <strong>{card.title}</strong>
-                  <p>{card.detail}</p>
+                  {card.detail ? <p>{card.detail}</p> : null}
                   <div className="row between" style={{ marginTop: 8 }}>
-                    <button type="button" className="btn btn-sm btn-ghost" disabled={card.status === "todo"} onClick={() => move(card.id, -1)} aria-label={`Move ${card.title} back`}>
-                      ← Back
+                    <button type="button" className="btn btn-sm btn-icon btn-ghost" disabled={card.status === "todo"} onClick={() => move(card.id, -1)} aria-label={`Move ${card.title} back`} title="Back">
+                      <Icon name="arrow" size={14} style={{ transform: "rotate(180deg)" }} />
                     </button>
-                    <button type="button" className="btn btn-sm" disabled={card.status === "done"} onClick={() => move(card.id, 1)} aria-label={`Move ${card.title} forward`}>
-                      Advance →
+                    <button type="button" className="btn btn-sm btn-icon" disabled={card.status === "done"} onClick={() => move(card.id, 1)} aria-label={`Move ${card.title} forward`} title="Advance">
+                      <Icon name="arrow" size={14} />
                     </button>
                   </div>
                 </article>
               ))}
-              {columnCards.length === 0 ? <div className="empty small">Nothing here yet.</div> : null}
+              {columnCards.length === 0 ? <div className="empty small">—</div> : null}
             </div>
           );
         })}

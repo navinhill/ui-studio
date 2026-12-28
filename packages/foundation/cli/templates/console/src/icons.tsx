@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 
 export type IconName =
-  | "overview"
   | "apps"
   | "capabilities"
   | "runtime"
@@ -20,10 +19,12 @@ export type IconName =
   | "alert"
   | "cpu"
   | "layers"
+  | "plus"
+  | "minus"
+  | "star"
   | "close";
 
 const PATHS: Record<IconName, string[]> = {
-  overview: ["M3 3h7v7H3z", "M14 3h7v4h-7z", "M14 11h7v10h-7z", "M3 14h7v7H3z"],
   apps: ["M4 4h6v6H4z", "M14 4h6v6h-6z", "M4 14h6v6H4z", "M14 14h6v6h-6z"],
   capabilities: ["M12 2 2 7l10 5 10-5-10-5z", "M2 17l10 5 10-5", "M2 12l10 5 10-5"],
   runtime: ["M4 5h16v11H4z", "M8 20h8", "M12 16v4", "m9 9 2 2-2 2", "M13 13h3"],
@@ -42,6 +43,9 @@ const PATHS: Record<IconName, string[]> = {
   alert: ["M12 4 2.5 20h19z", "M12 10v4", "M12 17h.01"],
   cpu: ["M6 6h12v12H6z", "M9 9h6v6H9z", "M9 2v4", "M15 2v4", "M9 18v4", "M15 18v4", "M2 9h4", "M2 15h4", "M18 9h4", "M18 15h4"],
   layers: ["m12 3 9 5-9 5-9-5 9-5z", "m3 13 9 5 9-5", "m3 17 9 5 9-5"],
+  plus: ["M12 5v14", "M5 12h14"],
+  minus: ["M5 12h14"],
+  star: ["m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3z"],
   close: ["M6 6l12 12", "M18 6 6 18"],
 };
 

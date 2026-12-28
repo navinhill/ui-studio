@@ -6,32 +6,30 @@ import { Icon, appIcon, type IconName } from "./icons";
 import { applyThemePreset, MODE_KEY, PRESET_KEY, presetChoices } from "./theme";
 import { useLiveStatus } from "./useLiveStatus";
 import { Capabilities } from "./views/Capabilities";
-import { Overview } from "./views/Overview";
 import { Runtime } from "./views/Runtime";
 import { ThemeStudio } from "./views/ThemeStudio";
 
 type Route =
-  | { name: "overview" }
   | { name: "capabilities" }
   | { name: "runtime" }
   | { name: "theme" }
   | { name: "app"; appId: string };
 
-const SYSTEM_NAV: { route: Exclude<Route["name"], "app" | "overview">; label: string; icon: IconName }[] = [
+const SYSTEM_NAV: { route: Exclude<Route["name"], "app">; label: string; icon: IconName }[] = [
   { route: "capabilities", label: "Capabilities", icon: "capabilities" },
   { route: "runtime", label: "Runtime", icon: "runtime" },
   { route: "theme", label: "Theme Studio", icon: "theme" },
 ];
 
 function defaultRoute(): Route {
-  return PROJECT.defaultApp ? { name: "app", appId: PROJECT.defaultApp } : { name: "overview" };
+  return PROJECT.defaultApp ? { name: "app", appId: PROJECT.defaultApp } : { name: "capabilities" };
 }
 
 function parseHash(hash: string): Route {
   const clean = hash.replace(/^#\/?/, "");
   const [head, tail] = clean.split("/");
   if (head === "apps" && tail) return { name: "app", appId: decodeURIComponent(tail) };
-  if (head === "capabilities" || head === "runtime" || head === "theme" || head === "overview") return { name: head };
+  if (head === "capabilities" || head === "runtime" || head === "theme") return { name: head };
   return defaultRoute();
 }
 
@@ -67,7 +65,7 @@ export function App() {
 
   const navigate = (next: Route) => {
     const hash =
-      next.name === "app" ? `#/apps/${encodeURIComponent(next.appId)}` : next.name === "overview" ? "#/overview" : `#/${next.name}`;
+      next.name === "app" ? `#/apps/${encodeURIComponent(next.appId)}` : `#/${next.name}`;
     if (window.location.hash === hash) setRoute(next);
     else window.location.hash = hash;
   };
@@ -84,44 +82,23 @@ export function App() {
 
   const activeApp = route.name === "app" ? PROJECT.apps.find((app) => app.id === route.appId) : undefined;
   const pageTitle =
-    route.name === "overview"
-      ? "Overview"
-      : route.name === "capabilities"
-        ? "Capabilities"
-        : route.name === "runtime"
-          ? "Runtime"
-          : route.name === "theme"
-            ? "Theme Studio"
-            : activeApp?.label ?? "Not found";
-
-  const counts = useMemo(() => {
-    const enabled = PROJECT.capabilities.filter((cap) => cap.state === "enabled").length;
-    const staged = PROJECT.capabilities.filter((cap) => cap.state === "staged").length;
-    return { enabled, staged };
-  }, []);
+    route.name === "capabilities"
+      ? "Capabilities"
+      : route.name === "runtime"
+        ? "Runtime"
+        : route.name === "theme"
+          ? "Theme Studio"
+          : activeApp?.label ?? "Not found";
+  const home = defaultRoute();
+  const goHome = () => navigate(home);
 
   return (
     <div className="app-shell">
       <aside className="sidebar" aria-label="Project navigation">
-        <a className="brand" href="#/overview" onClick={(event) => { event.preventDefault(); navigate({ name: "overview" }); }}>
+        <a className="brand" href={home.name === "app" ? `#/apps/${encodeURIComponent(home.appId)}` : `#/${home.name}`} onClick={(event) => { event.preventDefault(); goHome(); }}>
           <span className="brand-mark" aria-hidden="true">n_h</span>
-          <span className="brand-copy">
-            <span className="brand-name">{PROJECT.name}</span>
-            <span className="brand-sub">{PROJECT.archetypeLabel}</span>
-          </span>
+          <span className="brand-name">{PROJECT.name}</span>
         </a>
-
-        <nav className="nav-section" aria-label="Overview">
-          <button
-            type="button"
-            className="nav-item"
-            aria-current={route.name === "overview" ? "page" : undefined}
-            onClick={() => navigate({ name: "overview" })}
-          >
-            <Icon name="overview" />
-            Overview
-          </button>
-        </nav>
 
         {appGroups.map((group) => (
           <nav key={group.label} className="nav-section" aria-label={group.label}>
@@ -136,7 +113,6 @@ export function App() {
               >
                 <Icon name={appIcon(app.id, app.group)} />
                 <span className="grow">{app.label}</span>
-                {app.id === "mission-control" ? <span className="nav-dot">{counts.staged + counts.enabled}</span> : null}
               </button>
             ))}
           </nav>
@@ -157,25 +133,11 @@ export function App() {
             </button>
           ))}
         </nav>
-
-        <div className="sidebar-footer">
-          <span className="badge">{PROJECT.mode}</span>
-          <span className="badge">{PROJECT.authoring}</span>
-          {PROJECT.flavorLabel ? <span className="badge">{PROJECT.flavorLabel}</span> : null}
-        </div>
       </aside>
 
       <div className="main">
         <header className="topbar">
-          <div className="topbar-title">
-            <h1>{pageTitle}</h1>
-            {PROJECT.studioLabel ? <span className="badge badge-shared">{PROJECT.studioLabel}</span> : null}
-            {live.status ? (
-              <span className="badge badge-enabled" title={`Live API · checked ${live.status.checkedAt}`}>
-                <span className="dot" /> API live
-              </span>
-            ) : null}
-          </div>
+          <h1>{pageTitle}</h1>
           <div className="topbar-actions">
             <select
               className="select"
@@ -203,17 +165,10 @@ export function App() {
         </header>
 
         <main className="content">
-          {route.name === "overview" ? (
-            <Overview
-              openApp={(appId) => navigate({ name: "app", appId })}
-              openView={(view) => navigate({ name: view })}
-              live={live.status}
-            />
-          ) : null}
           {route.name === "capabilities" ? <Capabilities /> : null}
           {route.name === "runtime" ? <Runtime live={live} /> : null}
-          {route.name === "theme" ? <ThemeStudio preset={preset} dark={dark} onPreset={setPreset} onDark={setDark} /> : null}
-          {route.name === "app" ? <AppHost app={activeApp} onBack={() => navigate({ name: "overview" })} live={live.status} /> : null}
+          {route.name === "theme" ? <ThemeStudio preset={preset} onPreset={setPreset} /> : null}
+          {route.name === "app" ? <AppHost app={activeApp} /> : null}
         </main>
       </div>
     </div>

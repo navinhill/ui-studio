@@ -200,7 +200,7 @@ export async function buildSnapshotSource(config: NavinConfig, cwd: string): Pro
     typecheck: "TypeScript check",
   };
   const tools = Object.entries(scriptsFor(config, port)).map(([command, script]) => ({
-    command: `pnpm ${command}`,
+    command: command === "doctor" ? "pnpm run doctor" : `pnpm ${command}`,
     description: scriptDocs[command] ?? script,
   }));
   const featuredIds = new Set(["mission-control", "kanban-tasks", "mail", "storefront", "rsvp-tracker", "budget-ledger"]);
@@ -376,6 +376,8 @@ function computeDependencyPlan(config: NavinConfig): DependencyPlan {
   if (hasServer) {
     addDep("hono");
     addDep("@hono/node-server");
+    // The scaffolded server always runs locally on Node, even when the deployed runtime is cloudflare/vercel/netlify.
+    addDep("@navin_hill/runtime-node");
   }
   return { dependencies, devDependencies };
 }
@@ -547,12 +549,12 @@ function readmeFor(config: NavinConfig, snapshot: Awaited<ReturnType<typeof buil
     "```sh",
     "pnpm install",
     ...(config.archetype === "tool"
-      ? ["pnpm doctor", "pnpm start", "pnpm cli -- status"]
+      ? ["pnpm run doctor", "pnpm start", "pnpm cli status"]
       : config.archetype === "website"
-        ? ["pnpm doctor", "pnpm dev"]
+        ? ["pnpm run doctor", "pnpm dev"]
         : config.mode === "browser" || config.mode === "static"
-          ? ["pnpm doctor", "pnpm dev"]
-          : ["pnpm doctor", ...(config.mode === "local" || config.mode === "hybrid" ? ["pnpm migrate"] : []), "pnpm build", "pnpm start"]),
+          ? ["pnpm run doctor", "pnpm dev"]
+          : ["pnpm run doctor", ...(config.mode === "local" || config.mode === "hybrid" ? ["pnpm migrate"] : []), "pnpm build", "pnpm start"]),
     "```",
     "",
     "## Install flow",

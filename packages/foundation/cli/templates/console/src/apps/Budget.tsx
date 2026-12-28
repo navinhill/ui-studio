@@ -32,38 +32,38 @@ export function BudgetApp() {
 
   return (
     <>
-      <section className="stat-grid">
-        <div className="card stat"><div className="stat-label">Total budget</div><div className="stat-value">{money(totalBudget)}</div><div className="stat-sub">{categories.length} categories</div></div>
-        <div className="card stat"><div className="stat-label">Committed</div><div className="stat-value">{money(totalSpent)}</div><div className="stat-sub">{Math.round((totalSpent / totalBudget) * 100)}% of budget</div></div>
-        <div className="card stat"><div className="stat-label">Paid to date</div><div className="stat-value">{money(paid)}</div><div className="stat-sub">{money(totalSpent - paid)} outstanding</div></div>
+      <section className="stat-grid" aria-label="Budget summary">
+        <div className="card stat"><div className="stat-value">{money(totalBudget)}</div><div className="stat-label">Budget</div></div>
+        <div className="card stat"><div className="stat-value">{money(totalSpent)}</div><div className="stat-label">Committed</div></div>
+        <div className="card stat"><div className="stat-value">{money(paid)}</div><div className="stat-label">Paid</div></div>
       </section>
 
-      <section className="card" aria-label="Budget ledger">
-        <div className="card-header">
-          <span className="card-title">Category ledger</span>
-          <span className="card-sub">Toggle paid state inline</span>
-        </div>
-        <div className="card-pad stack">
-          {categories.map((category) => {
-            const percent = Math.min(100, Math.round((category.spent / category.budget) * 100));
-            return (
-              <div key={category.id} className="stack-sm">
-                <div className="row between wrap">
-                  <strong className="small">{category.label}</strong>
-                  <div className="row">
-                    <span className="small muted">{money(category.spent)} / {money(category.budget)}</span>
-                    <button type="button" className={`badge ${category.paid ? "badge-enabled" : "badge-staged"}`} style={{ cursor: "pointer" }} onClick={() => togglePaid(category.id)} aria-pressed={category.paid}>
-                      {category.paid ? "paid" : "scheduled"}
-                    </button>
-                  </div>
-                </div>
-                <div className="progress" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100} aria-label={`${category.label} budget used`}>
-                  <span style={{ width: `${percent}%` }} />
+      <section className="card card-pad stack" aria-label="Categories">
+        {categories.map((category) => {
+          const percent = Math.min(100, Math.round((category.spent / category.budget) * 100));
+          return (
+            <div key={category.id} className="stack-sm">
+              <div className="row between wrap">
+                <strong className="small">{category.label}</strong>
+                <div className="row">
+                  <span className="small muted">{money(category.spent)} / {money(category.budget)}</span>
+                  <button
+                    type="button"
+                    className={`badge ${category.paid ? "badge-enabled" : "badge-staged"}`}
+                    style={{ cursor: "pointer" }}
+                    onClick={() => togglePaid(category.id)}
+                    aria-pressed={category.paid}
+                  >
+                    {category.paid ? "paid" : "scheduled"}
+                  </button>
                 </div>
               </div>
-            );
-          })}
-        </div>
+              <div className="progress" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100} aria-label={`${category.label} budget used`}>
+                <span style={{ width: `${percent}%` }} />
+              </div>
+            </div>
+          );
+        })}
       </section>
     </>
   );

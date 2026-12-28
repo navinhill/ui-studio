@@ -163,11 +163,11 @@ export async function initCommand(options: InitOptions): Promise<InitResult> {
   const staged = Object.values(resolveCapabilities(config)).filter((capability) => capability.state === "staged");
   const nextSteps: string[] = [];
   if (options.directory) nextSteps.push(`cd ${options.directory}`);
-  nextSteps.push("pnpm install", "pnpm doctor");
+  nextSteps.push("pnpm install", "pnpm run doctor");
   const hasServer = config.mode !== "browser" && config.mode !== "static" && archetype.id !== "website";
   if (archetype.id === "tool") {
     if (resolveCapabilities(config).db.state !== "absent") nextSteps.push("pnpm migrate");
-    nextSteps.push("pnpm start", "pnpm cli -- status");
+    nextSteps.push("pnpm start", "pnpm cli status");
   } else if (archetype.id === "website") {
     nextSteps.push("pnpm dev");
   } else if (hasServer) {

@@ -22,8 +22,6 @@ function loadNotes(appId: string): Note[] {
   }
 }
 
-const CONTEXT_CAPABILITY: Record<string, string> = { data: "db", storage: "storage", chat: "agents" };
-
 export function GenericApp({ app }: { app: GeneratedApp }) {
   const [notes, setNotes] = useState<Note[]>(() => loadNotes(app.id));
   const [draft, setDraft] = useState("");
@@ -50,60 +48,40 @@ export function GenericApp({ app }: { app: GeneratedApp }) {
   };
 
   return (
-    <>
-      <section className="card" aria-label="Capability requirements">
-        <div className="card-header">
-          <span className="card-title">Host capabilities</span>
-          <span className="card-sub">Declared by the app manifest</span>
-        </div>
-        <div className="card-pad row wrap">
-          {(app.capabilities ?? []).length === 0 ? (
-            <span className="small muted">No host capabilities required.</span>
-          ) : (
-            (app.capabilities ?? []).map((capability) => {
-              const port = PROJECT.capabilities.find((entry) => entry.id === CONTEXT_CAPABILITY[capability]);
-              return (
-                <span key={capability} className={`badge ${port ? `badge-${port.state}` : ""}`}>
-                  {capability} → {port ? `${port.id}: ${port.state}` : "host provided"}
-                </span>
-              );
-            })
-          )}
-        </div>
-      </section>
-
-      <section className="card" aria-label={`${app.label} notes`}>
-        <div className="card-header">
-          <span className="card-title">{app.label} workspace</span>
-          <span className="card-sub">Local notes · persists in this browser</span>
-        </div>
-        <div className="card-pad stack">
-          <form className="row" onSubmit={add}>
-            <input className="input grow" value={draft} onChange={(event) => setDraft(event.target.value)} placeholder={`Add a note for ${app.label}…`} aria-label="New note" />
-            <button type="submit" className="btn btn-primary" disabled={!draft.trim()}>
-              <Icon name="check" size={14} /> Save
-            </button>
-          </form>
-          {notes.length === 0 ? (
-            <div className="empty">
-              No notes yet. This scaffolded surface shows the AppManifest / AppContext contract in place — connect a backend adapter or replace it
-              with your own screens.
+    <section className="card" aria-label={`${app.label} notes`}>
+      <form className="card-pad row" onSubmit={add}>
+        <input
+          className="input grow"
+          value={draft}
+          onChange={(event) => setDraft(event.target.value)}
+          placeholder="Add a note"
+          aria-label="New note"
+        />
+        <button type="submit" className="btn btn-primary btn-icon" disabled={!draft.trim()} aria-label="Add note" title="Add note">
+          <Icon name="plus" />
+        </button>
+      </form>
+      {notes.length === 0 ? (
+        <div className="empty">No notes</div>
+      ) : (
+        notes.map((note) => (
+          <div key={note.id} className="list-row">
+            <div className="grow">
+              <div className="small">{note.text}</div>
+              <div className="small muted mono">{note.at}</div>
             </div>
-          ) : (
-            notes.map((note) => (
-              <div key={note.id} className="list-row" style={{ padding: "10px 0" }}>
-                <div className="grow">
-                  <div className="small">{note.text}</div>
-                  <div className="small muted">{note.at}</div>
-                </div>
-                <button type="button" className="btn btn-sm btn-ghost" onClick={() => persist(notes.filter((entry) => entry.id !== note.id))}>
-                  Remove
-                </button>
-              </div>
-            ))
-          )}
-        </div>
-      </section>
-    </>
+            <button
+              type="button"
+              className="btn btn-sm btn-icon btn-ghost"
+              aria-label="Remove note"
+              title="Remove note"
+              onClick={() => persist(notes.filter((entry) => entry.id !== note.id))}
+            >
+              <Icon name="close" size={14} />
+            </button>
+          </div>
+        ))
+      )}
+    </section>
   );
 }
